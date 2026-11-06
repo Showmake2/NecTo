@@ -1,0 +1,675 @@
+{
+  "input_files_verified": 125,
+  "results": {
+    "1": {
+      "level": "verified published count/contract aggregation",
+      "training_inputs": 1281209,
+      "limitation": "Schematic artwork, training, and 100000-draw exposure simulation are not rerun."
+    },
+    "2": {
+      "level": "labels and saved per-unit predictions to metrics",
+      "main_parity": {
+        "compared_rows": 28,
+        "maximum_absolute_difference": 6.661338147750939e-16,
+        "tolerance": 1e-11
+      },
+      "supplement_parity": {
+        "compared_rows": 444,
+        "maximum_absolute_difference": 1.1102230246251565e-15,
+        "tolerance": 1e-11
+      },
+      "raw_prediction_parity": {
+        "units": 369093,
+        "methods": 14,
+        "backgrounds": 1452,
+        "main": {
+          "compared_rows": 20325,
+          "maximum_absolute_difference": 9.992007221626409e-16,
+          "tolerance": 1e-11
+        },
+        "supplementary": {
+          "compared_rows": 84898,
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "tolerance": 1e-11
+        },
+        "paired": {
+          "compared_rows": 18873,
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "tolerance": 1e-11
+        },
+        "coverage": {
+          "compared_rows": 112,
+          "maximum_absolute_difference": 0.0,
+          "tolerance": 1e-11
+        },
+        "effective_observation_ID_hashes_equal": true,
+        "source_membership": "Distinct dataset memberships retained; the same unit may belong to multiple source panels."
+      },
+      "aggregation_sensitivity_parity": {
+        "equal_protein": {
+          "compared_rows": 444,
+          "maximum_absolute_difference": 3.3306690738754696e-16,
+          "tolerance": 1e-11
+        },
+        "sensitivity": {
+          "compared_rows": 112,
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "tolerance": 1e-11
+        }
+      },
+      "paired_bootstrap_parity": {
+        "compared_rows": 26,
+        "maximum_absolute_difference": 4.85722573273506e-17,
+        "tolerance": 1e-11
+      },
+      "bootstrap": {
+        "draws": 5000,
+        "seed": 20261029,
+        "unit": "related-protein block"
+      },
+      "limitation": "Saved score/label and source contracts are reused; model inference, source-data harmonization, homology search and NLL forward passes are not rerun.",
+      "genotype_inventory": {
+        "status": "passed",
+        "unit_rows": 369093,
+        "unique_genotypes": 366997,
+        "unique_reference_proteins": 597,
+        "repeated_endpoint_units": 2096,
+        "genotypes_with_multiple_units": 967,
+        "source_genotype_memberships": 368043,
+        "cross_source_extra_memberships": 1046,
+        "compared_rows": {
+          "global_proteins": 597,
+          "source_proteins": 792,
+          "mutation_counts": 49,
+          "source_summaries": 8
+        },
+        "all_unit_IDs_rederived": true,
+        "all_units_mapped": true,
+        "source_genotype_definition": "SHA256 of JSON [reference-sequence SHA256, sorted zero-based (position, mutant amino acid) pairs], as preserved by the original canonicalization.",
+        "scope": "Independently deduplicates preserved canonical genotype identities and compares all Figure 2a inventory summaries; does not rerun upstream sequence canonicalization or model inference."
+      }
+    },
+    "3": {
+      "independent_checks": {
+        "main": {
+          "rows": 12334,
+          "max_errors": {
+            "n": 0.0,
+            "value": 3.3306690738754696e-16
+          }
+        },
+        "source": {
+          "rows": 12334,
+          "max_errors": {
+            "n": 0.0,
+            "value": 3.3306690738754696e-16
+          }
+        },
+        "common": {
+          "rows": 10720,
+          "max_errors": {
+            "n": 0.0,
+            "value": 3.3306690738754696e-16
+          }
+        },
+        "mutation_order": {
+          "rows": 15479,
+          "max_errors": {
+            "n": 0.0,
+            "value": 3.3306690738754696e-16
+          }
+        },
+        "paired_intervals_checked": 45,
+        "main_points": 12334
+      },
+      "current_manuscript_analyses": {
+        "existing_R3_background_parity": {
+          "rows": 257,
+          "max_errors": {
+            "n": 0.0,
+            "SPCC": 0.0
+          }
+        },
+        "mutation_chain_background_parity": {
+          "rows": 572,
+          "max_errors": {
+            "n": 0.0,
+            "SPCC": 1.1102230246251565e-16
+          }
+        },
+        "complex_points": 165,
+        "source_complex_memberships": 173,
+        "single_mutation_chain_backgrounds": 310,
+        "single_mutation_chain_unique_units": 223,
+        "single_mutation_chain_source_memberships": 230,
+        "single_mutation_chain_observations": 4204,
+        "multi_chain_observations": 757,
+        "observations_losing_eligibility_after_subdivision": 138,
+        "point_checks": [
+          {
+            "figure": "Figure3_generalization_panels",
+            "panel": "d",
+            "plotted_rows": 173,
+            "input_rows": 173,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Figure3_generalization_panels",
+            "panel": "e",
+            "plotted_rows": 223,
+            "input_rows": 223,
+            "observations": 4204,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "a",
+            "plotted_rows": 165,
+            "input_rows": 165,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "b",
+            "plotted_rows": 165,
+            "input_rows": 165,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "c",
+            "plotted_rows": 230,
+            "input_rows": 230,
+            "observations": 4204,
+            "match": true
+          },
+          {
+            "figure": "Supplement_paired_gain",
+            "panel": "a",
+            "plotted_rows": 512,
+            "input_rows": 512,
+            "observations": 10184,
+            "match": true
+          }
+        ],
+        "new_main_claims": [
+          {
+            "group": "full_chain_set_not_sampled",
+            "points": 123,
+            "observations": 4033,
+            "weighted_SPCC": 0.4282213517091829,
+            "blocks": 46
+          },
+          {
+            "group": "no_exact_chain_sampled",
+            "points": 55,
+            "observations": 1361,
+            "weighted_SPCC": 0.39583471719691804,
+            "blocks": 26
+          },
+          {
+            "group": "mutation_chain_not_sampled",
+            "points": 130,
+            "observations": 2361,
+            "weighted_SPCC": 0.45308899512919165,
+            "blocks": 36
+          },
+          {
+            "group": "mutation_chain_no_hit",
+            "points": 9,
+            "observations": 56,
+            "weighted_SPCC": 0.5050324609995438,
+            "blocks": 3
+          }
+        ],
+        "exposure_CI_parity": {
+          "rows": 9,
+          "max_errors": {
+            "difference": 0.0,
+            "CI_low": 0.0,
+            "CI_high": 0.0
+          }
+        },
+        "component_CI_parity": {
+          "rows": 18,
+          "max_errors": {
+            "Full": 0.0,
+            "comparator": 0.0,
+            "difference": 0.0,
+            "CI_low": 0.0,
+            "CI_high": 0.0,
+            "familywise_CI_low": 0.0,
+            "familywise_CI_high": 0.0
+          }
+        },
+        "current_manuscript_aligned": true,
+        "limitations": [
+          "Training exposure/sequence-search/mutation-chain mapping are supplied stage metadata; no new training-log scan, homology search or structural remapping was performed.",
+          "This addendum independently recalculates scores, memberships, plotted values and the saved context-bootstrap intervals."
+        ],
+        "component_summary": [
+          {
+            "method": "F + G",
+            "points": 257,
+            "observations": 5099,
+            "weighted_SPCC": 0.36476426689982555
+          },
+          {
+            "method": "I + F + G",
+            "points": 257,
+            "observations": 5099,
+            "weighted_SPCC": 0.4159846736399998
+          },
+          {
+            "method": "I only",
+            "points": 256,
+            "observations": 5092,
+            "weighted_SPCC": 0.3171837358659973
+          }
+        ]
+      },
+      "level": "labels and saved predictions to metrics",
+      "label_observations": 5400,
+      "exact_labels": 5291,
+      "censored_labels_excluded_from_metrics": 109,
+      "deduplication": "none: preserve supplied observation contract",
+      "all_7389_predictions_retained": true,
+      "summary_parity": {
+        "compared_rows": 48,
+        "maximum_absolute_difference": 2.220446049250313e-16,
+        "tolerance": 1e-11
+      },
+      "per_background_parity": {
+        "compared_rows": 12334,
+        "maximum_absolute_difference": 4.440892098500626e-16,
+        "tolerance": 1e-11
+      },
+      "supplementary_saved_background_aggregation": {
+        "dataset": {
+          "compared_rows": 96,
+          "maximum_absolute_difference": 0.0,
+          "tolerance": 1e-11
+        },
+        "common": {
+          "compared_rows": 48,
+          "maximum_absolute_difference": 0.0,
+          "tolerance": 1e-11
+        },
+        "mutation_order": {
+          "compared_rows": 144,
+          "maximum_absolute_difference": 0.0,
+          "tolerance": 1e-11
+        }
+      },
+      "limitation": "Saved predictions are reused. No comparator or NecTo inference, structural relaxation, or retrospective protocol substitution."
+    },
+    "4": {
+      "independent_checks": {
+        "case_statistics": [
+          {
+            "method": "without_I",
+            "n": 8,
+            "Pearson_r": 0.10760205356958223,
+            "Spearman_rho": 0.6666666666666666,
+            "Kendall_tau_b": 0.42857142857142855,
+            "OLS_R2": 0.011578201932391244,
+            "p_Pearson": 0.7037202380952381,
+            "p_Spearman": 0.08308531746031746,
+            "p_Kendall": 0.17886904761904762
+          },
+          {
+            "method": "score",
+            "n": 8,
+            "Pearson_r": 0.5883279023746789,
+            "Spearman_rho": 0.8333333333333334,
+            "Kendall_tau_b": 0.6428571428571429,
+            "OLS_R2": 0.34612972071258974,
+            "p_Pearson": 0.11981646825396826,
+            "p_Spearman": 0.015376984126984126,
+            "p_Kendall": 0.03115079365079365
+          }
+        ],
+        "candidate_rows": 20,
+        "contribution_rows": 740,
+        "matrix_shape": [
+          9,
+          20
+        ],
+        "fusion_background_parity": {
+          "rows": 1140,
+          "max_errors": {
+            "n": 0.0,
+            "SPCC": 0.0,
+            "NDCG_high_10": 2.220446049250313e-16,
+            "NDCG_low_10": 2.220446049250313e-16
+          }
+        },
+        "fusion_summary": [
+          {
+            "method": "NecTo",
+            "metric": "SPCC",
+            "points": 256,
+            "observations": 5095,
+            "weighted_mean": 0.41584020625914786,
+            "CI025": 0.36559024634583487,
+            "CI975": 0.4623918441994984
+          },
+          {
+            "method": "FoldX",
+            "metric": "SPCC",
+            "points": 256,
+            "observations": 5095,
+            "weighted_mean": 0.3864483228688987,
+            "CI025": 0.343093761569714,
+            "CI975": 0.42622495773340746
+          },
+          {
+            "method": "Fusion",
+            "metric": "SPCC",
+            "points": 256,
+            "observations": 5095,
+            "weighted_mean": 0.45407156718712355,
+            "CI025": 0.4174211281490894,
+            "CI975": 0.48933160453341124
+          },
+          {
+            "method": "NecTo",
+            "metric": "NDCG_high_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.7564424476340137,
+            "CI025": 0.7182052663830546,
+            "CI975": 0.7919511824144622
+          },
+          {
+            "method": "FoldX",
+            "metric": "NDCG_high_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.730434630600503,
+            "CI025": 0.6976201365675377,
+            "CI975": 0.7602229345655916
+          },
+          {
+            "method": "Fusion",
+            "metric": "NDCG_high_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.7807981124224782,
+            "CI025": 0.7482437304979999,
+            "CI975": 0.8096854963255312
+          },
+          {
+            "method": "NecTo",
+            "metric": "NDCG_low_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.7202606273664741,
+            "CI025": 0.6862450892273009,
+            "CI975": 0.7478888386410378
+          },
+          {
+            "method": "FoldX",
+            "metric": "NDCG_low_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.7061643854570969,
+            "CI025": 0.6714431516587076,
+            "CI975": 0.7395482707083777
+          },
+          {
+            "method": "Fusion",
+            "metric": "NDCG_low_10",
+            "points": 261,
+            "observations": 5147,
+            "weighted_mean": 0.7365867693615545,
+            "CI025": 0.7068460960802725,
+            "CI975": 0.7607055454245393
+          }
+        ],
+        "unique_correlation_points": 4697,
+        "Pearson": 0.6230390329192117,
+        "SPCC": 0.6040026923131029,
+        "FoldX_allocation_sum": 0.7466374839999997,
+        "FoldX_total_mean": 0.74664
+      },
+      "current_manuscript_analyses": {
+        "existing_R3_background_parity": {
+          "rows": 257,
+          "max_errors": {
+            "n": 0.0,
+            "SPCC": 0.0
+          }
+        },
+        "mutation_chain_background_parity": {
+          "rows": 572,
+          "max_errors": {
+            "n": 0.0,
+            "SPCC": 1.1102230246251565e-16
+          }
+        },
+        "complex_points": 165,
+        "source_complex_memberships": 173,
+        "single_mutation_chain_backgrounds": 310,
+        "single_mutation_chain_unique_units": 223,
+        "single_mutation_chain_source_memberships": 230,
+        "single_mutation_chain_observations": 4204,
+        "multi_chain_observations": 757,
+        "observations_losing_eligibility_after_subdivision": 138,
+        "point_checks": [
+          {
+            "figure": "Figure3_generalization_panels",
+            "panel": "d",
+            "plotted_rows": 173,
+            "input_rows": 173,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Figure3_generalization_panels",
+            "panel": "e",
+            "plotted_rows": 223,
+            "input_rows": 223,
+            "observations": 4204,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "a",
+            "plotted_rows": 165,
+            "input_rows": 165,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "b",
+            "plotted_rows": 165,
+            "input_rows": 165,
+            "observations": 5099,
+            "match": true
+          },
+          {
+            "figure": "Supplement_generalization",
+            "panel": "c",
+            "plotted_rows": 230,
+            "input_rows": 230,
+            "observations": 4204,
+            "match": true
+          },
+          {
+            "figure": "Supplement_paired_gain",
+            "panel": "a",
+            "plotted_rows": 512,
+            "input_rows": 512,
+            "observations": 10184,
+            "match": true
+          }
+        ],
+        "new_main_claims": [
+          {
+            "group": "full_chain_set_not_sampled",
+            "points": 123,
+            "observations": 4033,
+            "weighted_SPCC": 0.4282213517091829,
+            "blocks": 46
+          },
+          {
+            "group": "no_exact_chain_sampled",
+            "points": 55,
+            "observations": 1361,
+            "weighted_SPCC": 0.39583471719691804,
+            "blocks": 26
+          },
+          {
+            "group": "mutation_chain_not_sampled",
+            "points": 130,
+            "observations": 2361,
+            "weighted_SPCC": 0.45308899512919165,
+            "blocks": 36
+          },
+          {
+            "group": "mutation_chain_no_hit",
+            "points": 9,
+            "observations": 56,
+            "weighted_SPCC": 0.5050324609995438,
+            "blocks": 3
+          }
+        ],
+        "exposure_CI_parity": {
+          "rows": 9,
+          "max_errors": {
+            "difference": 0.0,
+            "CI_low": 0.0,
+            "CI_high": 0.0
+          }
+        },
+        "component_CI_parity": {
+          "rows": 18,
+          "max_errors": {
+            "Full": 0.0,
+            "comparator": 0.0,
+            "difference": 0.0,
+            "CI_low": 0.0,
+            "CI_high": 0.0,
+            "familywise_CI_low": 0.0,
+            "familywise_CI_high": 0.0
+          }
+        },
+        "current_manuscript_aligned": true,
+        "limitations": [
+          "Training exposure/sequence-search/mutation-chain mapping are supplied stage metadata; no new training-log scan, homology search or structural remapping was performed.",
+          "This addendum independently recalculates scores, memberships, plotted values and the saved context-bootstrap intervals."
+        ],
+        "component_summary": [
+          {
+            "method": "F + G",
+            "points": 257,
+            "observations": 5099,
+            "weighted_SPCC": 0.36476426689982555
+          },
+          {
+            "method": "I + F + G",
+            "points": 257,
+            "observations": 5099,
+            "weighted_SPCC": 0.4159846736399998
+          },
+          {
+            "method": "I only",
+            "points": 256,
+            "observations": 5092,
+            "weighted_SPCC": 0.3171837358659973
+          }
+        ]
+      },
+      "level": "saved attribution tables and technical repeats to derived statistics",
+      "candidate_closure_max_abs": 2.220446049250313e-16,
+      "foldx_replicate_parity": {
+        "compared_rows": 7,
+        "maximum_absolute_difference": 1.3877787807814457e-17,
+        "tolerance": 1e-11
+      },
+      "foldx_full_residues": 1015,
+      "foldx_full_allocation_sum": 0.7466374839999997,
+      "limitation": "Attribution closure and association do not establish causal physical mechanisms. Saved FoldX allocations are reused; molecular images and energies are not recomputed."
+    },
+    "5": {
+      "level": "matched per-background metrics to ablation summaries",
+      "background_rows": 12744,
+      "parity": {
+        "compared_rows": 24,
+        "maximum_absolute_difference": 9.66854374340187e-12,
+        "tolerance": 1e-11
+      },
+      "NLL_delta_max_absolute_difference": 0.0,
+      "limitation": "Seed 42 trajectories and background variation do not represent seed replication. Fixed-weight prior interventions remain distinct from retraining. NLL is a frozen measurement table."
+    },
+    "6": {
+      "level": "480 complete-request measurements and 240 pairs to statistics",
+      "requests": 480,
+      "pairs": 240,
+      "background_conditions": 80,
+      "repeats_per_background_condition": 3,
+      "paired_ratio_max_abs_difference": 0.0,
+      "all_top10_recovered": true,
+      "background_statistics_parity": {
+        "compared_rows": 80,
+        "maximum_absolute_difference": 7.105427357601002e-15,
+        "tolerance": 1e-11
+      },
+      "pooled_pair_medians": [
+        {
+          "task": "ppi",
+          "order": 2,
+          "pairs": 60,
+          "paired_speedup_median": 2.0422391338204835,
+          "exhaustive_seconds_mean": 15.348158743799043,
+          "accelerated_seconds_mean": 7.322219621747111,
+          "minimum_recall10": 1.0
+        },
+        {
+          "task": "ppi",
+          "order": 3,
+          "pairs": 60,
+          "paired_speedup_median": 4.344954136846262,
+          "exhaustive_seconds_mean": 70.01411526022324,
+          "accelerated_seconds_mean": 15.942394015022243,
+          "minimum_recall10": 1.0
+        },
+        {
+          "task": "stability",
+          "order": 2,
+          "pairs": 60,
+          "paired_speedup_median": 1.9362127938971818,
+          "exhaustive_seconds_mean": 7.217668025544844,
+          "accelerated_seconds_mean": 3.488022880186327,
+          "minimum_recall10": 1.0
+        },
+        {
+          "task": "stability",
+          "order": 3,
+          "pairs": 60,
+          "paired_speedup_median": 5.20025396784362,
+          "exhaustive_seconds_mean": 40.74819679883464,
+          "accelerated_seconds_mean": 7.508819380860465,
+          "minimum_recall10": 1.0
+        }
+      ],
+      "limitation": "Shared GPUs; technical repeats on an existing development panel. Top10 recall measures saved search identity recovery, not experimental validity. Main pooled-pair median and supplementary per-background medians are different estimators."
+    }
+  },
+  "dependencies": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "pandas": "3.0.1",
+    "matplotlib": "3.11.2"
+  },
+  "input_manifest_sha256": "7fa334ae72e3bdbe96c0b6e31f4818937f06595001e51b7bb7f486ebee5b4f6b",
+  "word_sha256": "6db8b70748869a6a2422abdd68cf77a1df3c993da38127a70eaa1bab96bf6007",
+  "execution_note": "Results 1-6 completed; Results 3 and 4 were then rerun after integrating independent source-level checks. The same frozen input manifest was used. No training or predictor rerun.",
+  "prior_input_manifest_sha256": "08414b0c21287f7b5e91fb1f0a778817a3c29e359d392cd9723aa93320cd54a3",
+  "verification_scope_note": "Original full saved-data replay plus a new complete genotype-inventory check. All 123 previously sealed scientific input files are byte-identical; two identity/provenance inputs were added. No repeat of unchanged metric calculations is implied."
+}

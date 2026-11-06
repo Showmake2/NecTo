@@ -1,0 +1,42 @@
+{
+  "created": "2026-10-30T03:14:04.898493+00:00",
+  "checkpoint_sha256": "459726958d73ef27e472ae8046c1d94c9e03d4095d21376b1eac9d23fb282434",
+  "version": "A1_seed42",
+  "step": 150000,
+  "parameters": 8150790,
+  "files": {
+    "src/necto/model.py": "fa6b53c9c16dcac6e9f1595326654d91accb9c1056ce3eaa2f4d038bb25ba4e8",
+    "src/necto/inference.py": "26c12b46ce814c0a339a557620df9f1c5e8426111ed1d8c1b7913bfc01a53b95",
+    "src/necto/identity.py": "2dd072aa6db20e354f48d86f9705188a60230785583dd0fb4e576172ced3be27",
+    "src/necto/cli.py": "15e14d904a18489bffb456cd0ece0335167020c029df288b9598da76f53e35c1",
+    "src/proteinpotts/data.py": "367770c8fd07d20f90c081f812e7deeda7880024e6cd74277a6eaf852f5107cf",
+    "src/proteinpotts/features.py": "37deb37fb1517ee850a33d9a231e70b66b5a434d62eb02baf9957bcdc26dfe3c",
+    "src/proteinpotts/upstream.py": "4266f1727ed4ab4563fc3f548bd5b1c92a21ff322dbe65a410d8b5a065229aa5",
+    "src/pottsenergy/arch.py": "ca5896a573c8f55dbefe92503aaea37548c2d0952d6735fa8668493df2802ee6",
+    "src/pottsenergy/core.py": "51c3e5dd8b421c8c76ff3d877c072588115fb66ad907c046bc9d6f23bfa11469",
+    "src/necto/_vendor/proteinmpnn/protein_mpnn_utils.py": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b"
+  },
+  "changes": [
+    "PreparedContextPotts forward copied from ops/a1_efficiency_20261028/a1_native_model.py; stale development header removed only",
+    "data/features/arch copied byte-for-byte from frozen contracts",
+    "topology collate wrapper preserves existing browser item chain/residue map",
+    "A1 checkpoint loader and relative vendored ProteinMPNN path",
+    "CSV caller and shared local browser inference"
+  ],
+  "local_checks": {
+    "csv_contract_tests": 5,
+    "pdb_contract_tests": 12,
+    "compileall": "passed",
+    "torch_model_tests": "27 tests passed on Linux CPU; separate wheel relocation and HTTP test passed"
+  },
+  "scoring_modes": [
+    "ddg_conditional_fp32",
+    "ppi_regraph_partners_fp64"
+  ],
+  "figure6_reproduction_claimed": false,
+  "additional_checks": {
+    "fixed_graph_test": "passed",
+    "training_tests": 5,
+    "http_test": "passed"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-01",
+  "status": "passed",
+  "cause": "The earlier compact score export omitted the existing canonical genotype column.",
+  "source": {
+    "source_file": "figure2_all_stability_20261021_v1/genotype_endpoint_units.csv.gz",
+    "source_bytes": 33976144,
+    "source_sha256": "98981c6cff34a15e8c024fb097ec68959297f58082e383b53d9c62d7dfb88ce6",
+    "transformation": "Select scope=main; preserve unit_id and genotype, renaming genotype to genotype_id. No deduplication, inference, relabeling or prediction changes.",
+    "rows": 369093,
+    "unique_genotypes": 366997,
+    "all_score_units_groups_orders_labels_match_source": true,
+    "output_sha256": "b22744cdc7f59a9cde2c11628de751b1abc7ca8fe568e27167921c67ca5b4939",
+    "definition": "genotype = SHA256(json.dumps([reference_sequence_sha256, sorted([(zero_based_position, mutant_amino_acid), ...])], sort_keys=True).encode()); unit_id = SHA256(json.dumps([group, genotype], sort_keys=True).encode())."
+  },
+  "inventory": {
+    "status": "passed",
+    "unit_rows": 369093,
+    "unique_genotypes": 366997,
+    "unique_reference_proteins": 597,
+    "repeated_endpoint_units": 2096,
+    "genotypes_with_multiple_units": 967,
+    "source_genotype_memberships": 368043,
+    "cross_source_extra_memberships": 1046,
+    "compared_rows": {
+      "global_proteins": 597,
+      "source_proteins": 792,
+      "mutation_counts": 49,
+      "source_summaries": 8
+    },
+    "all_unit_IDs_rederived": true,
+    "all_units_mapped": true,
+    "source_genotype_definition": "SHA256 of JSON [reference-sequence SHA256, sorted zero-based (position, mutant amino acid) pairs], as preserved by the original canonicalization.",
+    "scope": "Independently deduplicates preserved canonical genotype identities and compares all Figure 2a inventory summaries; does not rerun upstream sequence canonicalization or model inference."
+  },
+  "printed_paper_check": {
+    "word_sha256": "6db8b70748869a6a2422abdd68cf77a1df3c993da38127a70eaa1bab96bf6007",
+    "checks": 61,
+    "passed": 61,
+    "status": "passed",
+    "boundary": "Numerical contract checked against fresh saved-prediction/stage-data replay. Upstream experimental provenance, all training and inference are not rerun."
+  },
+  "smoke": {
+    "status": "passed",
+    "results": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "input_files": 125,
+    "dependencies": {
+      "python": "3.12.14",
+      "numpy": "2.5.4",
+      "pandas": "3.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "prior_scientific_input_files_unchanged": 123,
+  "no_training_or_inference": true
+}

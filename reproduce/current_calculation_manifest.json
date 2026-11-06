@@ -1,0 +1,57 @@
+{
+  "version": "2026-11-06",
+  "files": [
+    {
+      "path": "reproduce/run.py",
+      "sha256": "93ffb4988a2c2a358956c11ae9279fc519243e9ca7c18bc5f0123619eaf71738"
+    },
+    {
+      "path": "reproduce/current_paper.py",
+      "sha256": "d087dcbe5d79ffbbb3400a48ea4d35ba9d24f8ead267bf5efaa271f7c4e6dada"
+    },
+    {
+      "path": "reproduce/paper_common.py",
+      "sha256": "823b4ba6259b0d970ba401828bdf5f210122aec8e04633de2a0072242922821e"
+    },
+    {
+      "path": "reproduce/ppi_checks.py",
+      "sha256": "20aebbf4cb60981efa86d943c349a6071eb6a0a670e7a7483172289e3cdbba2c"
+    },
+    {
+      "path": "reproduce/binding_checks.py",
+      "sha256": "b4d17b13ccbb4793f4c55b95449ad59417df6bcb09f2042dfb856720690f1248"
+    },
+    {
+      "path": "reproduce/build_current_panels.py",
+      "sha256": "42178f9cb32fbf4b964faa638795008c8e3375a4bc16c53440a63b4bbf5ceae2"
+    },
+    {
+      "path": "reproduce/figures.py",
+      "sha256": "86707e62124320f5c6ac838471f20132a97ed306643529686f3761367325525e"
+    },
+    {
+      "path": "reproduce/manuscript_figures.py",
+      "sha256": "04f5e99363eb7134a361c508fec7302428a293e16c036e2827d7ce93f2400aaf"
+    },
+    {
+      "path": "reproduce/verify_paper.py",
+      "sha256": "94bbf8382687462f31290d7321418ed4e692c6876490834b231c73cf1dba4a81"
+    },
+    {
+      "path": "reproduce/smoke.py",
+      "sha256": "1dfc9a337c5eeabd0038e56c9c012e7884549fe86c4291442424add2ea62dd2f"
+    },
+    {
+      "path": "reproduce/genotype_inventory.py",
+      "sha256": "709770114b172e1a2341664e1e2f86c990162c5e0bdd6b9179dfd00fc23af702"
+    },
+    {
+      "path": "reproduce/current_manuscript.py",
+      "sha256": "d45bd699b807763fa8fccaee24965b2ec004ca115355390d0dccbc53d569a640"
+    },
+    {
+      "path": "reproduce/exposure_checks.py",
+      "sha256": "f6a6c87898392cea41b568596176ddb578d2c0cb0a1d1a273b875f045d0e28a7"
+    }
+  ]
+}

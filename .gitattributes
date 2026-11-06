@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pt binary
+*.gz binary
+*.npy binary
+*.png binary
+*.jpg binary
+*.pptx binary
+*.pdf binary
+*.xlsx binary

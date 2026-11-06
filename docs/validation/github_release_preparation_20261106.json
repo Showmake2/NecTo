@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-06",
+  "status": "passed",
+  "current_word_sha256": "db31a09929fa33748c406059b66d271c51a55c38fe9b5608c942dfe2c7b39a96",
+  "paper_title": "Learning explicit amino acid interactions to predict mutational effects on protein\u2013protein binding",
+  "previous_results_validation_word_sha256": "5f029dcc94f87941ee50b28db41dc0bce8e5c86cccd2e5a22900b77573ea9c62",
+  "intermediate_word_sha256": "e92582d4a2fb7aa1d5e44dc35b8b38ef0a46e121690887a9f13aefb6bdd298ee",
+  "binding_reason": "The title and Methods were updated after the prior Results audit. Results paragraphs/legends, all 16 embedded media, supplementary paragraphs and 800 Supplementary Table 1 cells are unchanged. The final edit replaced only Data availability and Code availability in the current manuscript.",
+  "unchanged_scientific_inputs": 149,
+  "scientific_input_sha256_unchanged": true,
+  "results_numerical_validation": "The earlier 164-check full replay retains its original receipt and manuscript SHA; it is not relabelled as a new full replay. A new low-cost saved-data smoke is run for this metadata binding.",
+  "figure_pairs": 16,
+  "source_checkpoint_sha256": "459726958d73ef27e472ae8046c1d94c9e03d4095d21376b1eac9d23fb282434",
+  "prior_validation_receipt_preserved": "docs/validation/manuscript_sync_20261106.json",
+  "scope": "Documentation/version binding and saved-data smoke only; no model training, inference, FoldX, NLL forward evaluation or new timings.",
+  "new_saved_data_smoke": {
+    "status": "passed",
+    "seed": 20261030,
+    "backgrounds_requested": 8,
+    "input_files_verified": 149,
+    "input_manifest_sha256": "5483c276e3e2315a68e91e153a88a515880146b437dd986fd2e43b4eb228ca9d",
+    "result_statuses": {
+      "1": "passed",
+      "2": "passed",
+      "3": "passed",
+      "4": "passed",
+      "5": "passed",
+      "6": "passed"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "dependencies": {
+      "python": "3.12.14",
+      "numpy": "2.5.4",
+      "pandas": "3.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "frozen_layout_reference_export": {
+    "status": "passed",
+    "word_sha256": "db31a09929fa33748c406059b66d271c51a55c38fe9b5608c942dfe2c7b39a96",
+    "figure_pairs": 16,
+    "mode": "Verified frozen final layout export; not newly generated scientific plots."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "verified_on": "2026-11-06",
+  "scope": "Primary-source download entries checked for the NecTo manuscript. A verified entry is not a checksum verification of a full downloaded payload.",
+  "repository_url": "https://github.com/Showmake2/NecTo",
+  "release_boundaries": {
+    "training_metadata": "Frozen membership, split, clusters, sampling weights and schedule are available in the companion metadata archive (480053001 bytes).",
+    "training_coordinates_and_tensors": "Not included in the metadata archive; no public archive URL is recorded in data/training/availability.json.",
+    "exact_retraining_ready": false,
+    "benchmark_scope": "Use the frozen NecTo roster and processed source tables to reproduce the manuscript, rather than replacing them with current upstream databases.",
+    "public_wording": "The GitHub repository is to remain private during preparation. Present-tense public-availability wording is the intended publication statement, not the current external access state."
+  },
+  "datasets": [
+    {
+      "category": "training",
+      "dataset": "Canonical PDB / ProteinMPNN training set",
+      "entry_url": "https://github.com/dauparas/ProteinMPNN/tree/main/training",
+      "download_url": "https://files.ipd.uw.edu/pub/training_sets/pdb_2021aug02.tar.gz",
+      "additional_download_url": "https://files.ipd.uw.edu/pub/training_sets/pdb_2021aug02_sample.tar.gz",
+      "verification": "The author training README explicitly links the full 16.5 GB archive and the 47 MB sample. Large payloads were not downloaded.",
+      "version_note": "PDB biological units dated 2 August 2021; use NecTo frozen membership, not every record in the archive.",
+      "restriction_note": "No login is indicated for these archive links. Source coordinate terms apply."
+    },
+    {
+      "category": "training",
+      "dataset": "Additional PDB",
+      "entry_url": "https://www.rcsb.org/docs/programmatic-access/file-download-services",
+      "download_url": "https://files.rcsb.org/",
+      "download_template": "https://files.rcsb.org/download/{PDB_ID}.cif.gz",
+      "selection_index_url": "https://raw.githubusercontent.com/NVIDIA-BioNeMo/Proteina-Complexa/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/assets/data/pdb_multimer_ids.txt",
+      "verification": "RCSB official documentation confirms HTTPS coordinate and assembly download URL forms.",
+      "version_note": "The current PDB archive can differ from the historical selected coordinates. NecTo extracted protein chains from the asymmetric unit of the first structural model for the additional PDB collection.",
+      "restriction_note": "Public coordinate download; retain source attribution and exact identifiers."
+    },
+    {
+      "category": "training",
+      "dataset": "PLINDER",
+      "entry_url": "https://github.com/plinder-org/plinder",
+      "download_url": "https://cameo3d.org/plinder/PLINDER-2026-09/",
+      "selection_index_url": "https://raw.githubusercontent.com/NVIDIA-BioNeMo/Proteina-Complexa/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/assets/data/plinder_valid_ids.txt",
+      "verification": "The official repository links the current 2026-09 public archive; its directory index was opened successfully.",
+      "version_note": "The currently offered release is not evidence of the exact historical NecTo coordinate snapshot. NecTo used protein coordinates only. Preserve the pinned selection index and historical notices.",
+      "restriction_note": "The current repository describes Apache-2.0 curated data; earlier PLIP-containing releases had different terms. Do not apply the current notice retrospectively."
+    },
+    {
+      "category": "training",
+      "dataset": "AlphaFold Protein Structure Database (AFDB)",
+      "entry_url": "https://alphafold.ebi.ac.uk/download",
+      "download_url": "https://ftp.ebi.ac.uk/pub/databases/alphafold/",
+      "selection_config_url": "https://github.com/NVIDIA-BioNeMo/Proteina-Complexa/blob/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/configs/dataset/unified/afdb_monomers.yaml",
+      "verification": "The official AFDB download page links public bulk data and the EBI download archive.",
+      "version_note": "NecTo used v4 structures. Current/latest models must not silently replace these; the historical selected Foldcomp representation is lossy.",
+      "restriction_note": "AFDB data are distributed under CC BY 4.0; retain attribution."
+    },
+    {
+      "category": "training",
+      "dataset": "Teddymer",
+      "entry_url": "https://teddymer.steineggerlab.workers.dev/",
+      "download_url": "https://teddymer.steineggerlab.workers.dev/foldseek/teddymer_dimerpdbs.tar",
+      "additional_download_url": "https://teddymer.steineggerlab.workers.dev/foldseek/teddymer.tar.gz",
+      "selection_index_url": "https://media.githubusercontent.com/media/NVIDIA-BioNeMo/Proteina-Complexa/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/assets/data/teddymer_valid_ids.txt",
+      "verification": "The official download index lists the PDB tar archive (351.6 GB) and Foldseek database (20.5 GB). Payloads were not downloaded.",
+      "version_note": "Synthetic domain-contact pairs extracted from AFDB parent proteins, not experimental dimer complexes.",
+      "restriction_note": "Official Teddymer files are CC BY-NC 4.0, including a noncommercial restriction."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "MegaScale",
+      "entry_url": "https://zenodo.org/records/7992926",
+      "doi": "10.5281/zenodo.7992926",
+      "download_url": "https://zenodo.org/records/7992926/files/Processed_K50_dG_datasets.zip?download=1",
+      "verification": "Author Zenodo deposit and its processed-data ZIP link verified; the web tool declined the 1013678473-byte payload because of its size.",
+      "version_note": "Version v2_230420. The NecTo frozen single/double-mutant subset is not the entire study or the ThermoMPNN training subset.",
+      "restriction_note": "Use the deposit's terms and cite the original experimental study."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "S669",
+      "entry_url": "https://github.com/Gonglab-THU/GeoStab/blob/main/data/ddG/S669.csv",
+      "download_url": "https://raw.githubusercontent.com/Gonglab-THU/GeoStab/main/data/ddG/S669.csv",
+      "verification": "The GeoStab author README explicitly links this CSV path. The blob entry was opened; raw payload not separately checked.",
+      "version_note": "Use the NecTo frozen observation/genotype roster and original S669 citation.",
+      "restriction_note": "Original dataset-specific terms apply; the repository code license does not automatically relicense every underlying dataset."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "S571",
+      "entry_url": "https://github.com/Gonglab-THU/GeoStab/blob/main/data/dTm/S571.csv",
+      "download_url": "https://raw.githubusercontent.com/Gonglab-THU/GeoStab/refs/heads/main/data/dTm/S571.csv",
+      "verification": "The author-linked raw CSV was read successfully and contains 572 lines including its header.",
+      "version_note": "The current upstream CSV has 571 rows; the NecTo frozen source roster is a processed 557-row frame. Do not substitute the latest file for the frozen roster or redefine the paper count from the upstream name.",
+      "restriction_note": "Original dataset-specific terms apply."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "M1261",
+      "entry_url": "https://github.com/Gonglab-THU/GeoStab/tree/main/data",
+      "download_url": null,
+      "verification": "The primary author data repository is accessible. An individual M1261 raw-file URL was not independently resolved in this audit.",
+      "version_note": "NecTo frozen raw frame has 1254 source records and 1003 genotypes. Use the frozen release tables to reproduce counts; a source entry alone does not reconstruct its mapping.",
+      "restriction_note": "Original dataset-specific terms apply."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "PTMul",
+      "entry_url": "https://protddg-bench.github.io/ptmul/",
+      "download_url": "https://protddg-bench.github.io/data/ptmul.csv",
+      "verification": "The official benchmark page links this CSV; the download endpoint returned text/csv, which the web renderer does not parse.",
+      "version_note": "Original benchmark has 914 variants; NecTo uses the frozen 909-observation derivative, distinct from a later 846-row author-curated set.",
+      "restriction_note": "Original dataset-specific terms apply."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "FireProt single-mutant component curated for ThermoMPNN",
+      "entry_url": "https://zenodo.org/records/8169289",
+      "doi": "10.5281/zenodo.8169289",
+      "download_url": "https://zenodo.org/records/8169289/files/fireprot_upload.zip?download=1",
+      "pinned_necTo_provenance_entry": "https://github.com/Kuhlman-Lab/ThermoMPNN/tree/370f76ec62bd929f7425e311d8df04a0d094990f/data_all",
+      "verification": "Official ThermoMPNN README links the DOI; the versioned author deposit and ZIP link are verified. The web renderer declined the 5.4 MB binary ZIP payload.",
+      "version_note": "Author deposit includes csvs/4_fireprotDB_bestpH.csv (3438 mutations across 100 proteins). This is the single-mutant component, not the entire NecTo FireProt source cohort, which also includes high-order FireProtDB records.",
+      "restriction_note": "Use the deposit's own terms and original FireProtDB attribution."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "FireProtDB high-order component",
+      "entry_url": "https://loschmidt.chemi.muni.cz/fireprotdb/download/",
+      "download_url": "https://loschmidt.chemi.muni.cz/fireprotdb/api/search?format=csv&sort=",
+      "verification": "Official download page lists CSV/TSV/JSONL/SQL. The linked CSV endpoint returned text/csv.",
+      "version_note": "The current FireProtDB v2 export differs from the historical NecTo snapshot. Keep higher-order ddG, dTm and Tm endpoints distinct.",
+      "restriction_note": "Original database terms apply."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "ThermoMutDB",
+      "entry_url": "https://biosig.lab.uq.edu.au/thermomutdb/",
+      "download_url": null,
+      "download_method": "Use the official site's search/export controls or documented REST API.",
+      "verification": "The official database page was read successfully and describes export and API access. A stable direct full-snapshot CSV URL was not independently verified.",
+      "version_note": "NecTo uses the original 13337-row snapshot; do not replace it with a current export when reproducing counts.",
+      "restriction_note": "Original database terms apply."
+    },
+    {
+      "category": "stability_test",
+      "dataset": "Cianferoni SH3",
+      "entry_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12267658/",
+      "doi": "10.1002/pro.70210",
+      "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12267658/bin/PRO-34-e70210-s007.xlsx",
+      "additional_download_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12267658/bin/PRO-34-e70210-s002.xlsx",
+      "verification": "Both spreadsheet links are listed in the primary article. The first includes experimental absolute dG values and the second is labelled Table S5 ddG. The tool encountered a cache miss/anti-bot page when following binaries, so payload delivery was not verified.",
+      "version_note": "NecTo uses 17 resolved mutants and absolute chemical-denaturation dG, not the complete 36 unique-mutant set and not a folding ddG label.",
+      "restriction_note": "The article is CC BY-NC 4.0. Retain the article's applicable supporting-data notices."
+    },
+    {
+      "category": "binding_test",
+      "dataset": "SKEMPI2",
+      "entry_url": "https://life.bsc.es/pid/skempi2/database/index",
+      "download_url": "https://life.bsc.es/pid/skempi2/database/download/skempi_v2.csv",
+      "verification": "Official download index explicitly links the latest CSV [06.06.2018]; the endpoint returned text/csv.",
+      "version_note": "NecTo R3 retains 4545 observations from this source. Repeated experimental observations are preserved; the upstream database's full record count does not replace that frame.",
+      "restriction_note": "Public download page; original source terms apply."
+    },
+    {
+      "category": "binding_test",
+      "dataset": "AB-Bind",
+      "entry_url": "https://github.com/sarahsirin/AB-Bind-Database/blob/master/AB-Bind_experimental_data.csv",
+      "download_url": "https://github.com/sarahsirin/AB-Bind-Database/raw/refs/heads/master/AB-Bind_experimental_data.csv",
+      "verification": "The author repository's experimental CSV and Raw link were verified; the raw endpoint returned application/octet-stream.",
+      "version_note": "NecTo R3 retains 855 observations. Experimental structures and modeled structures are distinguished in the frozen cohort.",
+      "restriction_note": "Original dataset-specific terms apply."
+    }
+  ],
+  "release_tag": "v1.0.0",
+  "release_assets": {
+    "code_model": "https://github.com/Showmake2/NecTo/releases/download/v1.0.0/NecTo-code-model.zip",
+    "paper_data": "https://github.com/Showmake2/NecTo/releases/download/v1.0.0/NecTo-paper-data.zip",
+    "training_metadata": "https://github.com/Showmake2/NecTo/releases/download/v1.0.0/NecTo-training-metadata.zip",
+    "manifest": "https://github.com/Showmake2/NecTo/releases/download/v1.0.0/manifest.json"
+  }
+}

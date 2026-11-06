@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "necto-protein"
+version = "1.0.0"
+description = "Frozen NecTo merged A1 structural-context Potts model and local browser application"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+training = ["PyYAML>=6"]
+
+[project.scripts]
+necto = "necto.cli:main"
+necto-web = "necto_web.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["necto*", "proteinpotts*", "pottsenergy*"]
+
+[tool.setuptools.package-data]
+necto_web = ["static/*", "static/vendor/*", "examples/*.pdb"]
+"necto._vendor.proteinmpnn" = ["LICENSE*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-30",
+  "status": "passed",
+  "checkpoint_sha256": "459726958d73ef27e472ae8046c1d94c9e03d4095d21376b1eac9d23fb282434",
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "numpy": "1.26.4",
+    "test_device": "cpu"
+  },
+  "inference_tests": 27,
+  "training_tests": 5,
+  "http_tests": 1,
+  "fixed_graph_tests": 1,
+  "total_tests": 34,
+  "training_smoke_optimizer_rng_replay_bitwise_equal": true,
+  "scientific_retraining": false,
+  "full_benchmark_inference": false,
+  "installed_target_test": {
+    "passed": true,
+    "fresh_package_directory": true,
+    "existing_numerical_dependencies_reused": true
+  },
+  "final_wheel": {
+    "sha256": "2bb7641ffd19c2fc16c8bc2299560ccdd8cc14ef06cf66fc12673ebc9407b8e8",
+    "bytes": 315984,
+    "members": 47,
+    "paper_scoring_present": true
+  },
+  "training_metadata_checks": 30,
+  "metadata_tensor_pack_included": false,
+  "clean_numerical_environment": {
+    "passed": true,
+    "results": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "input_files_verified": 99,
+    "receipt": "clean_reproduction_validation.json"
+  }
+}

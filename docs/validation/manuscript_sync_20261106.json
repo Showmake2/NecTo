@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-06",
+  "status": "passed",
+  "word_sha256": "5f029dcc94f87941ee50b28db41dc0bce8e5c86cccd2e5a22900b77573ea9c62",
+  "paper_title": "Predicting mutational effects on protein binding through interface and intrapartner contributions",
+  "results": 6,
+  "main_figures": 6,
+  "supplementary_figures": 10,
+  "supplementary_tables": 1,
+  "numerical_inputs": 149,
+  "paper_checks": {
+    "word_sha256": "5f029dcc94f87941ee50b28db41dc0bce8e5c86cccd2e5a22900b77573ea9c62",
+    "checks": 164,
+    "passed": 164,
+    "status": "passed",
+    "boundary": "Numerical contract checked against fresh saved-prediction/stage-data replay. Upstream experimental provenance, all training and inference are not rerun."
+  },
+  "smoke_status": "passed",
+  "full_replay": "Results 1-6 completed; final updated Result 2 exposure and Results 3-5 paths were then independently refreshed. All current inputs reverified before the final paper check.",
+  "reference_figures": "16 current PNG/PPTX pairs exported and checked against Word media hashes. Source PPTX metadata normalized only; no Office rendering performed.",
+  "supplementary_table": {
+    "status": "passed",
+    "background_rows": 80,
+    "word_cells": 800,
+    "workbook_numeric_cells": 2560,
+    "raw_requests": 480,
+    "paired_requests": 240
+  },
+  "independent_review": "Current score algebra, p53 missing endpoints, 762/763 NLL distinction, Figure 2 protein aggregation and source-table mappings independently reviewed.",
+  "platform": "Windows; existing isolated Python 3.12 analysis environment. No new-server or fresh dependency installation is claimed for this revision.",
+  "scope": "Saved labels, predictions, state contributions, structure-distance annotations, per-structure NLL and timing stage records reused. No model inference, retraining, new alignment search, FoldX execution or GPU timings.",
+  "document_index_rows": 37
+}

@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "reproduce/result_04/calculation_reference/paired_attribution.py",
+      "source": "ops/ppi_framework_A1_20261025/conformer_consistency.py",
+      "original_sha256": "a26b1a80ea0372bd3a617e5a284c173a1b1eaecc9cd7d58e28e5212755ae3c4e",
+      "sha256": "e8e4102496a2489ea67b76aa69e668dc3307fd56b0bf6bff05eecf13a5b35a44",
+      "transformation": "Exact selected pure functions; operational batch/structure machinery omitted"
+    },
+    {
+      "path": "reproduce/result_04/calculation_reference/recompute_fusion.py",
+      "source": "evidence://results/2026-10-29_PPI%E8%A1%A5%E5%85%85_FoldX%E7%9B%B8%E5%85%B3%E8%9E%8D%E5%90%88%E4%B8%8E%E6%A1%88%E4%BE%8B/code/analyze_global.py",
+      "original_sha256": "5fc82cef1a78e68bfa9e02fc15879aec90e681e89558ae95a55ff746e60dcbfa",
+      "sha256": "8d82ce4c76b46cd83f088880a973afcbff0e5aec248acf07304af6d371313661",
+      "transformation": "Original equal-rank fusion/metric/bootstrap calculation with bundled score inputs; unrelated raw-path reporting omitted"
+    },
+    {
+      "path": "reproduce/result_05/calculation_reference/metrics_5099.py",
+      "source": "evidence://results/2026-10-29_ddG%E7%BB%9F%E4%B8%80%E8%AF%84%E6%B5%8B_5099/metrics_5099.py",
+      "original_sha256": "9aa276f3f8f38125ec1f2eb3b9ba583fbdc47bd71e2a79dc187933136781d50e",
+      "sha256": "7f11574c936c72fee43748726c5fcf9210c4860704bd4778e35ff2e4f653ee03",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients; final publication cleanup: ASCII filenames and English display/log text; numeric values and scientific identifiers unchanged",
+      "pre_finalization_sha256": "cf1bf15843111397339a465f061ea05928017f06df157fcfad15b099fc7e27e3"
+    },
+    {
+      "path": "reproduce/result_05/calculation_reference/ablation_table.py",
+      "source": "evidence://results/2026-10-29_ddG%E7%BB%9F%E4%B8%80%E8%AF%84%E6%B5%8B_5099/ablation_table.py",
+      "original_sha256": "7f6d25028425fa0cbd21b4c44fba890311e3d1d6e517dff29999070a8a42d7fc",
+      "sha256": "dab3c0b28d69c9b548af4c9ba6e4c8f820d106c6ec2e30f818d769d6d93ae24c",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients; final publication cleanup: ASCII filenames and English display/log text; numeric values and scientific identifiers unchanged",
+      "pre_finalization_sha256": "67270368f9a903e509861b7c2730ec8b48bc79136e719ebeec8035c44d9457db"
+    },
+    {
+      "path": "reproduce/result_05/calculation_reference/physics_metrics_5099.py",
+      "source": "evidence://results/2026-10-29_ddG%E7%BB%9F%E4%B8%80%E8%AF%84%E6%B5%8B_5099/physics_metrics_5099.py",
+      "original_sha256": "858e6f7dca893b6d9cc528da82e3c1107f3f25a0a658319e4335bac48214a335",
+      "sha256": "5602c0ffae08a1e2df84a06e46cb5710f05ecdf994093e39dbfab65b8d41aa48",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/request_helpers.py",
+      "source": "ops/a1_efficiency_20261028/request_helpers.py",
+      "original_sha256": "50bb5b048c90a33411ff9562c6e98276c3d6d433adbe51c4829308605f33e1b9",
+      "sha256": "50bb5b048c90a33411ff9562c6e98276c3d6d433adbe51c4829308605f33e1b9",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/cached_preparation.py",
+      "source": "ops/a1_efficiency_20261028/necto_preparation_cached_20261020.py",
+      "original_sha256": "eb510fa2bf1c03792235027d009a0d8b74e1864f0f511b0488c17249fb3980ec",
+      "sha256": "55a0d1d162f27cec8c7b8ef403304e7b8d3c03954c53ed5411dbca11f8e18993",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/a1_training_reference.py",
+      "source": "ops/a1_efficiency_20261028/a1_training_reference.py",
+      "original_sha256": "576b7bda38965853a085be1b60015df05027559a548bbba132236b795d5ed5aa",
+      "sha256": "576b7bda38965853a085be1b60015df05027559a548bbba132236b795d5ed5aa",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/a1_native_model.py",
+      "source": "ops/a1_efficiency_20261028/a1_native_model.py",
+      "original_sha256": "ec78ab7f32b5a1d20272cec075616cab01acc69d19cc8e441dfb72cba3b50aa4",
+      "sha256": "fa6b53c9c16dcac6e9f1595326654d91accb9c1056ce3eaa2f4d038bb25ba4e8",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/lazy_request.py",
+      "source": "ops/a1_efficiency_20261028/lazy_request.py",
+      "original_sha256": "d2fa7ef61d489fe0e6edd40d8308b9da895cbb9f38f8774e28275c52d2be1eb8",
+      "sha256": "e1476012d2b08373c95aa98cea4541a2964910b200705764f8c34f7ac2c591fc",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients; descriptive publication filenames and matching path references",
+      "pre_finalization_sha256": "a1df4a4d5dc0406d386b5322693f19362a0a64478a1a848c2e718561fb2c3c04"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/a1_resident.py",
+      "source": "ops/a1_efficiency_20261028/a1_resident.py",
+      "original_sha256": "25a333b8fd631b94307bb140796eac61cbd5c03981b5980e7e272a19e4f30ff7",
+      "sha256": "cce660f6b335b1fe97862b8682f29876fcf1e0a8d3082bef30a9275726927b39",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/paired_controller.py",
+      "source": "ops/a1_efficiency_20261028/paired_controller.py",
+      "original_sha256": "c98df9bb37be60dd04bc5d2621e3ab1ac52b860bc1f4dbc616d3b5054795aad2",
+      "sha256": "59ecf137658b57db926c7b6e36c7bb3fe323c53a94690d07579bea0bfa40646a",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/legacy_score_api.py",
+      "source": [
+        "work/repository_20261030/source_snapshot/src/proteinpotts/stability.py",
+        "work/repository_20261030/source_snapshot/src/proteinpotts/ppi.py"
+      ],
+      "original_sha256": [
+        "3edf176188c98a08f2cd22f5677801c7ce32e7b8bc5af85a10d0c0df80528de0",
+        "23155af843d8bc2a0bfc6cc3105219fc0ac1d2e739543331a38f8e90e6b2d15c"
+      ],
+      "sha256": "701f351fa523d88b42fc1d264b990483906d4151a181c525fb472ad5b2d1450e",
+      "transformation": "Exact AST-selected functions; unrelated CLI/model-loading imports omitted"
+    },
+    {
+      "path": "reproduce/result_06/inference_reference/benchmark.py",
+      "source": "work/repository_20261030/source_snapshot/benchmark/benchmark.py",
+      "original_sha256": "8cb6e767b8d5cda6065c84e3a955cd1583789e2b3480a72072b4b073f933a869",
+      "sha256": "9247e2e6755392c36276391b6fd5322c968ed5f67dfdc31dae6197e268533b92",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    },
+    {
+      "path": "reproduce/result_02/export_frozen_scores.py",
+      "source": "work/repository_20261030/results_export_r2_remote.py",
+      "original_sha256": "2ac9f0d11b1a57b02e1cd283fbbb0958e3edec38b3b8b42240a1ecd4ee74203f",
+      "sha256": "c0b694562f82592747f7facfe8b8aa94c9721072639fe16693ad7946cb7d4e51",
+      "transformation": "Explicit local paths / package imports; no new measurements or fitted coefficients"
+    }
+  ],
+  "provenance_path_encoding": "Historical source paths use reversible UTF-8 percent-encoded evidence:// identifiers; these are not local runtime paths."
+}

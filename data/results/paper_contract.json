@@ -1,0 +1,1730 @@
+{
+  "word_sha256": "db31a09929fa33748c406059b66d271c51a55c38fe9b5608c942dfe2c7b39a96",
+  "version": "2026-11-06",
+  "claims": [
+    {
+      "name": "Result2 NecTo SPCC weighted_mean",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.654,
+      "decimals": 3
+    },
+    {
+      "name": "Result2 NecTo SPCC groups",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "SPCC"
+      },
+      "column": "groups",
+      "expected": 805,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 NecTo SPCC n",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "SPCC"
+      },
+      "column": "n",
+      "expected": 368275,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 NecTo NDCG weighted_mean",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "NDCG"
+      },
+      "column": "weighted_mean",
+      "expected": 0.869,
+      "decimals": 3
+    },
+    {
+      "name": "Result2 NecTo NDCG groups",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "NDCG"
+      },
+      "column": "groups",
+      "expected": 805,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 NecTo NDCG n",
+      "file": "result_02/main_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "scope": "main",
+        "view": "native_coverage",
+        "metric": "NDCG"
+      },
+      "column": "n",
+      "expected": 368275,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 NecTo SPCC",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.416,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 SPCC backgrounds",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "SPCC"
+      },
+      "column": "groups",
+      "expected": 257,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 SPCC observations",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "SPCC"
+      },
+      "column": "n",
+      "expected": 5099,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 NecTo NDCG_high_10",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_high_10"
+      },
+      "column": "weighted_mean",
+      "expected": 0.756,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 NDCG_high_10 backgrounds",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_high_10"
+      },
+      "column": "groups",
+      "expected": 261,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 NDCG_high_10 observations",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_high_10"
+      },
+      "column": "n",
+      "expected": 5147,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 NecTo NDCG_low_10",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_low_10"
+      },
+      "column": "weighted_mean",
+      "expected": 0.72,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 NDCG_low_10 backgrounds",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_low_10"
+      },
+      "column": "groups",
+      "expected": 261,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 NDCG_low_10 observations",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "NecTo",
+        "metric": "NDCG_low_10"
+      },
+      "column": "n",
+      "expected": 5147,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 FoldX SPCC",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "FoldX",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.386,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 PottsMPNN SPCC",
+      "file": "result_03/weighted_summary.csv",
+      "select": {
+        "method": "PottsMPNN",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.337,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 exposure full_chain_set_not_sampled weighted_SPCC",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "full_chain_set_not_sampled"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.428,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 exposure full_chain_set_not_sampled points",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "full_chain_set_not_sampled"
+      },
+      "column": "points",
+      "expected": 123,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure full_chain_set_not_sampled observations",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "full_chain_set_not_sampled"
+      },
+      "column": "observations",
+      "expected": 4033,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure no_exact_chain_sampled weighted_SPCC",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "no_exact_chain_sampled"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.396,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 exposure no_exact_chain_sampled points",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "no_exact_chain_sampled"
+      },
+      "column": "points",
+      "expected": 55,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure no_exact_chain_sampled observations",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "no_exact_chain_sampled"
+      },
+      "column": "observations",
+      "expected": 1361,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure mutation_chain_not_sampled weighted_SPCC",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_not_sampled"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.453,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 exposure mutation_chain_not_sampled points",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_not_sampled"
+      },
+      "column": "points",
+      "expected": 130,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure mutation_chain_not_sampled observations",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_not_sampled"
+      },
+      "column": "observations",
+      "expected": 2361,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure mutation_chain_no_hit weighted_SPCC",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_no_hit"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.505,
+      "decimals": 3
+    },
+    {
+      "name": "Result3 exposure mutation_chain_no_hit points",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_no_hit"
+      },
+      "column": "points",
+      "expected": 9,
+      "decimals": 0
+    },
+    {
+      "name": "Result3 exposure mutation_chain_no_hit observations",
+      "file": "result_03/current_paper/main_new_claims.csv",
+      "select": {
+        "group": "mutation_chain_no_hit"
+      },
+      "column": "observations",
+      "expected": 56,
+      "decimals": 0
+    },
+    {
+      "name": "Supplement6 Full_minus_FG difference",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_FG"
+      },
+      "column": "difference",
+      "expected": 0.051,
+      "decimals": 3
+    },
+    {
+      "name": "Supplement6 Full_minus_FG CI_low",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_FG"
+      },
+      "column": "CI_low",
+      "expected": 0.023,
+      "decimals": 3
+    },
+    {
+      "name": "Supplement6 Full_minus_FG CI_high",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_FG"
+      },
+      "column": "CI_high",
+      "expected": 0.076,
+      "decimals": 3
+    },
+    {
+      "name": "Supplement6 Full_minus_I difference",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_I"
+      },
+      "column": "difference",
+      "expected": 0.1,
+      "decimals": 3
+    },
+    {
+      "name": "Supplement6 Full_minus_I CI_low",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_I"
+      },
+      "column": "CI_low",
+      "expected": 0.072,
+      "decimals": 3
+    },
+    {
+      "name": "Supplement6 Full_minus_I CI_high",
+      "file": "result_03/current_paper/supplement17_CI_recomputed.csv",
+      "select": {
+        "scope": "All",
+        "weighting": "observation",
+        "contrast": "Full_minus_I"
+      },
+      "column": "CI_high",
+      "expected": 0.13,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Canonical Stability",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Canonical",
+        "task": "Stability",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.644,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Canonical PPI",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Canonical",
+        "task": "PPI",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.339,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Additional Stability",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Additional",
+        "task": "Stability",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.638,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Additional PPI",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Additional",
+        "task": "PPI",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.39,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Full Stability",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Full",
+        "task": "Stability",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.659,
+      "decimals": 3
+    },
+    {
+      "name": "Result5 Full PPI",
+      "file": "result_05/ablation_summary.csv",
+      "select": {
+        "condition": "Full",
+        "task": "PPI",
+        "metric": "SPCC"
+      },
+      "column": "weighted_mean",
+      "expected": 0.279,
+      "decimals": 3
+    },
+    {
+      "name": "Result6 stability 2 speedup",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "stability",
+        "order": 2
+      },
+      "column": "paired_speedup_median",
+      "expected": 1.94,
+      "decimals": 2
+    },
+    {
+      "name": "Result6 stability 2 pairs",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "stability",
+        "order": 2
+      },
+      "column": "pairs",
+      "expected": 60,
+      "decimals": 0
+    },
+    {
+      "name": "Result6 stability 3 speedup",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "stability",
+        "order": 3
+      },
+      "column": "paired_speedup_median",
+      "expected": 5.2,
+      "decimals": 2
+    },
+    {
+      "name": "Result6 stability 3 pairs",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "stability",
+        "order": 3
+      },
+      "column": "pairs",
+      "expected": 60,
+      "decimals": 0
+    },
+    {
+      "name": "Result6 ppi 2 speedup",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "ppi",
+        "order": 2
+      },
+      "column": "paired_speedup_median",
+      "expected": 2.04,
+      "decimals": 2
+    },
+    {
+      "name": "Result6 ppi 2 pairs",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "ppi",
+        "order": 2
+      },
+      "column": "pairs",
+      "expected": 60,
+      "decimals": 0
+    },
+    {
+      "name": "Result6 ppi 3 speedup",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "ppi",
+        "order": 3
+      },
+      "column": "paired_speedup_median",
+      "expected": 4.34,
+      "decimals": 2
+    },
+    {
+      "name": "Result6 ppi 3 pairs",
+      "file": "result_06/paired_speedup_summary.csv",
+      "select": {
+        "task": "ppi",
+        "order": 3
+      },
+      "column": "pairs",
+      "expected": 60,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 inventory unique genotypes",
+      "file": "result_02/genotype_inventory/inventory_totals.csv",
+      "select": {},
+      "column": "unique_genotypes",
+      "expected": 366997,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 inventory reference proteins",
+      "file": "result_02/genotype_inventory/inventory_totals.csv",
+      "select": {},
+      "column": "unique_reference_proteins",
+      "expected": 597,
+      "decimals": 0
+    },
+    {
+      "name": "Result2 inventory unfiltered endpoint units",
+      "file": "result_02/genotype_inventory/inventory_totals.csv",
+      "select": {},
+      "column": "unit_rows",
+      "expected": 369093,
+      "decimals": 0
+    },
+    {
+      "name": "Result1 training input total",
+      "file": "result_01/training_composition.csv",
+      "select": {},
+      "column": "training_inputs",
+      "expected": 1281209,
+      "decimals": 0,
+      "aggregate": "sum"
+    },
+    {
+      "name": "Figure3 shared cohort Interface weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Interface"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.317,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort Interface backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Interface"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Interface observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Interface"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Potts log-ratio weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Potts log-ratio"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.317,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort Potts log-ratio backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Potts log-ratio"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Potts log-ratio observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Potts log-ratio"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Native_C_minus_A_minus_B weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Native_C_minus_A_minus_B"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.385,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort Native_C_minus_A_minus_B backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Native_C_minus_A_minus_B"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Native_C_minus_A_minus_B observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Native_C_minus_A_minus_B"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort I+F weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "I+F"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.401,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort I+F backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "I+F"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort I+F observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "I+F"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Full weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.417,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort Full backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Full observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort FoldX weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "FoldX"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.386,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort FoldX backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "FoldX"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort FoldX observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "FoldX"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Full+FoldX weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full+FoldX"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.459,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort Full+FoldX backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full+FoldX"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort Full+FoldX observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "Full+FoldX"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort F+G weighted_SPCC",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "F+G"
+      },
+      "column": "weighted_SPCC",
+      "expected": 0.36614944951339556,
+      "decimals": 3
+    },
+    {
+      "name": "Figure3 shared cohort F+G backgrounds",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "F+G"
+      },
+      "column": "backgrounds",
+      "expected": 256,
+      "decimals": 0
+    },
+    {
+      "name": "Figure3 shared cohort F+G observations",
+      "file": "result_03/current_manuscript/readout_summary.csv",
+      "select": {
+        "method": "F+G"
+      },
+      "column": "observations",
+      "expected": 5092,
+      "decimals": 0
+    },
+    {
+      "name": "Supplement6 unique score correlation",
+      "file": "result_03/current_manuscript/correlation_summary.csv",
+      "select": {},
+      "column": "SPCC",
+      "expected": 0.604,
+      "decimals": 3
+    },
+    {
+      "name": "Figure4 active_edges",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 338,
+      "decimals": 0,
+      "json_path": "active_edges"
+    },
+    {
+      "name": "Figure4 top20_MDM2_partners",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 14,
+      "decimals": 0,
+      "json_path": "top20_MDM2_partners"
+    },
+    {
+      "name": "Figure4 top20_distance_overlap",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 9,
+      "decimals": 0,
+      "json_path": "top20_distance_overlap"
+    },
+    {
+      "name": "Figure4 Ala_sites",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 12,
+      "decimals": 0,
+      "json_path": "Ala_sites"
+    },
+    {
+      "name": "Figure4 anchor_states",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 40,
+      "decimals": 0,
+      "json_path": "anchor_states"
+    },
+    {
+      "name": "Figure4 F19L.I",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 1.68,
+      "decimals": 2,
+      "json_path": "F19L.I"
+    },
+    {
+      "name": "Figure4 F19L.F",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": -4.34,
+      "decimals": 2,
+      "json_path": "F19L.F"
+    },
+    {
+      "name": "Figure4 F19L.D",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": -4.4,
+      "decimals": 2,
+      "json_path": "F19L.D"
+    },
+    {
+      "name": "Figure4 W23L.D",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": -10.89,
+      "decimals": 2,
+      "json_path": "W23L.D"
+    },
+    {
+      "name": "Figure4 key_contacts.W23A_G58.delta_J",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": -2.7,
+      "decimals": 2,
+      "json_path": "key_contacts.W23A_G58.delta_J"
+    },
+    {
+      "name": "Figure4 key_contacts.F19A_G58.delta_J",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": -0.03,
+      "decimals": 2,
+      "json_path": "key_contacts.F19A_G58.delta_J"
+    },
+    {
+      "name": "Figure4 key_contacts.W23A_L54.delta_J",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 0.46,
+      "decimals": 2,
+      "json_path": "key_contacts.W23A_L54.delta_J"
+    },
+    {
+      "name": "Figure4 key_contacts.W23A_G58.distance_A",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 3.49,
+      "decimals": 2,
+      "json_path": "key_contacts.W23A_G58.WT_min_heavy_distance_A"
+    },
+    {
+      "name": "Figure4 key_contacts.F19A_G58.distance_A",
+      "file": "result_04/current_manuscript/p53_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 3.72,
+      "decimals": 2,
+      "json_path": "key_contacts.F19A_G58.WT_min_heavy_distance_A"
+    },
+    {
+      "name": "Figure5d single_only_seed42 single NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "NLL",
+      "expected": 1.908137366837573,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 single delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "delta_NLL",
+      "expected": 0.551795272517402,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 pair NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "NLL",
+      "expected": 1.926633414350375,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 pair delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "delta_NLL",
+      "expected": 0.5594463676551908,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 block NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "NLL",
+      "expected": 2.1578704578330323,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 block delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "delta_NLL",
+      "expected": 0.7282619298973263,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 all NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "NLL",
+      "expected": 2.7898815270769632,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d single_only_seed42 all delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "single_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "delta_NLL",
+      "expected": 1.2191750693573429,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 single NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "NLL",
+      "expected": 1.6549544686725437,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 single delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "delta_NLL",
+      "expected": 0.2986123743523727,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 pair NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "NLL",
+      "expected": 1.6220134133968802,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 pair delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "delta_NLL",
+      "expected": 0.2548263667016961,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 block NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "NLL",
+      "expected": 1.7997471109461944,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 block delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "delta_NLL",
+      "expected": 0.3701385830104884,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 all NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "NLL",
+      "expected": 2.414324381506918,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d pair_only_seed42 all delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "pair_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "delta_NLL",
+      "expected": 0.843617923787298,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 single NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "NLL",
+      "expected": 1.237135724663675,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 single delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "delta_NLL",
+      "expected": -0.119206369656496,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 pair NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "NLL",
+      "expected": 1.213183364107538,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 pair delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "delta_NLL",
+      "expected": -0.154003682587646,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 block NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "NLL",
+      "expected": 1.2870701421534714,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 block delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "delta_NLL",
+      "expected": -0.1425383857822346,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 all NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "NLL",
+      "expected": 1.5222222074802396,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d random_only_seed42 all delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "random_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "delta_NLL",
+      "expected": -0.0484842502393809,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 single NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "NLL",
+      "expected": 1.3219691399868108,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 single delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "delta_NLL",
+      "expected": -0.0343729543333601,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 pair NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "NLL",
+      "expected": 1.3265728884020656,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 pair delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "delta_NLL",
+      "expected": -0.0406141582931185,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 block NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "NLL",
+      "expected": 1.3396244835229882,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 block delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "delta_NLL",
+      "expected": -0.0899840444127177,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 all NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "NLL",
+      "expected": 1.353744589380175,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d full_only_seed42 all delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "full_only_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "delta_NLL",
+      "expected": -0.2169618683394456,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 single NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "NLL",
+      "expected": 1.356342094320171,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 single delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "single"
+      },
+      "column": "delta_NLL",
+      "expected": 0.0,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 pair NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "NLL",
+      "expected": 1.367187046695184,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 pair delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "pair"
+      },
+      "column": "delta_NLL",
+      "expected": 0.0,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 block NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "NLL",
+      "expected": 1.429608527935706,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 block delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "block"
+      },
+      "column": "delta_NLL",
+      "expected": 0.0,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 all NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "NLL",
+      "expected": 1.5707064577196206,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5d A1_seed42 all delta_NLL",
+      "file": "result_05/current_manuscript/nll_150k.csv",
+      "select": {
+        "model": "A1_seed42",
+        "evaluation_mask": "all"
+      },
+      "column": "delta_NLL",
+      "expected": 0.0,
+      "decimals": 9
+    },
+    {
+      "name": "Figure5c/S8 Side chains delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.003477461456134,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains"
+      },
+      "column": "delta_stability_low_10",
+      "expected": 0.0097900150931155,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0600894666553015,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": -0.0318209021917443,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Couplings delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Couplings"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.0122354466405022,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Couplings delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Couplings"
+      },
+      "column": "delta_stability_low_10",
+      "expected": -0.0039215115437495,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Couplings delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Couplings"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0333241420145061,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Couplings delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Couplings"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": -0.0372673760829949,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains + couplings delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains + couplings"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.016873405795986,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains + couplings delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains + couplings"
+      },
+      "column": "delta_stability_low_10",
+      "expected": 0.0078675766552036,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains + couplings delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains + couplings"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0700157158189711,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Side chains + couplings delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Side chains + couplings"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": -0.0393541501262545,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.0052495991522754,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure"
+      },
+      "column": "delta_stability_low_10",
+      "expected": -0.0039106218665379,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0008731235036474,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": 0.0025613020800954,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Packing delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Packing"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.0011706894675239,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Packing delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Packing"
+      },
+      "column": "delta_stability_low_10",
+      "expected": -0.0017556703050692,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Packing delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Packing"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0004119485591915,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Packing delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Packing"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": 0.0001616558557837,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure + packing delta_stability_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure + packing"
+      },
+      "column": "delta_stability_high_10",
+      "expected": -0.006199404541796,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure + packing delta_stability_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure + packing"
+      },
+      "column": "delta_stability_low_10",
+      "expected": -0.0057655391032767,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure + packing delta_ppi_high_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure + packing"
+      },
+      "column": "delta_ppi_high_10",
+      "expected": -0.0017948736521926,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5c/S8 Exposure + packing delta_ppi_low_10",
+      "file": "result_05/current_manuscript/ablation_dual_ndcg.csv",
+      "select": {
+        "component_removed": "Exposure + packing"
+      },
+      "column": "delta_ppi_low_10",
+      "expected": 0.0006910023732475,
+      "decimals": 3
+    },
+    {
+      "name": "Figure5d evaluated_structures",
+      "file": "result_05/current_manuscript/nll_150k_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 763,
+      "decimals": 0,
+      "json_path": "evaluated_structures"
+    },
+    {
+      "name": "Figure5d primary_plotted_structures",
+      "file": "result_05/current_manuscript/nll_150k_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 762,
+      "decimals": 0,
+      "json_path": "primary_plotted_structures"
+    },
+    {
+      "name": "Figure5d per_structure_records",
+      "file": "result_05/current_manuscript/nll_150k_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 15260,
+      "decimals": 0,
+      "json_path": "per_structure_records"
+    },
+    {
+      "name": "Figure5d step",
+      "file": "result_05/current_manuscript/nll_150k_audit.json",
+      "select": {},
+      "column": "",
+      "expected": 150000,
+      "decimals": 0,
+      "json_path": "step"
+    },
+    {
+      "name": "Figure2d MegaScale sampled=True",
+      "file": "result_02/current_manuscript/exposure_plotted_means.csv",
+      "select": {
+        "panel": "d",
+        "group": "MegaScale",
+        "sampled": true
+      },
+      "column": "weighted_mean",
+      "expected": 0.735,
+      "decimals": 3
+    },
+    {
+      "name": "Figure2d MegaScale sampled=False",
+      "file": "result_02/current_manuscript/exposure_plotted_means.csv",
+      "select": {
+        "panel": "d",
+        "group": "MegaScale",
+        "sampled": false
+      },
+      "column": "weighted_mean",
+      "expected": 0.657,
+      "decimals": 3
+    },
+    {
+      "name": "Figure2d Other sources sampled=True",
+      "file": "result_02/current_manuscript/exposure_plotted_means.csv",
+      "select": {
+        "panel": "d",
+        "group": "Other sources",
+        "sampled": true
+      },
+      "column": "weighted_mean",
+      "expected": 0.41,
+      "decimals": 3
+    },
+    {
+      "name": "Figure2d Other sources sampled=False",
+      "file": "result_02/current_manuscript/exposure_plotted_means.csv",
+      "select": {
+        "panel": "d",
+        "group": "Other sources",
+        "sampled": false
+      },
+      "column": "weighted_mean",
+      "expected": 0.475,
+      "decimals": 3
+    }
+  ],
+  "scope": "Printed main-result values, current panel source values and denominator checks; stage data reaggregated without upstream inference.",
+  "title": "Learning explicit amino acid interactions to predict mutational effects on protein\u2013protein binding"
+}

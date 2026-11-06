@@ -1,0 +1,6 @@
+id,mutations,score,status,error,scoring_mode
+single,A:K27R,-3.2029428482055664,scored,,ddg_conditional_fp32
+double,A:K27R;A:D52N,-5.433317184448242,scored,,ddg_conditional_fp32
+wild_type,,0.0,noop,,ddg_conditional_fp32
+explicit_identity,A:K27K,0.0,noop,,ddg_conditional_fp32
+identity_plus_single,A:K27K;A:D52N,-3.686915397644043,scored,,ddg_conditional_fp32

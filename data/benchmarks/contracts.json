@@ -1,0 +1,230 @@
+{
+  "schema": "necto_benchmarks_v2",
+  "as_of": "2026-11-06",
+  "checkpoint_sha256": "459726958d73ef27e472ae8046c1d94c9e03d4095d21376b1eac9d23fb282434",
+  "evaluation_status": "Retrospective development/evaluation; not an independent final blind test.",
+  "R2": {
+    "task": "Stability; physical endpoints kept separate",
+    "source_record_IDs": 372882,
+    "composition": [
+      {
+        "dataset": "S669",
+        "source_record_IDs": "669",
+        "unique_genotypes": "669",
+        "single": "669",
+        "double": "0",
+        "three_or_more": "0",
+        "endpoints": "ddG"
+      },
+      {
+        "dataset": "S571",
+        "source_record_IDs": "557",
+        "unique_genotypes": "545",
+        "single": "545",
+        "double": "0",
+        "three_or_more": "0",
+        "endpoints": "dTm"
+      },
+      {
+        "dataset": "M1261",
+        "source_record_IDs": "1254",
+        "unique_genotypes": "1003",
+        "single": "0",
+        "double": "632",
+        "three_or_more": "371",
+        "endpoints": "ddG"
+      },
+      {
+        "dataset": "PTMul",
+        "source_record_IDs": "909",
+        "unique_genotypes": "909",
+        "single": "0",
+        "double": "566",
+        "three_or_more": "343",
+        "endpoints": "ddG"
+      },
+      {
+        "dataset": "ThermoMutDB",
+        "source_record_IDs": "488",
+        "unique_genotypes": "397",
+        "single": "0",
+        "double": "0",
+        "three_or_more": "397",
+        "endpoints": "dTm;ddG"
+      },
+      {
+        "dataset": "FireProt",
+        "source_record_IDs": "4286",
+        "unique_genotypes": "3864",
+        "single": "3385",
+        "double": "0",
+        "three_or_more": "479",
+        "endpoints": "Tm;dTm;ddG"
+      },
+      {
+        "dataset": "SH3",
+        "source_record_IDs": "17",
+        "unique_genotypes": "17",
+        "single": "0",
+        "double": "0",
+        "three_or_more": "17",
+        "endpoints": "absolute_dG"
+      },
+      {
+        "dataset": "MegaScale",
+        "source_record_IDs": "364702",
+        "unique_genotypes": "360639",
+        "single": "240290",
+        "double": "120349",
+        "three_or_more": "0",
+        "endpoints": "ddG"
+      }
+    ],
+    "composition_table": "../results/result_02/dataset_composition.csv",
+    "background_definitions": "stability_background_definitions.csv",
+    "background_key": "Reference sequence x experimental endpoint x source context/reported conditions; unknown conditions stay separate.",
+    "duplicate_rule": "Same frozen background and final genotype: mean labels before reading scores; mean repeated model predictions. Single and double mutations merged where appropriate.",
+    "full_variant_membership_and_scores_bundled": true,
+    "available_level": "Per-genotype-endpoint-unit labels and14 method scores, source-set membership, backgrounds and original-source seals",
+    "source_version_warning": "PTMul frozen909 frame is distinct from author846. Hydrophobic Core abundance is a separate historical supplement, not a direct stability endpoint.",
+    "main_genotype_endpoint_units": 369093,
+    "raw_units_scores": "../results/result_02/raw_units_scores.csv.gz",
+    "raw_source_membership": "../results/result_02/raw_source_membership.csv.gz",
+    "raw_backgrounds": "../results/result_02/raw_backgrounds.csv.gz",
+    "raw_export_manifest": "../results/result_02/raw_export_manifest.json",
+    "full_mutation_coordinate_mapping_bundled": false
+  },
+  "R3": {
+    "task": "Binding ddG only",
+    "labels": "../results/result_03/labels.csv",
+    "label_observations": 5400,
+    "by_source": {
+      "SKEMPI2": 4545,
+      "AB-Bind": 855
+    },
+    "unique_prediction_ids": 4795,
+    "exact_observations": 5291,
+    "prediction_key": "prediction_id",
+    "observation_key": [
+      "background",
+      "observation_id"
+    ],
+    "label_score": "experimental_binding_score = -label_normalized; physical ddG is kcal/mol and higher means weaker binding.",
+    "duplicate_rule": "Preserve supplied observation/background roster. Repeated observations not globally collapsed by prediction_id.",
+    "AbDesign_included": false,
+    "score_protocol": "Unrelaxed WT coordinates with stored common graph; not a newly rebuilt raw graph.",
+    "all_methods_start_from_same5400_labels": true,
+    "full_mutation_coordinate_mapping_bundled": false,
+    "current_shared_readout_comparison": {
+      "data": "../results/current_20261106/ppi_readouts/",
+      "backgrounds": 256,
+      "observations": 5092,
+      "NecTo_SPCC_printed": 0.417,
+      "raw_NecTo_plus_FoldX_SPCC_printed": 0.459,
+      "fusion": "Binding-oriented raw NecTo + FoldX scores with unit coefficients and no rescaling; not the historical percentile-rank fusion."
+    }
+  },
+  "R4": {
+    "task": "p53-MDM2 residue-level interpretation (current Figure 4 and Supplementary Figure 7)",
+    "status": "Current 6 November 2026 manuscript",
+    "reference_pdb": "1YCR",
+    "data": "../results/current_20261106/p53_mdm2/",
+    "primary_inputs": [
+      "interface_matrix.csv",
+      "top20_figure.csv",
+      "p53_endpoints12.csv",
+      "all40_state_profiles.csv",
+      "anchor_field_scores.csv",
+      "six_partner_pair_scores.csv"
+    ],
+    "p53_alanine_substitutions": 12,
+    "MDM2_receptor_residues": 85,
+    "possible_interface_pairs": 1020,
+    "active_model_edges": 338,
+    "inactive_pairs_retained_as_NA": 682,
+    "top_abs_coupling_edges": 20,
+    "top20_MDM2_partners": 14,
+    "top20_distance_overlap": 9,
+    "anchor_sites": [
+      "F19",
+      "W23"
+    ],
+    "anchor_candidate_states": 40,
+    "experimental_ND_variants": [
+      "F19A",
+      "W23A"
+    ],
+    "experimental_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2856455/#T3",
+    "experimental_context": "p53(17-28), free termini; MDM2(25-109); SPR-based solution competition. Preserve peptide-construct distinctions and qualitative ND.",
+    "score_protocol": "Saved WT-context site and pair terms and structural distances. Current replay aggregates these records; it does not rerun state encoding or infer experimental affinities.",
+    "output_directory": "result_04/current_manuscript/",
+    "audit_output": "result_04/current_manuscript/p53_audit.json",
+    "previous_R4": "historical_R4"
+  },
+  "R5": {
+    "data": "../results/result_05/",
+    "contract": "Retrained source/mask/side-chain/coupling arms and fixed-weight Exposure/Packing interventions are different experiments. Fixed150k reference and historical sweep curves keep distinct provenance."
+  },
+  "R6": {
+    "data": "../results/result_06/measurements.csv",
+    "raw_requests": 480,
+    "backgrounds": 40,
+    "paired_comparisons": 240,
+    "mutation_orders": [
+      2,
+      3
+    ],
+    "technical_seeds": [
+      601,
+      603,
+      607
+    ],
+    "sites_per_background": 20,
+    "selected_site_positions_bundled": false,
+    "PPI_protocol": "Complex minus isolated partners with separately reconstructed partner graphs; independent of R3/R4 common-graph protocols.",
+    "timing": "Resident model, raw PDB processing through Top10 JSON. Shared GPU; three technical repeats per condition."
+  },
+  "metrics": {
+    "minimum_effective_n_inclusive": 3,
+    "SPCC": "Average ranks; n<=2, constant label, or constant prediction excluded as NA.",
+    "NDCG": "k=max(1,floor(0.1*n)); linear minmax labels within background; expected gain over prediction ties. n<=2 or constant label NA; constant predictions stay defined.",
+    "aggregation": "sum(n_background*metric)/sum(n_background), with metric-specific eligible denominators",
+    "missingness": "Missing, censored, unsupported, constant, excluded, and finite values stay distinct. Never zero-impute.",
+    "score_direction": "Higher score means favorable experimental effect; never select a sign by test correlation."
+  },
+  "historical_R4": {
+    "task": "Expanded component cohort",
+    "background_metrics": "../results/result_04/matched_background_metrics.csv",
+    "eligible_backgrounds": 269,
+    "observations_count": 5425,
+    "by_source": {
+      "AB-Bind": 853,
+      "AbDesign": 468,
+      "SKEMPI2": 4104
+    },
+    "backgrounds_by_source": {
+      "AB-Bind": 25,
+      "AbDesign": 10,
+      "SKEMPI2": 234
+    },
+    "full_main_observation_roster_bundled": false,
+    "score_protocol": "Fixed common graph attribution; preserve components/reference terms. Distinct from R6.",
+    "AbDesign_endpoint": "Relative mutant/WT ELISA response; not physical ddG.",
+    "fusion": "Within background: average tied rank divided by shared unique prediction-ID count; 0.5 NecTo + 0.5 FoldX; restore observations after ranking.",
+    "do_not_use_as_R3_denominator": true,
+    "independent_fusion_supplement": {
+      "observations": "../results/result_04/supplement_common_observations.csv",
+      "observations_count": 5291,
+      "backgrounds_before_metric_eligibility": 380,
+      "by_source": {
+        "SKEMPI2": 4436,
+        "AB-Bind": 855
+      },
+      "scope": "Physical ddG exact observations only; distinct from5425 main component cohort; metric-specific eligibility still applies."
+    },
+    "status": "Historical pre-6-November component/AbDesign contract; not current Result 4 or current Figure 3e.",
+    "current_role_note": "Retained for provenance only. Current Figure 3e/f and Supplementary Figure 6 use the rosters identified by paper_alignment.md and FIGURE_MAP.md, rather than these historical totals."
+  },
+  "paper_contract": "../results/paper_contract.json",
+  "paper_alignment": "../../docs/paper_alignment.md"
+}

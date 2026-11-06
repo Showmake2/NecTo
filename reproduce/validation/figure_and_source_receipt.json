@@ -1,0 +1,95 @@
+{
+  "status": "passed_with_declared_boundaries",
+  "numerical_inputs_verified": 99,
+  "original_source_files_verified": 62,
+  "calculation_source_files_syntax_checked": 15,
+  "main_figures": {
+    "1": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    },
+    "2": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    },
+    "3": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    },
+    "4": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    },
+    "5": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    },
+    "6": {
+      "generated": true,
+      "fresh_PowerPoint_PDF_PNG_export": true,
+      "actual_six_figure_contact_sheet_reviewed": true
+    }
+  },
+  "details": {
+    "1": "Component artwork regenerated; selected final native OOXML and exact image payloads restored and verified. Author manual layout adjustments are explicit source.",
+    "2": "Selected v18;11267 SPCC and11268 NDCG points verified;24836 native paths/145 texts.",
+    "3": "Selected output_v4_reference150k;12334 metric points;48 boxes;96 weighted markers;13225 retained objects unchanged after150k endpoint update.",
+    "4": "Existing molecular layers;I/F/G matrix closure;1235 native paths/128 texts.",
+    "5": "12744 background points and24 means;11128 native paths/86 texts;original source geometry.",
+    "6": "480 requests/240 same-GPU pairs;6 native charts;recorded Office geometry reused for bands."
+  },
+  "supplements": {
+    "2": {
+      "selected_figures": 6,
+      "original_generators_completed": true,
+      "PDF_PNG_SVG_generated": true,
+      "plotted_points": 71749,
+      "new_PowerPoint_render": false
+    },
+    "3": {
+      "selected_pages": 3,
+      "historical_S4_excluded": true,
+      "native_PPTX_generated": true,
+      "new_PowerPoint_render": false
+    },
+    "4": {
+      "selected_figures": 2,
+      "original_fusion_and_seven_residue_generators_completed": true,
+      "PDF_PNG_SVG_generated": true,
+      "new_PowerPoint_render": false
+    },
+    "5": {
+      "selected_figures": 3,
+      "original_generators_completed": true,
+      "same_step_records": 300,
+      "endpoint_records": 24,
+      "PDF_PNG_SVG_generated": true,
+      "new_PowerPoint_render": false
+    },
+    "6": {
+      "selected_figures": 1,
+      "source_workbook_generated": true,
+      "background_conditions": 80,
+      "requests": 480,
+      "pairs": 240,
+      "native_charts": 3,
+      "native_PPTX_generated": true,
+      "recorded_Office_geometry_reused": true,
+      "new_PowerPoint_render": false
+    }
+  },
+  "reference_execution_boundaries": {
+    "new_model_inference": false,
+    "new_benchmark_measurements": false,
+    "new_training": false,
+    "new_FoldX_calculations": false,
+    "R6_reference": "Actual algorithm/controller/cache/model-loading source supplied and syntax-checked;original40-background fixtures external;not executed as a new GPU benchmark.",
+    "R4_fusion_and_attribution_reference": "Original mathematics/CPU calculation code supplied and syntax-checked;full original state cubes/structure preparation and licensed FoldX remain external.",
+    "clean_dependency_install": "Original-figure dependencies used the existing environment. Separately, the root agent installed numerical requirements in a clean virtual environment and replayed Results1-6 successfully; see docs/clean_reproduction_validation.json."
+  }
+}

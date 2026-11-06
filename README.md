@@ -1,6 +1,6 @@
 # NecTo
 
-**Predicting mutational effects on protein binding through interface and intrapartner contributions**
+**Learning explicit amino acid interactions to predict mutational effects on protein–protein binding**
 
 NecTo learns structure-conditioned amino-acid fields and pairwise couplings with a self-supervised inverse-folding task. This repository provides the frozen manuscript model, a local browser application, training code and a separate reproduction route for Results 1–6.
 

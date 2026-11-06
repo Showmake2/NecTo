@@ -1,0 +1,269 @@
+{
+  "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "fresh_venv_no_system_packages": true,
+  "execution_cwd": "outside_repository",
+  "source_archives_verified": true,
+  "cli_reference_parity": {
+    "rows": 5,
+    "scored": 3,
+    "noop": 2,
+    "maximum_absolute_difference": 0.0,
+    "tolerance": 0.0001
+  },
+  "numerical_smoke": {
+    "mode": "saved-stage-table pipeline check",
+    "seed": 20261030,
+    "backgrounds_requested": 8,
+    "started_at": "2026-10-30T05:33:37.238321+00:00",
+    "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "dependencies": {
+      "python": "3.12.3",
+      "numpy": "2.5.4",
+      "pandas": "3.0.1",
+      "matplotlib": "3.11.2"
+    },
+    "results": {
+      "1": {
+        "level": "verified published count/contract aggregation",
+        "training_inputs": 1281209,
+        "limitation": "Schematic artwork, training, and 100000-draw exposure simulation are not rerun.",
+        "saved_output_parity": {
+          "training_composition.csv": {
+            "compared_rows": 4,
+            "maximum_absolute_difference": 0.0,
+            "tolerance": 1e-11
+          }
+        },
+        "execution_scope": "existing inexpensive saved-table postprocessing; upstream experiments reused",
+        "status": "passed"
+      },
+      "2": {
+        "level": "sampled complete backgrounds: frozen unit scores to SPCC/NDCG",
+        "sampled_backgrounds": [
+          "e7655521885071c34c9d0dad4b5096ac79bff9ebb6e455117e2d8206251d9606",
+          "fe181dbaae455faa5421365d4a7f61755bef48ad5d91c33c7d566bebb6134fb2",
+          "295c0ea27ffb6cf58f25c200a797f1b23798fb5ff2d25291593a46d0502958a3",
+          "69ab5bc4914956d9f2c3c3d8fd882cdb4af8759b43ce6cfacb96999e7301a1f1",
+          "1047801f13f27c4d4699cf679855854a324a374b915bbb24497dbcb66610ac92",
+          "e555eb9a38719627ea75ae60ac86376a4d8a836d3b548af9b850b67d84140fa2",
+          "95634d7ee14b3a4972e91f0a3cd8730f16125f37a491364abfedb75fd01c05da",
+          "ff116febd90d76dceea614091edfbe01a5e34da59ed199b939c8251a2739f1a4"
+        ],
+        "available_backgrounds": 1452,
+        "methods": [
+          "NecTo",
+          "COORDinator",
+          "ESM-1v",
+          "ESM-2",
+          "ESM-IF1",
+          "FoldX",
+          "MIF",
+          "PottsMPNN",
+          "ProSST-4096",
+          "ProteinMPNN",
+          "Pythia",
+          "SaProt",
+          "StructureDCA",
+          "VenusREM"
+        ],
+        "comparisons": 336,
+        "maximum_absolute_difference": 5.551115123125783e-16,
+        "effective_ID_hashes_matched": true,
+        "full_result_replay": false,
+        "status": "passed"
+      },
+      "3": {
+        "level": "sampled complete backgrounds: saved labels/predictions to SPCC and both NDCG tails",
+        "sampled_backgrounds": [
+          132,
+          325,
+          362,
+          304,
+          282,
+          146,
+          361,
+          94
+        ],
+        "available_backgrounds": 380,
+        "methods": [
+          "COORDinator",
+          "Caliby",
+          "CarbonDesign",
+          "ESM-1v",
+          "ESM-2",
+          "ESM-IF1",
+          "FAMPNN",
+          "FoldX",
+          "MIF",
+          "NecTo",
+          "PottsMPNN",
+          "ProSST-4096",
+          "ProteinMPNN",
+          "SaProt",
+          "StructureDCA [RSA]",
+          "VenusREM"
+        ],
+        "comparisons": 618,
+        "maximum_absolute_difference": 3.3306690738754696e-16,
+        "observation_multiplicity_retained": true,
+        "full_result_replay": false,
+        "status": "passed"
+      },
+      "4": {
+        "level": "saved attribution tables and technical repeats to derived statistics",
+        "candidate_closure_max_abs": 2.220446049250313e-16,
+        "foldx_replicate_parity": {
+          "compared_rows": 7,
+          "maximum_absolute_difference": 1.3877787807814457e-17,
+          "tolerance": 1e-11
+        },
+        "foldx_full_residues": 1015,
+        "foldx_full_allocation_sum": 0.7466374839999997,
+        "limitation": "Attribution closure and association do not establish causal physical mechanisms. Saved FoldX allocations are reused; molecular images and energies are not recomputed.",
+        "saved_output_parity": {
+          "matched_background_summary.csv": {
+            "compared_rows": 18,
+            "maximum_absolute_difference": 0.0,
+            "tolerance": 1e-11
+          },
+          "foldx_key_residue_mean_sd.csv": {
+            "compared_rows": 7,
+            "maximum_absolute_difference": 0.0,
+            "tolerance": 1e-11
+          }
+        },
+        "execution_scope": "existing inexpensive saved-table postprocessing; upstream experiments reused",
+        "status": "passed"
+      },
+      "5": {
+        "level": "matched per-background metrics to ablation summaries",
+        "background_rows": 12744,
+        "parity": {
+          "compared_rows": 24,
+          "maximum_absolute_difference": 9.66854374340187e-12,
+          "tolerance": 1e-11
+        },
+        "NLL_delta_max_absolute_difference": 0.0,
+        "limitation": "Seed 42 trajectories and background variation do not represent seed replication. Fixed-weight prior interventions remain distinct from retraining. NLL is a frozen measurement table.",
+        "saved_output_parity": {
+          "ablation_summary.csv": {
+            "compared_rows": 48,
+            "maximum_absolute_difference": 0.0,
+            "tolerance": 1e-11
+          }
+        },
+        "execution_scope": "existing inexpensive saved-table postprocessing; upstream experiments reused",
+        "status": "passed"
+      },
+      "6": {
+        "level": "480 complete-request measurements and 240 pairs to statistics",
+        "requests": 480,
+        "pairs": 240,
+        "background_conditions": 80,
+        "repeats_per_background_condition": 3,
+        "paired_ratio_max_abs_difference": 0.0,
+        "all_top10_recovered": true,
+        "background_statistics_parity": {
+          "compared_rows": 80,
+          "maximum_absolute_difference": 7.105427357601002e-15,
+          "tolerance": 1e-11
+        },
+        "pooled_pair_medians": [
+          {
+            "task": "ppi",
+            "order": 2,
+            "pairs": 60,
+            "paired_speedup_median": 2.0422391338204835,
+            "exhaustive_seconds_mean": 15.348158743799043,
+            "accelerated_seconds_mean": 7.322219621747111,
+            "minimum_recall10": 1.0
+          },
+          {
+            "task": "ppi",
+            "order": 3,
+            "pairs": 60,
+            "paired_speedup_median": 4.344954136846262,
+            "exhaustive_seconds_mean": 70.01411526022324,
+            "accelerated_seconds_mean": 15.942394015022243,
+            "minimum_recall10": 1.0
+          },
+          {
+            "task": "stability",
+            "order": 2,
+            "pairs": 60,
+            "paired_speedup_median": 1.9362127938971818,
+            "exhaustive_seconds_mean": 7.217668025544844,
+            "accelerated_seconds_mean": 3.488022880186327,
+            "minimum_recall10": 1.0
+          },
+          {
+            "task": "stability",
+            "order": 3,
+            "pairs": 60,
+            "paired_speedup_median": 5.20025396784362,
+            "exhaustive_seconds_mean": 40.74819679883464,
+            "accelerated_seconds_mean": 7.508819380860465,
+            "minimum_recall10": 1.0
+          }
+        ],
+        "limitation": "Shared GPUs; technical repeats on an existing development panel. Top10 recall measures saved search identity recovery, not experimental validity. Main pooled-pair median and supplementary per-background medians are different estimators.",
+        "saved_output_parity": {
+          "paired_speedup_summary.csv": {
+            "compared_rows": 4,
+            "maximum_absolute_difference": 0.0,
+            "tolerance": 1e-11
+          }
+        },
+        "execution_scope": "existing inexpensive saved-table postprocessing; upstream experiments reused",
+        "status": "passed"
+      }
+    },
+    "new_training": false,
+    "new_model_inference": false,
+    "new_timing": false,
+    "input_files_verified": 99,
+    "input_manifest_sha256": "df712469d3107a0e4cd9304d98d29bcc84879bc5f3a112ff396e8584f5da6315",
+    "saved_output_examples_verified": 15,
+    "finished_at": "2026-10-30T05:33:42.974703+00:00",
+    "status": "passed"
+  },
+  "figure1": {
+    "passed": true,
+    "illustration_payload_hashes_verified": 3,
+    "decoded_pixel_fallbacks_verified": 18,
+    "illustrations_verified": 21,
+    "nonimage_relationship_mapping_equal": true,
+    "image_payloads_remapped_by_exact_hash": false,
+    "selected_native_slide_xml_sha256": "3dbcc10e2c84c20cd7e12ca9ab6f3973b293ad12de6816f204d281217bd1fc3d",
+    "source": "Selected final editable OOXML preserves author adjustments after the component builders."
+  },
+  "one_pixel_change_rejected": true,
+  "fixed_graph_smoke": "passed; synthetic 1UBQ partition, not a biological binding case",
+  "web_smoke": "passed",
+  "training_state_smoke": "passed; synthetic CPU fixture, no main training",
+  "figure6": "native editable PPT construction passed; no Office rendering",
+  "not_reexecuted": [
+    "full raw-data training",
+    "full benchmark/comparator inference",
+    "full attribution/state-cube generation",
+    "new hardware timing",
+    "original figures 2-5 and supplementary builders",
+    "Office rendering"
+  ],
+  "additional_dependencies": [
+    "Full training tensor packs",
+    "Saved PPI common graphs/state cubes for fresh manuscript inference/attribution",
+    "Exact timing panel and GPU protocol for new measurements",
+    "Licensed Arial for original Figures 2-5; compatible renderer for native PPT; Node/pptxgenjs for Figure 6 supplement"
+  ],
+  "checked_source_sha256": {
+    "reproduce/smoke.py": "ac7217fb7ba9425393fb62819eb20ebab38c60fb7ccad94a795936bc10fd270c",
+    "reproduce/run.py": "c44e0d069cf03b577fd0e51acafe26ab25dea1dc41c67a11201770e597ebab81",
+    "reproduce/figures.py": "08ef744ea9fbf5732a19301a5c20740dfecd10096bc966480ec423b459a0fa9b",
+    "reproduce/apply_figure1_layout.py": "899a553131d17d1e63d8e9033744821efb0690b5d946b514190d923dc3ca9698",
+    "reproduce/original_figures/source_manifest.json": "3c71526a801301e08ede3f808f78368bcb20316776cd7ef25f4404c370aa5eb0",
+    "reproduce/expected_outputs/manifest.json": "a0a2caf441abe4cfa55a75a20ae6d4d7f6587ccdb841c09ee25fdeac47ecaf2e"
+  },
+  "status": "passed_with_explicit_scope"
+}
