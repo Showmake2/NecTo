@@ -1,0 +1,151 @@
+{
+  "state": "passed",
+  "scope": "English-only documentation, report text and scientific-plan metadata",
+  "files": [
+    {
+      "path": "training/source/native/adapter/D0_README.md",
+      "original_path": "training/source/native/adapter/D0_README_CN.md",
+      "sha256": "856878f7f98293f1b4231d90e3f100df95e7e827a5ffde1be219c03a60138f0e",
+      "original_sha256": "efddc4ba4d1370ec7d2d7aca7c7898080cf689114cca7675d0a041a3c7b8e892",
+      "bytes": 4251,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/D1_parallel_v2_README.md",
+      "original_path": "training/source/native/adapter/D1_parallel_v2_README_CN.md",
+      "sha256": "403de3337f1babe4c55d7846eff7763baa8e2d59626dcac286f6dd8a0c8972ff",
+      "original_sha256": "6e4d3b19d96d4233c86dbd01cd5142016932fee8cf3092d8e5abab1e4a76ba50",
+      "bytes": 3676,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/D1_v2_CHANGELOG.md",
+      "original_path": "training/source/native/adapter/D1_v2_CHANGELOG_CN.md",
+      "sha256": "902cf12fa8a51cb67269d4f941b68325bfc71047cd5274899714447c60228911",
+      "original_sha256": "8ae40b550d23d991442f97aea87a76a641b1d42deda5fa3ac81b36dddbf9e64a",
+      "bytes": 802,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/PPI_exposure_README.md",
+      "original_path": "training/source/native/adapter/PPI_exposure_README_CN.md",
+      "sha256": "09a7aaa1d995eff7b061d9583275c86f81b7320905cbda9f07e4d743ea921fde",
+      "original_sha256": "4c1ff0adfd2314c2574f1faea87b787df96efdc8453e5ff588caa2514a23c915",
+      "bytes": 5665,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/PPI_exposure_union_v3_README.md",
+      "original_path": "training/source/native/adapter/PPI_exposure_union_v3_README_CN.md",
+      "sha256": "778b78293ca3a060ff35c71c818fd03335e52efc05f6d52bf3188c808f8bb847",
+      "original_sha256": "723fba4ab90e3378008b33e54d6bdb73b07bed4bc68b507c3774eee1d75fdacd",
+      "bytes": 4423,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/PPI_homolog_primitives_v2_README.md",
+      "original_path": "training/source/native/adapter/PPI_homolog_primitives_v2_README_CN.md",
+      "sha256": "c1cc37f6a9675030ec909f79da6bd7a64501dd5686db60be449758280baab1fd",
+      "original_sha256": "08b0c7a62fb4db6ce93d755cd300126dfe7757d660eb43f8626efbb9fae651c4",
+      "bytes": 4774,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/README.md",
+      "original_path": "training/source/native/adapter/README_CN.md",
+      "sha256": "599ad7d96f46071d6a2f6d3f070636ba2defecc692c45813fdee2f422206d62d",
+      "original_sha256": "69845ac2ca25bd506c17e1fdba801540945169eff10be34fdfa9dc902c4f992b",
+      "bytes": 3026,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/training/README.md",
+      "original_path": "training/source/native/training/README_CN.md",
+      "sha256": "4eecb17d02ff8646fb1a4465f99cf2744994d9c6fa4b283c023662d3e775a3f2",
+      "original_sha256": "9450ddb1e1e02b546057d1f4c31ffd2c443fed0f179efc9770797497eca03316",
+      "bytes": 4498,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/NecTo_audit_PPI_exposure.py",
+      "original_path": "training/source/native/adapter/NecTo_audit_PPI_exposure.py",
+      "sha256": "ad511ab863d5c5224929981f79b129532a999090c8d1e02de684df6e4b42e834",
+      "original_sha256": "09fb38d0e6c77bf61d3d790e6546068264051bb330272a955b416216012b8683",
+      "bytes": 27212,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/source/native/adapter/NecTo_audit_PPI_exposure_v3.py",
+      "original_path": "training/source/native/adapter/NecTo_audit_PPI_exposure_v3.py",
+      "sha256": "ebd821001c610101a952bef7b1900c45d724a15b31627cf13a25ae41e0cec74b",
+      "original_sha256": "9e6143d38149a1a3e9eba5b2873e12a5007aa5736b05199d6ae13f9e714d0bfa",
+      "bytes": 36742,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    },
+    {
+      "path": "training/configs/config_R0_R1_v1.json",
+      "original_path": "training/configs/config_R0_R1_v1.json",
+      "sha256": "1b9bc04668f93b2c8f07e7734a5c065077069ea864f7a3071862e36a347adbff",
+      "original_sha256": "eeab4b2a1b93cefbd3fe834ea10ebb586a6b88b39221566f82f0e3f6a6a74929",
+      "bytes": 5242,
+      "change": "English documentation/report text; scientific logic and numeric values retained"
+    }
+  ],
+  "python_checks": [
+    {
+      "path": "training/source/native/adapter/NecTo_audit_PPI_exposure.py",
+      "nonlanguage_ast_equal": true
+    },
+    {
+      "path": "training/source/native/adapter/NecTo_audit_PPI_exposure_v3.py",
+      "nonlanguage_ast_equal": true
+    }
+  ],
+  "configuration_nonlanguage_fields_equal": true,
+  "model_or_training_executed": false,
+  "markdown_code_block_checks": [
+    {
+      "path": "training/source/native/adapter/D0_README.md",
+      "blocks": 3,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/D1_parallel_v2_README.md",
+      "blocks": 2,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/D1_v2_CHANGELOG.md",
+      "blocks": 0,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/PPI_exposure_README.md",
+      "blocks": 4,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/PPI_exposure_union_v3_README.md",
+      "blocks": 2,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/PPI_homolog_primitives_v2_README.md",
+      "blocks": 3,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/adapter/README.md",
+      "blocks": 1,
+      "all_commands_and_code_preserved": true
+    },
+    {
+      "path": "training/source/native/training/README.md",
+      "blocks": 0,
+      "all_commands_and_code_preserved": true
+    }
+  ],
+  "other_code_files_hash_verified": 173,
+  "training_provenance_files_verified": 55,
+  "remaining_han_files": 0
+}

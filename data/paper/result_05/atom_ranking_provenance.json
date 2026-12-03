@@ -1,0 +1,5698 @@
+{
+  "ranking": "Descending signed WT minus Mut, grouped by residue and atom",
+  "pcna_scope": "Joint T145R/S146R, equal mean of B and D query contexts",
+  "sources": {
+    "folding_atoms.csv": "aefde8b9d3b9025fd9134c972655e4f51afa9a881448cc55f7ac4cdcd97ffe50",
+    "partner_atoms.csv": "44aa4b62674edc2bdbb23d4c20b76a9f1a3e3a7c2240c526a3b9afd05063bf65"
+  },
+  "csv_sha256": "5ad86cdf67c49114b6b22961607c60c707b0d8153e2e6e4110296ece21fe8e85",
+  "b": {
+    "terms": [
+      {
+        "residue": "Asn56",
+        "atom": "OD1",
+        "n_terms": 1,
+        "wt": 0.19088144600391388,
+        "mutant": -0.010328713804483414,
+        "wt_minus_mutant": 0.2012101598083973,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.19088144600391388,
+            "mutant": -0.010328713804483414,
+            "wt_minus_mutant": 0.2012101598083973
+          }
+        },
+        "rank": 1,
+        "rank_by_abs_delta": 1
+      },
+      {
+        "residue": "Leu54",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.014236362650990486,
+        "mutant": -0.04091912880539894,
+        "wt_minus_mutant": 0.05515549145638943,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.014236362650990486,
+            "mutant": -0.04091912880539894,
+            "wt_minus_mutant": 0.05515549145638943
+          }
+        },
+        "rank": 2,
+        "rank_by_abs_delta": 3
+      },
+      {
+        "residue": "Leu54",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.0068854172714054585,
+        "mutant": -0.03742240369319916,
+        "wt_minus_mutant": 0.0305369864217937,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0068854172714054585,
+            "mutant": -0.03742240369319916,
+            "wt_minus_mutant": 0.0305369864217937
+          }
+        },
+        "rank": 3,
+        "rank_by_abs_delta": 5
+      },
+      {
+        "residue": "Asp52",
+        "atom": "OD1",
+        "n_terms": 1,
+        "wt": 0.013147701509296894,
+        "mutant": -0.016281407326459885,
+        "wt_minus_mutant": 0.02942910883575678,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.013147701509296894,
+            "mutant": -0.016281407326459885,
+            "wt_minus_mutant": 0.02942910883575678
+          }
+        },
+        "rank": 4,
+        "rank_by_abs_delta": 6
+      },
+      {
+        "residue": "Lys53",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.006515105254948139,
+        "mutant": -0.022077372297644615,
+        "wt_minus_mutant": 0.028592477552592754,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.006515105254948139,
+            "mutant": -0.022077372297644615,
+            "wt_minus_mutant": 0.028592477552592754
+          }
+        },
+        "rank": 5,
+        "rank_by_abs_delta": 7
+      },
+      {
+        "residue": "Val51",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.010120013728737831,
+        "mutant": -0.0362347811460495,
+        "wt_minus_mutant": 0.02611476741731167,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.010120013728737831,
+            "mutant": -0.0362347811460495,
+            "wt_minus_mutant": 0.02611476741731167
+          }
+        },
+        "rank": 6,
+        "rank_by_abs_delta": 8
+      },
+      {
+        "residue": "Asp52",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.0018882317235693336,
+        "mutant": -0.019268888980150223,
+        "wt_minus_mutant": 0.021157120703719556,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.0018882317235693336,
+            "mutant": -0.019268888980150223,
+            "wt_minus_mutant": 0.021157120703719556
+          }
+        },
+        "rank": 7,
+        "rank_by_abs_delta": 14
+      },
+      {
+        "residue": "Lys11",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.010743675753474236,
+        "mutant": -0.031174257397651672,
+        "wt_minus_mutant": 0.020430581644177437,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.010743675753474236,
+            "mutant": -0.031174257397651672,
+            "wt_minus_mutant": 0.020430581644177437
+          }
+        },
+        "rank": 8,
+        "rank_by_abs_delta": 16
+      },
+      {
+        "residue": "Leu49",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.0025192508473992348,
+        "mutant": -0.016484932973980904,
+        "wt_minus_mutant": 0.01900418382138014,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.0025192508473992348,
+            "mutant": -0.016484932973980904,
+            "wt_minus_mutant": 0.01900418382138014
+          }
+        },
+        "rank": 9,
+        "rank_by_abs_delta": 17
+      },
+      {
+        "residue": "Leu32",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.0027590664103627205,
+        "mutant": -0.019463462755084038,
+        "wt_minus_mutant": 0.016704396344721317,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0027590664103627205,
+            "mutant": -0.019463462755084038,
+            "wt_minus_mutant": 0.016704396344721317
+          }
+        },
+        "rank": 10,
+        "rank_by_abs_delta": 19
+      },
+      {
+        "residue": "Asn56",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": 0.005074046086519957,
+        "mutant": -0.011500462889671326,
+        "wt_minus_mutant": 0.016574508976191282,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.005074046086519957,
+            "mutant": -0.011500462889671326,
+            "wt_minus_mutant": 0.016574508976191282
+          }
+        },
+        "rank": 11,
+        "rank_by_abs_delta": 20
+      },
+      {
+        "residue": "Val13",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.01214958168566227,
+        "mutant": -0.02766542136669159,
+        "wt_minus_mutant": 0.01551583968102932,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.01214958168566227,
+            "mutant": -0.02766542136669159,
+            "wt_minus_mutant": 0.01551583968102932
+          }
+        },
+        "rank": 12,
+        "rank_by_abs_delta": 21
+      },
+      {
+        "residue": "Asn56",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.007984671741724014,
+        "mutant": -0.022177644073963165,
+        "wt_minus_mutant": 0.014192972332239151,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.007984671741724014,
+            "mutant": -0.022177644073963165,
+            "wt_minus_mutant": 0.014192972332239151
+          }
+        },
+        "rank": 13,
+        "rank_by_abs_delta": 24
+      },
+      {
+        "residue": "Leu54",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.002325654262676835,
+        "mutant": -0.015029571019113064,
+        "wt_minus_mutant": 0.012703916756436229,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.002325654262676835,
+            "mutant": -0.015029571019113064,
+            "wt_minus_mutant": 0.012703916756436229
+          }
+        },
+        "rank": 14,
+        "rank_by_abs_delta": 27
+      },
+      {
+        "residue": "Ser12",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.028092585504055023,
+        "mutant": -0.03886618837714195,
+        "wt_minus_mutant": 0.01077360287308693,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.028092585504055023,
+            "mutant": -0.03886618837714195,
+            "wt_minus_mutant": 0.01077360287308693
+          }
+        },
+        "rank": 15,
+        "rank_by_abs_delta": 31
+      },
+      {
+        "residue": "Val31",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.00103802140802145,
+        "mutant": -0.009475813247263432,
+        "wt_minus_mutant": 0.010513834655284882,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.00103802140802145,
+            "mutant": -0.009475813247263432,
+            "wt_minus_mutant": 0.010513834655284882
+          }
+        },
+        "rank": 16,
+        "rank_by_abs_delta": 32
+      },
+      {
+        "residue": "Asn56",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.0016579796792939305,
+        "mutant": -0.011605316773056984,
+        "wt_minus_mutant": 0.009947337093763053,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0016579796792939305,
+            "mutant": -0.011605316773056984,
+            "wt_minus_mutant": 0.009947337093763053
+          }
+        },
+        "rank": 17,
+        "rank_by_abs_delta": 33
+      },
+      {
+        "residue": "Leu54",
+        "atom": "CD2",
+        "n_terms": 1,
+        "wt": -0.006713418290019035,
+        "mutant": -0.016336685046553612,
+        "wt_minus_mutant": 0.009623266756534576,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.006713418290019035,
+            "mutant": -0.016336685046553612,
+            "wt_minus_mutant": 0.009623266756534576
+          }
+        },
+        "rank": 18,
+        "rank_by_abs_delta": 35
+      },
+      {
+        "residue": "Gly10",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.0022772925440222025,
+        "mutant": -0.011840768158435822,
+        "wt_minus_mutant": 0.009563475614413619,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0022772925440222025,
+            "mutant": -0.011840768158435822,
+            "wt_minus_mutant": 0.009563475614413619
+          }
+        },
+        "rank": 19,
+        "rank_by_abs_delta": 36
+      },
+      {
+        "residue": "Ile57",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.014724032953381538,
+        "mutant": -0.0239300187677145,
+        "wt_minus_mutant": 0.009205985814332962,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.014724032953381538,
+            "mutant": -0.0239300187677145,
+            "wt_minus_mutant": 0.009205985814332962
+          }
+        },
+        "rank": 20,
+        "rank_by_abs_delta": 39
+      },
+      {
+        "residue": "Leu54",
+        "atom": "CD1",
+        "n_terms": 1,
+        "wt": -0.0049528563395142555,
+        "mutant": -0.013775600120425224,
+        "wt_minus_mutant": 0.008822743780910969,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0049528563395142555,
+            "mutant": -0.013775600120425224,
+            "wt_minus_mutant": 0.008822743780910969
+          }
+        },
+        "rank": 21,
+        "rank_by_abs_delta": 42
+      },
+      {
+        "residue": "Ile57",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.002612538170069456,
+        "mutant": -0.010867193341255188,
+        "wt_minus_mutant": 0.008254655171185732,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.002612538170069456,
+            "mutant": -0.010867193341255188,
+            "wt_minus_mutant": 0.008254655171185732
+          }
+        },
+        "rank": 22,
+        "rank_by_abs_delta": 43
+      },
+      {
+        "residue": "Lys11",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.016181403771042824,
+        "mutant": -0.024420717731118202,
+        "wt_minus_mutant": 0.008239313960075378,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.016181403771042824,
+            "mutant": -0.024420717731118202,
+            "wt_minus_mutant": 0.008239313960075378
+          }
+        },
+        "rank": 23,
+        "rank_by_abs_delta": 44
+      },
+      {
+        "residue": "Lys53",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.03844209387898445,
+        "mutant": -0.046503033488988876,
+        "wt_minus_mutant": 0.008060939610004425,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.03844209387898445,
+            "mutant": -0.046503033488988876,
+            "wt_minus_mutant": 0.008060939610004425
+          }
+        },
+        "rank": 24,
+        "rank_by_abs_delta": 45
+      },
+      {
+        "residue": "Lys53",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.009997722692787647,
+        "mutant": -0.01757056452333927,
+        "wt_minus_mutant": 0.007572841830551624,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.009997722692787647,
+            "mutant": -0.01757056452333927,
+            "wt_minus_mutant": 0.007572841830551624
+          }
+        },
+        "rank": 25,
+        "rank_by_abs_delta": 46
+      },
+      {
+        "residue": "Val51",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.020546412095427513,
+        "mutant": -0.028000403195619583,
+        "wt_minus_mutant": 0.00745399110019207,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.020546412095427513,
+            "mutant": -0.028000403195619583,
+            "wt_minus_mutant": 0.00745399110019207
+          }
+        },
+        "rank": 26,
+        "rank_by_abs_delta": 47
+      },
+      {
+        "residue": "Phe50",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.008892380632460117,
+        "mutant": -0.015952475368976593,
+        "wt_minus_mutant": 0.007060094736516476,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.008892380632460117,
+            "mutant": -0.015952475368976593,
+            "wt_minus_mutant": 0.007060094736516476
+          }
+        },
+        "rank": 27,
+        "rank_by_abs_delta": 48
+      },
+      {
+        "residue": "Val13",
+        "atom": "CG2",
+        "n_terms": 1,
+        "wt": -0.005776531528681517,
+        "mutant": -0.01243340689688921,
+        "wt_minus_mutant": 0.006656875368207693,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.005776531528681517,
+            "mutant": -0.01243340689688921,
+            "wt_minus_mutant": 0.006656875368207693
+          }
+        },
+        "rank": 28,
+        "rank_by_abs_delta": 49
+      },
+      {
+        "residue": "Leu49",
+        "atom": "CD1",
+        "n_terms": 1,
+        "wt": -0.0013503148220479488,
+        "mutant": -0.00796728115528822,
+        "wt_minus_mutant": 0.006616966333240271,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0013503148220479488,
+            "mutant": -0.00796728115528822,
+            "wt_minus_mutant": 0.006616966333240271
+          }
+        },
+        "rank": 29,
+        "rank_by_abs_delta": 50
+      },
+      {
+        "residue": "Ile57",
+        "atom": "CD1",
+        "n_terms": 1,
+        "wt": -0.013280462473630905,
+        "mutant": -0.01980224996805191,
+        "wt_minus_mutant": 0.006521787494421005,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.013280462473630905,
+            "mutant": -0.01980224996805191,
+            "wt_minus_mutant": 0.006521787494421005
+          }
+        },
+        "rank": 30,
+        "rank_by_abs_delta": 52
+      },
+      {
+        "residue": "Asp52",
+        "atom": "OD2",
+        "n_terms": 1,
+        "wt": -0.0200125053524971,
+        "mutant": -0.024964546784758568,
+        "wt_minus_mutant": 0.004952041432261467,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0200125053524971,
+            "mutant": -0.024964546784758568,
+            "wt_minus_mutant": 0.004952041432261467
+          }
+        },
+        "rank": 31,
+        "rank_by_abs_delta": 55
+      },
+      {
+        "residue": "Lys11",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.0038797168526798487,
+        "mutant": -0.008670596405863762,
+        "wt_minus_mutant": 0.004790879553183913,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0038797168526798487,
+            "mutant": -0.008670596405863762,
+            "wt_minus_mutant": 0.004790879553183913
+          }
+        },
+        "rank": 32,
+        "rank_by_abs_delta": 56
+      },
+      {
+        "residue": "Lys11",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.0022422221954911947,
+        "mutant": -0.006596552673727274,
+        "wt_minus_mutant": 0.004354330478236079,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0022422221954911947,
+            "mutant": -0.006596552673727274,
+            "wt_minus_mutant": 0.004354330478236079
+          }
+        },
+        "rank": 33,
+        "rank_by_abs_delta": 58
+      },
+      {
+        "residue": "Leu32",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.005880098324269056,
+        "mutant": -0.010121139697730541,
+        "wt_minus_mutant": 0.004241041373461485,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.005880098324269056,
+            "mutant": -0.010121139697730541,
+            "wt_minus_mutant": 0.004241041373461485
+          }
+        },
+        "rank": 34,
+        "rank_by_abs_delta": 59
+      },
+      {
+        "residue": "Ile57",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.02027762122452259,
+        "mutant": -0.023996932432055473,
+        "wt_minus_mutant": 0.0037193112075328827,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.02027762122452259,
+            "mutant": -0.023996932432055473,
+            "wt_minus_mutant": 0.0037193112075328827
+          }
+        },
+        "rank": 35,
+        "rank_by_abs_delta": 61
+      },
+      {
+        "residue": "Val51",
+        "atom": "CG2",
+        "n_terms": 1,
+        "wt": -0.013020598329603672,
+        "mutant": -0.016738703474402428,
+        "wt_minus_mutant": 0.0037181051447987556,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.013020598329603672,
+            "mutant": -0.016738703474402428,
+            "wt_minus_mutant": 0.0037181051447987556
+          }
+        },
+        "rank": 36,
+        "rank_by_abs_delta": 62
+      },
+      {
+        "residue": "Val51",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.03191836550831795,
+        "mutant": -0.035448264330625534,
+        "wt_minus_mutant": 0.0035298988223075867,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.03191836550831795,
+            "mutant": -0.035448264330625534,
+            "wt_minus_mutant": 0.0035298988223075867
+          }
+        },
+        "rank": 37,
+        "rank_by_abs_delta": 64
+      },
+      {
+        "residue": "Glu14",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.008599759079515934,
+        "mutant": -0.011942175216972828,
+        "wt_minus_mutant": 0.003342416137456894,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.008599759079515934,
+            "mutant": -0.011942175216972828,
+            "wt_minus_mutant": 0.003342416137456894
+          }
+        },
+        "rank": 38,
+        "rank_by_abs_delta": 65
+      },
+      {
+        "residue": "Pro33",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.009755427949130535,
+        "mutant": -0.01308615505695343,
+        "wt_minus_mutant": 0.003330727107822895,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.009755427949130535,
+            "mutant": -0.01308615505695343,
+            "wt_minus_mutant": 0.003330727107822895
+          }
+        },
+        "rank": 39,
+        "rank_by_abs_delta": 66
+      },
+      {
+        "residue": "Asn56",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.0059538232162594795,
+        "mutant": -0.009280885569751263,
+        "wt_minus_mutant": 0.003327062353491783,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0059538232162594795,
+            "mutant": -0.009280885569751263,
+            "wt_minus_mutant": 0.003327062353491783
+          }
+        },
+        "rank": 40,
+        "rank_by_abs_delta": 67
+      },
+      {
+        "residue": "Leu54",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.005211033392697573,
+        "mutant": -0.00815599039196968,
+        "wt_minus_mutant": 0.002944956999272108,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.005211033392697573,
+            "mutant": -0.00815599039196968,
+            "wt_minus_mutant": 0.002944956999272108
+          }
+        },
+        "rank": 41,
+        "rank_by_abs_delta": 68
+      },
+      {
+        "residue": "Leu49",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.011894280090928078,
+        "mutant": -0.014539754949510098,
+        "wt_minus_mutant": 0.00264547485858202,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.011894280090928078,
+            "mutant": -0.014539754949510098,
+            "wt_minus_mutant": 0.00264547485858202
+          }
+        },
+        "rank": 42,
+        "rank_by_abs_delta": 69
+      },
+      {
+        "residue": "Leu54",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.012473821640014648,
+        "mutant": -0.014912325888872147,
+        "wt_minus_mutant": 0.002438504248857498,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.012473821640014648,
+            "mutant": -0.014912325888872147,
+            "wt_minus_mutant": 0.002438504248857498
+          }
+        },
+        "rank": 43,
+        "rank_by_abs_delta": 71
+      },
+      {
+        "residue": "Leu49",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.003029411192983389,
+        "mutant": -0.0053215124644339085,
+        "wt_minus_mutant": 0.0022921012714505196,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.003029411192983389,
+            "mutant": -0.0053215124644339085,
+            "wt_minus_mutant": 0.0022921012714505196
+          }
+        },
+        "rank": 44,
+        "rank_by_abs_delta": 72
+      },
+      {
+        "residue": "Asn56",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.005293088965117931,
+        "mutant": -0.007357465103268623,
+        "wt_minus_mutant": 0.002064376138150692,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.005293088965117931,
+            "mutant": -0.007357465103268623,
+            "wt_minus_mutant": 0.002064376138150692
+          }
+        },
+        "rank": 45,
+        "rank_by_abs_delta": 73
+      },
+      {
+        "residue": "Lys53",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.011982106603682041,
+        "mutant": -0.013914710842072964,
+        "wt_minus_mutant": 0.0019326042383909225,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.011982106603682041,
+            "mutant": -0.013914710842072964,
+            "wt_minus_mutant": 0.0019326042383909225
+          }
+        },
+        "rank": 46,
+        "rank_by_abs_delta": 74
+      },
+      {
+        "residue": "Leu32",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.0006391390925273299,
+        "mutant": -0.0019924647640436888,
+        "wt_minus_mutant": 0.0013533256715163589,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0006391390925273299,
+            "mutant": -0.0019924647640436888,
+            "wt_minus_mutant": 0.0013533256715163589
+          }
+        },
+        "rank": 47,
+        "rank_by_abs_delta": 76
+      },
+      {
+        "residue": "Gly10",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.001895507681183517,
+        "mutant": -0.0028141301590949297,
+        "wt_minus_mutant": 0.0009186224779114127,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.001895507681183517,
+            "mutant": -0.0028141301590949297,
+            "wt_minus_mutant": 0.0009186224779114127
+          }
+        },
+        "rank": 48,
+        "rank_by_abs_delta": 81
+      },
+      {
+        "residue": "Ala58",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.0164581760764122,
+        "mutant": -0.01716635562479496,
+        "wt_minus_mutant": 0.0007081795483827591,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0164581760764122,
+            "mutant": -0.01716635562479496,
+            "wt_minus_mutant": 0.0007081795483827591
+          }
+        },
+        "rank": 49,
+        "rank_by_abs_delta": 82
+      },
+      {
+        "residue": "Ile57",
+        "atom": "CG1",
+        "n_terms": 1,
+        "wt": -0.011152691207826138,
+        "mutant": -0.011843385174870491,
+        "wt_minus_mutant": 0.0006906939670443535,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.011152691207826138,
+            "mutant": -0.011843385174870491,
+            "wt_minus_mutant": 0.0006906939670443535
+          }
+        },
+        "rank": 50,
+        "rank_by_abs_delta": 83
+      },
+      {
+        "residue": "Val13",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.0179643202573061,
+        "mutant": -0.0186417605727911,
+        "wt_minus_mutant": 0.0006774403154850006,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0179643202573061,
+            "mutant": -0.0186417605727911,
+            "wt_minus_mutant": 0.0006774403154850006
+          }
+        },
+        "rank": 51,
+        "rank_by_abs_delta": 84
+      },
+      {
+        "residue": "Ile57",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.016393277794122696,
+        "mutant": -0.01683749444782734,
+        "wt_minus_mutant": 0.00044421665370464325,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.016393277794122696,
+            "mutant": -0.01683749444782734,
+            "wt_minus_mutant": 0.00044421665370464325
+          }
+        },
+        "rank": 52,
+        "rank_by_abs_delta": 85
+      },
+      {
+        "residue": "Leu49",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.0011369064450263977,
+        "mutant": -0.0015684450045228004,
+        "wt_minus_mutant": 0.00043153855949640274,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0011369064450263977,
+            "mutant": -0.0015684450045228004,
+            "wt_minus_mutant": 0.00043153855949640274
+          }
+        },
+        "rank": 53,
+        "rank_by_abs_delta": 86
+      },
+      {
+        "residue": "Phe50",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.0010517272166907787,
+        "mutant": -0.0012329985620453954,
+        "wt_minus_mutant": 0.00018127134535461664,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0010517272166907787,
+            "mutant": -0.0012329985620453954,
+            "wt_minus_mutant": 0.00018127134535461664
+          }
+        },
+        "rank": 54,
+        "rank_by_abs_delta": 90
+      },
+      {
+        "residue": "Glu14",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.0021197150927037,
+        "mutant": -0.0022807358764111996,
+        "wt_minus_mutant": 0.0001610207837074995,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0021197150927037,
+            "mutant": -0.0022807358764111996,
+            "wt_minus_mutant": 0.0001610207837074995
+          }
+        },
+        "rank": 55,
+        "rank_by_abs_delta": 91
+      },
+      {
+        "residue": "Leu49",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -3.655697582871653e-05,
+        "mutant": -0.0001108136639231816,
+        "wt_minus_mutant": 7.425668809446506e-05,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -3.655697582871653e-05,
+            "mutant": -0.0001108136639231816,
+            "wt_minus_mutant": 7.425668809446506e-05
+          }
+        },
+        "rank": 56,
+        "rank_by_abs_delta": 95
+      },
+      {
+        "residue": "Ile57",
+        "atom": "CG2",
+        "n_terms": 1,
+        "wt": -3.9998885768000036e-05,
+        "mutant": -4.4248412450542673e-05,
+        "wt_minus_mutant": 4.249526682542637e-06,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -3.9998885768000036e-05,
+            "mutant": -4.4248412450542673e-05,
+            "wt_minus_mutant": 4.249526682542637e-06
+          }
+        },
+        "rank": 57,
+        "rank_by_abs_delta": 97
+      },
+      {
+        "residue": "Lys53",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.007105937693268061,
+        "mutant": -0.007108387071639299,
+        "wt_minus_mutant": 2.4493783712387085e-06,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.007105937693268061,
+            "mutant": -0.007108387071639299,
+            "wt_minus_mutant": 2.4493783712387085e-06
+          }
+        },
+        "rank": 58,
+        "rank_by_abs_delta": 99
+      },
+      {
+        "residue": "Val34",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -4.957302053298918e-07,
+        "mutant": -3.1201599881569564e-07,
+        "wt_minus_mutant": -1.8371420651419612e-07,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -4.957302053298918e-07,
+            "mutant": -3.1201599881569564e-07,
+            "wt_minus_mutant": -1.8371420651419612e-07
+          }
+        },
+        "rank": 59,
+        "rank_by_abs_delta": 100
+      },
+      {
+        "residue": "Ala58",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.00011556741083040833,
+        "mutant": -0.00011307516251690686,
+        "wt_minus_mutant": -2.4922483135014772e-06,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.00011556741083040833,
+            "mutant": -0.00011307516251690686,
+            "wt_minus_mutant": -2.4922483135014772e-06
+          }
+        },
+        "rank": 60,
+        "rank_by_abs_delta": 98
+      },
+      {
+        "residue": "Asp52",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.01680591143667698,
+        "mutant": -0.01675618439912796,
+        "wt_minus_mutant": -4.972703754901886e-05,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.01680591143667698,
+            "mutant": -0.01675618439912796,
+            "wt_minus_mutant": -4.972703754901886e-05
+          }
+        },
+        "rank": 61,
+        "rank_by_abs_delta": 96
+      },
+      {
+        "residue": "Val31",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.0002964791492559016,
+        "mutant": -0.0001999523228732869,
+        "wt_minus_mutant": -9.652682638261467e-05,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0002964791492559016,
+            "mutant": -0.0001999523228732869,
+            "wt_minus_mutant": -9.652682638261467e-05
+          }
+        },
+        "rank": 62,
+        "rank_by_abs_delta": 94
+      },
+      {
+        "residue": "Pro33",
+        "atom": "CD",
+        "n_terms": 1,
+        "wt": -0.00015748119039926678,
+        "mutant": -1.0799594747368246e-05,
+        "wt_minus_mutant": -0.00014668159565189853,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.00015748119039926678,
+            "mutant": -1.0799594747368246e-05,
+            "wt_minus_mutant": -0.00014668159565189853
+          }
+        },
+        "rank": 63,
+        "rank_by_abs_delta": 93
+      },
+      {
+        "residue": "Lys17",
+        "atom": "CE",
+        "n_terms": 1,
+        "wt": -0.00044696495751850307,
+        "mutant": -0.0002906873996835202,
+        "wt_minus_mutant": -0.00015627755783498287,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.00044696495751850307,
+            "mutant": -0.0002906873996835202,
+            "wt_minus_mutant": -0.00015627755783498287
+          }
+        },
+        "rank": 64,
+        "rank_by_abs_delta": 92
+      },
+      {
+        "residue": "Pro33",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.0004933074815198779,
+        "mutant": -0.00016288351616822183,
+        "wt_minus_mutant": -0.0003304239653516561,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0004933074815198779,
+            "mutant": -0.00016288351616822183,
+            "wt_minus_mutant": -0.0003304239653516561
+          }
+        },
+        "rank": 65,
+        "rank_by_abs_delta": 89
+      },
+      {
+        "residue": "Pro33",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.0004493213491514325,
+        "mutant": -9.698377107270062e-05,
+        "wt_minus_mutant": -0.0003523375780787319,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0004493213491514325,
+            "mutant": -9.698377107270062e-05,
+            "wt_minus_mutant": -0.0003523375780787319
+          }
+        },
+        "rank": 66,
+        "rank_by_abs_delta": 88
+      },
+      {
+        "residue": "Ala16",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.0012575308792293072,
+        "mutant": -0.0008568104240112007,
+        "wt_minus_mutant": -0.0004007204552181065,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0012575308792293072,
+            "mutant": -0.0008568104240112007,
+            "wt_minus_mutant": -0.0004007204552181065
+          }
+        },
+        "rank": 67,
+        "rank_by_abs_delta": 87
+      },
+      {
+        "residue": "Phe50",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.00923938862979412,
+        "mutant": -0.008187823928892612,
+        "wt_minus_mutant": -0.0010515647009015083,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.00923938862979412,
+            "mutant": -0.008187823928892612,
+            "wt_minus_mutant": -0.0010515647009015083
+          }
+        },
+        "rank": 68,
+        "rank_by_abs_delta": 80
+      },
+      {
+        "residue": "Val13",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.027896633371710777,
+        "mutant": -0.026841195300221443,
+        "wt_minus_mutant": -0.001055438071489334,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.027896633371710777,
+            "mutant": -0.026841195300221443,
+            "wt_minus_mutant": -0.001055438071489334
+          }
+        },
+        "rank": 69,
+        "rank_by_abs_delta": 79
+      },
+      {
+        "residue": "Pro33",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.0040624383836984634,
+        "mutant": -0.002990592969581485,
+        "wt_minus_mutant": -0.0010718454141169786,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0040624383836984634,
+            "mutant": -0.002990592969581485,
+            "wt_minus_mutant": -0.0010718454141169786
+          }
+        },
+        "rank": 70,
+        "rank_by_abs_delta": 78
+      },
+      {
+        "residue": "Phe50",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.002401494886726141,
+        "mutant": -0.0013050114503130317,
+        "wt_minus_mutant": -0.0010964834364131093,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.002401494886726141,
+            "mutant": -0.0013050114503130317,
+            "wt_minus_mutant": -0.0010964834364131093
+          }
+        },
+        "rank": 71,
+        "rank_by_abs_delta": 77
+      },
+      {
+        "residue": "Val51",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.02159920521080494,
+        "mutant": -0.019704921171069145,
+        "wt_minus_mutant": -0.001894284039735794,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.02159920521080494,
+            "mutant": -0.019704921171069145,
+            "wt_minus_mutant": -0.001894284039735794
+          }
+        },
+        "rank": 72,
+        "rank_by_abs_delta": 75
+      },
+      {
+        "residue": "Val13",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.03706945851445198,
+        "mutant": -0.03463037684559822,
+        "wt_minus_mutant": -0.0024390816688537598,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.03706945851445198,
+            "mutant": -0.03463037684559822,
+            "wt_minus_mutant": -0.0024390816688537598
+          }
+        },
+        "rank": 73,
+        "rank_by_abs_delta": 70
+      },
+      {
+        "residue": "Val31",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.016981778666377068,
+        "mutant": -0.013348675332963467,
+        "wt_minus_mutant": -0.003633103333413601,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.016981778666377068,
+            "mutant": -0.013348675332963467,
+            "wt_minus_mutant": -0.003633103333413601
+          }
+        },
+        "rank": 74,
+        "rank_by_abs_delta": 63
+      },
+      {
+        "residue": "Ser12",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -0.023995723575353622,
+        "mutant": -0.020038671791553497,
+        "wt_minus_mutant": -0.003957051783800125,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.023995723575353622,
+            "mutant": -0.020038671791553497,
+            "wt_minus_mutant": -0.003957051783800125
+          }
+        },
+        "rank": 75,
+        "rank_by_abs_delta": 60
+      },
+      {
+        "residue": "Lys53",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.02358379028737545,
+        "mutant": -0.01897466368973255,
+        "wt_minus_mutant": -0.0046091265976428986,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.02358379028737545,
+            "mutant": -0.01897466368973255,
+            "wt_minus_mutant": -0.0046091265976428986
+          }
+        },
+        "rank": 76,
+        "rank_by_abs_delta": 57
+      },
+      {
+        "residue": "Glu14",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.01607411727309227,
+        "mutant": -0.01051141507923603,
+        "wt_minus_mutant": -0.005562702193856239,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.01607411727309227,
+            "mutant": -0.01051141507923603,
+            "wt_minus_mutant": -0.005562702193856239
+          }
+        },
+        "rank": 77,
+        "rank_by_abs_delta": 54
+      },
+      {
+        "residue": "Glu15",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.014893311075866222,
+        "mutant": -0.008854995481669903,
+        "wt_minus_mutant": -0.00603831559419632,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.014893311075866222,
+            "mutant": -0.008854995481669903,
+            "wt_minus_mutant": -0.00603831559419632
+          }
+        },
+        "rank": 78,
+        "rank_by_abs_delta": 53
+      },
+      {
+        "residue": "Ser12",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.0295256320387125,
+        "mutant": -0.022953413426876068,
+        "wt_minus_mutant": -0.006572218611836433,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0295256320387125,
+            "mutant": -0.022953413426876068,
+            "wt_minus_mutant": -0.006572218611836433
+          }
+        },
+        "rank": 79,
+        "rank_by_abs_delta": 51
+      },
+      {
+        "residue": "Val31",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.026657715439796448,
+        "mutant": -0.017684463411569595,
+        "wt_minus_mutant": -0.008973252028226852,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.026657715439796448,
+            "mutant": -0.017684463411569595,
+            "wt_minus_mutant": -0.008973252028226852
+          }
+        },
+        "rank": 80,
+        "rank_by_abs_delta": 41
+      },
+      {
+        "residue": "Val51",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.047811102122068405,
+        "mutant": -0.03863629326224327,
+        "wt_minus_mutant": -0.009174808859825134,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.047811102122068405,
+            "mutant": -0.03863629326224327,
+            "wt_minus_mutant": -0.009174808859825134
+          }
+        },
+        "rank": 81,
+        "rank_by_abs_delta": 40
+      },
+      {
+        "residue": "Val51",
+        "atom": "CG1",
+        "n_terms": 1,
+        "wt": -0.024136800318956375,
+        "mutant": -0.014878259040415287,
+        "wt_minus_mutant": -0.009258541278541088,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.024136800318956375,
+            "mutant": -0.014878259040415287,
+            "wt_minus_mutant": -0.009258541278541088
+          }
+        },
+        "rank": 82,
+        "rank_by_abs_delta": 38
+      },
+      {
+        "residue": "Asp52",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.023606320843100548,
+        "mutant": -0.014179546386003494,
+        "wt_minus_mutant": -0.009426774457097054,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.023606320843100548,
+            "mutant": -0.014179546386003494,
+            "wt_minus_mutant": -0.009426774457097054
+          }
+        },
+        "rank": 83,
+        "rank_by_abs_delta": 37
+      },
+      {
+        "residue": "Val31",
+        "atom": "CG2",
+        "n_terms": 1,
+        "wt": -0.025209149345755577,
+        "mutant": -0.015440071932971478,
+        "wt_minus_mutant": -0.0097690774127841,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.025209149345755577,
+            "mutant": -0.015440071932971478,
+            "wt_minus_mutant": -0.0097690774127841
+          }
+        },
+        "rank": 84,
+        "rank_by_abs_delta": 34
+      },
+      {
+        "residue": "Asp52",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.029832137748599052,
+        "mutant": -0.01783224567770958,
+        "wt_minus_mutant": -0.011999892070889473,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.029832137748599052,
+            "mutant": -0.01783224567770958,
+            "wt_minus_mutant": -0.011999892070889473
+          }
+        },
+        "rank": 85,
+        "rank_by_abs_delta": 30
+      },
+      {
+        "residue": "Asn56",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.06808120012283325,
+        "mutant": -0.05557728558778763,
+        "wt_minus_mutant": -0.012503914535045624,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.06808120012283325,
+            "mutant": -0.05557728558778763,
+            "wt_minus_mutant": -0.012503914535045624
+          }
+        },
+        "rank": 86,
+        "rank_by_abs_delta": 29
+      },
+      {
+        "residue": "Val13",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.02521008998155594,
+        "mutant": -0.012636207975447178,
+        "wt_minus_mutant": -0.01257388200610876,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.02521008998155594,
+            "mutant": -0.012636207975447178,
+            "wt_minus_mutant": -0.01257388200610876
+          }
+        },
+        "rank": 87,
+        "rank_by_abs_delta": 28
+      },
+      {
+        "residue": "Leu32",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.030240217223763466,
+        "mutant": -0.016929183155298233,
+        "wt_minus_mutant": -0.013311034068465233,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.030240217223763466,
+            "mutant": -0.016929183155298233,
+            "wt_minus_mutant": -0.013311034068465233
+          }
+        },
+        "rank": 88,
+        "rank_by_abs_delta": 26
+      },
+      {
+        "residue": "Ser12",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.059604812413454056,
+        "mutant": -0.04566327482461929,
+        "wt_minus_mutant": -0.013941537588834763,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.059604812413454056,
+            "mutant": -0.04566327482461929,
+            "wt_minus_mutant": -0.013941537588834763
+          }
+        },
+        "rank": 89,
+        "rank_by_abs_delta": 25
+      },
+      {
+        "residue": "Val13",
+        "atom": "CG1",
+        "n_terms": 1,
+        "wt": -0.02990097925066948,
+        "mutant": -0.015227626077830791,
+        "wt_minus_mutant": -0.014673353172838688,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.02990097925066948,
+            "mutant": -0.015227626077830791,
+            "wt_minus_mutant": -0.014673353172838688
+          }
+        },
+        "rank": 90,
+        "rank_by_abs_delta": 23
+      },
+      {
+        "residue": "Leu54",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.059907007962465286,
+        "mutant": -0.04458370804786682,
+        "wt_minus_mutant": -0.015323299914598465,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.059907007962465286,
+            "mutant": -0.04458370804786682,
+            "wt_minus_mutant": -0.015323299914598465
+          }
+        },
+        "rank": 91,
+        "rank_by_abs_delta": 22
+      },
+      {
+        "residue": "Ser12",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.03845655918121338,
+        "mutant": -0.021131349727511406,
+        "wt_minus_mutant": -0.017325209453701973,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.03845655918121338,
+            "mutant": -0.021131349727511406,
+            "wt_minus_mutant": -0.017325209453701973
+          }
+        },
+        "rank": 92,
+        "rank_by_abs_delta": 18
+      },
+      {
+        "residue": "Glu14",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.06696467846632004,
+        "mutant": -0.04610319063067436,
+        "wt_minus_mutant": -0.020861487835645676,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.06696467846632004,
+            "mutant": -0.04610319063067436,
+            "wt_minus_mutant": -0.020861487835645676
+          }
+        },
+        "rank": 93,
+        "rank_by_abs_delta": 15
+      },
+      {
+        "residue": "Ile57",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.0641382709145546,
+        "mutant": -0.04164506494998932,
+        "wt_minus_mutant": -0.022493205964565277,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0641382709145546,
+            "mutant": -0.04164506494998932,
+            "wt_minus_mutant": -0.022493205964565277
+          }
+        },
+        "rank": 94,
+        "rank_by_abs_delta": 13
+      },
+      {
+        "residue": "Asp52",
+        "atom": "CG",
+        "n_terms": 1,
+        "wt": -0.040612999349832535,
+        "mutant": -0.016368605196475983,
+        "wt_minus_mutant": -0.024244394153356552,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.040612999349832535,
+            "mutant": -0.016368605196475983,
+            "wt_minus_mutant": -0.024244394153356552
+          }
+        },
+        "rank": 95,
+        "rank_by_abs_delta": 12
+      },
+      {
+        "residue": "Asp52",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -0.07435274869203568,
+        "mutant": -0.04941735789179802,
+        "wt_minus_mutant": -0.024935390800237656,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.07435274869203568,
+            "mutant": -0.04941735789179802,
+            "wt_minus_mutant": -0.024935390800237656
+          }
+        },
+        "rank": 96,
+        "rank_by_abs_delta": 11
+      },
+      {
+        "residue": "Ser12",
+        "atom": "OG",
+        "n_terms": 1,
+        "wt": -0.05472217872738838,
+        "mutant": -0.029661843553185463,
+        "wt_minus_mutant": -0.02506033517420292,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.05472217872738838,
+            "mutant": -0.029661843553185463,
+            "wt_minus_mutant": -0.02506033517420292
+          }
+        },
+        "rank": 97,
+        "rank_by_abs_delta": 10
+      },
+      {
+        "residue": "Val31",
+        "atom": "CB",
+        "n_terms": 1,
+        "wt": -0.04391196370124817,
+        "mutant": -0.018225083127617836,
+        "wt_minus_mutant": -0.025686880573630333,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.04391196370124817,
+            "mutant": -0.018225083127617836,
+            "wt_minus_mutant": -0.025686880573630333
+          }
+        },
+        "rank": 98,
+        "rank_by_abs_delta": 9
+      },
+      {
+        "residue": "Val31",
+        "atom": "CG1",
+        "n_terms": 1,
+        "wt": -0.04085605964064598,
+        "mutant": -0.010179863311350346,
+        "wt_minus_mutant": -0.030676196329295635,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.04085605964064598,
+            "mutant": -0.010179863311350346,
+            "wt_minus_mutant": -0.030676196329295635
+          }
+        },
+        "rank": 99,
+        "rank_by_abs_delta": 4
+      },
+      {
+        "residue": "Asn56",
+        "atom": "ND2",
+        "n_terms": 1,
+        "wt": -0.09546070545911789,
+        "mutant": -0.023464258760213852,
+        "wt_minus_mutant": -0.07199644669890404,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.09546070545911789,
+            "mutant": -0.023464258760213852,
+            "wt_minus_mutant": -0.07199644669890404
+          }
+        },
+        "rank": 100,
+        "rank_by_abs_delta": 2
+      }
+    ],
+    "top10": [
+      {
+        "residue": "Asn56",
+        "atom": "OD1",
+        "n_terms": 1,
+        "wt": 0.19088144600391388,
+        "mutant": -0.010328713804483414,
+        "wt_minus_mutant": 0.2012101598083973,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.19088144600391388,
+            "mutant": -0.010328713804483414,
+            "wt_minus_mutant": 0.2012101598083973
+          }
+        },
+        "rank": 1,
+        "rank_by_abs_delta": 1
+      },
+      {
+        "residue": "Leu54",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.014236362650990486,
+        "mutant": -0.04091912880539894,
+        "wt_minus_mutant": 0.05515549145638943,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.014236362650990486,
+            "mutant": -0.04091912880539894,
+            "wt_minus_mutant": 0.05515549145638943
+          }
+        },
+        "rank": 2,
+        "rank_by_abs_delta": 3
+      },
+      {
+        "residue": "Leu54",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -0.0068854172714054585,
+        "mutant": -0.03742240369319916,
+        "wt_minus_mutant": 0.0305369864217937,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0068854172714054585,
+            "mutant": -0.03742240369319916,
+            "wt_minus_mutant": 0.0305369864217937
+          }
+        },
+        "rank": 3,
+        "rank_by_abs_delta": 5
+      },
+      {
+        "residue": "Asp52",
+        "atom": "OD1",
+        "n_terms": 1,
+        "wt": 0.013147701509296894,
+        "mutant": -0.016281407326459885,
+        "wt_minus_mutant": 0.02942910883575678,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.013147701509296894,
+            "mutant": -0.016281407326459885,
+            "wt_minus_mutant": 0.02942910883575678
+          }
+        },
+        "rank": 4,
+        "rank_by_abs_delta": 6
+      },
+      {
+        "residue": "Lys53",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.006515105254948139,
+        "mutant": -0.022077372297644615,
+        "wt_minus_mutant": 0.028592477552592754,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.006515105254948139,
+            "mutant": -0.022077372297644615,
+            "wt_minus_mutant": 0.028592477552592754
+          }
+        },
+        "rank": 5,
+        "rank_by_abs_delta": 7
+      },
+      {
+        "residue": "Val51",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.010120013728737831,
+        "mutant": -0.0362347811460495,
+        "wt_minus_mutant": 0.02611476741731167,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.010120013728737831,
+            "mutant": -0.0362347811460495,
+            "wt_minus_mutant": 0.02611476741731167
+          }
+        },
+        "rank": 6,
+        "rank_by_abs_delta": 8
+      },
+      {
+        "residue": "Asp52",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.0018882317235693336,
+        "mutant": -0.019268888980150223,
+        "wt_minus_mutant": 0.021157120703719556,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.0018882317235693336,
+            "mutant": -0.019268888980150223,
+            "wt_minus_mutant": 0.021157120703719556
+          }
+        },
+        "rank": 7,
+        "rank_by_abs_delta": 14
+      },
+      {
+        "residue": "Lys11",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.010743675753474236,
+        "mutant": -0.031174257397651672,
+        "wt_minus_mutant": 0.020430581644177437,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.010743675753474236,
+            "mutant": -0.031174257397651672,
+            "wt_minus_mutant": 0.020430581644177437
+          }
+        },
+        "rank": 8,
+        "rank_by_abs_delta": 16
+      },
+      {
+        "residue": "Leu49",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": 0.0025192508473992348,
+        "mutant": -0.016484932973980904,
+        "wt_minus_mutant": 0.01900418382138014,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": 0.0025192508473992348,
+            "mutant": -0.016484932973980904,
+            "wt_minus_mutant": 0.01900418382138014
+          }
+        },
+        "rank": 9,
+        "rank_by_abs_delta": 17
+      },
+      {
+        "residue": "Leu32",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -0.0027590664103627205,
+        "mutant": -0.019463462755084038,
+        "wt_minus_mutant": 0.016704396344721317,
+        "by_site": {
+          "D55G": {
+            "n_terms": 1,
+            "wt": -0.0027590664103627205,
+            "mutant": -0.019463462755084038,
+            "wt_minus_mutant": 0.016704396344721317
+          }
+        },
+        "rank": 10,
+        "rank_by_abs_delta": 19
+      }
+    ],
+    "selected_residues": [
+      "Asn56",
+      "Leu54",
+      "Asp52",
+      "Lys53",
+      "Val51",
+      "Lys11",
+      "Leu49",
+      "Leu32"
+    ],
+    "all_atoms": {
+      "n_terms": 100,
+      "wt": -1.457603503485302,
+      "mutant": -1.7143593229095302,
+      "wt_minus_mutant": 0.2567558194242281
+    },
+    "residue_scores": {
+      "Asn56": {
+        "n_terms": 8,
+        "wt": 0.011524022906087339,
+        "mutant": -0.15129203256219625,
+        "wt_minus_mutant": 0.1628160554682836
+      },
+      "Leu54": {
+        "n_terms": 8,
+        "wt": -0.0842328465078026,
+        "mutant": -0.19113541301339865,
+        "wt_minus_mutant": 0.10690256650559604
+      },
+      "Val31": {
+        "n_terms": 7,
+        "wt": -0.1528751245350577,
+        "mutant": -0.08455392268660944,
+        "wt_minus_mutant": -0.06832120184844825
+      },
+      "Asp52": {
+        "n_terms": 8,
+        "wt": -0.19018669018987566,
+        "mutant": -0.1750687826424837,
+        "wt_minus_mutant": -0.015117907547391951
+      },
+      "Lys53": {
+        "n_terms": 6,
+        "wt": -0.08459654590114951,
+        "mutant": -0.12614873191341758,
+        "wt_minus_mutant": 0.041552186012268066
+      },
+      "Val51": {
+        "n_terms": 7,
+        "wt": -0.16915249731391668,
+        "mutant": -0.18964162562042475,
+        "wt_minus_mutant": 0.020489128306508064
+      },
+      "Ser12": {
+        "n_terms": 6,
+        "wt": -0.23439749144017696,
+        "mutant": -0.17831474170088768,
+        "wt_minus_mutant": -0.056082749739289284
+      },
+      "Ile57": {
+        "n_terms": 8,
+        "wt": -0.14261889362387592,
+        "mutant": -0.14896658749421476,
+        "wt_minus_mutant": 0.006347693870338844
+      },
+      "Glu14": {
+        "n_terms": 4,
+        "wt": -0.09375826991163194,
+        "mutant": -0.07083751680329442,
+        "wt_minus_mutant": -0.02292075310833752
+      },
+      "Lys11": {
+        "n_terms": 4,
+        "wt": -0.0330470185726881,
+        "mutant": -0.07086212420836091,
+        "wt_minus_mutant": 0.03781510563567281
+      },
+      "Leu49": {
+        "n_terms": 6,
+        "wt": -0.014928218679415295,
+        "mutant": -0.04599274021165911,
+        "wt_minus_mutant": 0.031064521532243816
+      },
+      "Leu32": {
+        "n_terms": 4,
+        "wt": -0.03951852105092257,
+        "mutant": -0.0485062503721565,
+        "wt_minus_mutant": 0.008987729321233928
+      },
+      "Val13": {
+        "n_terms": 7,
+        "wt": -0.15596759459003806,
+        "mutant": -0.14807599503546953,
+        "wt_minus_mutant": -0.007891599554568529
+      },
+      "Gly10": {
+        "n_terms": 2,
+        "wt": -0.0041728002252057195,
+        "mutant": -0.014654898317530751,
+        "wt_minus_mutant": 0.010482098092325032
+      },
+      "Phe50": {
+        "n_terms": 4,
+        "wt": -0.021584991365671158,
+        "mutant": -0.026678309310227633,
+        "wt_minus_mutant": 0.005093317944556475
+      },
+      "Glu15": {
+        "n_terms": 1,
+        "wt": -0.014893311075866222,
+        "mutant": -0.008854995481669903,
+        "wt_minus_mutant": -0.00603831559419632
+      },
+      "Pro33": {
+        "n_terms": 5,
+        "wt": -0.014917976353899576,
+        "mutant": -0.016347414908523206,
+        "wt_minus_mutant": 0.00142943855462363
+      },
+      "Ala58": {
+        "n_terms": 2,
+        "wt": -0.01657374348724261,
+        "mutant": -0.017279430787311867,
+        "wt_minus_mutant": 0.0007056873000692576
+      },
+      "Ala16": {
+        "n_terms": 1,
+        "wt": -0.0012575308792293072,
+        "mutant": -0.0008568104240112007,
+        "wt_minus_mutant": -0.0004007204552181065
+      },
+      "Lys17": {
+        "n_terms": 1,
+        "wt": -0.00044696495751850307,
+        "mutant": -0.0002906873996835202,
+        "wt_minus_mutant": -0.00015627755783498287
+      },
+      "Val34": {
+        "n_terms": 1,
+        "wt": -4.957302053298918e-07,
+        "mutant": -3.1201599881569564e-07,
+        "wt_minus_mutant": -1.8371420651419612e-07
+      }
+    }
+  },
+  "c": {
+    "terms": [
+      {
+        "residue": "His44",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.03042216505855322,
+        "mutant": -0.1666848473250866,
+        "wt_minus_mutant": 0.13626268226653337,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010327841155230999,
+            "mutant": -0.09346470236778259,
+            "wt_minus_mutant": 0.0831368612125516
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02009432390332222,
+            "mutant": -0.073220144957304,
+            "wt_minus_mutant": 0.05312582105398178
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 1,
+        "rank_by_abs_delta": 1
+      },
+      {
+        "residue": "Ala252",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.044430043548345566,
+        "mutant": -0.16108444333076477,
+        "wt_minus_mutant": 0.1166543997824192,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.03322833310812712,
+            "mutant": -0.10393865779042244,
+            "wt_minus_mutant": 0.07071032468229532
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.011201710440218449,
+            "mutant": -0.05714578554034233,
+            "wt_minus_mutant": 0.04594407510012388
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 2,
+        "rank_by_abs_delta": 2
+      },
+      {
+        "residue": "Pro253",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.06136516761034727,
+        "mutant": -0.1662992313504219,
+        "wt_minus_mutant": 0.10493406374007463,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.04652886651456356,
+            "mutant": -0.12031922861933708,
+            "wt_minus_mutant": 0.07379036210477352
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.01483630109578371,
+            "mutant": -0.045980002731084824,
+            "wt_minus_mutant": 0.031143701635301113
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 3,
+        "rank_by_abs_delta": 3
+      },
+      {
+        "residue": "Asp232",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.036178335547447205,
+        "mutant": -0.13296931982040405,
+        "wt_minus_mutant": 0.09679098427295685,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.036178335547447205,
+            "mutant": -0.13296931982040405,
+            "wt_minus_mutant": 0.09679098427295685
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 4,
+        "rank_by_abs_delta": 4
+      },
+      {
+        "residue": "Ser43",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.01638253647251986,
+        "mutant": -0.10854300111532211,
+        "wt_minus_mutant": 0.09216046464280225,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0036485927121248096,
+            "mutant": -0.08350484445691109,
+            "wt_minus_mutant": 0.07985625174478628
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01273394376039505,
+            "mutant": -0.025038156658411026,
+            "wt_minus_mutant": 0.012304212898015976
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 5,
+        "rank_by_abs_delta": 5
+      },
+      {
+        "residue": "Ile255",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.02355798054486513,
+        "mutant": -0.09017602726817131,
+        "wt_minus_mutant": 0.06661804672330618,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02355798054486513,
+            "mutant": -0.09017602726817131,
+            "wt_minus_mutant": 0.06661804672330618
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 6,
+        "rank_by_abs_delta": 7
+      },
+      {
+        "residue": "Val45",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.03354181908071041,
+        "mutant": -0.09753333777189255,
+        "wt_minus_mutant": 0.06399151869118214,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02680825535207987,
+            "mutant": -0.061321135610342026,
+            "wt_minus_mutant": 0.03451288025826216
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.006733563728630543,
+            "mutant": -0.03621220216155052,
+            "wt_minus_mutant": 0.02947863843291998
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 7,
+        "rank_by_abs_delta": 8
+      },
+      {
+        "residue": "Val45",
+        "atom": "CG2",
+        "n_terms": 4,
+        "wt": -0.00493318002554588,
+        "mutant": -0.054132294841110706,
+        "wt_minus_mutant": 0.049199114815564826,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.003670242993393913,
+            "mutant": -0.023410988971590996,
+            "wt_minus_mutant": 0.02708123196498491
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008603423018939793,
+            "mutant": -0.03072130586951971,
+            "wt_minus_mutant": 0.022117882850579917
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 8,
+        "rank_by_abs_delta": 10
+      },
+      {
+        "residue": "Leu251",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.019953541515860707,
+        "mutant": -0.06800902972463518,
+        "wt_minus_mutant": 0.04805548820877448,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01946225157007575,
+            "mutant": -0.06557149812579155,
+            "wt_minus_mutant": 0.0461092465557158
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0004912899457849562,
+            "mutant": -0.002437531598843634,
+            "wt_minus_mutant": 0.001946241653058678
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 9,
+        "rank_by_abs_delta": 11
+      },
+      {
+        "residue": "Ser42",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.010855939704924822,
+        "mutant": -0.05610709823668003,
+        "wt_minus_mutant": 0.04525115853175521,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010855939704924822,
+            "mutant": -0.05610709823668003,
+            "wt_minus_mutant": 0.04525115853175521
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 10,
+        "rank_by_abs_delta": 12
+      },
+      {
+        "residue": "Lys254",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.03493652865290642,
+        "mutant": -0.07803027704358101,
+        "wt_minus_mutant": 0.04309374839067459,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.03493652865290642,
+            "mutant": -0.07803027704358101,
+            "wt_minus_mutant": 0.04309374839067459
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 11,
+        "rank_by_abs_delta": 13
+      },
+      {
+        "residue": "Asp41",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.0020691412209998816,
+        "mutant": -0.04321311600506306,
+        "wt_minus_mutant": 0.041143974784063175,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0020691412209998816,
+            "mutant": -0.04321311600506306,
+            "wt_minus_mutant": 0.041143974784063175
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 12,
+        "rank_by_abs_delta": 14
+      },
+      {
+        "residue": "Ser46",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.010694488883018494,
+        "mutant": -0.0488248597830534,
+        "wt_minus_mutant": 0.038130370900034904,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010694488883018494,
+            "mutant": -0.0488248597830534,
+            "wt_minus_mutant": 0.038130370900034904
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 13,
+        "rank_by_abs_delta": 15
+      },
+      {
+        "residue": "Asp232",
+        "atom": "OD2",
+        "n_terms": 1,
+        "wt": -0.003748540300875902,
+        "mutant": -0.04129147157073021,
+        "wt_minus_mutant": 0.03754293126985431,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -0.003748540300875902,
+            "mutant": -0.04129147157073021,
+            "wt_minus_mutant": 0.03754293126985431
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 14,
+        "rank_by_abs_delta": 16
+      },
+      {
+        "residue": "Val45",
+        "atom": "CG1",
+        "n_terms": 4,
+        "wt": -0.023013535857899114,
+        "mutant": -0.060025970451533794,
+        "wt_minus_mutant": 0.03701243459363468,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.019806707743555307,
+            "mutant": -0.03893852047622204,
+            "wt_minus_mutant": 0.01913181273266673
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.003206828114343807,
+            "mutant": -0.021087449975311756,
+            "wt_minus_mutant": 0.01788062186096795
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 15,
+        "rank_by_abs_delta": 17
+      },
+      {
+        "residue": "Val45",
+        "atom": "CB",
+        "n_terms": 4,
+        "wt": -0.01944207784254104,
+        "mutant": -0.05403434997424483,
+        "wt_minus_mutant": 0.034592272131703794,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0007457983447238803,
+            "mutant": -0.017258248757570982,
+            "wt_minus_mutant": 0.018004047102294862
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02018787618726492,
+            "mutant": -0.03677610121667385,
+            "wt_minus_mutant": 0.01658822502940893
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 16,
+        "rank_by_abs_delta": 18
+      },
+      {
+        "residue": "Asp232",
+        "atom": "OD1",
+        "n_terms": 2,
+        "wt": -0.003975321655161679,
+        "mutant": -0.036675164476037025,
+        "wt_minus_mutant": 0.03269984282087535,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.003975321655161679,
+            "mutant": -0.036675164476037025,
+            "wt_minus_mutant": 0.03269984282087535
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 17,
+        "rank_by_abs_delta": 19
+      },
+      {
+        "residue": "Ala252",
+        "atom": "CB",
+        "n_terms": 4,
+        "wt": 0.0005276576266624033,
+        "mutant": -0.03155401235562749,
+        "wt_minus_mutant": 0.032081669982289895,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.006299953791312873,
+            "mutant": -0.025540804490447044,
+            "wt_minus_mutant": 0.01924085069913417
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.006827611417975277,
+            "mutant": -0.006013207865180448,
+            "wt_minus_mutant": 0.012840819283155724
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 18,
+        "rank_by_abs_delta": 21
+      },
+      {
+        "residue": "Met40",
+        "atom": "CE",
+        "n_terms": 2,
+        "wt": 0.010798024479299784,
+        "mutant": -0.019644159823656082,
+        "wt_minus_mutant": 0.030442184302955866,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.010798024479299784,
+            "mutant": -0.019644159823656082,
+            "wt_minus_mutant": 0.030442184302955866
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 19,
+        "rank_by_abs_delta": 22
+      },
+      {
+        "residue": "Asp41",
+        "atom": "OD2",
+        "n_terms": 2,
+        "wt": -0.003494979115203023,
+        "mutant": -0.031093702651560307,
+        "wt_minus_mutant": 0.027598723536357284,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.003494979115203023,
+            "mutant": -0.031093702651560307,
+            "wt_minus_mutant": 0.027598723536357284
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 20,
+        "rank_by_abs_delta": 23
+      },
+      {
+        "residue": "Ile255",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.0012040826259180903,
+        "mutant": -0.027070396579802036,
+        "wt_minus_mutant": 0.025866313953883946,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0012040826259180903,
+            "mutant": -0.027070396579802036,
+            "wt_minus_mutant": 0.025866313953883946
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 21,
+        "rank_by_abs_delta": 24
+      },
+      {
+        "residue": "Ile255",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -0.001383539754897356,
+        "mutant": -0.02673820685595274,
+        "wt_minus_mutant": 0.025354667101055384,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.001383539754897356,
+            "mutant": -0.02673820685595274,
+            "wt_minus_mutant": 0.025354667101055384
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 22,
+        "rank_by_abs_delta": 25
+      },
+      {
+        "residue": "Pro253",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -0.009310507215559483,
+        "mutant": -0.03432247415184975,
+        "wt_minus_mutant": 0.025011966936290264,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.009310507215559483,
+            "mutant": -0.03432247415184975,
+            "wt_minus_mutant": 0.025011966936290264
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 23,
+        "rank_by_abs_delta": 26
+      },
+      {
+        "residue": "Thr206",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.027905435301363468,
+        "mutant": -0.05224221013486385,
+        "wt_minus_mutant": 0.024336774833500385,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.027905435301363468,
+            "mutant": -0.05224221013486385,
+            "wt_minus_mutant": 0.024336774833500385
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 24,
+        "rank_by_abs_delta": 27
+      },
+      {
+        "residue": "Lys254",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -0.00822953600436449,
+        "mutant": -0.031849658116698265,
+        "wt_minus_mutant": 0.023620122112333775,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.00822953600436449,
+            "mutant": -0.031849658116698265,
+            "wt_minus_mutant": 0.023620122112333775
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 25,
+        "rank_by_abs_delta": 28
+      },
+      {
+        "residue": "His44",
+        "atom": "C",
+        "n_terms": 4,
+        "wt": -0.002334336517378688,
+        "mutant": -0.025708599481731653,
+        "wt_minus_mutant": 0.023374262964352965,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.005935692344792187,
+            "mutant": -0.013803866226226091,
+            "wt_minus_mutant": 0.01973955857101828
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008270028862170875,
+            "mutant": -0.011904733255505562,
+            "wt_minus_mutant": 0.0036347043933346868
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 26,
+        "rank_by_abs_delta": 29
+      },
+      {
+        "residue": "Val233",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.012214781250804663,
+        "mutant": -0.03447192162275314,
+        "wt_minus_mutant": 0.02225714037194848,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.012214781250804663,
+            "mutant": -0.03447192162275314,
+            "wt_minus_mutant": 0.02225714037194848
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 27,
+        "rank_by_abs_delta": 30
+      },
+      {
+        "residue": "Lys254",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": -0.004804309632163495,
+        "mutant": -0.02573405858129263,
+        "wt_minus_mutant": 0.020929748949129134,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.004804309632163495,
+            "mutant": -0.02573405858129263,
+            "wt_minus_mutant": 0.020929748949129134
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 28,
+        "rank_by_abs_delta": 31
+      },
+      {
+        "residue": "Val45",
+        "atom": "C",
+        "n_terms": 4,
+        "wt": -0.023547471617348492,
+        "mutant": -0.04385303473100066,
+        "wt_minus_mutant": 0.02030556311365217,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0038991543697193265,
+            "mutant": -0.017476751003414392,
+            "wt_minus_mutant": 0.013577596633695066
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.019648317247629166,
+            "mutant": -0.02637628372758627,
+            "wt_minus_mutant": 0.006727966479957104
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 29,
+        "rank_by_abs_delta": 33
+      },
+      {
+        "residue": "Val45",
+        "atom": "CA",
+        "n_terms": 4,
+        "wt": -0.0087571901967749,
+        "mutant": -0.02883678348734975,
+        "wt_minus_mutant": 0.02007959329057485,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008733273134566844,
+            "mutant": -0.021584557369351387,
+            "wt_minus_mutant": 0.012851284234784544
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -2.391706220805645e-05,
+            "mutant": -0.007252226117998362,
+            "wt_minus_mutant": 0.007228309055790305
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 30,
+        "rank_by_abs_delta": 34
+      },
+      {
+        "residue": "Ile255",
+        "atom": "CD1",
+        "n_terms": 1,
+        "wt": 0.003670717589557171,
+        "mutant": -0.01604977436363697,
+        "wt_minus_mutant": 0.01972049195319414,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": 0.003670717589557171,
+            "mutant": -0.01604977436363697,
+            "wt_minus_mutant": 0.01972049195319414
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 31,
+        "rank_by_abs_delta": 35
+      },
+      {
+        "residue": "Pro234",
+        "atom": "CB",
+        "n_terms": 4,
+        "wt": -0.009010008671793912,
+        "mutant": -0.02659684538957663,
+        "wt_minus_mutant": 0.017586836717782717,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008664980414323509,
+            "mutant": -0.023912545293569565,
+            "wt_minus_mutant": 0.015247564879246056
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00034502825747040333,
+            "mutant": -0.002684300096007064,
+            "wt_minus_mutant": 0.0023392718385366607
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 32,
+        "rank_by_abs_delta": 36
+      },
+      {
+        "residue": "Met40",
+        "atom": "SD",
+        "n_terms": 2,
+        "wt": 0.008574406150728464,
+        "mutant": -0.00865681585855782,
+        "wt_minus_mutant": 0.017231222009286284,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.008574406150728464,
+            "mutant": -0.00865681585855782,
+            "wt_minus_mutant": 0.017231222009286284
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 33,
+        "rank_by_abs_delta": 37
+      },
+      {
+        "residue": "Ile255",
+        "atom": "CG2",
+        "n_terms": 1,
+        "wt": 0.0019536756444722414,
+        "mutant": -0.014472263865172863,
+        "wt_minus_mutant": 0.016425939509645104,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": 0.0019536756444722414,
+            "mutant": -0.014472263865172863,
+            "wt_minus_mutant": 0.016425939509645104
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 34,
+        "rank_by_abs_delta": 39
+      },
+      {
+        "residue": "Lys254",
+        "atom": "CD",
+        "n_terms": 2,
+        "wt": -0.00844483938999474,
+        "mutant": -0.023966644890606403,
+        "wt_minus_mutant": 0.015521805500611663,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.00844483938999474,
+            "mutant": -0.023966644890606403,
+            "wt_minus_mutant": 0.015521805500611663
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 35,
+        "rank_by_abs_delta": 40
+      },
+      {
+        "residue": "His44",
+        "atom": "NE2",
+        "n_terms": 2,
+        "wt": 0.0020673152757808566,
+        "mutant": -0.013276983983814716,
+        "wt_minus_mutant": 0.015344299259595573,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0020673152757808566,
+            "mutant": -0.013276983983814716,
+            "wt_minus_mutant": 0.015344299259595573
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 36,
+        "rank_by_abs_delta": 41
+      },
+      {
+        "residue": "Ile255",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.012129753362387419,
+        "mutant": -0.02711948286741972,
+        "wt_minus_mutant": 0.014989729505032301,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.012129753362387419,
+            "mutant": -0.02711948286741972,
+            "wt_minus_mutant": 0.014989729505032301
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 37,
+        "rank_by_abs_delta": 42
+      },
+      {
+        "residue": "Tyr211",
+        "atom": "OH",
+        "n_terms": 2,
+        "wt": -0.0038770755054429173,
+        "mutant": -0.018749132752418518,
+        "wt_minus_mutant": 0.0148720572469756,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0038770755054429173,
+            "mutant": -0.018749132752418518,
+            "wt_minus_mutant": 0.0148720572469756
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 38,
+        "rank_by_abs_delta": 43
+      },
+      {
+        "residue": "His44",
+        "atom": "ND1",
+        "n_terms": 2,
+        "wt": 0.011527815135195851,
+        "mutant": -0.002554362639784813,
+        "wt_minus_mutant": 0.014082177774980664,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.011527815135195851,
+            "mutant": -0.002554362639784813,
+            "wt_minus_mutant": 0.014082177774980664
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 39,
+        "rank_by_abs_delta": 44
+      },
+      {
+        "residue": "Lys254",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.005272625759971561,
+        "mutant": -0.018938261084258556,
+        "wt_minus_mutant": 0.013665635324286995,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.005272625759971561,
+            "mutant": -0.018938261084258556,
+            "wt_minus_mutant": 0.013665635324286995
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 40,
+        "rank_by_abs_delta": 45
+      },
+      {
+        "residue": "Met40",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": 0.004899129155091941,
+        "mutant": -0.008603522088378668,
+        "wt_minus_mutant": 0.01350265124347061,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.004899129155091941,
+            "mutant": -0.008603522088378668,
+            "wt_minus_mutant": 0.01350265124347061
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 41,
+        "rank_by_abs_delta": 46
+      },
+      {
+        "residue": "Pro253",
+        "atom": "C",
+        "n_terms": 4,
+        "wt": -0.014149361959425732,
+        "mutant": -0.027434909134171903,
+        "wt_minus_mutant": 0.01328554717474617,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.012530782027170062,
+            "mutant": -0.024392631836235523,
+            "wt_minus_mutant": 0.011861849809065461
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0016185799322556704,
+            "mutant": -0.00304227729793638,
+            "wt_minus_mutant": 0.0014236973656807095
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 42,
+        "rank_by_abs_delta": 49
+      },
+      {
+        "residue": "Lys254",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.008920012041926384,
+        "mutant": -0.022192547097802162,
+        "wt_minus_mutant": 0.013272535055875778,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008920012041926384,
+            "mutant": -0.022192547097802162,
+            "wt_minus_mutant": 0.013272535055875778
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 43,
+        "rank_by_abs_delta": 50
+      },
+      {
+        "residue": "Ile255",
+        "atom": "CG1",
+        "n_terms": 1,
+        "wt": -0.00030099452123977244,
+        "mutant": -0.01190829649567604,
+        "wt_minus_mutant": 0.011607301974436268,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -0.00030099452123977244,
+            "mutant": -0.01190829649567604,
+            "wt_minus_mutant": 0.011607301974436268
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 44,
+        "rank_by_abs_delta": 52
+      },
+      {
+        "residue": "Met40",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": 0.0050493411254137754,
+        "mutant": -0.005532507610041648,
+        "wt_minus_mutant": 0.010581848735455424,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0050493411254137754,
+            "mutant": -0.005532507610041648,
+            "wt_minus_mutant": 0.010581848735455424
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 45,
+        "rank_by_abs_delta": 53
+      },
+      {
+        "residue": "Leu251",
+        "atom": "C",
+        "n_terms": 4,
+        "wt": -0.013074222748400643,
+        "mutant": -0.02353502926416695,
+        "wt_minus_mutant": 0.010460806515766308,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.010726624401286244,
+            "mutant": -0.018494585063308477,
+            "wt_minus_mutant": 0.007767960662022233
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.002347598347114399,
+            "mutant": -0.005040444200858474,
+            "wt_minus_mutant": 0.0026928458537440747
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 46,
+        "rank_by_abs_delta": 55
+      },
+      {
+        "residue": "His44",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": 0.007517889142036438,
+        "mutant": -0.002903948159655556,
+        "wt_minus_mutant": 0.010421837301691994,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.007517889142036438,
+            "mutant": -0.002903948159655556,
+            "wt_minus_mutant": 0.010421837301691994
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 47,
+        "rank_by_abs_delta": 56
+      },
+      {
+        "residue": "Pro234",
+        "atom": "CG",
+        "n_terms": 4,
+        "wt": -0.0034747100435197353,
+        "mutant": -0.013051016430836171,
+        "wt_minus_mutant": 0.009576306387316436,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.003275265102274716,
+            "mutant": -0.01158281322568655,
+            "wt_minus_mutant": 0.008307548123411834
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00019944494124501944,
+            "mutant": -0.0014682032051496208,
+            "wt_minus_mutant": 0.0012687582639046013
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 48,
+        "rank_by_abs_delta": 57
+      },
+      {
+        "residue": "Ala252",
+        "atom": "C",
+        "n_terms": 4,
+        "wt": -0.019000073545612395,
+        "mutant": -0.028187596471980214,
+        "wt_minus_mutant": 0.00918752292636782,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.014456002740189433,
+            "mutant": -0.022052100859582424,
+            "wt_minus_mutant": 0.007596098119392991
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.004544070805422962,
+            "mutant": -0.00613549561239779,
+            "wt_minus_mutant": 0.0015914248069748282
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 49,
+        "rank_by_abs_delta": 58
+      },
+      {
+        "residue": "Leu126",
+        "atom": "CD1",
+        "n_terms": 2,
+        "wt": 0.0004259005654603243,
+        "mutant": -0.008197542279958725,
+        "wt_minus_mutant": 0.00862344284541905,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0004259005654603243,
+            "mutant": -0.008197542279958725,
+            "wt_minus_mutant": 0.00862344284541905
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 50,
+        "rank_by_abs_delta": 59
+      },
+      {
+        "residue": "Pro253",
+        "atom": "CG",
+        "n_terms": 4,
+        "wt": -0.004434725198734668,
+        "mutant": -0.012134621060795325,
+        "wt_minus_mutant": 0.007699895862060657,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.004243020724970847,
+            "mutant": -0.012062532361596823,
+            "wt_minus_mutant": 0.007819511636625975
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00019170447376382072,
+            "mutant": -7.208869919850258e-05,
+            "wt_minus_mutant": -0.00011961577456531813
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 51,
+        "rank_by_abs_delta": 61
+      },
+      {
+        "residue": "Ser43",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.00024222815409302711,
+        "mutant": -0.0077314472291618586,
+        "wt_minus_mutant": 0.0074892190750688314,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00024222815409302711,
+            "mutant": -0.0077314472291618586,
+            "wt_minus_mutant": 0.0074892190750688314
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 52,
+        "rank_by_abs_delta": 63
+      },
+      {
+        "residue": "Ala252",
+        "atom": "CA",
+        "n_terms": 4,
+        "wt": -0.007116013526683673,
+        "mutant": -0.014422848587855697,
+        "wt_minus_mutant": 0.007306835061172023,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.006141215417301282,
+            "mutant": -0.012251656968146563,
+            "wt_minus_mutant": 0.00611044155084528
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.000974798109382391,
+            "mutant": -0.002171191619709134,
+            "wt_minus_mutant": 0.0011963935103267431
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 53,
+        "rank_by_abs_delta": 66
+      },
+      {
+        "residue": "Leu126",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": 0.001773588708601892,
+        "mutant": -0.00491444650106132,
+        "wt_minus_mutant": 0.006688035209663212,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.001773588708601892,
+            "mutant": -0.00491444650106132,
+            "wt_minus_mutant": 0.006688035209663212
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 54,
+        "rank_by_abs_delta": 67
+      },
+      {
+        "residue": "Phe207",
+        "atom": "CD1",
+        "n_terms": 2,
+        "wt": -0.0022500106497318484,
+        "mutant": -0.008830109145492315,
+        "wt_minus_mutant": 0.006580098495760467,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0022500106497318484,
+            "mutant": -0.008830109145492315,
+            "wt_minus_mutant": 0.006580098495760467
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 55,
+        "rank_by_abs_delta": 68
+      },
+      {
+        "residue": "Asp257",
+        "atom": "OD1",
+        "n_terms": 1,
+        "wt": -0.0030015427619218826,
+        "mutant": -0.00903294887393713,
+        "wt_minus_mutant": 0.006031406112015247,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -0.0030015427619218826,
+            "mutant": -0.00903294887393713,
+            "wt_minus_mutant": 0.006031406112015247
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "D"
+          ]
+        },
+        "rank": 56,
+        "rank_by_abs_delta": 69
+      },
+      {
+        "residue": "Pro234",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.0050595541833899915,
+        "mutant": -0.010414970107376575,
+        "wt_minus_mutant": 0.005355415923986584,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0050595541833899915,
+            "mutant": -0.010414970107376575,
+            "wt_minus_mutant": 0.005355415923986584
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 57,
+        "rank_by_abs_delta": 71
+      },
+      {
+        "residue": "His44",
+        "atom": "CB",
+        "n_terms": 4,
+        "wt": 0.009218285451879638,
+        "mutant": 0.003930626473447774,
+        "wt_minus_mutant": 0.005287658978431864,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.009628548519685864,
+            "mutant": 0.004643033134925645,
+            "wt_minus_mutant": 0.00498551538476022
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0004102630678062269,
+            "mutant": -0.0007124066614778712,
+            "wt_minus_mutant": 0.00030214359367164434
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 58,
+        "rank_by_abs_delta": 72
+      },
+      {
+        "residue": "Ser43",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -0.0031034431885927916,
+        "mutant": -0.008286478463560343,
+        "wt_minus_mutant": 0.005183035274967551,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0031034431885927916,
+            "mutant": -0.008286478463560343,
+            "wt_minus_mutant": 0.005183035274967551
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 59,
+        "rank_by_abs_delta": 73
+      },
+      {
+        "residue": "His44",
+        "atom": "CA",
+        "n_terms": 4,
+        "wt": 0.006230411637261568,
+        "mutant": 0.001398668384354096,
+        "wt_minus_mutant": 0.004831743252907472,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0063432352617383,
+            "mutant": 0.0016038534231483936,
+            "wt_minus_mutant": 0.004739381838589907
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.00011282362447673222,
+            "mutant": -0.00020518503879429772,
+            "wt_minus_mutant": 9.23614143175655e-05
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 60,
+        "rank_by_abs_delta": 74
+      },
+      {
+        "residue": "His44",
+        "atom": "CD2",
+        "n_terms": 2,
+        "wt": 0.00713112042285502,
+        "mutant": 0.0026087226578965783,
+        "wt_minus_mutant": 0.004522397764958441,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.00713112042285502,
+            "mutant": 0.0026087226578965783,
+            "wt_minus_mutant": 0.004522397764958441
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 61,
+        "rank_by_abs_delta": 75
+      },
+      {
+        "residue": "Ile255",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.01068549184128642,
+        "mutant": -0.015031981747597456,
+        "wt_minus_mutant": 0.004346489906311035,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01068549184128642,
+            "mutant": -0.015031981747597456,
+            "wt_minus_mutant": 0.004346489906311035
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 62,
+        "rank_by_abs_delta": 76
+      },
+      {
+        "residue": "Leu126",
+        "atom": "CD2",
+        "n_terms": 2,
+        "wt": 0.00035413312434684485,
+        "mutant": -0.003990685159806162,
+        "wt_minus_mutant": 0.004344818284153007,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.00035413312434684485,
+            "mutant": -0.003990685159806162,
+            "wt_minus_mutant": 0.004344818284153007
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 63,
+        "rank_by_abs_delta": 77
+      },
+      {
+        "residue": "Pro253",
+        "atom": "CA",
+        "n_terms": 4,
+        "wt": -0.007148110467824154,
+        "mutant": -0.011429740465246141,
+        "wt_minus_mutant": 0.004281629997421987,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0067779457895085216,
+            "mutant": -0.010923584923148155,
+            "wt_minus_mutant": 0.004145639133639634
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00037016467831563205,
+            "mutant": -0.0005061555420979857,
+            "wt_minus_mutant": 0.0001359908637823537
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 64,
+        "rank_by_abs_delta": 79
+      },
+      {
+        "residue": "Tyr211",
+        "atom": "CZ",
+        "n_terms": 2,
+        "wt": 0.0014622019953094423,
+        "mutant": -0.0024963178439065814,
+        "wt_minus_mutant": 0.003958519839216024,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0014622019953094423,
+            "mutant": -0.0024963178439065814,
+            "wt_minus_mutant": 0.003958519839216024
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 65,
+        "rank_by_abs_delta": 80
+      },
+      {
+        "residue": "Val233",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.003223248670110479,
+        "mutant": -0.0071392066311091185,
+        "wt_minus_mutant": 0.0039159579609986395,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.003223248670110479,
+            "mutant": -0.0071392066311091185,
+            "wt_minus_mutant": 0.0039159579609986395
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 66,
+        "rank_by_abs_delta": 81
+      },
+      {
+        "residue": "Glu124",
+        "atom": "OE1",
+        "n_terms": 1,
+        "wt": 0.00038995000068098307,
+        "mutant": -0.0035084097180515528,
+        "wt_minus_mutant": 0.003898359718732536,
+        "by_site": {
+          "S146R": {
+            "n_terms": 1,
+            "wt": 0.00038995000068098307,
+            "mutant": -0.0035084097180515528,
+            "wt_minus_mutant": 0.003898359718732536
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B"
+          ]
+        },
+        "rank": 67,
+        "rank_by_abs_delta": 82
+      },
+      {
+        "residue": "Glu124",
+        "atom": "OE2",
+        "n_terms": 1,
+        "wt": 0.0005363486125133932,
+        "mutant": -0.0033185970969498158,
+        "wt_minus_mutant": 0.003854945709463209,
+        "by_site": {
+          "S146R": {
+            "n_terms": 1,
+            "wt": 0.0005363486125133932,
+            "mutant": -0.0033185970969498158,
+            "wt_minus_mutant": 0.003854945709463209
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B"
+          ]
+        },
+        "rank": 68,
+        "rank_by_abs_delta": 83
+      },
+      {
+        "residue": "Leu251",
+        "atom": "CD1",
+        "n_terms": 4,
+        "wt": -0.002460155943481368,
+        "mutant": -0.006244377407710999,
+        "wt_minus_mutant": 0.0037842214642296312,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0019437770242802799,
+            "mutant": -0.0052375514060258865,
+            "wt_minus_mutant": 0.0032937743817456067
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0005163789192010881,
+            "mutant": -0.0010068260016851127,
+            "wt_minus_mutant": 0.0004904470824840246
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 69,
+        "rank_by_abs_delta": 84
+      },
+      {
+        "residue": "Asp41",
+        "atom": "OD1",
+        "n_terms": 2,
+        "wt": -0.002652046736329794,
+        "mutant": -0.0062539170030504465,
+        "wt_minus_mutant": 0.0036018702667206526,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.002652046736329794,
+            "mutant": -0.0062539170030504465,
+            "wt_minus_mutant": 0.0036018702667206526
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 70,
+        "rank_by_abs_delta": 86
+      },
+      {
+        "residue": "Tyr211",
+        "atom": "CE2",
+        "n_terms": 2,
+        "wt": 0.0016364846960641444,
+        "mutant": -0.0015473197563551366,
+        "wt_minus_mutant": 0.003183804452419281,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0016364846960641444,
+            "mutant": -0.0015473197563551366,
+            "wt_minus_mutant": 0.003183804452419281
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 71,
+        "rank_by_abs_delta": 87
+      },
+      {
+        "residue": "Tyr250",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.0004370473325252533,
+        "mutant": -0.003375602711457759,
+        "wt_minus_mutant": 0.002938555378932506,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0004370473325252533,
+            "mutant": -0.003375602711457759,
+            "wt_minus_mutant": 0.002938555378932506
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 72,
+        "rank_by_abs_delta": 88
+      },
+      {
+        "residue": "Leu251",
+        "atom": "CA",
+        "n_terms": 4,
+        "wt": -0.0009328099877166096,
+        "mutant": -0.0034684695674513932,
+        "wt_minus_mutant": 0.0025356595797347836,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0009357752023788635,
+            "mutant": -0.0028490289114415646,
+            "wt_minus_mutant": 0.001913253709062701
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": 2.9652146622538567e-06,
+            "mutant": -0.0006194406560098287,
+            "wt_minus_mutant": 0.0006224058706720825
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 73,
+        "rank_by_abs_delta": 90
+      },
+      {
+        "residue": "Asp232",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.002268876414746046,
+        "mutant": -0.0046355657977983356,
+        "wt_minus_mutant": 0.0023666893830522895,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.002268876414746046,
+            "mutant": -0.0046355657977983356,
+            "wt_minus_mutant": 0.0023666893830522895
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 74,
+        "rank_by_abs_delta": 91
+      },
+      {
+        "residue": "His44",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.0010106828995049,
+        "mutant": -0.002552332531195134,
+        "wt_minus_mutant": 0.001541649631690234,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0010106828995049,
+            "mutant": -0.002552332531195134,
+            "wt_minus_mutant": 0.001541649631690234
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 75,
+        "rank_by_abs_delta": 93
+      },
+      {
+        "residue": "Ser43",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.002111334935761988,
+        "mutant": -0.0030035285162739456,
+        "wt_minus_mutant": 0.0008921935805119574,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.002111334935761988,
+            "mutant": -0.0030035285162739456,
+            "wt_minus_mutant": 0.0008921935805119574
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 76,
+        "rank_by_abs_delta": 95
+      },
+      {
+        "residue": "Tyr211",
+        "atom": "CE1",
+        "n_terms": 2,
+        "wt": 0.00047404652286786586,
+        "mutant": -0.0003998680040240288,
+        "wt_minus_mutant": 0.0008739145268918946,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.00047404652286786586,
+            "mutant": -0.0003998680040240288,
+            "wt_minus_mutant": 0.0008739145268918946
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 77,
+        "rank_by_abs_delta": 96
+      },
+      {
+        "residue": "Leu251",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": -2.941687125712633e-05,
+        "mutant": -0.0006361188425216824,
+        "wt_minus_mutant": 0.000606701971264556,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -2.941687125712633e-05,
+            "mutant": -0.0006361188425216824,
+            "wt_minus_mutant": 0.000606701971264556
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 78,
+        "rank_by_abs_delta": 98
+      },
+      {
+        "residue": "Val233",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.009849234018474817,
+        "mutant": -0.010366478003561497,
+        "wt_minus_mutant": 0.0005172439850866795,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.009849234018474817,
+            "mutant": -0.010366478003561497,
+            "wt_minus_mutant": 0.0005172439850866795
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 79,
+        "rank_by_abs_delta": 100
+      },
+      {
+        "residue": "Pro234",
+        "atom": "CD",
+        "n_terms": 4,
+        "wt": -0.008629438889101948,
+        "mutant": -0.009080483718015842,
+        "wt_minus_mutant": 0.0004510448289138935,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008673732401803136,
+            "mutant": -0.00872310297563672,
+            "wt_minus_mutant": 4.9370573833584785e-05
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": 4.4293512701187865e-05,
+            "mutant": -0.0003573807423791209,
+            "wt_minus_mutant": 0.00040167425508030874
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 80,
+        "rank_by_abs_delta": 101
+      },
+      {
+        "residue": "Leu47",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -8.570355203119107e-05,
+        "mutant": -0.0003715330826707941,
+        "wt_minus_mutant": 0.00028582953063960304,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -8.570355203119107e-05,
+            "mutant": -0.0003715330826707941,
+            "wt_minus_mutant": 0.00028582953063960304
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 81,
+        "rank_by_abs_delta": 104
+      },
+      {
+        "residue": "Glu256",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -5.763482477050275e-06,
+        "mutant": -0.0002539390989113599,
+        "wt_minus_mutant": 0.00024817561643430963,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -5.763482477050275e-06,
+            "mutant": -0.0002539390989113599,
+            "wt_minus_mutant": 0.00024817561643430963
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 82,
+        "rank_by_abs_delta": 106
+      },
+      {
+        "residue": "Asp232",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.0006474227993749082,
+        "mutant": -0.0007472623547073454,
+        "wt_minus_mutant": 9.983955533243716e-05,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0006474227993749082,
+            "mutant": -0.0007472623547073454,
+            "wt_minus_mutant": 9.983955533243716e-05
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 83,
+        "rank_by_abs_delta": 107
+      },
+      {
+        "residue": "Met40",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": 1.8431236455285216e-05,
+        "mutant": -1.5592104123385297e-05,
+        "wt_minus_mutant": 3.4023340578670513e-05,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 1.8431236455285216e-05,
+            "mutant": -1.5592104123385297e-05,
+            "wt_minus_mutant": 3.4023340578670513e-05
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 84,
+        "rank_by_abs_delta": 109
+      },
+      {
+        "residue": "Phe207",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": -3.503391417325474e-05,
+        "mutant": -6.024010872351937e-05,
+        "wt_minus_mutant": 2.5206194550264627e-05,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -3.503391417325474e-05,
+            "mutant": -6.024010872351937e-05,
+            "wt_minus_mutant": 2.5206194550264627e-05
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "D"
+          ]
+        },
+        "rank": 85,
+        "rank_by_abs_delta": 110
+      },
+      {
+        "residue": "Leu47",
+        "atom": "CA",
+        "n_terms": 1,
+        "wt": 5.0634616854949854e-06,
+        "mutant": -1.814197821659036e-05,
+        "wt_minus_mutant": 2.3205439902085345e-05,
+        "by_site": {
+          "S146R": {
+            "n_terms": 1,
+            "wt": 5.0634616854949854e-06,
+            "mutant": -1.814197821659036e-05,
+            "wt_minus_mutant": 2.3205439902085345e-05
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B"
+          ]
+        },
+        "rank": 86,
+        "rank_by_abs_delta": 111
+      },
+      {
+        "residue": "Pro234",
+        "atom": "C",
+        "n_terms": 1,
+        "wt": -4.109153906028951e-06,
+        "mutant": -2.23369243030902e-05,
+        "wt_minus_mutant": 1.822777039706125e-05,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -4.109153906028951e-06,
+            "mutant": -2.23369243030902e-05,
+            "wt_minus_mutant": 1.822777039706125e-05
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 87,
+        "rank_by_abs_delta": 113
+      },
+      {
+        "residue": "Glu256",
+        "atom": "O",
+        "n_terms": 1,
+        "wt": -1.0622325135045685e-06,
+        "mutant": -2.741074013101752e-06,
+        "wt_minus_mutant": 1.6788414995971834e-06,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -1.0622325135045685e-06,
+            "mutant": -2.741074013101752e-06,
+            "wt_minus_mutant": 1.6788414995971834e-06
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "D"
+          ]
+        },
+        "rank": 88,
+        "rank_by_abs_delta": 114
+      },
+      {
+        "residue": "Glu124",
+        "atom": "CD",
+        "n_terms": 1,
+        "wt": 1.1521931355673587e-06,
+        "mutant": 7.383467846011627e-07,
+        "wt_minus_mutant": 4.1384635096619604e-07,
+        "by_site": {
+          "S146R": {
+            "n_terms": 1,
+            "wt": 1.1521931355673587e-06,
+            "mutant": 7.383467846011627e-07,
+            "wt_minus_mutant": 4.1384635096619604e-07
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B"
+          ]
+        },
+        "rank": 89,
+        "rank_by_abs_delta": 115
+      },
+      {
+        "residue": "Asp232",
+        "atom": "N",
+        "n_terms": 1,
+        "wt": -9.987406457412362e-09,
+        "mutant": 5.027396809964557e-08,
+        "wt_minus_mutant": -6.026137455705793e-08,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -9.987406457412362e-09,
+            "mutant": 5.027396809964557e-08,
+            "wt_minus_mutant": -6.026137455705793e-08
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 90,
+        "rank_by_abs_delta": 116
+      },
+      {
+        "residue": "Ser46",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.00289878185139969,
+        "mutant": -0.002876784943509847,
+        "wt_minus_mutant": -2.1996907889842987e-05,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00289878185139969,
+            "mutant": -0.002876784943509847,
+            "wt_minus_mutant": -2.1996907889842987e-05
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 91,
+        "rank_by_abs_delta": 112
+      },
+      {
+        "residue": "Thr206",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.001024344725010451,
+        "mutant": -0.0009553758354741149,
+        "wt_minus_mutant": -6.896888953633606e-05,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.001024344725010451,
+            "mutant": -0.0009553758354741149,
+            "wt_minus_mutant": -6.896888953633606e-05
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 92,
+        "rank_by_abs_delta": 108
+      },
+      {
+        "residue": "Asp41",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": 0.00013676382695848588,
+        "mutant": 0.0004100599617231637,
+        "wt_minus_mutant": -0.00027329613476467784,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.00013676382695848588,
+            "mutant": 0.0004100599617231637,
+            "wt_minus_mutant": -0.00027329613476467784
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 93,
+        "rank_by_abs_delta": 105
+      },
+      {
+        "residue": "Thr206",
+        "atom": "OG1",
+        "n_terms": 1,
+        "wt": -0.0006878680433146656,
+        "mutant": -0.00029534034547396004,
+        "wt_minus_mutant": -0.0003925276978407055,
+        "by_site": {
+          "T145R": {
+            "n_terms": 1,
+            "wt": -0.0006878680433146656,
+            "mutant": -0.00029534034547396004,
+            "wt_minus_mutant": -0.0003925276978407055
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B"
+          ]
+        },
+        "rank": 94,
+        "rank_by_abs_delta": 103
+      },
+      {
+        "residue": "Ser46",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": -0.0013282128929859027,
+        "mutant": -0.0009043387835845351,
+        "wt_minus_mutant": -0.0004238741094013676,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0013282128929859027,
+            "mutant": -0.0009043387835845351,
+            "wt_minus_mutant": -0.0004238741094013676
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 95,
+        "rank_by_abs_delta": 102
+      },
+      {
+        "residue": "Asp232",
+        "atom": "CB",
+        "n_terms": 2,
+        "wt": 0.0028783961752196774,
+        "mutant": 0.0034615936456248164,
+        "wt_minus_mutant": -0.000583197470405139,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": 0.0028783961752196774,
+            "mutant": 0.0034615936456248164,
+            "wt_minus_mutant": -0.000583197470405139
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 96,
+        "rank_by_abs_delta": 99
+      },
+      {
+        "residue": "Val45",
+        "atom": "N",
+        "n_terms": 4,
+        "wt": -0.032678328920155764,
+        "mutant": -0.03196020144969225,
+        "wt_minus_mutant": -0.0007181274704635143,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.009995635598897934,
+            "mutant": -0.015604528598487377,
+            "wt_minus_mutant": 0.005608892999589443
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.02268269332125783,
+            "mutant": -0.016355672851204872,
+            "wt_minus_mutant": -0.0063270204700529575
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 97,
+        "rank_by_abs_delta": 97
+      },
+      {
+        "residue": "Asp41",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.00018096059284289367,
+        "mutant": 0.0007258953410200775,
+        "wt_minus_mutant": -0.0009068559338629711,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00018096059284289367,
+            "mutant": 0.0007258953410200775,
+            "wt_minus_mutant": -0.0009068559338629711
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 98,
+        "rank_by_abs_delta": 94
+      },
+      {
+        "residue": "Ser46",
+        "atom": "OG",
+        "n_terms": 2,
+        "wt": -0.0008667271758895367,
+        "mutant": 0.0011446766729932278,
+        "wt_minus_mutant": -0.0020114038488827646,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0008667271758895367,
+            "mutant": 0.0011446766729932278,
+            "wt_minus_mutant": -0.0020114038488827646
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 99,
+        "rank_by_abs_delta": 92
+      },
+      {
+        "residue": "Asp232",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": 0.00019789213547483087,
+        "mutant": 0.003066751785809174,
+        "wt_minus_mutant": -0.0028688596503343433,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": 0.00019789213547483087,
+            "mutant": 0.003066751785809174,
+            "wt_minus_mutant": -0.0028688596503343433
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 100,
+        "rank_by_abs_delta": 89
+      },
+      {
+        "residue": "Ser46",
+        "atom": "CA",
+        "n_terms": 2,
+        "wt": -0.0026174754602834582,
+        "mutant": 0.0010375537676736712,
+        "wt_minus_mutant": -0.0036550292279571295,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0026174754602834582,
+            "mutant": 0.0010375537676736712,
+            "wt_minus_mutant": -0.0036550292279571295
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 101,
+        "rank_by_abs_delta": 85
+      },
+      {
+        "residue": "Ser42",
+        "atom": "C",
+        "n_terms": 2,
+        "wt": -0.005440718785393983,
+        "mutant": -0.0011261848267167807,
+        "wt_minus_mutant": -0.0043145339586772025,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.005440718785393983,
+            "mutant": -0.0011261848267167807,
+            "wt_minus_mutant": -0.0043145339586772025
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 102,
+        "rank_by_abs_delta": 78
+      },
+      {
+        "residue": "His44",
+        "atom": "CE1",
+        "n_terms": 2,
+        "wt": 0.005774891586042941,
+        "mutant": 0.011484347051009536,
+        "wt_minus_mutant": -0.005709455464966595,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.005774891586042941,
+            "mutant": 0.011484347051009536,
+            "wt_minus_mutant": -0.005709455464966595
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 103,
+        "rank_by_abs_delta": 70
+      },
+      {
+        "residue": "Asp41",
+        "atom": "CG",
+        "n_terms": 2,
+        "wt": 0.001330472958215978,
+        "mutant": 0.00866596377454698,
+        "wt_minus_mutant": -0.007335490816331003,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.001330472958215978,
+            "mutant": 0.00866596377454698,
+            "wt_minus_mutant": -0.007335490816331003
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 104,
+        "rank_by_abs_delta": 65
+      },
+      {
+        "residue": "Pro253",
+        "atom": "CD",
+        "n_terms": 4,
+        "wt": -0.013123813812853768,
+        "mutant": -0.0056950564321596175,
+        "wt_minus_mutant": -0.007428757380694151,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0025082056235987693,
+            "mutant": -0.004510258790105581,
+            "wt_minus_mutant": 0.002002053166506812
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.010615608189255,
+            "mutant": -0.0011847976420540363,
+            "wt_minus_mutant": -0.009430810547200963
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 105,
+        "rank_by_abs_delta": 64
+      },
+      {
+        "residue": "Ala252",
+        "atom": "N",
+        "n_terms": 4,
+        "wt": -0.002777302754111588,
+        "mutant": 0.00473022588994354,
+        "wt_minus_mutant": -0.007507528644055128,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.0006445529870688915,
+            "mutant": 0.0023941005347296596,
+            "wt_minus_mutant": -0.001749547547660768
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0034218557411804795,
+            "mutant": 0.0023361253552138805,
+            "wt_minus_mutant": -0.00575798109639436
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 106,
+        "rank_by_abs_delta": 62
+      },
+      {
+        "residue": "Val233",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.006447291700169444,
+        "mutant": 0.0017907742294482887,
+        "wt_minus_mutant": -0.008238065929617733,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.006447291700169444,
+            "mutant": 0.0017907742294482887,
+            "wt_minus_mutant": -0.008238065929617733
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 107,
+        "rank_by_abs_delta": 60
+      },
+      {
+        "residue": "Leu47",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.010686654131859541,
+        "mutant": -0.00022371918203134555,
+        "wt_minus_mutant": -0.010462934949828195,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010686654131859541,
+            "mutant": -0.00022371918203134555,
+            "wt_minus_mutant": -0.010462934949828195
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 108,
+        "rank_by_abs_delta": 54
+      },
+      {
+        "residue": "Phe207",
+        "atom": "CE1",
+        "n_terms": 2,
+        "wt": -0.01660139998421073,
+        "mutant": -0.004434132482856512,
+        "wt_minus_mutant": -0.012167267501354218,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01660139998421073,
+            "mutant": -0.004434132482856512,
+            "wt_minus_mutant": -0.012167267501354218
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 109,
+        "rank_by_abs_delta": 51
+      },
+      {
+        "residue": "Ser46",
+        "atom": "N",
+        "n_terms": 4,
+        "wt": -0.0020106135198147967,
+        "mutant": 0.011380307958461344,
+        "wt_minus_mutant": -0.013390921478276141,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0011669460218399763,
+            "mutant": 0.00995639432221651,
+            "wt_minus_mutant": -0.011123340344056487
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.0008436674979748204,
+            "mutant": 0.0014239136362448335,
+            "wt_minus_mutant": -0.002267581134219654
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 110,
+        "rank_by_abs_delta": 48
+      },
+      {
+        "residue": "Ser43",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.00044812250416725874,
+        "mutant": 0.013042334467172623,
+        "wt_minus_mutant": -0.013490456971339881,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00044812250416725874,
+            "mutant": 0.013042334467172623,
+            "wt_minus_mutant": -0.013490456971339881
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 111,
+        "rank_by_abs_delta": 47
+      },
+      {
+        "residue": "Glu256",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.00531320960726589,
+        "mutant": 0.011581331491470337,
+        "wt_minus_mutant": -0.016894541098736227,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.00531320960726589,
+            "mutant": 0.011581331491470337,
+            "wt_minus_mutant": -0.016894541098736227
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 112,
+        "rank_by_abs_delta": 38
+      },
+      {
+        "residue": "Ser43",
+        "atom": "OG",
+        "n_terms": 2,
+        "wt": -0.012572182109579444,
+        "mutant": 0.007960369810461998,
+        "wt_minus_mutant": -0.020532551920041442,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.012572182109579444,
+            "mutant": 0.007960369810461998,
+            "wt_minus_mutant": -0.020532551920041442
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 113,
+        "rank_by_abs_delta": 32
+      },
+      {
+        "residue": "Lys254",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.019936595112085342,
+        "mutant": 0.012192850466817617,
+        "wt_minus_mutant": -0.03212944557890296,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.019936595112085342,
+            "mutant": 0.012192850466817617,
+            "wt_minus_mutant": -0.03212944557890296
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 114,
+        "rank_by_abs_delta": 20
+      },
+      {
+        "residue": "Pro234",
+        "atom": "N",
+        "n_terms": 2,
+        "wt": -0.018762377090752125,
+        "mutant": 0.03633835352957249,
+        "wt_minus_mutant": -0.05510073062032461,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.018762377090752125,
+            "mutant": 0.03633835352957249,
+            "wt_minus_mutant": -0.05510073062032461
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 115,
+        "rank_by_abs_delta": 9
+      },
+      {
+        "residue": "Pro253",
+        "atom": "N",
+        "n_terms": 4,
+        "wt": -0.031383108464069664,
+        "mutant": 0.04209823999553919,
+        "wt_minus_mutant": -0.07348134845960885,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.023667242377996445,
+            "mutant": 0.02827924955636263,
+            "wt_minus_mutant": -0.051946491934359074
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.00771586608607322,
+            "mutant": 0.01381899043917656,
+            "wt_minus_mutant": -0.02153485652524978
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 116,
+        "rank_by_abs_delta": 6
+      }
+    ],
+    "top10": [
+      {
+        "residue": "His44",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.03042216505855322,
+        "mutant": -0.1666848473250866,
+        "wt_minus_mutant": 0.13626268226653337,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010327841155230999,
+            "mutant": -0.09346470236778259,
+            "wt_minus_mutant": 0.0831368612125516
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02009432390332222,
+            "mutant": -0.073220144957304,
+            "wt_minus_mutant": 0.05312582105398178
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 1,
+        "rank_by_abs_delta": 1
+      },
+      {
+        "residue": "Ala252",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.044430043548345566,
+        "mutant": -0.16108444333076477,
+        "wt_minus_mutant": 0.1166543997824192,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.03322833310812712,
+            "mutant": -0.10393865779042244,
+            "wt_minus_mutant": 0.07071032468229532
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.011201710440218449,
+            "mutant": -0.05714578554034233,
+            "wt_minus_mutant": 0.04594407510012388
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 2,
+        "rank_by_abs_delta": 2
+      },
+      {
+        "residue": "Pro253",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.06136516761034727,
+        "mutant": -0.1662992313504219,
+        "wt_minus_mutant": 0.10493406374007463,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.04652886651456356,
+            "mutant": -0.12031922861933708,
+            "wt_minus_mutant": 0.07379036210477352
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.01483630109578371,
+            "mutant": -0.045980002731084824,
+            "wt_minus_mutant": 0.031143701635301113
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 3,
+        "rank_by_abs_delta": 3
+      },
+      {
+        "residue": "Asp232",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.036178335547447205,
+        "mutant": -0.13296931982040405,
+        "wt_minus_mutant": 0.09679098427295685,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.036178335547447205,
+            "mutant": -0.13296931982040405,
+            "wt_minus_mutant": 0.09679098427295685
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 4,
+        "rank_by_abs_delta": 4
+      },
+      {
+        "residue": "Ser43",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.01638253647251986,
+        "mutant": -0.10854300111532211,
+        "wt_minus_mutant": 0.09216046464280225,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0036485927121248096,
+            "mutant": -0.08350484445691109,
+            "wt_minus_mutant": 0.07985625174478628
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01273394376039505,
+            "mutant": -0.025038156658411026,
+            "wt_minus_mutant": 0.012304212898015976
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 5,
+        "rank_by_abs_delta": 5
+      },
+      {
+        "residue": "Ile255",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.02355798054486513,
+        "mutant": -0.09017602726817131,
+        "wt_minus_mutant": 0.06661804672330618,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02355798054486513,
+            "mutant": -0.09017602726817131,
+            "wt_minus_mutant": 0.06661804672330618
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 6,
+        "rank_by_abs_delta": 7
+      },
+      {
+        "residue": "Val45",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.03354181908071041,
+        "mutant": -0.09753333777189255,
+        "wt_minus_mutant": 0.06399151869118214,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.02680825535207987,
+            "mutant": -0.061321135610342026,
+            "wt_minus_mutant": 0.03451288025826216
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.006733563728630543,
+            "mutant": -0.03621220216155052,
+            "wt_minus_mutant": 0.02947863843291998
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 7,
+        "rank_by_abs_delta": 8
+      },
+      {
+        "residue": "Val45",
+        "atom": "CG2",
+        "n_terms": 4,
+        "wt": -0.00493318002554588,
+        "mutant": -0.054132294841110706,
+        "wt_minus_mutant": 0.049199114815564826,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": 0.003670242993393913,
+            "mutant": -0.023410988971590996,
+            "wt_minus_mutant": 0.02708123196498491
+          },
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.008603423018939793,
+            "mutant": -0.03072130586951971,
+            "wt_minus_mutant": 0.022117882850579917
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ],
+          "T145R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 8,
+        "rank_by_abs_delta": 10
+      },
+      {
+        "residue": "Leu251",
+        "atom": "O",
+        "n_terms": 4,
+        "wt": -0.019953541515860707,
+        "mutant": -0.06800902972463518,
+        "wt_minus_mutant": 0.04805548820877448,
+        "by_site": {
+          "T145R": {
+            "n_terms": 2,
+            "wt": -0.01946225157007575,
+            "mutant": -0.06557149812579155,
+            "wt_minus_mutant": 0.0461092465557158
+          },
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.0004912899457849562,
+            "mutant": -0.002437531598843634,
+            "wt_minus_mutant": 0.001946241653058678
+          }
+        },
+        "copy_support": {
+          "T145R": [
+            "B",
+            "D"
+          ],
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 9,
+        "rank_by_abs_delta": 11
+      },
+      {
+        "residue": "Ser42",
+        "atom": "O",
+        "n_terms": 2,
+        "wt": -0.010855939704924822,
+        "mutant": -0.05610709823668003,
+        "wt_minus_mutant": 0.04525115853175521,
+        "by_site": {
+          "S146R": {
+            "n_terms": 2,
+            "wt": -0.010855939704924822,
+            "mutant": -0.05610709823668003,
+            "wt_minus_mutant": 0.04525115853175521
+          }
+        },
+        "copy_support": {
+          "S146R": [
+            "B",
+            "D"
+          ]
+        },
+        "rank": 10,
+        "rank_by_abs_delta": 12
+      }
+    ],
+    "selected_residues": [
+      "His44",
+      "Ala252",
+      "Pro253",
+      "Asp232",
+      "Ser43",
+      "Ile255",
+      "Val45",
+      "Leu251",
+      "Ser42"
+    ],
+    "all_atoms": {
+      "n_terms": 280,
+      "wt": -0.7489892907001128,
+      "mutant": -2.2438398969135385,
+      "wt_minus_mutant": 1.4948506062134257
+    },
+    "residue_scores": {
+      "Asp232": {
+        "n_terms": 14,
+        "wt": -0.04374221839431769,
+        "mutant": -0.20979038831427488,
+        "wt_minus_mutant": 0.1660481699199572
+      },
+      "His44": {
+        "n_terms": 28,
+        "wt": 0.015700544175615505,
+        "mutant": -0.19425870955456048,
+        "wt_minus_mutant": 0.209959253730176
+      },
+      "Ser43": {
+        "n_terms": 14,
+        "wt": -0.03485984736471437,
+        "mutant": -0.10656175104668364,
+        "wt_minus_mutant": 0.07170190368196927
+      },
+      "Ala252": {
+        "n_terms": 20,
+        "wt": -0.07279577574809082,
+        "mutant": -0.23051867485628463,
+        "wt_minus_mutant": 0.15772289910819381
+      },
+      "Pro253": {
+        "n_terms": 26,
+        "wt": -0.14091479472881474,
+        "mutant": -0.21521779259910545,
+        "wt_minus_mutant": 0.07430299787029071
+      },
+      "Ile255": {
+        "n_terms": 13,
+        "wt": -0.04363744941656478,
+        "mutant": -0.22856643004342914,
+        "wt_minus_mutant": 0.18492898062686436
+      },
+      "Pro234": {
+        "n_terms": 17,
+        "wt": -0.04494019803246374,
+        "mutant": -0.02282729904053582,
+        "wt_minus_mutant": -0.02211289899192792
+      },
+      "Met40": {
+        "n_terms": 10,
+        "wt": 0.02933933214698925,
+        "mutant": -0.042452597484757604,
+        "wt_minus_mutant": 0.07179192963174685
+      },
+      "Leu251": {
+        "n_terms": 18,
+        "wt": -0.036450147066716454,
+        "mutant": -0.10189302480648621,
+        "wt_minus_mutant": 0.06544287773976976
+      },
+      "Ser46": {
+        "n_terms": 14,
+        "wt": -0.020416299783391878,
+        "mutant": -0.03904344511101954,
+        "wt_minus_mutant": 0.01862714532762766
+      },
+      "Ser42": {
+        "n_terms": 4,
+        "wt": -0.016296658490318805,
+        "mutant": -0.05723328306339681,
+        "wt_minus_mutant": 0.040936624573078007
+      },
+      "Lys254": {
+        "n_terms": 14,
+        "wt": -0.09054444659341243,
+        "mutant": -0.1885185963474214,
+        "wt_minus_mutant": 0.09797414975400898
+      },
+      "Val45": {
+        "n_terms": 28,
+        "wt": -0.1459136035409756,
+        "mutant": -0.37037597270682454,
+        "wt_minus_mutant": 0.22446236916584894
+      },
+      "Asp41": {
+        "n_terms": 12,
+        "wt": -0.006929890880201128,
+        "mutant": -0.07075881658238359,
+        "wt_minus_mutant": 0.06382892570218246
+      },
+      "Val233": {
+        "n_terms": 8,
+        "wt": -0.0317345556395594,
+        "mutant": -0.05018683202797547,
+        "wt_minus_mutant": 0.018452276388416067
+      },
+      "Thr206": {
+        "n_terms": 5,
+        "wt": -0.029617648069688585,
+        "mutant": -0.05349292631581193,
+        "wt_minus_mutant": 0.023875278246123344
+      },
+      "Tyr211": {
+        "n_terms": 8,
+        "wt": -0.00030434229120146483,
+        "mutant": -0.023192638356704265,
+        "wt_minus_mutant": 0.0228882960655028
+      },
+      "Glu256": {
+        "n_terms": 5,
+        "wt": -0.0053200353222564445,
+        "mutant": 0.011324651318545875,
+        "wt_minus_mutant": -0.01664468664080232
+      },
+      "Leu126": {
+        "n_terms": 6,
+        "wt": 0.002553622398409061,
+        "mutant": -0.017102673940826207,
+        "wt_minus_mutant": 0.01965629633923527
+      },
+      "Leu47": {
+        "n_terms": 5,
+        "wt": -0.010767294222205237,
+        "mutant": -0.00061339424291873,
+        "wt_minus_mutant": -0.010153899979286507
+      },
+      "Phe207": {
+        "n_terms": 5,
+        "wt": -0.018886444548115833,
+        "mutant": -0.013324481737072347,
+        "wt_minus_mutant": -0.005561962811043486
+      },
+      "Glu124": {
+        "n_terms": 3,
+        "wt": 0.0009274508063299436,
+        "mutant": -0.006826268468216767,
+        "wt_minus_mutant": 0.007753719274546711
+      },
+      "Tyr250": {
+        "n_terms": 2,
+        "wt": -0.0004370473325252533,
+        "mutant": -0.003375602711457759,
+        "wt_minus_mutant": 0.002938555378932506
+      },
+      "Asp257": {
+        "n_terms": 1,
+        "wt": -0.0030015427619218826,
+        "mutant": -0.00903294887393713,
+        "wt_minus_mutant": 0.006031406112015247
+      }
+    }
+  }
+}

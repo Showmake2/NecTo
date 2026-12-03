@@ -1,0 +1,106 @@
+"""Finite non-MSA PPI release codecs and exact current confirmation checks."""
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import time
+
+P = Path('/vdb/projects/hst/workspace/Hst/ProteinPotts')
+O = P / 'runs/comparison_tables_20261015'
+N = P / 'runs/megascale_stability_extension_20261016'
+AUTH = '0086be7ff8ead2fb0ee0a91112cd4048ef5882de6f78098dda260bdfb501a2d8'
+METHODS = ('Caliby', 'CarbonDesign', 'FAMPNN', 'ProtonPottsMPNN')
+
+
+def need(ok, why):
+    if not ok:
+        raise RuntimeError(why)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1048576), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def ref(path):
+    return dict(path=str(path), sha256=sha(path))
+
+
+def load(value):
+    need(sha(value['path']) == value['sha256'], 'bound JSON/source drift: ' + value['path'])
+    return json.loads(Path(value['path']).read_bytes())
+
+
+def module(value, name):
+    need(sha(value['path']) == value['sha256'], 'bound module drift')
+    spec = importlib.util.spec_from_file_location(name, value['path'])
+    result = importlib.util.module_from_spec(spec)
+    sys.modules[name] = result
+    spec.loader.exec_module(result)
+    return result
+
+
+def save(path, value, immutable=False):
+    path = Path(path)
+    need(not path.is_symlink() and path.resolve().is_relative_to(P), 'owned project metadata')
+    raw = (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
+    need(len(raw) <= 16 * 1024 * 1024, 'finite metadata')
+    if immutable and path.exists():
+        need(path.read_bytes() == raw, 'immutable same artifact only')
+        return ref(path)
+    part = path.with_name(path.name + '.part')
+    need(not part.exists(), 'retain interrupted atomic evidence')
+    with part.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(part, path)
+    return ref(path)
+
+
+def tick(pid):
+    try:
+        return Path('/proc', str(pid), 'stat').read_text().rsplit(')', 1)[1].split()[19]
+    except (OSError, IndexError):
+        return None
+
+
+def confirmed(path, jobref):
+    value = json.loads(Path(path).read_bytes())
+    need(value['schema'] == 'nine_tables_dl_batch_confirmation_v1' and value['user_confirmed'] is value['production_forward_allowed'] is True,
+         'current actual user confirmation')
+    need(jobref in value['allowed_jobs'], 'exact current job SHA must be in user-confirmed batch')
+    return sha(path)
+
+
+def firstgate(gate, method):
+    value = json.loads(Path(gate['report']).read_bytes())
+    need(value['status'] == 'passed_current_native_first_case' and value['method'] == method
+         and value['job_sha256'] == gate['job']['sha256'] and value['source_sha256'] == gate['source_sha256'], 'same frozen first-case actual report')
+    need(len(value['rows']) == 2 and [r['input_id'] for r in value['rows']] == gate['input_IDs']
+         and all(r['status'] == 'ok' and isinstance(r['score'], (int, float)) and math.isfinite(r['score']) for r in value['rows']), 'both native original IDs finite; no NA or altered first-case gate')
+    return ref(gate['report'])
+
+
+def worker_gate(jobref, job, confirmation, cpu=False):
+    confirmed(confirmation, jobref)
+    path = Path(job['identity_gate'])
+    deadline = time.monotonic() + 30
+    while not path.exists():
+        need(time.monotonic() < deadline, 'real parent gate not produced')
+        time.sleep(.05)
+    value = json.loads(path.read_bytes())
+    need(value['pid'] == os.getpid() and str(value['start_ticks']) == tick(os.getpid())
+         and value['parent_pid'] == os.getppid() and str(value['parent_start_ticks']) == tick(os.getppid())
+         and value['contract_sha256'] == jobref['sha256'], 'real finite parent/child PID and start ticks')
+    if cpu:
+        need(value['CPU_only_admission_recorded'] is True and os.environ.get('CUDA_VISIBLE_DEVICES') == '', 'CPU reference admission')
+    else:
+        need(value['global8_admission_recorded'] is True and value['gpu_uuid'] == os.environ.get('CUDA_VISIBLE_DEVICES'), 'real global8 GPU UUID admission')
+    return value

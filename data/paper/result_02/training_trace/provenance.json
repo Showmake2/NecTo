@@ -1,0 +1,152 @@
+{
+  "schema": "NecTo-unaggregated-training-trace-export-v1",
+  "date": "2026-12-01",
+  "files": [
+    {
+      "arm": "original",
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/runs/H30_atom_bb_allKreg/training.jsonl",
+      "source_bytes": 378944545,
+      "source_sha256": "a7ccb4ae92c21de963baf40b3ef6d9225b0b44419ea5267b252fe655a572b254",
+      "source_rows": 200000,
+      "selected_steps": [
+        1,
+        150000
+      ],
+      "selected_rows": 150000,
+      "source_prefix_bytes": 284591133,
+      "source_prefix_sha256": "723e4745b4820167a7086774bdb360b8453a427fbeb5a2e6fea0323b1863efcf",
+      "extraction": "Column subset of each original JSONL optimization-step record, no averaging. Float tokens retain original source text; CSV booleans use True/False.",
+      "fields": [
+        "step",
+        "kind",
+        "loss",
+        "nll",
+        "reg",
+        "targets",
+        "correct",
+        "effective_structures",
+        "microbatches",
+        "regularizer_denominator",
+        "actual_HH_denominator",
+        "regularizer_scope",
+        "distributed_world_size",
+        "distributed_working_ranks",
+        "ranking_eligible"
+      ],
+      "file": "original_steps_1_150000.csv.gz",
+      "bytes": 6199334,
+      "sha256": "88960720f67d064bd955f9a010e91f89f5a89d4ca00da3b2175ba618c924b3d6",
+      "config_source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/configs/H30_atom_bb_allKreg.json",
+      "config_sha256": "1efe568050cbbb3e442be405ef1a5ad04a61d53eaaa653f8b9e458077a89f35c",
+      "train_sources": {
+        "h30_atom_bb_factory.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/h30_atom_bb_factory.py",
+          "sha256": "9477f5b4661233b0d89b8d41aaaeb0de95df4a72c7f25d7aed6014aad8dda0c6"
+        },
+        "NecTo_make_H30_atom_bb_config.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/NecTo_make_H30_atom_bb_config.py",
+          "sha256": "7aa92a8e4c98d4130cd4524687cf0fbabe6a60c833b447bfaab854b5b59a555a"
+        },
+        "eval_factory.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/eval_factory.py",
+          "sha256": "ff64f2ca786c2647e390b371ad9653e10a4133e9b6e8126898590831c03eb577"
+        },
+        "NecTo_launch_H30_atom_bb.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/NecTo_launch_H30_atom_bb.py",
+          "sha256": "948174c88ca3143bf014dad6cbecced021259704700bc8cdbbfece598d46e955"
+        },
+        "NecTo_H30_atom_bb_rank.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/NecTo_H30_atom_bb_rank.py",
+          "sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee"
+        },
+        "ddp_update.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/ddp_update.py",
+          "sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f"
+        }
+      },
+      "allK_coefficient": 0.0001
+    },
+    {
+      "arm": "filtered",
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/training.jsonl",
+      "source_bytes": 287434972,
+      "source_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+      "source_rows": 150000,
+      "selected_steps": [
+        1,
+        150000
+      ],
+      "selected_rows": 150000,
+      "source_prefix_bytes": 287434972,
+      "source_prefix_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+      "extraction": "Column subset of each original JSONL optimization-step record, no averaging. Float tokens retain original source text; CSV booleans use True/False.",
+      "fields": [
+        "step",
+        "kind",
+        "loss",
+        "nll",
+        "reg",
+        "targets",
+        "correct",
+        "effective_structures",
+        "microbatches",
+        "regularizer_denominator",
+        "actual_HH_denominator",
+        "regularizer_scope",
+        "distributed_world_size",
+        "distributed_working_ranks",
+        "ranking_eligible"
+      ],
+      "file": "filtered_steps_1_150000.csv.gz",
+      "bytes": 6207547,
+      "sha256": "62b4334790549f627a65d34340560facc124274f997d27263c6318b4db730c48",
+      "config_source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/configs/H30_atom_bb_allKreg.json",
+      "config_sha256": "4ca893d0ec13e087d134d9404cd3dd68160186f7180429c65d5a807948605eb3",
+      "train_sources": {
+        "bb_excluded_factory.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/bb_excluded_factory.py",
+          "sha256": "b85fdbb114c87acfb0d135a8628c6fcc9a607e09a97b283bf47af9bf3fbe1283"
+        },
+        "NecTo_make_BB_excluded_config.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/NecTo_make_BB_excluded_config.py",
+          "sha256": "5af3f750a0c2b00e821b7869d15780f2f0feb6270c856fd425399150b7569f50"
+        },
+        "NecTo_H30_atom_bb_rank.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/NecTo_H30_atom_bb_rank.py",
+          "sha256": "b4cd82a12837257a918f722fac181e84e5c13774b7fbcb97ec015023c228a4f7"
+        },
+        "NecTo_launch_BB_excluded.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/NecTo_launch_BB_excluded.py",
+          "sha256": "24e171d4e3830bd906cdd3fbd0c9fd7de968f542efdc14d0b54d44384876d183"
+        },
+        "eval_factory.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/eval_factory.py",
+          "sha256": "0885ef1bbfc39671bc2162e7ad422582f42e8311110739869ec4a2d4a5fb515f"
+        },
+        "NecTo_validate_BB_excluded.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/NecTo_validate_BB_excluded.py",
+          "sha256": "b13b4e7cff3441b143108bc761e49153fa395bcf1e2f2f90c090a363054a1aa9"
+        },
+        "ddp_update.py": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/ddp_update.py",
+          "sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f"
+        }
+      },
+      "allK_coefficient": 0.0001
+    }
+  ],
+  "figure_field": "loss",
+  "figure_definition": "nll + 0.0001 * reg; original selected plotting field, not pure NLL",
+  "window": "non-overlapping steps 1..10000,10001..20000,...,140001..150000, equal weight per optimization step",
+  "cross_rank": "The writer already merges all rank payloads in global microbatch order: nll=sum(local_nll*n_structures/16), reg=sum(numerator/global_regularizer_denominator). One row per global optimizer step. Do not average rank records again or target-weight updates.",
+  "identity": {
+    "host": "pro6000-2",
+    "pid": 3403984,
+    "start_ticks": "521451501",
+    "comm": "NecToTraceExpor",
+    "argv": [
+      "NecToTraceExport",
+      "/cluster/data/hushantong/NecTo-main/reproduction/source_exports/NecTo_export_training_trace.py"
+    ]
+  }
+}

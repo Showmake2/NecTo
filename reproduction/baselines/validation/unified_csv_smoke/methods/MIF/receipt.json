@@ -1,0 +1,29 @@
+{
+  "method": "MIF",
+  "sha256": "1cbea8a052380722ac5dc1201ecdb5bf91804ffa59ad4fc9486a2ed0a2e9d69f",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 3
+  },
+  "model_forwards": 3,
+  "execution": {
+    "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+    "device": "cuda:3",
+    "invoked": true,
+    "command": [
+      "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/run.py",
+      "--method",
+      "MIF",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/MIF/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/MIF/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/MIF/config.json",
+      "--device",
+      "cuda:3"
+    ],
+    "exit_code": 0
+  }
+}

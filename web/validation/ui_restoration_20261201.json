@@ -1,0 +1,18 @@
+{
+  "schema": "NecTo-restored-studio-ui-validation-v1",
+  "ui_source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static",
+  "browser": "ChatGPT in-app browser, CUA",
+  "execution": "real_model_forward_from_page",
+  "url": "http://127.0.0.1:8765",
+  "input": "bundled 7KQ1, partners A/B",
+  "target": "B:S146R",
+  "selected_atom": "A:HIS44 O",
+  "displayed_score": "+0.9228",
+  "displayed_atom_delta": "+0.0774",
+  "modeled_atom_rows": 74,
+  "visible_version_stamps": false,
+  "horizontal_overflow": false,
+  "browser_error_logs": [],
+  "model_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "scope": "Restored original frontend; computed live BB150k outputs, no saved-score fallback. Native page and atom selection observed."
+}

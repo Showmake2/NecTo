@@ -1,0 +1,68 @@
+{
+  "host": "pro6000-2",
+  "source_files": {
+    "d0": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/data/D0_manifest_v1/D0_manifest.sqlite",
+    "pool": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_coupling_only_20261110/data/merged.sqlite",
+    "idx": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/index.sqlite"
+  },
+  "counts": {
+    "d0": {
+      "monitor": 1280,
+      "train": 1281209
+    },
+    "pool": {
+      "monitor": 1280,
+      "quarantine": 116755,
+      "train": 1281209
+    },
+    "idx": {
+      "monitor": 1280,
+      "train": 1251909
+    }
+  },
+  "consumed": {
+    "150000": {
+      "draw_slots": 2400000,
+      "unique_ids": 891085,
+      "absent_from_d0": 0,
+      "non_train_in_d0": 0,
+      "absent_from_pool": 0,
+      "non_train_in_pool": 0,
+      "absent_from_idx": 0,
+      "non_train_in_idx": 0
+    },
+    "200000": {
+      "draw_slots": 3200000,
+      "unique_ids": 989949,
+      "absent_from_d0": 0,
+      "non_train_in_d0": 0,
+      "absent_from_pool": 0,
+      "non_train_in_pool": 0,
+      "absent_from_idx": 0,
+      "non_train_in_idx": 0
+    }
+  },
+  "D0_excluded_rows": 0,
+  "D0_drawn_ids_rows": 891085,
+  "D0_train_not_in_export_index": 29300,
+  "export_index_not_in_D0": 0,
+  "export_vs_pool_identity_mismatches": 0,
+  "draws_shape": [
+    3200000
+  ],
+  "draws_dtype": "int64",
+  "schedule_shape": [
+    3200000,
+    3
+  ],
+  "export_locator_missing_pack": 0,
+  "export_locator_out_of_bounds": 0,
+  "population_unexported_sources": {
+    "afdb": 8452,
+    "canonical": 6660,
+    "plinder": 56,
+    "teddymer": 14132
+  },
+  "pool_alias_rows": 1401348,
+  "coordinates_scope": "Exported index and its raw packs; includes all actual sampled IDs through 200k, not necessarily every D0 population coordinate record."
+}

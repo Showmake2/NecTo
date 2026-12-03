@@ -1,0 +1,128 @@
+"""Native local-checkpoint ESM-1v ensemble and CARP+MIF-ST inference."""
+from pathlib import Path
+import hashlib,importlib,json,os,socket,sys,urllib.request
+AA='ACDEFGHIKLMNPQRSTVWY'
+def digest(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb')as f:
+  for b in iter(lambda:f.read(8<<20),b''):h.update(b)
+ return h.hexdigest()
+def fixed(ref):
+ if not Path(ref['path']).is_file() or digest(ref['path'])!=ref['sha256']:raise RuntimeError('Asset identity missing/changed: '+ref['path'])
+ return Path(ref['path'])
+def offline():
+ def deny(*a,**kw):raise RuntimeError('Inference cannot acquire assets or use the network')
+ socket.create_connection=socket.socket.connect=socket.socket.connect_ex=deny
+ urllib.request.urlopen=urllib.request.urlretrieve=deny
+ os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+ import torch
+ torch.hub.load_state_dict_from_url=torch.hub.download_url_to_file=deny
+ torch.set_num_threads(2);torch.set_grad_enabled(False)
+ torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ return torch
+class ESM1v:
+ protocol='five_member_WT_single_mask_additive_mean_logodds'
+ member_count=5
+ def __init__(self,cfg,device):
+  if cfg['readout']!=self.protocol or len(cfg['weights'])!=self.member_count:raise RuntimeError('Exactly the frozen member protocol is required')
+  for r in cfg['source_files']:fixed(r)
+  self.torch=offline();self.device=device;self.members=[];self.cache={};self.forward_calls=0
+  import esm
+  for r in cfg['weights']:
+   path=fixed(r);model,alphabet=esm.pretrained.load_model_and_alphabet_local(str(path))
+   if any(p.dtype!=self.torch.float32 for p in model.parameters()):raise RuntimeError('Original FP32 weights required')
+   self.members.append((model.eval(),alphabet,alphabet.get_batch_converter(),r['sha256']))
+ def score(self,sequence,records,coordinates=None,valid=None):
+  seq=sequence.replace('-','X');needed=sorted({p for r in records for p,a in r['changes']})
+  for r in records:
+   if len(r['changes'])!=r['order'] or len({p for p,a in r['changes']})!=r['order']:raise RuntimeError('Mutation order/identity mismatch')
+   if any(not 0<=p<len(seq) or seq[p]not in AA or a not in AA for p,a in r['changes']):raise RuntimeError('Unsupported mutation target')
+  member_values=[]
+  for model,alphabet,convert,weightsha in self.members:
+   model.to(self.device);ids=[alphabet.get_idx(a)for a in AA];table={}
+   for p in needed:
+    begin=max(0,min(p-511,len(seq)-1022))if len(seq)>1022 else 0;window=seq[begin:begin+1022];center=p-begin+1
+    key=(weightsha,window,center)
+    if key not in self.cache:
+     _,_,tokens=convert([('frozen_WT',window)])
+     if tokens.shape!=(1,len(window)+2):raise RuntimeError('Native sequence token alignment failed')
+     tokens[0,center]=alphabet.mask_idx
+     with self.torch.inference_mode():
+      lp=model(tokens.to(self.device),repr_layers=[],return_contacts=False)['logits'][0,center].float().log_softmax(-1).detach().cpu()
+     if not bool(self.torch.isfinite(lp[ids]).all()):raise RuntimeError('Nonfinite native logits')
+     if hasattr(self,'validate_profile'):self.validate_profile(model,tokens,center,ids,lp,alphabet.get_idx(seq[p]))
+     self.cache[key]=lp[ids];self.forward_calls+=1
+    table[p]=self.cache[key]
+   member_values.append([sum(float(table[p][AA.index(a)]-table[p][AA.index(seq[p])])for p,a in r['changes'])for r in records])
+   model.to('cpu')
+  values=[sum(member[i]for member in member_values)/self.member_count for i in range(len(records))]
+  return values,{'readout':self.protocol,'members':self.member_count,'member_values':member_values,'multi_site':'WT additive, not coupled or mutant-context PLL','forward_calls_cumulative':self.forward_calls,'native_checks':getattr(self,'native_checks',{})}
+class ESM2(ESM1v):
+ protocol='WT_masked_logodds_sum_additive_no_mutant_context_or_coupling'
+ member_count=1
+ def __init__(self,cfg,device):
+  super().__init__(cfg,device);contract=json.loads(fixed(cfg['backend_contract']).read_bytes());self.tolerance=contract['validation_tolerance'];self.native_checks={}
+  if self.tolerance!={'absolute_logodds':.0005,'relative':1e-5,'same_shape_repeat_absolute':0.}:raise RuntimeError('Original ESM2 numerical tolerance required')
+ def validate_profile(self,model,tokens,center,ids,profile,wt_idx):
+  if self.native_checks:return
+  torch=self.torch
+  with torch.inference_mode():
+   repeated=model(tokens.to(self.device),repr_layers=[],return_contacts=False)['logits'][0,center].float().log_softmax(-1).cpu()
+   pair=model(tokens.repeat(2,1).to(self.device),repr_layers=[],return_contacts=False)['logits'][:,center].float().log_softmax(-1).cpu()
+  self.forward_calls+=2
+  if not torch.equal(repeated,profile):raise RuntimeError('Original ESM2 same-shape exact repeat failed')
+  # Check all AA-vs-WT odds, which is the original readout, rather than absolute logits.
+  a=profile[ids]-profile[wt_idx];b=pair[:,ids]-pair[:,wt_idx,None]
+  error=float((b-a[None]).abs().max())
+  if not torch.allclose(b,a[None].expand_as(b),atol=self.tolerance['absolute_logodds'],rtol=self.tolerance['relative']):raise RuntimeError('Original ESM2 batched/single native logodds gate failed')
+  self.native_checks={'same_shape_repeat_abs':0.,'batch_single_logodds_max_abs':error,'tolerances':self.tolerance}
+class MIFST:
+ protocol='WT_single_mask_additive_CARP_and_MIFST'
+ checkpoint_tag='mif-st'
+ def __init__(self,cfg,device,adapter):
+  if cfg['readout']!=self.protocol:raise RuntimeError('Frozen MIF-ST readout required')
+  for r in cfg['source_files']:fixed(r)
+  torch=offline();import numpy as np
+  root=Path(cfg['source_root']);sys.path.insert(0,str(root));native=importlib.import_module('sequence_models.pretrained')
+  if Path(native.__file__).resolve()!=root/'sequence_models/pretrained.py':raise RuntimeError('Wrong native source')
+  from sequence_models.collaters import SimpleCollater,StructureCollater
+  from sequence_models.constants import PROTEIN_ALPHABET
+  from sequence_models.pdb_utils import process_coords,parse_PDB
+  carp=torch.load(fixed(cfg['CARP']),map_location='cpu',weights_only=False)if self.checkpoint_tag=='mif-st'else None
+  mif=torch.load(fixed(cfg['MIFST'] if self.checkpoint_tag=='mif-st'else cfg['MIF']),map_location='cpu',weights_only=False)
+  if mif['model']!=self.checkpoint_tag or (carp is not None and 'carp'not in carp['model'].lower()):raise RuntimeError('Wrong checkpoint tags')
+  original=torch.nn.Module.load_state_dict;loads=[]
+  def strict(model,state_dict,strict=True,assign=False):
+   if strict is not True:raise RuntimeError('Strict component load required')
+   result=original(model,state_dict,strict=True,assign=assign)
+   if result.missing_keys or result.unexpected_keys:raise RuntimeError('Strict component load failed')
+   loads.append(type(model).__name__);return result
+  torch.nn.Module.load_state_dict=strict
+  try:cnn=native.load_carp(carp)if carp is not None else None;gnn=native.load_gnn(mif)
+  finally:torch.nn.Module.load_state_dict=original
+  if len(loads)!=(2 if carp is not None else 1):raise RuntimeError('Every native component must be loaded')
+  model=native.MIF(gnn,cnn=cnn).eval().to(device)
+  if any(p.dtype!=torch.float32 for p in model.parameters()):raise RuntimeError('Original FP32 composite required')
+  self.backend=dict(torch=torch,np=np,model=model,device=device,parse_PDB=parse_PDB,process_coords=process_coords,collater=StructureCollater(SimpleCollater(PROTEIN_ALPHABET,pad=True),n_connections=30))
+  self.adapter=adapter;self.validated=False
+ def score(self,sequence,records,coordinates=None,valid=None):
+  if coordinates is None or valid is None:raise RuntimeError('Accepted full structure input required for MIF-ST')
+  centers=sorted({p for r in records for p,a in r['changes']});a=self.adapter;b=self.backend
+  logits=a.score_centers(sequence,coordinates,centers,b,batch_size=1)if centers else {}
+  checks={}
+  if centers and not self.validated:
+   center=centers[0];torch=b['torch'];maps,base=a.make_geometry(sequence,coordinates,b)
+   original=a.native_reference_graph(sequence,center,maps,b);optimized=a.graph_batch(sequence,[center],base,b)
+   if len(original)!=len(optimized)or not all(torch.equal(x,y)for x,y in zip(original,optimized)):raise RuntimeError('Original MIF collater graph equality failed')
+   reference=a.forward_targets(original,[center],b)[0]
+   replay=a.score_centers(sequence,coordinates,[center],b,batch_size=1)[center]
+   if not torch.allclose(logits[center],replay,atol=1e-6,rtol=1e-6):raise RuntimeError('Original MIF repeat numerical gate failed')
+   if not torch.allclose(logits[center],reference,atol=1e-5,rtol=1e-5):raise RuntimeError('Original MIF serial native numerical gate failed')
+   checks={'native_graph_exact':True,'repeat_max_abs':float((logits[center]-replay).abs().max()),'serial_native_max_abs':float((logits[center]-reference).abs().max()),'repeat_atol_rtol':[1e-6,1e-6],'serial_atol_rtol':[1e-5,1e-5]};self.validated=True
+  # Keep explicitly identified WT controls: their log-odds difference is zero.
+  # Do not pass them to a native mutation scorer that requires order > 0.
+  values=[a.score_record(r,sequence,valid,logits,b)if r['changes']else 0.0 for r in records]
+  return values,{'readout':self.protocol,'CARP_retained':self.checkpoint_tag=='mif-st','multi_site':'WT additive, not original Stability PLL or coupling','centers':len(centers),'native_checks':checks}
+class MIF(MIFST):
+ protocol='WT_single_mask_additive'
+ checkpoint_tag='mif'

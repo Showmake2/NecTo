@@ -1,0 +1,7 @@
+class_id,n_contacts,n_control_rows,n_structures,n_clusters,seed
+cation_pi,30,39,26,25,1776881907
+nonpolar,9223,14917,194,192,2527367950
+salt_bridge,521,704,138,136,1253932879
+sc_bb_hbond,2805,5469,192,190,2695782950
+sc_sc_hbond,201,251,86,85,899332265
+t_pi_pi,127,183,60,60,3116253979

@@ -1,0 +1,50 @@
+"""Original full paired-MSA StructureDCA, native RSA reweighting, no binding cycle."""
+import native_worker_v3 as base
+from pathlib import Path
+import sys,json,hashlib,collections
+R=base.R;AA=base.AA
+class SDCA:
+ def __init__(self,method,smoke):
+  self.m=method;self.smoke=smoke;self.parser=base.native_source();sys.path.insert(0,str(R/'sdca_assets/package'));from structuredca import StructureDCA
+  self.cls=StructureDCA;self.msas=json.loads((R/'sdca_MSA_index.json').read_text());self.cache=R/'native_StructureDCA';self.cache.mkdir(exist_ok=True)
+ def predict(self,job,rows):
+  s,good,src,bad=base.input_case(job,rows,self.parser);yield from bad
+  if not good:return
+  original={r['prediction_id']:r for r in rows};seqs=[];groups=[];positions={};offsets=[];expected={}
+  for chain in job['partner_groups']['left']+job['partner_groups']['right']:
+   ids=[i for i,k in enumerate(s.residue_ids) if k[0]==chain];seq=''.join(s.sequence[i] for i in ids)
+   if seq not in seqs:seqs.append(seq);groups.append([]);offsets.append(sum(len(x) for x in seqs[:-1]))
+   k=seqs.index(seq);groups[k].append(chain)
+   for j,i in enumerate(ids):positions[i]=(k,j,chain,offsets[k]+j)
+  key=hashlib.sha256(json.dumps(seqs,separators=(',',':')).encode()).hexdigest();msa=self.msas.get(key)
+  if msa is None or any(set(seq)-set(AA) for seq in seqs):
+   for row in good:yield original[row['input_id']],None,'NA_native_input_unavailable','verified_matching_paired_MSA_unavailable_no_single_chain_substitute',{}
+   return
+  msap=R/msa['MSA_path'];assert base.sha(msap)==msa['MSA_sha256'];assert len(seqs)==1 or msa['service_native_pairing'];chains=''.join(g[0] for g in groups);homo=':'.join(''.join(g) for g in groups) if any(len(g)>1 for g in groups) else None
+  fitkey=hashlib.sha256((key+job['native_pdb_sha256']+str(homo)).encode()).hexdigest();out=self.cache/fitkey;out.mkdir(exist_ok=True);params=dict(msa['parameters']);assert params==dict(distance_cutoff=8.,lambda_h=1.,lambda_J=1.,lambda_asymptotic=.001,min_seqid=.25,weights_seqid=.8,max_iterations=2000,num_threads=4,use_sparse_J=True,use_contacts_plddt_filter=False)
+  ident=dict(MSA=msa,PDB_sha256=job['native_pdb_sha256'],chains=chains,homomeric_chains=homo,parameters=params,code_sha256=base.sha(__file__),readout='minus_native_eval_mutation_full_genotype_reweight_by_rsa_true')
+  if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==ident
+  else:base.atom(out/'identity.json',ident)
+  model=self.cls(msa_path=str(msap),pdb_path=job['native_pdb'],chains=chains,homomeric_chains=homo,**params,init_dca=False,dca_cache_path=str(out/'coefficients.npz'),distance_cache_path=str(out/'distances.npy'),rsa_cache_path=str(out/'rsa.txt'),weights_cache_path=str(out/'sequence_weights.npz'),disable_log_colors=True,log_gd_steps=False,verbose=False)
+  sequence=''.join(seqs);assert model.target_sequence.sequence==sequence
+  aligned=model.structure_sequence_alignment.seq_2_str_residues
+  model.init_dca();proof=dict(fit=str(out),coefficients_sha256=base.sha(out/'coefficients.npz'),msa_sha256=msa['MSA_sha256'],paired_MSA_verified=len(seqs)>1,full_joint_genotype=True,RSA=True)
+  for row in good:
+   perchain={ch:{} for group in groups for ch in group};native={};why=None
+   for i,a in row['genotype']:
+    k,j,chain,n=positions[i];perchain[chain][j]=AA[a]
+    if n in native and native[n]!=AA[a]:why='incompatible_homomer_mutant_states'
+    native[n]=AA[a]
+   for group in groups:
+    if any(perchain[ch]!=perchain[group[0]] for ch in group[1:]):why='native_asymmetric_homomer_genotype_unsupported'
+   for n,aa in native.items():
+    k=next(k for k,start in reversed(list(enumerate(offsets))) if n>=start);chain=groups[k][0];j=n-offsets[k];ids=[i for i,k0 in enumerate(s.residue_ids) if k0[0]==chain];res=s.residue_ids[ids[j]];wanted=res[0]+str(res[1])+res[2];got=aligned.get(str(n+1))
+    if got!=wanted:why='native_target_alignment_not_exact'
+   if why:yield original[row['input_id']],None,'NA_native_input_unsupported',why,proof;continue
+   try:
+    mutation=':'.join(sequence[n]+str(n+1)+aa for n,aa in sorted(native.items()) if aa!=sequence[n]);value=-float(model.eval_mutation(mutation,reweight_by_rsa=True)) if mutation else 0.
+    if self.smoke:assert value==(-float(model.eval_mutation(mutation,reweight_by_rsa=True)) if mutation else 0.)
+    yield original[row['input_id']],value,'ok',None,proof
+   except Exception as e:yield original[row['input_id']],None,'prediction_failure',repr(e),proof
+base.Native=SDCA
+if __name__=='__main__':base.main()

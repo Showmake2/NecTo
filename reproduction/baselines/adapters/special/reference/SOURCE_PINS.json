@@ -1,0 +1,12 @@
+{
+  "carbon_readout.py": {
+    "source": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/code/remaining_kernels_v2.py",
+    "sha256": "e42799d7a7cf2eb2f4eadab17faa6102c5255f7291a60c4150f3e166b5d56f38",
+    "function": "carbon"
+  },
+  "venus_msa_counts.py": {
+    "source": "/vdb/projects/hst/workspace/Hst/PottsEnergy/scripts/run_unified_venusrem_fast.py",
+    "sha256": "bf05a6534b199ca56737647e301ff2cb63cae9ab8761ba821e72f99324dbaa6e",
+    "function": "stream_count_matrix"
+  }
+}

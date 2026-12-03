@@ -1,0 +1,46 @@
+"""FoldX native five-paired-run binding scores; bounded temporary structures."""
+import native_worker_v3 as base
+from pathlib import Path
+import os,json,shutil,tempfile,concurrent.futures,hashlib,fcntl
+R=base.R
+class FoldX:
+ def __init__(self,method,smoke):
+  self.m=method;self.smoke=smoke;self.parser=base.native_source();self.fx=base.module(R/'code/foldx_ppi_runner.py','newppi_foldx_frozen');self.fx.R=R/'native_FoldX';self.fx.R.mkdir(exist_ok=True);self.fx.FX=Path('/vdb/projects/hst/outputs/ProteinPotts/foldx_completion_node2_20261020_v1/tools/foldx_20261231');self.binary_sha=base.sha(self.fx.FX);base.atom(self.fx.R/'binary_identity.json',dict(binary=str(self.fx.FX),sha256=self.binary_sha,rotabase_sha256=base.sha(self.fx.FX.parent/'rotabase.txt'),native_code_sha256=base.sha(self.fx.__file__),numberOfRuns=5,readout='minus_native_binding_ddG',temperature=298.15,pH=7,ionStrength=.05))
+ def predict(self,job,rows):
+  s,good,src,bad=base.input_case(job,rows,self.parser);yield from bad
+  if not good:return
+  original={r['prediction_id']:r for r in rows};residues=[dict(chain=k[0],resnum=str(k[1])+k[2],wt=aa) for k,aa in zip(s.residue_ids,s.sequence)]
+  item=dict(background=hashlib.sha256((job['native_pdb_sha256']+json.dumps(job['partner_groups'])).encode()).hexdigest(),structure=job['native_pdb'],structure_sha256=job['native_pdb_sha256'],residues=residues,left_chains=''.join(job['partner_groups']['left']),right_chains=''.join(job['partner_groups']['right']))
+  try:self.fx.check_sequence(item['structure'],item)
+  except Exception as e:
+   for row in good:yield original[row['input_id']],None,'NA_native_input_unsupported','native_FoldX_CA_residue_mapping_unsupported:'+repr(e),{}
+   return
+  repair=self.fx.R/'foldx'/item['background']/'repair';repair.mkdir(parents=True,exist_ok=True)
+  with (repair/'repair.lock').open('a') as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX)
+   if not (repair/'validated.json').exists():
+    shutil.copy2(item['structure'],repair/'input.pdb')
+    if not (repair/'rotabase.txt').exists():(repair/'rotabase.txt').symlink_to(self.fx.FX.parent/'rotabase.txt')
+    receipt=self.fx.run([str(self.fx.FX),'--command=RepairPDB','--pdb=input.pdb','--temperature=298.15','--pH=7','--ionStrength=0.05'],repair,'repair',1800);self.fx.check_sequence(repair/'input_Repair.pdb',item);base.atom(repair/'validated.json',dict(status='validated',sha256=base.sha(repair/'input_Repair.pdb'),receipt=receipt))
+  def score(row):
+   r=original[row['input_id']];mutations=[dict(chain=s.residue_ids[i][0],resnum=str(s.residue_ids[i][1])+s.residue_ids[i][2],wt=s.sequence[i],mut=base.AA[a]) for i,a in row['genotype'] if base.AA[a]!=s.sequence[i]]
+   if not mutations:return r,0.,'ok',None,dict(WT_self=0)
+   key=','.join(sorted(m['wt']+m['chain']+m['resnum']+m['mut'] for m in mutations));state=dict(key=key,mutations=mutations,id=row['input_id'])
+   try:
+    with tempfile.TemporaryDirectory(prefix='foldx-',dir=R/'tmp') as d:
+     result=self.fx.foldx(item,state,Path(d));assert result['WT_n']==result['MUT_n']==5;raw=dict(scores=result['scores'],WT_n=5,MUT_n=5,ddg_binding_unfavorable=result['ddg_binding_unfavorable'],units='kcal/mol',binary_sha256=self.binary_sha,temporary_atom_files_removed=True,commands=[v['command'] for v in result['receipts']]);value=-result['ddg_binding_unfavorable']
+    return r,value,'ok',None,raw
+   except Exception as e:return r,None,'prediction_failure',repr(e),dict(stage='native_FoldX',binary_sha256=self.binary_sha)
+  workers=1 if self.smoke else 16
+  with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+   pending={};it=iter(good)
+   for _ in range(workers*2):
+    row=next(it,None)
+    if row is not None:pending[pool.submit(score,row)]=row
+   while pending:
+    done,_=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
+    for future in done:
+     del pending[future];yield future.result();row=next(it,None)
+     if row is not None:pending[pool.submit(score,row)]=row
+base.Native=FoldX
+if __name__=='__main__':base.main()

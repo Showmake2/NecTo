@@ -1,0 +1,13 @@
+{
+  "host": "pro6000-2",
+  "pid": 3399152,
+  "start_ticks": "521435273",
+  "comm": "NecToAuxPack",
+  "argv": [
+    "/cluster/data/hushantong/NecTo-main/.runtime/bin/NecToDataPack",
+    "/cluster/data/hushantong/NecTo-main/.runtime/NecTo_aux_pack.py"
+  ],
+  "session": "NecTo-AuxPack-20261201",
+  "socket": "/cluster/data/hushantong/state/pro6000-2/tmux.sock",
+  "output": "/cluster/data/hushantong/NecTo-main/data/auxiliary-packages-v1"
+}

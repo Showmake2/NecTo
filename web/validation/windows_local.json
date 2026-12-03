@@ -1,0 +1,51 @@
+{
+  "schema": "NecTo-Windows-local-validation-v1",
+  "date_Asia_Shanghai": "2026-12-01",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.8.0+cpu",
+  "numpy": "1.26.4",
+  "environment": "${REPO}/.venv",
+  "http_tests_passed": 2,
+  "http_test_seconds": 21.027,
+  "url": "http://127.0.0.1:8765",
+  "health": {
+    "ready": true,
+    "reason": null,
+    "device": "cpu",
+    "model": {
+      "model_id": "NecTo_BB150k_seed42_20261115_v1",
+      "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+      "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+      "parameters": 8123469,
+      "step": 150000,
+      "seed": 42,
+      "device": "cpu",
+      "checkpoint": "${REPO}/code/weights/necto_BB150k.pt"
+    },
+    "capabilities": [
+      "stability",
+      "binding"
+    ],
+    "inference_source": "frozen_model_forward_pass",
+    "reference_replay": false
+  },
+  "observed_browser": {
+    "model_ready": true,
+    "example": "1UBQ A:K27R",
+    "status": "Inference completed",
+    "displayed_score": -2.2202272,
+    "readout": "interaction_only",
+    "new_model_forward": true,
+    "atom_table_columns": [
+      "Mutation site",
+      "Partner residue",
+      "Atom",
+      "WT",
+      "Mut",
+      "Contribution"
+    ],
+    "author_residue_identifiers": true
+  },
+  "windows_test_cleanup": "Verified own test process tree terminated before temporary log cleanup"
+}

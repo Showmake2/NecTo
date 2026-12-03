@@ -1,0 +1,1087 @@
+{
+  "schema": "NecTo-paper-source-export-v1",
+  "files": [
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/raw_units_scores.csv.gz",
+      "destination": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+      "role": "frozen labels, comparator predictions or background definitions",
+      "status": "exported",
+      "bytes": 62160344,
+      "sha256": "511da90b03d9a86d13bb6cbf7dd091b7f63689673a73202bfcc486655cf735bc"
+    },
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/raw_backgrounds.csv.gz",
+      "destination": "data/paper/result_02/folding/raw_backgrounds.csv.gz",
+      "role": "frozen labels, comparator predictions or background definitions",
+      "status": "exported",
+      "bytes": 97698,
+      "sha256": "15fbdae82e33b7e324e436a51d068d638deef8b9770ab605f3c919a45f5700b8"
+    },
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/exposure_protein_exposure_homology.csv",
+      "destination": "data/paper/result_02/folding/exposure_protein_exposure_homology.csv",
+      "role": "frozen labels, comparator predictions or background definitions",
+      "status": "exported",
+      "bytes": 148952,
+      "sha256": "a132d8c898d32d257b63610bb41cd36b6cf62464e91c35792ed08d019482ff68"
+    },
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/raw_export_manifest.json",
+      "destination": "data/paper/result_02/folding/raw_export_manifest.json",
+      "role": "frozen labels, comparator predictions or background definitions",
+      "status": "exported",
+      "bytes": 7614,
+      "sha256": "c0b378aba43ed72e465fcb321b0c4ba1a8a5c3b4272ab824e7a9f79e522c57f2"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%83%BD%E9%87%8F%E5%8D%95%E4%BD%8D%E7%AD%9B%E9%80%89/stability/metrics.json",
+      "destination": "data/paper/result_02/folding/current_metrics.json",
+      "role": "current manuscript energy-endpoint restriction and interaction-only normalized score coordinates",
+      "status": "exported",
+      "bytes": 6590,
+      "sha256": "16ae404eb115d917e97f411fb2026121c1f67e21e7404533edc3ff85953d9cdd"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%83%BD%E9%87%8F%E5%8D%95%E4%BD%8D%E7%AD%9B%E9%80%89/stability/comparison.csv",
+      "destination": "data/paper/result_02/folding/current_comparison.csv",
+      "role": "current manuscript energy-endpoint restriction and interaction-only normalized score coordinates",
+      "status": "exported",
+      "bytes": 611,
+      "sha256": "843881655f6e84e2c07d8fcc65cc9c93edb7540b1d872e219949e1f2da0f4484"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%83%BD%E9%87%8F%E5%8D%95%E4%BD%8D%E7%AD%9B%E9%80%89/stability/scatter_coordinates.npz",
+      "destination": "data/paper/result_02/folding/current_scatter_coordinates.npz",
+      "role": "current manuscript energy-endpoint restriction and interaction-only normalized score coordinates",
+      "status": "exported",
+      "bytes": 5616295,
+      "sha256": "a36515f40cce59e24a882c4ec0b67fe064d0b4e0deb63d68220c6c13ef1f5435"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure2%E5%8F%8C%E8%B7%AF%E5%BE%84%E4%B8%8E%E5%AF%86%E5%BA%A6/scatter/figure2e_coordinates.npz",
+      "destination": "data/paper/result_02/binding/current_scatter_coordinates.npz",
+      "role": "current all-interface-I normalized score coordinates",
+      "status": "exported",
+      "bytes": 69539,
+      "sha256": "8e8b47fc5766bf9fde7dac6e57b204c4fbe1e0a8bc92c7c0101be9629eb750ca"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure2%E5%8F%8C%E8%B7%AF%E5%BE%84%E4%B8%8E%E5%AF%86%E5%BA%A6/scatter/figure2e_coordinate_receipt.json",
+      "destination": "data/paper/result_02/binding/coordinate_receipt.json",
+      "role": "current binding cohort and source seals",
+      "status": "exported",
+      "bytes": 1425,
+      "sha256": "bf2cc271bc7160c44158d5c93f468066f21b937a3b11429a507b6fa0d0421dd1"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-23_%E7%BB%93%E6%9E%9C2%E5%90%88%E5%9B%BE/Figure2e_all_I_comparison.csv",
+      "destination": "data/paper/result_02/binding/comparison.csv",
+      "role": "frozen binding comparator summaries; raw input export still required",
+      "status": "exported",
+      "bytes": 1476,
+      "sha256": "f2b6cb1d84ff396cdac0aa6bfc18a1a62111216b45eecf8e505535a33618b14e"
+    },
+    {
+      "source": "evidence://ProteinPotts/release/NecTo/data/results/result_03/labels.csv",
+      "destination": "data/paper/result_02/binding/labels.csv",
+      "role": "binding quantitative/censored labels or baseline predictions",
+      "status": "exported",
+      "bytes": 2121190,
+      "sha256": "87dab1b6bf699c028d2acbeab05ce3c047491be100ab5184744c053c11fb31fc"
+    },
+    {
+      "source": "evidence://ProteinPotts/release/NecTo/data/results/result_03/baseline_scores.csv.gz",
+      "destination": "data/paper/result_02/binding/baseline_scores.csv.gz",
+      "role": "binding quantitative/censored labels or baseline predictions",
+      "status": "exported",
+      "bytes": 6497415,
+      "sha256": "42975e157d77684b3859f03ee4b7f108f3f331e5316f78485482ba2a148e4553"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/binding/backgrounds_by_stratum.csv",
+      "destination": "data/paper/result_02/binding/backgrounds_by_stratum.csv",
+      "role": "current binding source/order strata, related-block mapping, original paired aggregation",
+      "status": "exported",
+      "bytes": 245543,
+      "sha256": "38a93f1ef25c6634b9f385b3ada6fd6c1db696dfe796fec6d887bfcfd1b2b125"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/binding/stratified_summary.csv",
+      "destination": "data/paper/result_02/binding/stratified_summary.csv",
+      "role": "current binding source/order strata, related-block mapping, original paired aggregation",
+      "status": "exported",
+      "bytes": 2608,
+      "sha256": "52acfb3d8e211da999e8da8ac76c3bb107d2e93b69fc76dbd676002c340963a5"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/binding/NecTo_binding_strata.py",
+      "destination": "data/paper/result_02/binding/original_binding_strata.py",
+      "role": "current binding source/order strata, related-block mapping, original paired aggregation",
+      "status": "exported",
+      "bytes": 10892,
+      "sha256": "af6d29afb5eafa0829d450b1236c4081519d69225cc1203fc247769c1a13b684"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E5%85%AD%E6%9B%B2%E7%BA%BF/%E7%BB%93%E5%90%88/filtered_binding.csv",
+      "destination": "data/paper/result_02/homology_filtered/filtered_binding.csv",
+      "role": "filtered retraining learning curves, frozen metrics",
+      "status": "exported",
+      "bytes": 3553,
+      "sha256": "04f7511dc5a493b4ef3abdc8f04d7f9426db438ac18cbd3b42a47aa46416816a"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E8%A1%A5%E5%85%85%E6%8A%98%E5%8F%A0%E6%9B%B2%E7%BA%BF/filtered_curve.csv",
+      "destination": "data/paper/result_02/homology_filtered/filtered_folding.csv",
+      "role": "current energy-endpoint common-cohort filtered curve",
+      "status": "exported",
+      "bytes": 3641,
+      "sha256": "9679378f350444afca90b29f2558f72fb29fe5a3dea81bc99f5a6f8049e4f5c8"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E8%A1%A5%E5%85%85%E5%9B%BE/source_data.csv",
+      "destination": "data/paper/result_02/current_training_and_filtered_curves.csv",
+      "role": "current training NLL means and original/filtered energy-endpoint learning curves",
+      "status": "exported",
+      "bytes": 1958,
+      "sha256": "6f4ece135eb6d9620f101ebbe52e6cb3d45e162c04d3d24805e5ccfa32c35d37"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E7%AD%9B%E9%99%A4%E7%BB%84/paired_backgrounds.csv",
+      "destination": "data/paper/result_02/homology_filtered/paired_backgrounds.csv",
+      "role": "current paired original/filtered homology retraining comparisons",
+      "status": "exported",
+      "bytes": 166026,
+      "sha256": "fb80c8ebae2b5514ac8258a363e4301c2085a9ae4a1f82f7c235d8a1e6ba9725"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E7%AD%9B%E9%99%A4%E7%BB%84/paired_endpoint.csv",
+      "destination": "data/paper/result_02/homology_filtered/paired_endpoint.csv",
+      "role": "current paired original/filtered homology retraining comparisons",
+      "status": "exported",
+      "bytes": 346,
+      "sha256": "deca4cc3180bc7fa64cd1fe4d7214fe2353986a5df58416a710942300fee9fc8"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4e%E4%B8%89%E6%A8%A1%E5%9E%8B%E8%87%AA%E7%94%B1%E8%83%BD%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/%E4%B8%89%E6%A8%A1%E5%9E%8B%E9%80%90%E6%A3%80%E6%9F%A5%E7%82%B9%E5%8A%A0%E6%9D%83SPCC.csv",
+      "destination": "data/paper/result_02/learning_curves.csv",
+      "role": "three-model full/none/node checkpoint SPCC, full model is main Figure 2c",
+      "status": "exported",
+      "bytes": 1930,
+      "sha256": "c3b32c0983df84616fa11269cebb2eda1040671ae48f77e1be232b5d3b6e77e3"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4e%E4%B8%89%E6%A8%A1%E5%9E%8B%E8%87%AA%E7%94%B1%E8%83%BD%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/%E6%A0%B8%E9%AA%8C/%E5%85%AD%E9%A1%B9%E7%AB%AF%E7%82%B9%E9%85%8D%E5%AF%B9%E5%B7%AE.csv",
+      "destination": "data/paper/result_02/self_ablation_paired.csv",
+      "role": "Extended Data 8 paired contrasts",
+      "status": "exported",
+      "bytes": 780,
+      "sha256": "6b2f96b69a093bc9689b2f19a9630067dad02fb0d5c4d6718313713979abf5a8"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/statistics/per_structure_effects.csv",
+      "destination": "data/paper/result_03/self/per_structure_effects.csv",
+      "role": "per-structure self-energy matched estimates or frozen target summary",
+      "status": "exported",
+      "bytes": 1775025,
+      "sha256": "88694958d75a555e40db71d7cfa42efd8911eec0b0408defef07e24a8e7e9044"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/statistics/20AA_surface_minus_core.csv",
+      "destination": "data/paper/result_03/self/20AA_surface_minus_core.csv",
+      "role": "per-structure self-energy matched estimates or frozen target summary",
+      "status": "exported",
+      "bytes": 2676,
+      "sha256": "14c4644a46333449923b3db4d07475b20ee934fafa76aeaf44920864af247e54"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/statistics/Gly_Pro_backbone.csv",
+      "destination": "data/paper/result_03/self/Gly_Pro_backbone.csv",
+      "role": "per-structure self-energy matched estimates or frozen target summary",
+      "status": "exported",
+      "bytes": 1078,
+      "sha256": "c4a00ae7120d08d033d45635741507d3604464477b9b6bbd68f3f786423508c5"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/statistics/coverage.json",
+      "destination": "data/paper/result_03/self/coverage.json",
+      "role": "per-structure self-energy matched estimates or frozen target summary",
+      "status": "exported",
+      "bytes": 2569,
+      "sha256": "68dc03f56907b983b69ad2fda0ae88f1351a49580a7d0517a8b5cd0aeb6acc3b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/statistics/all_effects.csv",
+      "destination": "data/paper/result_03/self/all_effects.csv",
+      "role": "per-structure self-energy matched estimates or frozen target summary",
+      "status": "exported",
+      "bytes": 14829,
+      "sha256": "703b7103e59c85af93aad4e87c95cb99b31141a8113bca4a478e1444edacca2f"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/figure_03_artwork/example.json",
+      "destination": "data/paper/result_03/self/8Q35_example.json",
+      "role": "Figure 3a raw 20-channel example",
+      "status": "exported",
+      "bytes": 3257,
+      "sha256": "7902e5db0a920980a89613e218542091bbae2d7e3f76f37e0eed34bdfbc87548"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/combined/native_rsa.csv.gz",
+      "destination": "data/paper/result_03/self/native_rsa.csv.gz",
+      "role": "independently measured per-site RSA and identity mapping",
+      "status": "exported",
+      "bytes": 5505549,
+      "sha256": "064e8d607c12b9cc08c0ea665fcb00f167d0d53762e640ee180b1ed5572ac2c5"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/NecTo_summarize_self_rsa.py",
+      "destination": "data/paper/result_03/self/original_summarize_self_rsa.py",
+      "role": "original per-site centering, dihedral/RSA matching and component bootstrap implementation",
+      "status": "exported",
+      "bytes": 15223,
+      "sha256": "cf2e0b7a16e3d38c801b2b76ae7f8619f26d83cee0a7166730f0fb0a6a556d32"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-24_Figure3%E8%87%AA%E8%83%BD/figure_03_artwork/figure3_8q35_frozen_chain_A.pdb",
+      "destination": "data/paper/result_03/structures/8Q35_A.pdb",
+      "role": "author-prepared WT illustration coordinates",
+      "status": "exported",
+      "bytes": 98028,
+      "sha256": "bfb8911745a25b26e252cb8580570614f3c5407e38d729d3c7f7189ea63e98a4"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E5%80%99%E9%80%89%E9%97%B4%E8%87%AA%E8%83%BD%E6%AF%94%E8%BE%83/190%E5%AF%B9%E5%80%99%E9%80%89%E8%87%AA%E8%83%BD%E5%B7%AE.csv",
+      "destination": "data/paper/result_03/self/candidate_pairs.csv",
+      "role": "Extended Data 5 pairwise self-energy differences",
+      "status": "exported",
+      "bytes": 19703,
+      "sha256": "bdbc9217ae9df4a5dd61894531743ef8380f4bbe75f066ae4d5b6ccc878658e7"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/full_summary/pooled_six_class_results.csv",
+      "destination": "data/paper/result_03/contacts/pooled_six_class_results.csv",
+      "role": "Extended Data 6 six-class estimates, frozen summary",
+      "status": "exported",
+      "bytes": 4243,
+      "sha256": "617c03b2b1e85db5e2971f3acda49f16e46ce52e8940a52020dc8f086f95f090"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/full_summary/new_contact_measures.csv.gz",
+      "destination": "data/paper/result_03/contacts/new_contact_measures.csv.gz",
+      "role": "additional structure contact-level records",
+      "status": "exported",
+      "bytes": 628607,
+      "sha256": "b66217797c7e1ae00df621a2646f344494ed7e21041273bb275dde8de52a9d5a"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/full_summary/NecTo_merge_six_classes.py",
+      "destination": "data/paper/result_03/contacts/original_merge_six_classes.py",
+      "role": "original auditable contact aggregation functions",
+      "status": "exported",
+      "bytes": 12706,
+      "sha256": "dd4c34c1ca6521cb68a1fc26a33ae28cb8d3a407a567d938a47d315c3e1243d4",
+      "original_sha256": "627d34120a62d5c8844ccb0ca4200e380658bd76f071fc9e195a7b32681d6abc"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/geometry/actual_sequence_clusters.csv",
+      "destination": "data/paper/result_03/contacts/sequence_clusters.csv",
+      "role": "all 198 sequence-group memberships",
+      "status": "exported",
+      "bytes": 17845,
+      "sha256": "5f196a553866b6be2ec081b9ec315c9aa9009c6909087e57df3f22715e2cada1"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/combined/contact_plot.csv",
+      "destination": "data/paper/result_03/contacts/original66_contact_plot.csv",
+      "role": "initial 66-structure contact and matched-control scores",
+      "status": "exported",
+      "bytes": 1519512,
+      "sha256": "c462b4908d6095989fff4645677bb0828519284edcdf4f394aba98787b79cf23"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/combined/matched_controls.csv",
+      "destination": "data/paper/result_03/contacts/original66_matched_controls.csv",
+      "role": "initial 66-structure contact and matched-control scores",
+      "status": "exported",
+      "bytes": 1636122,
+      "sha256": "5ebee198c86b4f0428125a91e7ab59296112fe0ee1a3ec4783e7bad0e1011744"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/atom_source.csv.gz",
+      "destination": "data/paper/result_03/atom_weights/atom_source.csv.gz",
+      "role": "Extended Data 7 atom-level source values and registered geometry",
+      "status": "exported",
+      "bytes": 313194,
+      "sha256": "881e9e7a1517b1c9239f7305f02502c954f284927779bb6ca5059ecc8fc89a35"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/native_atom_source.csv.gz",
+      "destination": "data/paper/result_03/atom_weights/native_atom_source.csv.gz",
+      "role": "Extended Data 7 atom-level source values and registered geometry",
+      "status": "exported",
+      "bytes": 1482788,
+      "sha256": "6027a8fc2d63122616c36222c36e6270b5d3858e7ae90cba677b816026e282ef"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/geometry.csv",
+      "destination": "data/paper/result_03/atom_weights/geometry.csv",
+      "role": "Extended Data 7 atom-level source values and registered geometry",
+      "status": "exported",
+      "bytes": 32054,
+      "sha256": "8240c83d643e9b525bba63d40ac0eaf03b9619274daffd370e84746c58025ba2"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/native_geometry.csv",
+      "destination": "data/paper/result_03/atom_weights/native_geometry.csv",
+      "role": "Extended Data 7 atom-level source values and registered geometry",
+      "status": "exported",
+      "bytes": 140604,
+      "sha256": "6509f97c08b8806fe2aec0bb958a4ed6293cc319dabf856887612499e35cdc38"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/per_structure.csv",
+      "destination": "data/paper/result_03/atom_weights/per_structure.csv",
+      "role": "Extended Data 7 expected leave-one-amino-acid-out allocation errors",
+      "status": "exported",
+      "bytes": 2160,
+      "sha256": "2b4b2463108823cc5d9754d868b9912395efa044645a50055df6776d3c2c5c63"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/weights/native_per_structure.csv",
+      "destination": "data/paper/result_03/atom_weights/native_per_structure.csv",
+      "role": "Extended Data 7 expected leave-one-amino-acid-out allocation errors",
+      "status": "exported",
+      "bytes": 2498,
+      "sha256": "444873c50ad67f0ddf4ed04fcfbae725ff4996ce1f529e4d441f7da12ad50643"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E7%BB%9F%E8%AE%A1/paired_registry.csv.gz",
+      "destination": "data/paper/result_04/paired_registry.csv.gz",
+      "role": "frozen directed queries, hierarchical aggregation or expected output",
+      "status": "exported",
+      "bytes": 157690,
+      "sha256": "288a43bfe3f586ae4a3a893616e90c52a79c8082dd379c060aa3da7ef6f1e5f4"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E7%BB%9F%E8%AE%A1/expected_counts.csv",
+      "destination": "data/paper/result_04/expected_counts.csv",
+      "role": "frozen directed queries, hierarchical aggregation or expected output",
+      "status": "exported",
+      "bytes": 292,
+      "sha256": "81ca54eb7b12d98e9bc8ba1fdc38255e6c18663b22d490f1ad1c606979c0f16f"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E7%BB%9F%E8%AE%A1/%E7%BB%98%E5%9B%BE%E6%95%B0%E6%8D%AE.csv",
+      "destination": "data/paper/result_04/expected_shares.csv",
+      "role": "frozen directed queries, hierarchical aggregation or expected output",
+      "status": "exported",
+      "bytes": 37466,
+      "sha256": "20e0b58c3a35da1232ac8cc4a9548e2a0b08c907c9dd2676a74941a9b54c24bd"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E7%BB%9F%E8%AE%A1/statistics_receipt.json",
+      "destination": "data/paper/result_04/statistics_receipt.json",
+      "role": "frozen directed queries, hierarchical aggregation or expected output",
+      "status": "exported",
+      "bytes": 4263,
+      "sha256": "c8e57413a123f61c1858df1e3b66705d27aa57e019a6041f15b98b4647c1a842"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E7%BB%9F%E8%AE%A1/NecTo_aggregate_shares.py",
+      "destination": "data/paper/result_04/original_aggregate_shares.py",
+      "role": "frozen directed queries, hierarchical aggregation or expected output",
+      "status": "exported",
+      "bytes": 9605,
+      "sha256": "d6591cccbc7d6f02fafe51164ad842273330b20ddead6a159240db0fc85faa97",
+      "original_sha256": "dab92830a2ce52204c0ed0d0b24c876e5f75e3c0323acf195b5f5b56a3e17ccb"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step000000.npz",
+      "destination": "data/paper/result_04/raw/step000000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1121668,
+      "sha256": "e2fb915e589968d321d7aabd591421716d4526d422e2efc14bfde5fcf1e25c1e"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step000000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step000000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 280881,
+      "sha256": "b93ca0488ae98da7586c360575f6d66c48a717a18a84a637cd335516bfd37917"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step010000.npz",
+      "destination": "data/paper/result_04/raw/step010000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1123049,
+      "sha256": "e8ab28b81731f06cbcbe82209f65d027d9f3f49f151bc54a65695b094fd13772"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step010000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step010000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 278665,
+      "sha256": "da416716099f38a4e25da3a03261f0b2afdab0b7e45a987f1b799e5161ed847f"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step020000.npz",
+      "destination": "data/paper/result_04/raw/step020000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1120203,
+      "sha256": "a45f9d2bec3867fe901e30e5e4372df36812e6cc7461ba441749213ceaf1bbf7"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step020000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step020000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 277302,
+      "sha256": "83711e1a014d8e88c7e703649c55e0018086659b74ec5aaa1f95a5350c943353"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step030000.npz",
+      "destination": "data/paper/result_04/raw/step030000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1119906,
+      "sha256": "7f6c4ce54fe0dc44b767cc800058bb8cd248a7c8a8964f35a44f4f491f7b2bbf"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step030000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step030000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 277087,
+      "sha256": "b41a860ef4ec7b513c4a1993d02c20fc98be7b9114cbfc998465f9aa3221846c"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step040000.npz",
+      "destination": "data/paper/result_04/raw/step040000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1118527,
+      "sha256": "0f9eaeab3cd90b2621a8d1cb723e4775292078440f19ab0182a03fb16fa481d7"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step040000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step040000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 276740,
+      "sha256": "56d8d322fd27f20392518f43ac527716d5621eecd0018a9a5cc14c5338129598"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step050000.npz",
+      "destination": "data/paper/result_04/raw/step050000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1118093,
+      "sha256": "12983b6509cd1400bf2abadad23eddb1e410044b947774b575c586837147012b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step050000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step050000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 276715,
+      "sha256": "0170206773150dcc2a9af4b046825b9408df74ae1f4a2e8e70dfd5c498bc6646"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step060000.npz",
+      "destination": "data/paper/result_04/raw/step060000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1116841,
+      "sha256": "588c3db3aecff93c904468502903940e8e7f0841dcd481bf8a2b43fce9ec9811"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step060000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step060000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 276461,
+      "sha256": "5fac8627e57b9f7af37f95c6e0503b618fbcd774270f04213f4b9eb09fe66856"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step070000.npz",
+      "destination": "data/paper/result_04/raw/step070000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1116298,
+      "sha256": "915de6c21f2911e9d58b6ba5aa3058e3c7b329facf979a27f037b65aa9849fc2"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step070000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step070000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 276177,
+      "sha256": "34644d16e3e7e7ac96f29a72cf819580cd69af5bbb2e09bbbb9822055e17b38c"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step080000.npz",
+      "destination": "data/paper/result_04/raw/step080000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1115544,
+      "sha256": "3aae9c852668de9b20808d464482aee4280821516e3abed30313e10947ed2da6"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step080000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step080000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275818,
+      "sha256": "e4a418bcc310f54871ad07db35039c741ab36f18a8a949e415b277fdfdbc6b52"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step090000.npz",
+      "destination": "data/paper/result_04/raw/step090000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1115354,
+      "sha256": "042758107c3ed29d79c89e3307c4c2dabeb2bb8c3c80be9b298e392ae72d6865"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step090000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step090000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275701,
+      "sha256": "12bcaf26c3f1ff5c7ea0cdd34d4f3729d530061bed7d953cd94639a4b8d6df0b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step100000.npz",
+      "destination": "data/paper/result_04/raw/step100000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1115392,
+      "sha256": "7ff5601485b06e521099847585ae7231861a70c20af734a7f603901205d2d6de"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step100000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step100000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275692,
+      "sha256": "12bd772dae555bce9a24914e8c5d7d4612466f095bc8053a5a51c08cb7a824f2"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step110000.npz",
+      "destination": "data/paper/result_04/raw/step110000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1114288,
+      "sha256": "cdbfed90b129db141d6aec327a03e97495dd0f75e81343b46ad1d8f515ebe857"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step110000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step110000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275421,
+      "sha256": "a882d862800d9689aab4e578c0cbeee412d82792dcdedbfc96772fcf9687f399"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step120000.npz",
+      "destination": "data/paper/result_04/raw/step120000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1114655,
+      "sha256": "e4c229e5383c9f745c1199211bb8533f99818347d69db6e5269ea3dfae35411b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step120000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step120000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275474,
+      "sha256": "dce63da88c8479a69bbf3e766a7fc3c23ef027237e9b7242680bac96e319337c"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step130000.npz",
+      "destination": "data/paper/result_04/raw/step130000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1114048,
+      "sha256": "440f6afad148fb27eced02a77a6d959a15216c0fd3a4f0708ce749b680267567"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step130000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step130000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275505,
+      "sha256": "dc2dc1bc0b79771a701d8d2b0db1194b72a2b4d9424f5d25fa7fb3dfebbe811e"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step140000.npz",
+      "destination": "data/paper/result_04/raw/step140000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1114337,
+      "sha256": "216e3ba3c26f8f0788fe68dc2732ea7d286883303a7d85565fad6543eb70144a"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step140000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step140000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275479,
+      "sha256": "a913f18f1fa43775d218861f06531f5a76125b7907370836c63bbc80b93eaccc"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E5%8E%9F%E5%AD%90%E5%8D%A0%E6%AF%94%E7%82%B9%E9%98%B5/%E8%AE%A1%E7%AE%97/scored/step150000.npz",
+      "destination": "data/paper/result_04/raw/step150000.npz",
+      "role": "raw per-query native-channel signed atom/ring score and absolute share numerator/denominator",
+      "status": "exported",
+      "bytes": 1113798,
+      "sha256": "3d14768a474def6c2b20311493eaf5162a05dc404e13ae11a3d83ef8cc54728b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/step150000.npz",
+      "destination": "data/paper/result_04/raw_magnitude/step150000.npz",
+      "role": "original magnitude inference run, separate forward numerical trajectory",
+      "status": "exported",
+      "bytes": 275350,
+      "sha256": "5dcd915ef1514c6eda5aee06f4ed20418c39ea19e8d548d539c69302f164f723"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E7%BB%9F%E8%AE%A1/%E7%BB%98%E5%9B%BE%E6%95%B0%E6%8D%AE.csv",
+      "destination": "data/paper/result_04/expected_magnitudes.csv",
+      "role": "expected native-channel magnitude aggregate",
+      "status": "exported",
+      "bytes": 37789,
+      "sha256": "efe107a72b77ed3cfb5f606df94d929ed3484eedb245df9404f5df09940efc63"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E7%BB%9F%E8%AE%A1/physical_queries.csv.gz",
+      "destination": "data/paper/result_04/physical_queries.csv.gz",
+      "role": "registered targets, partner atoms and candidate definitions",
+      "status": "exported",
+      "bytes": 835781,
+      "sha256": "ec8fccf34273091489f37296b3cce39b8e7a9e20bcf57d86122051460374d494"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%8E%9F%E5%AD%90%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9/%E5%A4%A9%E7%84%B6%E6%8E%A5%E8%A7%A6%E8%B4%A1%E7%8C%AE%E8%BD%A8%E8%BF%B9/%E5%8E%9F%E5%A7%8B%E8%AF%BB%E6%95%B0/raw_provenance.json",
+      "destination": "data/paper/result_04/raw_provenance.json",
+      "role": "checkpoint, source and coordinate seals",
+      "status": "exported",
+      "bytes": 63477,
+      "sha256": "5e189aa07b3a69b7de8be8e768f3c957ef70c7433f09fb105330781b7c4cc9cb"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E8%AF%84%E5%88%86/signed_summary.csv",
+      "destination": "data/paper/result_04/signed_charge_contacts.csv",
+      "role": "Supplementary Table 1 direct charge contact mean scores",
+      "status": "exported",
+      "bytes": 1319,
+      "sha256": "e5b3a26680fc219c5ef84dd44ab32570f5f310ee879990b711787bc4b711ad97"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_CI2%E8%AF%95%E7%AE%97/7A1H.pdb",
+      "destination": "data/paper/result_05/ci2/7A1H.pdb",
+      "role": "CI2 WT structure, original per-atom channels or experimental single-fit values",
+      "status": "exported",
+      "bytes": 76869,
+      "sha256": "2ed6bf6a5da6a6d069013534abe5df90774cb237cbcd11ddb480f856e18f8539"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_CI2%E8%AF%95%E7%AE%97/folding_atoms.csv",
+      "destination": "data/paper/result_05/ci2/folding_atoms.csv",
+      "role": "CI2 WT structure, original per-atom channels or experimental single-fit values",
+      "status": "exported",
+      "bytes": 89070,
+      "sha256": "aefde8b9d3b9025fd9134c972655e4f51afa9a881448cc55f7ac4cdcd97ffe50"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_CI2%E8%AF%95%E7%AE%97/folding_scores.csv",
+      "destination": "data/paper/result_05/ci2/folding_scores.csv",
+      "role": "CI2 WT structure, original per-atom channels or experimental single-fit values",
+      "status": "exported",
+      "bytes": 371,
+      "sha256": "93afce923b95f527484d26333a05c520427a4984c2562fa12a9bdc5f0e76b26f"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_CI2%E8%AF%95%E7%AE%97/table1_single_substitutions.csv",
+      "destination": "data/paper/result_05/ci2/table1_single_substitutions.csv",
+      "role": "CI2 WT structure, original per-atom channels or experimental single-fit values",
+      "status": "exported",
+      "bytes": 372,
+      "sha256": "2035a8cb1ab9cfca9d3cca2cab96f2d3592a5571a9bdfcfcfde490bfef3197b8"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_PCNA%E8%AF%95%E7%AE%97/7KQ1.pdb",
+      "destination": "data/paper/result_05/pcna/7KQ1.pdb",
+      "role": "PCNA WT structure, joint per-target atomic channels or experimental values",
+      "status": "exported",
+      "bytes": 559305,
+      "sha256": "8e50fa6277a6dc95d6197b566c9b5fcce64962b108fd82085a4645b0f7d5406a"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_PCNA%E8%AF%95%E7%AE%97/partner_atoms.csv",
+      "destination": "data/paper/result_05/pcna/partner_atoms.csv",
+      "role": "PCNA WT structure, joint per-target atomic channels or experimental values",
+      "status": "exported",
+      "bytes": 2054632,
+      "sha256": "44aa4b62674edc2bdbb23d4c20b76a9f1a3e3a7c2240c526a3b9afd05063bf65"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_PCNA%E8%AF%95%E7%AE%97/score_by_variant.csv",
+      "destination": "data/paper/result_05/pcna/score_by_variant.csv",
+      "role": "PCNA WT structure, joint per-target atomic channels or experimental values",
+      "status": "exported",
+      "bytes": 4648,
+      "sha256": "3c9889504f62ec058f6e51cecbd81469bcfc0b74e2cb8ed05f6f5b910f1f3313"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_PCNA%E8%AF%95%E7%AE%97/%E5%AE%9E%E9%AA%8C/%E5%85%A8%E9%83%A8%E5%AE%9E%E6%B5%8BSPR.csv",
+      "destination": "data/paper/result_05/pcna/experimental_SPR.csv",
+      "role": "PCNA WT structure, joint per-target atomic channels or experimental values",
+      "status": "exported",
+      "bytes": 3695,
+      "sha256": "1440381d361a1883821949ee8981a9e957558647003c72b75bf92151c73dd43d"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-29_Figure5_CI2_PCNA/website/native_result.json",
+      "destination": "data/paper/result_05/web/native_result.json",
+      "role": "actual A/B website score report and complete atom rows; distinct structural context from ACE/B,D examples",
+      "status": "exported",
+      "bytes": 22610,
+      "sha256": "532936ff264b5347c23234d5f0a71cf717a750f57c2d48f66245f8785ae0b8f0"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-30_Figure5_%E5%8E%9F%E5%AD%90%E7%BA%A7%E8%A7%A3%E9%87%8A%E9%A2%84%E8%A7%88/%E5%9B%BE5_%E5%85%A8%E9%87%8F%E5%8E%9F%E5%AD%90%E8%B4%A1%E7%8C%AE%E6%8E%92%E5%90%8D.csv",
+      "destination": "data/paper/result_05/expected_atom_ranking.csv",
+      "role": "current Figure 5b/c complete raw-channel ranking",
+      "status": "exported",
+      "bytes": 29966,
+      "sha256": "5ad86cdf67c49114b6b22961607c60c707b0d8153e2e6e4110296ece21fe8e85"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-30_Figure5_%E5%8E%9F%E5%AD%90%E7%BA%A7%E8%A7%A3%E9%87%8A%E9%A2%84%E8%A7%88/%E5%9B%BE5_%E9%80%90%E6%AE%8B%E5%9F%BA%E5%8E%9F%E5%A7%8B%E8%AF%84%E5%88%86%E4%B8%8E%E5%8E%9F%E5%AD%90%E8%B4%A1%E7%8C%AE.csv",
+      "destination": "data/paper/result_05/expected_residue_ranking.csv",
+      "role": "current Figure 5b/c residue sums",
+      "status": "exported",
+      "bytes": 10960,
+      "sha256": "bd157493cddc829586f22be8bb4f5f841ce86cc7dcb41f57020c9abe6a1ee178"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-30_Figure5_%E5%8E%9F%E5%AD%90%E7%BA%A7%E8%A7%A3%E9%87%8A%E9%A2%84%E8%A7%88/artwork/atomic_ranking_figure5.json",
+      "destination": "data/paper/result_05/atom_ranking_provenance.json",
+      "role": "current Figure 5 source hashes and averaging rules",
+      "status": "exported",
+      "bytes": 154806,
+      "sha256": "7a00c1a34102a4a67fbf6a625848c099ca04f7b6bb72f23a17d945d4b7aa0172"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/runs/H30_atom_bb_allKreg/training.jsonl",
+      "destination": "data/paper/result_02/training_trace/original_steps_1_150000.csv.gz",
+      "role": "unaggregated original training telemetry column subset; original float spellings; steps 1..150000",
+      "status": "exported",
+      "bytes": 6199334,
+      "sha256": "88960720f67d064bd955f9a010e91f89f5a89d4ca00da3b2175ba618c924b3d6",
+      "source_sha256": "a7ccb4ae92c21de963baf40b3ef6d9225b0b44419ea5267b252fe655a572b254",
+      "source_prefix_sha256": "723e4745b4820167a7086774bdb360b8453a427fbeb5a2e6fea0323b1863efcf",
+      "selected_rows": 150000,
+      "transformation": "Column subset of each original JSONL optimization-step record, no averaging. Float tokens retain original source text; CSV booleans use True/False."
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/training.jsonl",
+      "destination": "data/paper/result_02/training_trace/filtered_steps_1_150000.csv.gz",
+      "role": "unaggregated filtered training telemetry column subset; original float spellings; steps 1..150000",
+      "status": "exported",
+      "bytes": 6207547,
+      "sha256": "62b4334790549f627a65d34340560facc124274f997d27263c6318b4db730c48",
+      "source_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+      "source_prefix_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+      "selected_rows": 150000,
+      "transformation": "Column subset of each original JSONL optimization-step record, no averaging. Float tokens retain original source text; CSV booleans use True/False."
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/ddp_update.py",
+      "destination": "data/paper/result_02/training_trace/ddp_update.py",
+      "role": "original pinned whole16 cross-rank microbatch merge and global-objective source",
+      "status": "exported",
+      "bytes": 14305,
+      "sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/NecTo_H30_atom_bb_rank.py",
+      "destination": "data/paper/result_02/training_trace/original_train_rank.py",
+      "role": "original rank driver and one-global-record-per-update logging",
+      "status": "exported",
+      "bytes": 11070,
+      "sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/code/train/NecTo_H30_atom_bb_rank.py",
+      "destination": "data/paper/result_02/training_trace/filtered_train_rank.py",
+      "role": "filtered run rank driver using the same pinned DDP update",
+      "status": "exported",
+      "bytes": 2437,
+      "sha256": "b4cd82a12837257a918f722fac181e84e5c13774b7fbcb97ec015023c228a4f7"
+    },
+    {
+      "source": "/cluster/data/hushantong/NecTo-main/reproduction/source_exports/training_trace_20261201/provenance.json",
+      "destination": "data/paper/result_02/training_trace/provenance.json",
+      "role": "source JSONL full and selected-prefix hashes, float-preserving extraction and live process receipt",
+      "status": "exported",
+      "bytes": 7854,
+      "sha256": "2ce168e873b48c84bfa4ef699d25e1961cce6b5499f7e7a28e0f8466d3351fdc"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/train_recovery/train_and_masked_site_recovery_10k_150k.csv",
+      "destination": "data/paper/result_02/training_trace/original_window_diagnostics.csv",
+      "role": "independent historical 15-window diagnostic with pure nll and all-K penalty",
+      "status": "exported",
+      "bytes": 5214,
+      "sha256": "54674b223c00fe499c60acc967608881848004def07d9c76b22cbf53e1e63a4d"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E9%87%8D%E7%BB%98/%E7%BB%98%E5%88%B6/filtered_training_loss.json",
+      "destination": "data/paper/result_02/training_trace/filtered_historical_window_receipt.json",
+      "role": "historical filtered full-log SHA and 15-window selection contract",
+      "status": "exported",
+      "bytes": 2024,
+      "sha256": "bd5959e6ee67663063a176af180d742d4534116653ced143e48a1b0d87389660"
+    },
+    {
+      "source": "author-generated://2026-12-01/training-trace-contract",
+      "destination": "data/paper/result_02/training_trace/README.md",
+      "role": "raw-log column scope, original selected loss field and cross-rank reduction explanation",
+      "status": "exported",
+      "bytes": 2294,
+      "sha256": "a191e00a2ed995ceb9ad20a466357604e2cea38364f9af1b17d95a73cf9313a4"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/NecTo_folding_supplement.py",
+      "destination": "data/paper/result_02/supplementary/original_folding_supplement.py",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 10871,
+      "sha256": "47db8531a8eb2e1365468314fe90cdc1b334536beec0aaf36b2e036bb2c13842",
+      "original_sha256": "6224d09c8f8f9a5f549cf1451806201312d6d7be124c10a3ad9be3d7cfeab7c8"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/strata_paired.csv",
+      "destination": "data/paper/result_02/supplementary/fold_expected_strata.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 3700,
+      "sha256": "fead4cd8cf3eca07baf3f6d411e653aed311fa4c0d028ab9d05246bac8c2b2f5"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/archived_common_readouts.csv",
+      "destination": "data/paper/result_02/supplementary/fold_readouts.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 579063,
+      "sha256": "8205c470ec8cc6738b9250389240f6ecee493d267f8e93efec0b729ebd437f77"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/readouts.csv",
+      "destination": "data/paper/result_02/supplementary/fold_expected_readouts.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 324,
+      "sha256": "090feb19cf8d163c8cd4b5589d372cd8b39bdc688a0749739373f218c354ba97"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/readouts_paired.csv",
+      "destination": "data/paper/result_02/supplementary/fold_expected_readout_pairs.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 387,
+      "sha256": "98638b064388d6bcd581c7c3f18cdcd5a5f00acf4ae3ff088355d4290f9bfbff"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/cross_source_sensitivity.csv",
+      "destination": "data/paper/result_02/supplementary/fold_expected_cross_source.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 642,
+      "sha256": "95c27903fed79c1a3e6f7c3527e79c63bd7ec39095ec5ad7dbd69301db7d09f1"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E5%8E%9F%E5%A7%8B%E7%BB%84/figure4c_folding.csv",
+      "destination": "data/paper/result_02/supplementary/fold_homology_expected.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 698,
+      "sha256": "f1db251cf26612f1291819fed3a690e98c0c0fdcc3e04a8a7b9a301b241deec5"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/revision_b_bootstrap.json",
+      "destination": "data/paper/result_02/supplementary/fold_bootstrap_contract.json",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 7012,
+      "sha256": "87ff30c9113ff65ec50f621e5eeb4e320532c948e1de8c0827ddde0ed529c52b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/NecTo_Fig4_ExactI_Analysis.py",
+      "destination": "data/paper/result_02/supplementary/original_binding_analysis.py",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 13312,
+      "sha256": "804199293cc96dbe369ca6ebe9b16b579125c5bfc7e08c46d05cf0f1938b882f"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/ppi_identity_bins_fig2_I.csv",
+      "destination": "data/paper/result_02/supplementary/binding_homology_expected.csv",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 533,
+      "sha256": "976626342ee9672b3e5691bda13a7cb90dbaba883bd33cc8f9e9d73483da2323"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/ppi_excluded_paired_fig2_I.json",
+      "destination": "data/paper/result_02/supplementary/binding_filtered_expected.json",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 2737,
+      "sha256": "9c8a0fcbca51879406f069c273333a8b650c5729e8e66c0701a41ce1d890c190"
+    },
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/raw_source_membership.csv.gz",
+      "destination": "data/paper/result_02/supplementary/raw_source_membership.csv.gz",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 14365154,
+      "sha256": "1a05c72e032b0f5ac71af268cd5a3d4cb4edc9dff3468819a481ec0f18b36b24"
+    },
+    {
+      "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/unit_genotype_mapping.csv.gz",
+      "destination": "data/paper/result_02/supplementary/unit_genotype_mapping.csv.gz",
+      "role": "current supplementary source/weight/readout/identity analysis input",
+      "status": "exported",
+      "bytes": 27732959,
+      "sha256": "b22744cdc7f59a9cde2c11628de751b1abc7ca8fe568e27167921c67ca5b4939"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/exposure/two_query_delta_v1/complex_homology_delta.csv",
+      "destination": "data/paper/result_02/supplementary/binding_homology.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 79037,
+      "sha256": "adb39670d945f33713ce2703f0399a0c29044709e37b0480d40f958ed5ac5356"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_related_blocks.csv",
+      "destination": "data/paper/result_02/supplementary/binding_blocks.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 66683,
+      "sha256": "34bc837572295377deb93b534129ab5795d75743585ca81b6e4b880982a1e686"
+    },
+    {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/NecTo_Figure4_ExactI_20261125_v1/nodes/excluded_step150000/I_scores.csv",
+      "destination": "data/paper/result_02/supplementary/binding_filtered_I_scores.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 891239,
+      "sha256": "d27ab2332ce7ddc076eeb6e319a133d52f220d7b7f2e77d16b078d105900919c"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4e%E4%B8%89%E6%A8%A1%E5%9E%8B%E8%87%AA%E7%94%B1%E8%83%BD%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/%E6%8A%98%E5%8F%A0/%E7%BB%9F%E8%AE%A1/full_backgrounds.csv.gz",
+      "destination": "data/paper/result_02/supplementary/ablation_folding_full_backgrounds.csv.gz",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 817068,
+      "sha256": "ff383046722a4b48b401530b5d92b11af369a820dd31ebf58e2147a6354fcf26"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4e%E4%B8%89%E6%A8%A1%E5%9E%8B%E8%87%AA%E7%94%B1%E8%83%BD%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/%E6%8A%98%E5%8F%A0/%E7%BB%9F%E8%AE%A1/mutants_backgrounds.csv.gz",
+      "destination": "data/paper/result_02/supplementary/ablation_folding_mutant_backgrounds.csv.gz",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 1633978,
+      "sha256": "19d9f4555f3c95f596d0aba4a93c9706cc4a78afc4f8d73481e2af88eef5c56b"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4e%E4%B8%89%E6%A8%A1%E5%9E%8B%E8%87%AA%E7%94%B1%E8%83%BD%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/%E7%BB%93%E5%90%88/binding_backgrounds.csv.gz",
+      "destination": "data/paper/result_02/supplementary/ablation_binding_backgrounds.csv.gz",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 984706,
+      "sha256": "83cad8bf5f4a0214ab76582efc5e8cef096bf06518e689ab151b9419cf0f16ca"
+    },
+    {
+      "source": "author-generated://2026-12-01/supplementary-source-export",
+      "destination": "data/paper/result_02/supplementary/local_source_manifest.json",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 5832,
+      "sha256": "05933feae6fcce5ec183897da0c7844488b6d59c52ca0013abf002dc864546c0",
+      "original_sha256": "76ae0c6c2ebf303eef95e834efce620f181aa61b571b9c60e7088e1b64b2e2f6"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/self/structure_self_energy_gaps.csv",
+      "destination": "data/paper/result_03/self/expected_structure_gaps.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 44324,
+      "sha256": "1b8c8e92dd4a3c36ea92dc34e54d9946756200b84a2918fe8d51daec53285ab7"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE/self/residue_volume_and_self_energy.csv",
+      "destination": "data/paper/result_03/self/expected_volume_means.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 992,
+      "sha256": "03c4766c7afd846a36761bfe31018c782cb8b8011800c52ddf46023b65f32df4"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/full_summary/old_six_class_results.csv",
+      "destination": "data/paper/result_03/contacts/expected_original66.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 3888,
+      "sha256": "6ed0b4781797c63b9cb0ae125d5630e950242da2b00bd4309942ac8aa696bb29"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-27_Figure3%E8%A1%A5%E5%9B%BE%E6%89%A9%E5%A2%9E/full_summary/new_six_class_results.csv",
+      "destination": "data/paper/result_03/contacts/expected_additional132.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 4076,
+      "sha256": "3f0e3998dea3322464ff74d975299a3e7fc8b4b97ef43e9e07387ac550ca7ac7"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E8%AF%84%E5%88%86/signed_scores.csv",
+      "destination": "data/paper/result_04/signed_charge_raw_scores.csv",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 20629,
+      "sha256": "993f607be1564d2c4721827a4e5db705af3fe2f082170ef603bfcc4249a30a67"
+    },
+    {
+      "source": "evidence://ProteinPotts/results/2026-11-28_Figure4d%E5%AD%A6%E4%B9%A0%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E7%94%B5%E8%8D%B7%E6%8E%A5%E8%A7%A6/%E8%AF%84%E5%88%86/NecTo_charge_stats.py",
+      "destination": "data/paper/result_04/original_charge_stats.py",
+      "role": "Current ED1-8 or Supplementary Table 1 numerical source/expected reference",
+      "status": "exported",
+      "bytes": 5146,
+      "sha256": "03aede96c437c9ea30ac1c9e6755d3b3823568cc11b9e6a5412de52ca05d7aa6"
+    }
+  ],
+  "training_trace_supplement": {
+    "date": "2026-12-01",
+    "raw_step_rows": 300000,
+    "selected_figure_field": "loss",
+    "objective": "nll + 0.0001 * reg",
+    "source_manifest": "data/paper/result_02/training_trace/provenance.json",
+    "validation": "reproduction/validation/training_trace_20261201/training_trace_recalculation.json",
+    "raw_model_training_reexecuted": false
+  },
+  "numerical_panel_supplement": {
+    "date": "2026-12-01",
+    "new_source_entries": 26,
+    "scope": "Complete current ED1-8 statistical numerical reanalysis; supplementary direct-charge table; existing raw data only, no training, forward or new timing"
+  }
+}

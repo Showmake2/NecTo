@@ -1,0 +1,873 @@
+{
+  "state": "complete",
+  "pdb": "35SB",
+  "checkpoint": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/runs/H30_atom_bb_allKreg/checkpoints/step150000.pt",
+    "sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890"
+  },
+  "pins": {
+    "contract": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/contract_c05_35SB.json",
+      "sha256": "2ebc72b8e03f4e9a9feaa0296584f8e74a663d2ed2e72527b2d93f392ad2811d"
+    },
+    "pdb": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/c05_35SB.pdb",
+      "sha256": "1e24e8b468bc0dfd4c1cf38c52bf27f65f61406a5918e64f696bc216ea750703"
+    },
+    "runtime": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/result2/inputs/runtime.json",
+      "sha256": "531493c3d57fb43f22953bfee1366d36d419cb0ed28445a9e024b55697a22b0f"
+    },
+    "kernel": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/code_v2/result2/NecTo_score_BB150k_stability.py",
+      "sha256": "961820270ed9669c70af7f8373c4dc11c0776697bb0ddfaad1d27f42115760b6"
+    },
+    "parser": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/result4_atom/p53/code_v2/ppi_geometry_source.py",
+      "sha256": "23155af843d8bc2a0bfc6cc3105219fc0ac1d2e739543331a38f8e90e6b2d15c"
+    },
+    "script": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/NecTo_score_holdout_contacts.py",
+      "sha256": "1cec6ac7428823c30edab3dddeda43cd0f089ac0ab5fd87ccf59854d77c7141c"
+    },
+    "graph_sha256": "4e7d8c6f4559b2e98ea2ca7e14315c2153ecf75e0277a0b7913cd800b9188204"
+  },
+  "process": {
+    "host": "pro6000-2",
+    "pid": 626232,
+    "start_ticks": "484451087",
+    "comm": "NecToF30535SB",
+    "argv": [
+      "NecToF30535SB                                                    ",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/releases/R1_v3_20261108_rc3/code/NecTo_entry.py",
+      "--label",
+      "NecToF30535SB",
+      "--receipt",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/startup_c05_35SB.json",
+      "--gpu-check",
+      "--script",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/NecTo_score_holdout_contacts.py",
+      "--contract",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/contract_c05_35SB.json",
+      "--pdb",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/c05_35SB.pdb",
+      "--startup",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/startup_c05_35SB.json",
+      "--output",
+      "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/output_c05_35SB"
+    ],
+    "session": "NecToF3_holdout26r1_G6",
+    "gpu": "6",
+    "gpu_rows": [
+      [
+        "626232",
+        "NecToF30535SB                                                    ",
+        "GPU-e97cf40b-3aa0-dc46-2d51-1c314a48e0d9"
+      ]
+    ],
+    "entry": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/startup_c05_35SB.json",
+      "sha256": "e6d1e215b04ad60f16454b362cf80a259c4ab42cc64b52d5afcd935fc0de874e"
+    }
+  },
+  "fixed_singlemask_checks": {
+    "146": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "91": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "9": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "13": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "95": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "32": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "109": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "38": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "113": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "31": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "120": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    },
+    "147": {
+      "C": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "A": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      },
+      "B": {
+        "all_encoder_fields_bitwise_equal": true,
+        "target_identity_hidden": true,
+        "target_sidechain_hidden": true,
+        "backbone_preserved": true,
+        "fields": [
+          "atom_visible",
+          "backbone",
+          "backbone_mask",
+          "chain_idx",
+          "common_E_idx",
+          "common_geometry_mask",
+          "elements",
+          "residue_idx",
+          "sequence",
+          "sidechain_coordinates",
+          "targets",
+          "valid",
+          "visible"
+        ]
+      }
+    }
+  },
+  "targets": 12,
+  "candidate_states": 240,
+  "forward_calls": 24,
+  "max_closure_error": 0.0,
+  "files": {
+    "group_readout.csv": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/output_c05_35SB/group_readout.csv",
+      "sha256": "bfa88240788b74aa415d9539d14790b30078a8d1cdfe9a100eb5e34a03d59cad"
+    },
+    "raw_atom_output.json.gz": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/output_c05_35SB/raw_atom_output.json.gz",
+      "sha256": "2318c386da929abc41e242ea4b7c47226c570632de893e0f30920ab14bddedab"
+    },
+    "readout.csv": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_contacts_holdout26r1/output_c05_35SB/readout.csv",
+      "sha256": "8507c2ab3a9dd8d5f2cc9126c62849ec606446c7edce206ee60c512574138c38"
+    }
+  }
+}

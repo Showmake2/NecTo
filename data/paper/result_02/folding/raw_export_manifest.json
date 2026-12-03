@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "status": "frozen_score_export",
+  "main_units": 369093,
+  "main_backgrounds": 1452,
+  "checkpoint_sha256": "459726958d73ef27e472ae8046c1d94c9e03d4095d21376b1eac9d23fb282434",
+  "model": "NecTo A1 seed42 150k",
+  "methods": [
+    "NecTo",
+    "COORDinator",
+    "ESM-1v",
+    "ESM-2",
+    "ESM-IF1",
+    "FoldX",
+    "MIF",
+    "PottsMPNN",
+    "ProSST-4096",
+    "ProteinMPNN",
+    "Pythia",
+    "SaProt",
+    "StructureDCA",
+    "VenusREM"
+  ],
+  "coverage": [
+    {
+      "method": "NecTo",
+      "original_score_rows": 369093,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "COORDinator",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "ESM-1v",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "ESM-2",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "ESM-IF1",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "FoldX",
+      "original_score_rows": 369076,
+      "main_finite_units": 369076,
+      "main_missing_units": 17
+    },
+    {
+      "method": "MIF",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "PottsMPNN",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "ProSST-4096",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "ProteinMPNN",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "Pythia",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "SaProt",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "StructureDCA",
+      "original_score_rows": 394027,
+      "main_finite_units": 369093,
+      "main_missing_units": 0
+    },
+    {
+      "method": "VenusREM",
+      "original_score_rows": 393276,
+      "main_finite_units": 368342,
+      "main_missing_units": 751
+    }
+  ],
+  "files": {
+    "raw_backgrounds.csv.gz": {
+      "rows": 1452,
+      "columns": [
+        "group",
+        "family",
+        "endpoint",
+        "reference_sequence_sha256",
+        "context",
+        "block"
+      ],
+      "bytes": 97698,
+      "sha256": "15fbdae82e33b7e324e436a51d068d638deef8b9770ab605f3c919a45f5700b8"
+    },
+    "raw_source_membership.csv.gz": {
+      "rows": 369093,
+      "columns": [
+        "dataset",
+        "unit_id"
+      ],
+      "bytes": 14365154,
+      "sha256": "1a05c72e032b0f5ac71af268cd5a3d4cb4edc9dff3468819a481ec0f18b36b24"
+    },
+    "raw_units_scores.csv.gz": {
+      "rows": 369093,
+      "columns": [
+        "unit_id",
+        "group",
+        "y",
+        "order",
+        "NecTo",
+        "COORDinator",
+        "ESM-1v",
+        "ESM-2",
+        "ESM-IF1",
+        "FoldX",
+        "MIF",
+        "PottsMPNN",
+        "ProSST-4096",
+        "ProteinMPNN",
+        "Pythia",
+        "SaProt",
+        "StructureDCA",
+        "VenusREM"
+      ],
+      "bytes": 62160344,
+      "sha256": "511da90b03d9a86d13bb6cbf7dd091b7f63689673a73202bfcc486655cf735bc"
+    }
+  },
+  "source_files": {
+    "figure2_all_stability_20261021_v1/genotype_endpoint_units.csv.gz": {
+      "bytes": 33976144,
+      "sha256": "98981c6cff34a15e8c024fb097ec68959297f58082e383b53d9c62d7dfb88ce6"
+    },
+    "figure2_all_stability_20261021_v1/background_definitions.csv": {
+      "bytes": 306235,
+      "sha256": "fdefd4f4036d11c822cd9763afe7276e6b1476af301919afed4b099cc76f6c89"
+    },
+    "figure2_generalization_20261028_v1/protein_exposure_homology.csv": {
+      "bytes": 148952,
+      "sha256": "a132d8c898d32d257b63610bb41cd36b6cf62464e91c35792ed08d019482ff68"
+    },
+    "figure2_all_stability_20261021_v1/source_record_manifest.csv.gz": {
+      "bytes": 36034658,
+      "sha256": "1b2cdefbcabfed5e95abed0b96f11c86f4ffae01f57a3dd507cb82376ad0df75"
+    },
+    "figure2_A1_150k_20261025_v1/per_background.csv": {
+      "bytes": 4168614,
+      "sha256": "2822134f5df9ee28e541edb3a389e28fbf79eec49ce1bf3b645e79d1b69286a2"
+    },
+    "figure_handoff_A1_150k_20261025/stability_units_with_labels.csv.gz": {
+      "bytes": 35697802,
+      "sha256": "371090ba57f798c789656daf937851a304bdef1945c939fd11c19a5a6930bf71"
+    },
+    "figure2_all_stability_20261021_v1/COORDinator_genotype_scores.csv.gz": {
+      "bytes": 18979809,
+      "sha256": "b7783d073ed6b00497a5ca15a3664c99a2c44e70da5f057969bf9b34b1055067"
+    },
+    "figure2_all_stability_20261021_v1/ESM-1v_genotype_scores.csv.gz": {
+      "bytes": 18935531,
+      "sha256": "5c30c05222f79e1d7186edda03ed69028da433d7fb362b561b06c558d599aed7"
+    },
+    "figure2_all_stability_20261021_v1/ESM-2_genotype_scores.csv.gz": {
+      "bytes": 18882862,
+      "sha256": "efb5f736ffb8d59158d2f609389c9f63757cfcd79ab838b937252e646926b589"
+    },
+    "figure2_all_stability_20261021_v1/ESM-IF1_genotype_scores.csv.gz": {
+      "bytes": 18329073,
+      "sha256": "74242142d491894024eb517af163439a2d10f83086918825db48ce43fc5b2762"
+    },
+    "figure2_foldx_refresh_20261022_v1/FoldX_genotype_scores.csv.gz": {
+      "bytes": 15964787,
+      "sha256": "8990d36acc321d12dbf74a196343e170ab0cb5b5c9e2399ed3828351d78ed6fe"
+    },
+    "figure2_all_stability_20261021_v1/MIF_genotype_scores.csv.gz": {
+      "bytes": 18881832,
+      "sha256": "e3397d292037007d327804cc6addad28ba8667d8330fe0005493ae5a97e4ecb3"
+    },
+    "figure2_all_stability_20261021_v1/PottsMPNN_genotype_scores.csv.gz": {
+      "bytes": 16974061,
+      "sha256": "f4de71b9fa354c44bc27fd714eccdbfd14b7f3071116497028fecb76e16ee337"
+    },
+    "figure2_all_stability_20261021_v1/ProSST-4096_genotype_scores.csv.gz": {
+      "bytes": 18844338,
+      "sha256": "13d945ab06de2b443b578f266fd3b5ca14e05e9fd7c36a0bb7642a17b4cd5cde"
+    },
+    "figure2_all_stability_20261021_v1/ProteinMPNN_genotype_scores.csv.gz": {
+      "bytes": 18113440,
+      "sha256": "30232e0a2d114544d21bfac322d352d1c77f3e3eb2e9bf2f373db91f1d84f245"
+    },
+    "figure2_all_stability_20261021_v1/Pythia_genotype_scores.csv.gz": {
+      "bytes": 18966994,
+      "sha256": "94e0d98327e8f8e2569a0517dc9a01aac392cf2169cbc4482b4677d1ded4a6c7"
+    },
+    "figure2_all_stability_20261021_v1/SaProt_genotype_scores.csv.gz": {
+      "bytes": 18966570,
+      "sha256": "3db547301bb198d91d061e9d560eb4a26fde2a8687e635ad501e15e1920b1b29"
+    },
+    "figure2_all_stability_20261021_v1/StructureDCA_genotype_scores.csv.gz": {
+      "bytes": 18456519,
+      "sha256": "aeb1e44156a968ea7345b8c90e11430dadec8743768c6644b80a742c6ac8f0db"
+    },
+    "figure2_all_stability_20261021_v1/VenusREM_genotype_scores.csv.gz": {
+      "bytes": 18827345,
+      "sha256": "9b207c4e1cfd5a7c81fdd03e4150d1b0caab5ce3ba1a16ced638771eebcde191"
+    }
+  },
+  "parsing": "Original labels/current NecTo use ordinary pandas parsing; baseline *_genotype_scores use round_trip. Exported values use round-trip CSV reads.",
+  "transformation": "main-scope filtering only; unit/label/group/order and source membership unchanged; scores pivoted into 14 columns, absent predictions remain NA; source record membership deduplicated to set semantics.",
+  "no_new_inference": true
+}

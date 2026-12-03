@@ -1,0 +1,375 @@
+{
+  "schema": "NecTo-upstream-data-sources-v1",
+  "verified_on": "2026-12-03",
+  "sources": [
+    {
+      "id": "proteinmpnn_pdb20210802",
+      "name": "ProteinMPNN PDB20210802",
+      "category": "large_training_source",
+      "manuscript_use": "Original PDB chains; 336665 selected training inputs.",
+      "official_entry": "https://github.com/dauparas/ProteinMPNN/tree/main/training",
+      "doi": "10.1126/science.add2187",
+      "doi_url": "https://doi.org/10.1126/science.add2187",
+      "verification_date": "2026-12-03",
+      "snapshot": "2021-08-02",
+      "download_url": "https://files.ipd.uw.edu/pub/training_sets/pdb_2021aug02.tar.gz",
+      "primary_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/dauparas/ProteinMPNN/main/training/README.md",
+          "finding": "Author README links the 2021 August 2 multichain archive."
+        },
+        {
+          "url": "https://www.ipd.uw.edu/publication-pdfs/275/3d98c978aed6d429d315317432f674b9/science.add2187.pdf",
+          "finding": "Original author-hosted published ProteinMPNN article."
+        }
+      ]
+    },
+    {
+      "id": "proteina_complexa_pdb_lists",
+      "name": "Proteina-Complexa PDB selection lists",
+      "category": "large_training_source",
+      "manuscript_use": "Additional asymmetric-unit protein chains from the first coordinate model; 35746 selected inputs.",
+      "official_entry": "https://github.com/NVIDIA-BioNeMo/Proteina-Complexa",
+      "doi": "10.48550/arXiv.2603.27950",
+      "doi_url": "https://doi.org/10.48550/arXiv.2603.27950",
+      "verification_date": "2026-12-03",
+      "frozen_selection_commit": "acf55a89a9a7206d5ce9abc0bf2246c3b3829f92",
+      "selection_index_url": "https://raw.githubusercontent.com/NVIDIA-BioNeMo/Proteina-Complexa/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/assets/data/pdb_multimer_ids.txt",
+      "coordinate_service": "https://files.rcsb.org/",
+      "primary_evidence": [
+        {
+          "url": "https://arxiv.org/abs/2603.27950",
+          "finding": "Author preprint title, ICLR 2026 venue and arXiv-issued DOI."
+        },
+        {
+          "url": "https://research.nvidia.com/labs/genair/proteina-complexa/",
+          "finding": "Official project page links source, paper and Teddymer."
+        },
+        {
+          "url": "https://github.com/NVIDIA-BioNeMo/Proteina-Complexa",
+          "finding": "Official Data section identifies PDB chain list and metadata files."
+        }
+      ]
+    },
+    {
+      "id": "plinder",
+      "name": "PLINDER",
+      "category": "large_training_source",
+      "manuscript_use": "Protein receptor coordinates only; 54434 selected inputs.",
+      "official_entry": "https://www.plinder.sh/",
+      "doi": "10.1101/2024.07.17.603955",
+      "doi_url": "https://doi.org/10.1101/2024.07.17.603955",
+      "verification_date": "2026-12-03",
+      "official_docs": "https://plinder-org.github.io/plinder/tutorial/dataset.html",
+      "official_source": "https://github.com/plinder-org/plinder",
+      "selection_index_url": "https://raw.githubusercontent.com/NVIDIA-BioNeMo/Proteina-Complexa/acf55a89a9a7206d5ce9abc0bf2246c3b3829f92/assets/data/plinder_valid_ids.txt",
+      "primary_evidence": [
+        {
+          "url": "https://www.plinder.sh/",
+          "finding": "Official project page links the original PLINDER paper, dataset and documentation."
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1101/2024.07.17.603955",
+          "finding": "Primary DOI metadata matches the manuscript title."
+        }
+      ],
+      "doi_verification": {
+        "doi": "10.1101/2024.07.17.603955",
+        "source_url": "https://api.crossref.org/works/10.1101/2024.07.17.603955",
+        "status": "verified_primary_metadata",
+        "title": [
+          "PLINDER: The protein-ligand interactions dataset and evaluation resource"
+        ],
+        "publisher": "openRxiv",
+        "landing_url": "https://doi.org/10.1101/2024.07.17.603955",
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              7,
+              17
+            ]
+          ]
+        },
+        "links": [
+          {
+            "URL": "https://syndication.highwire.org/content/doi/10.1101/2024.07.17.603955",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "la_proteina_afdb_lists",
+      "name": "La-Proteina AFDB selection lists",
+      "category": "large_training_source",
+      "manuscript_use": "AFDB v4 monomer selection used for 344243 training inputs.",
+      "official_entry": "https://github.com/NVIDIA-BioNeMo/la-proteina",
+      "doi": "10.48550/arXiv.2507.09466",
+      "doi_url": "https://doi.org/10.48550/arXiv.2507.09466",
+      "verification_date": "2026-12-03",
+      "official_selection_resource": "https://catalog.ngc.nvidia.com/orgs/nvidia/clara/resources/la_proteina_afdb_ids.zip",
+      "primary_evidence": [
+        {
+          "url": "https://arxiv.org/abs/2507.09466",
+          "finding": "Author preprint title and arXiv-issued DOI."
+        },
+        {
+          "url": "https://github.com/NVIDIA-BioNeMo/la-proteina/blob/main/README.md",
+          "finding": "Official README identifies the AFDB training ID lists."
+        },
+        {
+          "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/clara/resources/la_proteina_afdb_ids.zip/-/file-browser",
+          "finding": "Official NVIDIA NGC resource provides La-Proteina_AFDB_IDs.zip."
+        }
+      ]
+    },
+    {
+      "id": "afdb_v4",
+      "name": "AlphaFold Protein Structure Database v4",
+      "category": "large_training_source",
+      "manuscript_use": "La-Proteina-selected monomer coordinates reconstructed with Foldcomp.",
+      "official_entry": "https://alphafold.ebi.ac.uk/download",
+      "doi": "10.1093/nar/gkad1011",
+      "doi_url": "https://doi.org/10.1093/nar/gkad1011",
+      "verification_date": "2026-12-03",
+      "bulk_archive": "https://ftp.ebi.ac.uk/pub/databases/alphafold/",
+      "version": "v4",
+      "primary_evidence": [
+        {
+          "url": "https://alphafold.ebi.ac.uk/download",
+          "finding": "Official coordinate download portal."
+        },
+        {
+          "url": "https://academic.oup.com/nar/article/52/D1/D368/7337620",
+          "finding": "Original AFDB 2024 resource article and versioned archive information."
+        }
+      ],
+      "doi_verification": {
+        "doi": "10.1093/nar/gkad1011",
+        "source_url": "https://api.crossref.org/works/10.1093/nar/gkad1011",
+        "status": "verified_primary_metadata",
+        "title": [
+          "AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences"
+        ],
+        "publisher": "Oxford University Press (OUP)",
+        "landing_url": "https://doi.org/10.1093/nar/gkad1011",
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              11,
+              2
+            ]
+          ]
+        },
+        "links": [
+          {
+            "URL": "https://academic.oup.com/nar/article-pdf/52/D1/D368/55039845/gkad1011.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "syndication"
+          },
+          {
+            "URL": "https://academic.oup.com/nar/article-pdf/52/D1/D368/55039845/gkad1011.pdf",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddymer",
+      "name": "Teddymer",
+      "category": "large_training_source",
+      "manuscript_use": "Contacting domains split into two chains from predicted monomers; 510121 selected inputs.",
+      "official_entry": "https://teddymer.foldseek.com/",
+      "doi": "10.48550/arXiv.2603.27950",
+      "doi_url": "https://doi.org/10.48550/arXiv.2603.27950",
+      "verification_date": "2026-12-03",
+      "resolved_official_entry": "https://teddymer.steineggerlab.workers.dev/",
+      "download_url": "https://teddymer.steineggerlab.workers.dev/foldseek/teddymer_dimerpdbs.tar",
+      "metadata_download_url": "https://teddymer.steineggerlab.workers.dev/foldseek/teddymer.tar.gz",
+      "license": "CC-BY-NC-4.0",
+      "primary_evidence": [
+        {
+          "url": "https://research.nvidia.com/labs/genair/proteina-complexa/",
+          "finding": "Official project page identifies Teddymer and links its dataset."
+        },
+        {
+          "url": "https://teddymer.steineggerlab.workers.dev/",
+          "finding": "Official index lists dimer PDB archive (351.6 GB), metadata and license."
+        }
+      ]
+    },
+    {
+      "id": "megascale",
+      "name": "MegaScale",
+      "category": "large_benchmark_source",
+      "manuscript_use": "Dominant folding benchmark component from single/double mutant measurements.",
+      "official_entry": "https://zenodo.org/records/7992926",
+      "doi": "10.5281/zenodo.7992926",
+      "doi_url": "https://doi.org/10.5281/zenodo.7992926",
+      "verification_date": "2026-12-03",
+      "version": "v2_230420",
+      "paper_doi": "10.1038/s41586-023-06328-6",
+      "download_url": "https://zenodo.org/records/7992926/files/Processed_K50_dG_datasets.zip?download=1",
+      "primary_evidence": [
+        {
+          "url": "https://api.datacite.org/dois/10.5281/zenodo.7992926",
+          "finding": "Primary DOI metadata confirms title, v2_230420 and original deposit."
+        },
+        {
+          "url": "https://www.nature.com/articles/s41586-023-06328-6",
+          "finding": "Original experimental paper."
+        }
+      ],
+      "doi_verification": {
+        "doi": "10.5281/zenodo.7992926",
+        "source_url": "https://api.datacite.org/dois/10.5281/zenodo.7992926",
+        "status": "verified_primary_metadata",
+        "title": [
+          {
+            "title": "Mega-scale experimental analysis of protein folding stability in biology and design"
+          }
+        ],
+        "landing_url": "https://zenodo.org/record/7992926",
+        "published": "2023",
+        "version": "v2_230420",
+        "related_identifiers": [
+          {
+            "relationType": "IsVersionOf",
+            "relatedIdentifier": "10.5281/zenodo.7401274",
+            "relatedIdentifierType": "DOI"
+          }
+        ]
+      }
+    },
+    {
+      "id": "skempi2",
+      "name": "SKEMPI 2.0",
+      "category": "benchmark_source",
+      "manuscript_use": "4545 selected binding observations; 4436 quantitative after censoring exclusions.",
+      "official_entry": "https://life.bsc.es/pid/skempi2/database/index",
+      "doi": "10.1093/bioinformatics/bty635",
+      "doi_url": "https://doi.org/10.1093/bioinformatics/bty635",
+      "verification_date": "2026-12-03",
+      "download_url": "https://life.bsc.es/pid/skempi2/database/download/skempi_v2.csv",
+      "primary_evidence": [
+        {
+          "url": "https://doi.org/10.1093/bioinformatics/bty635",
+          "finding": "Original resource paper links its official dataset."
+        },
+        {
+          "url": "https://life.bsc.es/pid/skempi2/database/index",
+          "finding": "Official database and Download navigation."
+        }
+      ],
+      "doi_verification": {
+        "doi": "10.1093/bioinformatics/bty635",
+        "source_url": "https://api.crossref.org/works/10.1093/bioinformatics/bty635",
+        "status": "verified_primary_metadata",
+        "title": [
+          "SKEMPI 2.0: an updated benchmark of changes in protein–protein binding energy, kinetics and thermodynamics upon mutation"
+        ],
+        "publisher": "Oxford University Press (OUP)",
+        "landing_url": "https://doi.org/10.1093/bioinformatics/bty635",
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              7,
+              18
+            ]
+          ]
+        },
+        "links": [
+          {
+            "URL": "https://academic.oup.com/bioinformatics/article-pdf/35/3/462/48964825/bioinformatics_35_3_462.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "syndication"
+          },
+          {
+            "URL": "https://academic.oup.com/bioinformatics/article-pdf/35/3/462/48964825/bioinformatics_35_3_462.pdf",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ab_bind",
+      "name": "AB-Bind",
+      "category": "benchmark_source",
+      "manuscript_use": "855 selected antibody/partner binding observations.",
+      "official_entry": "https://github.com/sarahsirin/AB-Bind-Database",
+      "doi": "10.1002/pro.2829",
+      "doi_url": "https://doi.org/10.1002/pro.2829",
+      "verification_date": "2026-12-03",
+      "download_entry": "https://github.com/sarahsirin/AB-Bind-Database/blob/master/AB-Bind_experimental_data.csv",
+      "primary_evidence": [
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/pro.2829",
+          "finding": "Original author paper and DOI."
+        },
+        {
+          "url": "https://github.com/sarahsirin/AB-Bind-Database",
+          "finding": "Author repository supplies experimental CSV and structures."
+        }
+      ],
+      "doi_verification": {
+        "doi": "10.1002/pro.2829",
+        "source_url": "https://api.crossref.org/works/10.1002/pro.2829",
+        "status": "verified_primary_metadata",
+        "title": [
+          "<scp>AB</scp>\n            ‐Bind: Antibody binding mutational database for computational affinity predictions"
+        ],
+        "publisher": "Wiley",
+        "landing_url": "https://doi.org/10.1002/pro.2829",
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              11,
+              6
+            ]
+          ]
+        },
+        "links": [
+          {
+            "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fpro.2829",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/pro.2829",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/pro.2829",
+            "content-type": "application/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/pro.2829",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ]
+      }
+    }
+  ],
+  "local_training_manifest": "code/training/combined_data_package_manifest.json",
+  "local_paper_data_root": "data/paper",
+  "project_large_asset_release": "manuscript-2026-12-03"
+}

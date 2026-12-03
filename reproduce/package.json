@@ -1,6 +1,0 @@
-{
-  "name": "necto-original-figure-reproduction",
-  "private": true,
-  "description": "Optional original Result 6 supplementary native PowerPoint builder",
-  "dependencies": {"pptxgenjs": "4.0.1"}
-}

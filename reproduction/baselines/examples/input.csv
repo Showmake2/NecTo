@@ -1,0 +1,4 @@
+id,task,input_path,input_kind,left,right,mutations,numbering,measurement
+ubq_K27R,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27R,author,
+ubq_joint,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27R;A:D52E,author,
+ubq_declared_noop,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27K,author,

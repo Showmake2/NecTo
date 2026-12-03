@@ -1,4 +1,0 @@
-# Tested with Python 3.12.14 and these versions. No comparison model is required.
-numpy==2.5.4
-pandas==3.0.1
-matplotlib==3.11.2

@@ -1,0 +1,200 @@
+"""Frozen native MIF, physical-chain WT masked-marginal PPI baseline."""
+import argparse,collections,fcntl,hashlib,importlib.util,io,json,math,os,sys,time
+from pathlib import Path
+import subprocess,tempfile
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts')
+O=P/'runs/comparison_tables_20261015'
+R=Path('/vdc/projects/hst/outputs/ProteinPotts/mif_ppi_20261018')
+OLD=O/'mif_review'
+AA='ACDEFGHIKLMNPQRSTVWY'
+AA3=dict(zip(AA,'ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR'.split()))
+READOUT='sum_physical_chains_WT_single_mask_logodds_additive_not_binding_cycle_v1'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def enc(x):return (json.dumps(x,ensure_ascii=False,allow_nan=False,sort_keys=True,indent=2)+'\n').encode()
+def save(p,x):
+ p=Path(p);assert p.is_relative_to(R);p.parent.mkdir(parents=True,exist_ok=True)
+ b=enc(x);q=p.with_name(p.name+'.'+str(os.getpid())+'.partial')
+ with q.open('xb')as f:f.write(b);f.flush();os.fsync(f.fileno())
+ os.replace(q,p)
+def ref(p):return dict(path=str(p),sha256=sha(p))
+def read(p):return json.loads(Path(p).read_bytes())
+def module(p,name,expected=None):
+ if expected:assert sha(p)==expected
+ spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+def mount():
+ assert subprocess.check_output(['findmnt','-n','-o','UUID','--mountpoint','/vdc'],text=True).strip()=='699ea0e8-9ea1-41d5-88ed-0fc0a7054cdc'
+def bridge():
+ cfg=read(O/'ppi_native_prepared_20261016_v1/runtime.json')
+ shared=module(cfg['bridge']['path'],'mif_ppi_frozen_C0_bridge',cfg['bridge']['sha256'])
+ return shared,shared.parser(cfg['path_resolution_witness'])
+def load_case(item,native):
+ sr=item['structure'];assert sha(sr['path'])==sr['sha256']
+ st=native.load_complex(Path(sr['path']),sr['left_chains'],sr['right_chains'])
+ if item['kind']=='core':
+  s=read(item['source']['path']);assert sha(item['source']['path'])==item['source']['sha256']
+  assert s['rows']==item['rows'] and s['structure']==sr
+  rows=s['rows']
+ else:
+  lookup={tuple(k):i for i,k in enumerate(st.residue_ids)};rows=[]
+  for r in item['rows']:
+   genotype=[]
+   for chain,num,ic,wt,mut in r['changes']:
+    i=lookup[(chain,num,ic)];assert st.sequence[i]==wt and mut in AA
+    genotype.append([i,AA.index(mut)])
+   rows.append(dict(input_id='abmodel:'+str(r['source_row']),genotype=genotype))
+ assert len({r['input_id']for r in rows})==len(rows)
+ for r in rows:
+  assert len(r['genotype'])==len({i for i,a in r['genotype']})
+  assert all(0<=i<len(st.sequence)and 0<=a<20 for i,a in r['genotype'])
+ return st,rows
+def atoms(path):
+ result={};names={}
+ for line in Path(path).read_text(errors='replace').splitlines():
+  if line.startswith('ENDMDL'):break
+  if not line.startswith(('ATOM  ','HETATM'))or len(line)<54 or line[16]not in (' ','A'):continue
+  name,resname=line[12:16].strip(),line[17:20].strip().upper()
+  if name not in ('N','CA','C','O')or(line.startswith('HETATM')and resname!='MSE'):continue
+  key=(line[21],int(line[22:26]),line[26].strip());names[key]=resname
+  d=result.setdefault(key,{})
+  if name not in d or line[16]==' ':d[name]=[float(line[j:j+8])for j in (30,38,46)]
+ return result,names
+def chain_input(item,st,chain,np):
+ ats,names=atoms(item['structure']['path']);ids=[i for i,k in enumerate(st.residue_ids)if k[0]==chain]
+ positions=st.residue_index[ids]-st.residue_index[ids[0]];length=int(positions[-1])+1
+ assert len(set(positions))==len(ids)and length>0
+ sequence=['X']*length;coords=np.full((length,3,3),np.nan,dtype=np.float64);lookup={};lines=[];source_error=0.
+ for i,pos0 in zip(ids,positions):
+  j=int(pos0);lookup[i]=j;sequence[j]=st.sequence[i];key=tuple(st.residue_ids[i]);assert key in ats
+  for slot,name in enumerate(('N','CA','C')):
+   if name in ats[key]:coords[j,slot]=ats[key][name]
+  if st.mask[i]:
+   assert np.isfinite(coords[j]).all();source_error=max(source_error,float(np.max(np.abs(coords[j]-st.coordinates[i,:3]))))
+  for name,value in ats[key].items():
+   serial=len(lines)+1;assert serial<=99999 and j+1<=9999
+   lines.append(f'ATOM  {serial:5d} {name:>4s} {AA3.get(sequence[j],"UNK")} A{j+1:4d}    '+''.join(f'{v:8.3f}'for v in value)+f'  1.00 90.00          {name[0]:>2s}\n')
+ seq=''.join(sequence);assert source_error<=.00051
+ digest=hashlib.sha256(seq.encode()+coords.astype('<f8').tobytes()).hexdigest()
+ return seq,coords,lookup,''.join(lines)+'TER\nEND\n',dict(chain=chain,length=length,source_complete_backbone_max_abs_A=source_error,geometry_sha256=digest,numbering='explicit frozen insertion-aware chain numbering; gaps retained as X',new_coordinates=False,chain_boundary_concatenated=False)
+def prepare():
+ assert not(R/'contract.json').exists(),'Existing contract: inspect and reuse instead of re-preparing'
+ _,native=bridge();manifest=read(O/'ppi_native_prepared_20261016_v1/source_manifest.json');items=[];ids=[]
+ for src in manifest['sources']:
+  assert sha(src['path'])==src['sha256'];s=read(src['path'])
+  items.append(dict(id=src['id'],kind='core',source=src,structure=s['structure'],rows=s['rows']))
+  ids.extend(r['input_id']for r in s['rows'])
+ assert len(items)==254 and len(ids)==len(set(ids))==4890
+ source=P/'runs/dataset_coverage_review_20261015/canonical_tests/AB_Bind_structure_strata.json'
+ author=[{k:r[k]for k in ['source_row','source_structure','changes','partners','structure','structure_sha256','native_input']}for r in read(source)['author_model']]
+ groups=collections.defaultdict(list)
+ for r in author:groups[(r['structure'],r['structure_sha256'],r['partners'])].append(r)
+ assert len(author)==45 and len(groups)==3
+ save(R/'author_model/label_free_inputs.json',author)
+ for ordinal,((path,digest,partners),rows)in enumerate(sorted(groups.items())):
+  left,right=partners.split('_');items.append(dict(id='author_model_'+str(ordinal),kind='author',source=ref(R/'author_model/label_free_inputs.json'),structure=dict(path=path,sha256=digest,left_chains=left,right_chains=right),rows=rows))
+ counts=[]
+ for item in items:
+  st,rr=load_case(item,native);lengths=[]
+  for chain in dict.fromkeys(st.residue_ids[p][0]for r in rr for p,a in r['genotype']):
+   pp=[i for i,k in enumerate(st.residue_ids)if k[0]==chain];lengths.append(int(st.residue_index[pp[-1]]-st.residue_index[pp[0]])+1)
+  item['target_chain_lengths']=lengths;counts.append(dict(id=item['id'],rows=len(rr),lengths=lengths,mutation_orders=sorted({len(r['genotype'])for r in rr})))
+ input_data=dict(schema='MIF_PPI_chain_label_free_inputs_v1',items=items,core_IDs=4890,author_IDs=45,source_count=254,author_backgrounds=3,sorted_IDs_LF_sha256=hashlib.sha256(('\n'.join(sorted(ids))+'\n').encode()).hexdigest(),labels_present=False)
+ save(R/'input_manifest.json',input_data)
+ old=read(OLD/'smoke_GPU_contract_sealed_v2.json');audit=read(OLD/'parameter_audit_v2.json')
+ assets=[dict(path=str(OLD/'assets/source'/r['path']),sha256=r['sha256'])for r in audit['sources']]
+ cfg=read(O/'ppi_native_prepared_20261016_v1/runtime.json')
+ contract=dict(schema='MIF_PPI_user_authorized_fixed_native_chain_v1',owner='mif_ppi_20261018',method='MIF',readout=READOUT,checkpoint=audit['checkpoint'],backend=old['backend'],code=ref(__file__),adapter=ref(OLD/'mif_native_adapter_v2.py'),bridge=cfg['bridge'],path_resolution_witness=cfg['path_resolution_witness'],official_sources=assets,
+  input_manifest=ref(R/'input_manifest.json'),author_metadata_source=ref(source),labels_read_for_inference=False,parameters=3442338,model_precision='FP32_no_autocast_no_TF32',batch_size=2,score_sign=1,
+  multi_mutant='WT independent single-mask additive; cross-chain sum; not native joint or binding cycle',mapping='original first model/blank-A source atoms, explicit frozen chain indices, preserve gaps and incomplete observed context as native NaN/X, no synthesis or cropping',source_context_sizes=counts)
+ save(R/'contract.json',contract);print(json.dumps(dict(status='prepared_label_free',core=4890,author=45,backgrounds=len(items),max_length=max(l for v in counts for l in v['lengths']))))
+def backend(contract):
+ sys.path.insert(0,str(OLD));m=module(contract['adapter']['path'],'mif_ppi_original_adapter',contract['adapter']['sha256'])
+ for r in [contract['checkpoint'],contract['bridge'],*contract['official_sources']]:assert sha(r['path'])==r['sha256']
+ b=m.checked_backend(contract['backend'],'cuda:0');b['torch'].manual_seed(0);return m,b
+def score_item(item,st,rows,m,b,contract,probe=False):
+ np,torch=b['np'],b['torch'];bychain={};proofs=[];terms={r['input_id']:{}for r in rows};reasons=collections.defaultdict(list)
+ for chain in dict.fromkeys(st.residue_ids[p][0]for r in rows for p,a in r['genotype']):
+  seq,coords,lookup,pdbtext,proof=chain_input(item,st,chain,np)
+  needed=[]
+  for r in rows:
+   changes=[(lookup[p],AA[a],p)for p,a in r['genotype']if p in lookup]
+   if not changes:continue
+   missing=[p for j,a,p in changes if seq[j]not in AA or not np.isfinite(coords[j]).all()]
+   if missing:
+    reasons[r['input_id']].append(dict(chain=chain,reason='native_target_NCAC_or_standard_AA_unavailable',sites=missing));continue
+   needed.append((r,changes))
+  centers=sorted({j for r,changes in needed for j,a,p in changes if a!=seq[j]})
+  # Official parser oracle on a representation of the exact existing source
+  # atoms. Renumbering is recorded; coordinates are never generated or fitted.
+  with tempfile.TemporaryDirectory(dir=R/'tmp')as tmp:
+   path=Path(tmp)/'source_chain_numbered.pdb';path.write_text(pdbtext)
+   oracle,oracle_seq,_=b['parse_PDB'](str(path),chain='A')
+  assert oracle_seq==seq and np.array_equal(np.isfinite(oracle),np.isfinite(coords))
+  error=float(np.max(np.abs(oracle[np.isfinite(coords)]-coords[np.isfinite(coords)])))if np.isfinite(coords).any()else 0.
+  assert error<=1e-10;proof['official_parser_coordinate_max_abs_A']=error
+  key=proof['geometry_sha256'];cache_path=R/'chain_cache'/f'{key}.json';cache_path.parent.mkdir(exist_ok=True)
+  with cache_path.with_suffix('.lock').open('a')as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX)
+   cache=read(cache_path)if cache_path.exists()else dict(geometry_sha256=key,checkpoint_sha256=contract['checkpoint']['sha256'],sequence=seq,centers={})
+   assert cache['geometry_sha256']==key and cache['checkpoint_sha256']==contract['checkpoint']['sha256']and cache['sequence']==seq
+   missing=[j for j in centers if str(j)not in cache['centers']];proof.update(reused_centers=len(centers)-len(missing),new_centers=len(missing))
+   if missing:
+    logits=m.score_centers(seq,coords,missing,b,2)
+    if probe:
+     maps,base=m.make_geometry(seq,coords,b);batch=list(missing[:2]);candidate=m.forward_targets(m.graph_batch(seq,batch,base,b),batch,b);repeat=m.forward_targets(m.graph_batch(seq,batch,base,b),batch,b)
+     assert torch.allclose(candidate,repeat,atol=1e-6,rtol=1e-6)
+     err=0.
+     for z,j in enumerate(batch):
+      native_graph=m.native_reference_graph(seq,j,maps,b);prepared=m.graph_batch(seq,[j],base,b)
+      assert all(torch.equal(x,y)for x,y in zip(native_graph,prepared))
+      serial=m.forward_targets(native_graph,[j],b)[0];assert torch.allclose(serial,candidate[z],atol=1e-5,rtol=1e-5)
+      err=max(err,float((serial-candidate[z]).abs().max()))
+     proof.update(native_graph_exact=True,serial_batch_max_abs=err,repeat_max_abs=float((candidate-repeat).abs().max()))
+    for j,value in logits.items():cache['centers'][str(j)]=value.tolist()
+    save(cache_path,cache)
+   valid=np.isfinite(coords).all((1,2)).tolist();logits={j:torch.tensor(cache['centers'][str(j)],dtype=torch.float32)for j in centers}
+   frozen_cache=dict(geometry_sha256=key,checkpoint_sha256=contract['checkpoint']['sha256'],sequence=seq,centers={str(j):cache['centers'][str(j)]for j in centers})
+   cache_digest=hashlib.sha256(enc(frozen_cache)).hexdigest();immutable_cache=R/'chain_cache/versions'/f'{cache_digest}.json'
+   if not immutable_cache.exists():save(immutable_cache,frozen_cache)
+   assert sha(immutable_cache)==cache_digest
+  for row,changes in needed:
+   effective=[(j,a)for j,a,p in changes if a!=seq[j]]
+   score=m.score_record(dict(changes=effective,order=len(effective)),seq,valid,logits,b,allow_self=True)if effective else 0.
+   assert math.isfinite(score);terms[row['input_id']][chain]=score
+  proof['native_sequence_sha256']=hashlib.sha256(seq.encode()).hexdigest();proof['target_centers']=centers;proof['cache']=ref(immutable_cache);proofs.append(proof)
+ predictions=[]
+ original_author={r['source_row']:r for r in item['rows']}if item['kind']=='author'else{}
+ for row in rows:
+  rid=row['input_id'];score=None if reasons[rid]else sum(terms[rid].values())
+  value=dict(input_id=rid,genotype=row['genotype'],residue_keys=[list(st.residue_ids[i])for i,a in row['genotype']],raw_score=score,score=score,status='NA_native_input_unsupported'if score is None else'ok',reasons=reasons[rid],chain_scores=terms[rid])
+  if item['kind']=='author':
+   a=original_author[int(rid.split(':')[1])];value.update(source_row=a['source_row'],source_structure=a['source_structure'],group_id=a['native_input']['sha256'],structure_sha256=a['structure_sha256'])
+  predictions.append(value)
+ return dict(method='MIF',source=item['source'],source_PDB_sha256=item['structure']['sha256'],structure=item['structure'],kind=item['kind'],checkpoint=contract['checkpoint'],code_contract_sha256=sha(R/'contract.json'),readout=READOUT,predictions=predictions,native_proof=proofs,labels_read=False)
+def run(args):
+ contract=read(R/'contract.json');assert sha(__file__)==contract['code']['sha256'];manifest=read(contract['input_manifest']['path']);assert sha(contract['input_manifest']['path'])==contract['input_manifest']['sha256']
+ _,native=bridge();m,b=backend(contract);torch=b['torch'];torch.cuda.set_per_process_memory_fraction(.12)
+ folder=R/('smoke'if args.phase=='smoke'else'production');folder.mkdir(exist_ok=True);(R/'tmp').mkdir(exist_ok=True)
+ state=dict(status='running',method='MIF',phase=args.phase,shard=args.shard,pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],GPU_UUID=os.environ.get('CUDA_VISIBLE_DEVICES'),contract_sha256=sha(R/'contract.json'),started=time.time(),artifacts=[])
+ state_path=folder/f'shard_{args.shard:02}_state.json';save(state_path,state)
+ items=manifest['items']
+ if args.phase=='smoke':
+  short=min(items[:254],key=lambda x:sum(x['target_chain_lengths']));long=max(items[:254],key=lambda x:max(x['target_chain_lengths']));items=[short,long]
+ else:
+  smoke=read(R/'smoke/completion.json');assert smoke['status']=='passed_native_chain_parser_and_numerical_probe'and smoke['contract_sha256']==state['contract_sha256']
+  items=[v for i,v in enumerate(items)if i%args.shards==args.shard]
+ for item in items:
+  st,rows=load_case(item,native)
+  if args.phase=='smoke':rows=[min(rows,key=lambda r:len(r['genotype']))]
+  dest=folder/(item['id']+'.json')
+  if dest.exists():
+   artifact=read(dest);assert artifact['source']==item['source']and artifact['code_contract_sha256']==state['contract_sha256']
+  else:artifact=score_item(item,st,rows,m,b,contract,args.phase=='smoke');save(dest,artifact)
+  state['artifacts'].append(dict(**ref(dest),id=item['id'],kind=item['kind'],rows=len(artifact['predictions'])))
+  state.update(completed_sources=len(state['artifacts']),completed_rows=sum(r['rows']for r in state['artifacts']),peak_vram_mib=torch.cuda.max_memory_reserved()/1048576);save(state_path,state)
+  print(json.dumps({k:state[k]for k in ['phase','shard','completed_sources','completed_rows','peak_vram_mib']}),flush=True)
+ state.update(status='passed_native_chain_parser_and_numerical_probe'if args.phase=='smoke'else'completed_fixed_shard_predictions',ended=time.time());save(folder/('completion.json'if args.phase=='smoke'else f'shard_{args.shard:02}_completion.json'),state)
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--phase',choices=['prepare','smoke','production'],required=True);ap.add_argument('--shard',type=int,default=0);ap.add_argument('--shards',type=int,default=2);args=ap.parse_args();mount();R.mkdir(parents=True,exist_ok=True)
+ if args.phase=='prepare':prepare()
+ else:run(args)
+if __name__=='__main__':main()

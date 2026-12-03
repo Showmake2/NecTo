@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-01",
+  "scope": "Five true native scoring smokes on 1UBQ; FAMPNN/CarbonDesign multiple and no-op; no full benchmark or historical-parity certification",
+  "rows": [
+    {
+      "file": "CarbonDesign.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "CarbonDesign",
+      "status": "scored",
+      "score": -4.862170513137244,
+      "model_forward": true,
+      "protocol_id": "CarbonDesign_native_chainwise_MRF_mut_minus_WT",
+      "reason": null
+    },
+    {
+      "file": "CarbonDesign.v2.jsonl",
+      "id": "NecTo-special-smoke-K27R-D32N",
+      "method": "CarbonDesign",
+      "status": "scored",
+      "score": -5.990456410916522,
+      "model_forward": true,
+      "protocol_id": "CarbonDesign_native_chainwise_MRF_mut_minus_WT",
+      "reason": null
+    },
+    {
+      "file": "CarbonDesign.v2.jsonl",
+      "id": "NecTo-special-smoke-K27K",
+      "method": "CarbonDesign",
+      "status": "noop",
+      "score": 0.0,
+      "model_forward": false,
+      "protocol_id": "CarbonDesign_WT_identity_noop",
+      "reason": "No effective substitutions"
+    },
+    {
+      "file": "FAMPNN.final.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "FAMPNN",
+      "status": "scored",
+      "score": -3.2382516860961914,
+      "model_forward": true,
+      "protocol_id": "FAMPNN_0.3_cath_native_complex_v5_sidechains50",
+      "reason": null
+    },
+    {
+      "file": "FAMPNN.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "FAMPNN",
+      "status": "scored",
+      "score": -3.238250732421875,
+      "model_forward": true,
+      "protocol_id": "FAMPNN_0.3_cath_native_complex_v5_sidechains50",
+      "reason": null
+    },
+    {
+      "file": "FAMPNN.v2.jsonl",
+      "id": "NecTo-special-smoke-K27R-D32N",
+      "method": "FAMPNN",
+      "status": "scored",
+      "score": -3.9271488189697266,
+      "model_forward": true,
+      "protocol_id": "FAMPNN_0.3_cath_native_complex_v5_sidechains50",
+      "reason": null
+    },
+    {
+      "file": "FAMPNN.v2.jsonl",
+      "id": "NecTo-special-smoke-K27K",
+      "method": "FAMPNN",
+      "status": "noop",
+      "score": 0.0,
+      "model_forward": false,
+      "protocol_id": "FAMPNN_WT_identity_noop",
+      "reason": "No effective substitutions"
+    },
+    {
+      "file": "FoldX.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "FoldX",
+      "status": "scored",
+      "score": -0.5124831400000001,
+      "model_forward": true,
+      "protocol_id": "FoldX_RepairPDB_BuildModel5_paired_negative_ddG",
+      "reason": null
+    },
+    {
+      "file": "StructureDCA.final.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "StructureDCA",
+      "status": "scored",
+      "score": -4.117576599121094,
+      "model_forward": true,
+      "protocol_id": "StructureDCA_joint_genotype_negative_eval_mutation",
+      "reason": null
+    },
+    {
+      "file": "StructureDCA.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "StructureDCA",
+      "status": "missing_asset",
+      "score": null,
+      "model_forward": false,
+      "protocol_id": "StructureDCA_initialization",
+      "reason": "required dependency unavailable: No module named 'littlecsv'"
+    },
+    {
+      "file": "StructureDCA.v2.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "StructureDCA",
+      "status": "scored",
+      "score": -4.117576599121094,
+      "model_forward": true,
+      "protocol_id": "StructureDCA_joint_genotype_negative_eval_mutation",
+      "reason": null
+    },
+    {
+      "file": "VenusREM.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "VenusREM",
+      "status": "missing_asset",
+      "score": null,
+      "model_forward": false,
+      "protocol_id": "VenusREM_ProSST2048_WTvisible_chain_additive_alpha0.8",
+      "reason": "genuine chain-specific MSA missing for sequence SHA256 233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa"
+    },
+    {
+      "file": "VenusREM.v2.jsonl",
+      "id": "NecTo-special-smoke-K27R",
+      "method": "VenusREM",
+      "status": "scored",
+      "score": -1.7016570568084717,
+      "model_forward": true,
+      "protocol_id": "VenusREM_ProSST2048_WTvisible_chain_additive_alpha0.8",
+      "reason": null
+    }
+  ],
+  "FAMPNN_repeat_absolute_difference": 9.5367431640625e-07,
+  "FAMPNN_repeat_tolerance": 1e-06,
+  "StructureDCA_fitted_parameter_evaluation_exact": true,
+  "setup": {
+    "commit": "95f70b5c9eb70e0c28b8bd76725129bce4909a72",
+    "littlecsv": "1.0.6",
+    "shared_environment_modified": false
+  },
+  "MSA": {
+    "query_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+    "rows": 21576,
+    "sha256": "fb6d3df0345ab724435717e07f6d554a4c5d641938cb42f9057760704a6b1545",
+    "bundled": false,
+    "source": "msa_provenance.json"
+  },
+  "source_files": [
+    {
+      "path": "common.py",
+      "sha256": "f7d21ce197ce1a43cbf1abed193f12fb48ef764bb5c0705a09423c13952bef48"
+    },
+    {
+      "path": "engines.py",
+      "sha256": "f318b9e27ddf6f0141ec9e353345bd1b33997da4b70cfc79bfef4ff293032969"
+    },
+    {
+      "path": "reference\\carbon_readout.py",
+      "sha256": "bbf1516fb9a49eba1daebd51a88757c72c69686a2f2fc07ec6292ca9d15534c6"
+    },
+    {
+      "path": "reference\\venus_msa_counts.py",
+      "sha256": "c89785d2f597f9b8ed91f22bc6522b614e3e568e4656958e4123987791799b2e"
+    },
+    {
+      "path": "run.py",
+      "sha256": "fd617fe85fb2cc2d69deeebf897eb37e951c7fdb3747ee174e41b66b8147ae7c"
+    },
+    {
+      "path": "setup_sdca.py",
+      "sha256": "abc412af8b85913e40166c5ae7f4d8ff2362f25aebba2346ccf4a7209bdf1cf5"
+    }
+  ]
+}

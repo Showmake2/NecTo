@@ -1,0 +1,145 @@
+{
+  "schema": "NecTo-small-folding-datasets-v1",
+  "selection": "raw_backgrounds.family != MegaScale",
+  "numeric_conversion": "none; original CSV field strings and within-dataset row order retained",
+  "inputs": [
+    {
+      "path": "data/paper/result_02/folding/raw_backgrounds.csv.gz",
+      "sha256": "15fbdae82e33b7e324e436a51d068d638deef8b9770ab605f3c919a45f5700b8"
+    },
+    {
+      "path": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+      "sha256": "511da90b03d9a86d13bb6cbf7dd091b7f63689673a73202bfcc486655cf735bc"
+    },
+    {
+      "path": "data/paper/result_02/inference/stability/source_row_membership.csv.gz",
+      "sha256": "634ce3ae0a9d4af8e74efad12d28cd5e7a8f1e9b68dfaf2c884c0d4db7131c7d"
+    }
+  ],
+  "original_units": 369093,
+  "selected_units": 8454,
+  "families": {
+    "Cianferoni_SH3": {
+      "backgrounds": 2,
+      "units": 17,
+      "source_rows": 17
+    },
+    "FireProt_author_single": {
+      "backgrounds": 218,
+      "units": 3397,
+      "source_rows": 3399
+    },
+    "FireProt_direct": {
+      "backgrounds": 298,
+      "units": 1003,
+      "source_rows": 1359
+    },
+    "GeoStab": {
+      "backgrounds": 405,
+      "units": 2480,
+      "source_rows": 2480
+    },
+    "PTMul": {
+      "backgrounds": 89,
+      "units": 909,
+      "source_rows": 909
+    },
+    "ThermoMutDB": {
+      "backgrounds": 202,
+      "units": 648,
+      "source_rows": 648
+    }
+  },
+  "files": [
+    {
+      "path": "Cianferoni_SH3/backgrounds.csv",
+      "bytes": 639,
+      "sha256": "b6b3bfab7605830264863c979e70fca556e923dd1a58b27e470050840350e81c"
+    },
+    {
+      "path": "Cianferoni_SH3/source_rows.csv.gz",
+      "bytes": 1792,
+      "sha256": "574293a71af22ab87b35c62a377cff3bf69b4b835529bab97364a438a04a8f8b"
+    },
+    {
+      "path": "Cianferoni_SH3/units_scores.csv.gz",
+      "bytes": 3277,
+      "sha256": "9ef142716c104fd62cc4bfb90ee2ffde4c75931d2a0f250a0fc93fae3b2fdc4a"
+    },
+    {
+      "path": "FireProt_author_single/backgrounds.csv",
+      "bytes": 62847,
+      "sha256": "442caf0c388b9587aa93a8833a9e86a07d96abef542160061be0f22b7f5277b8"
+    },
+    {
+      "path": "FireProt_author_single/source_rows.csv.gz",
+      "bytes": 306684,
+      "sha256": "290754730e34e18b0bd63b9b2d720949d6c10f68d64d39011915b40e6bbad8a6"
+    },
+    {
+      "path": "FireProt_author_single/units_scores.csv.gz",
+      "bytes": 568999,
+      "sha256": "3584bde6a8a7130d7561e37f0aa1b04eafeab599e5f3e12ab775208c112f6f13"
+    },
+    {
+      "path": "FireProt_direct/backgrounds.csv",
+      "bytes": 83690,
+      "sha256": "aaec713452a4638358ce519f6e34fc865e325e9d178617bd942d67aca6f9b706"
+    },
+    {
+      "path": "FireProt_direct/source_rows.csv.gz",
+      "bytes": 83914,
+      "sha256": "ff81b412e092f01bbd7ef6e9d23f0cec7ef974745cbac938e68e7973c93860c2"
+    },
+    {
+      "path": "FireProt_direct/units_scores.csv.gz",
+      "bytes": 155785,
+      "sha256": "268c59e70876869d93ef138c81d85b0b3fae9b14d4aa1903e59ffb0d0fe2b3bf"
+    },
+    {
+      "path": "GeoStab/backgrounds.csv",
+      "bytes": 110628,
+      "sha256": "ad1eb1e01c09b43c3152f5fb7b4ae6f54add0455278bd4f12d18d2ca517c71d3"
+    },
+    {
+      "path": "GeoStab/source_rows.csv.gz",
+      "bytes": 225166,
+      "sha256": "befc04d495457597e3c4b1adf5b42a0b1b224ec9c5d0d151fc7e97e82e44e08b"
+    },
+    {
+      "path": "GeoStab/units_scores.csv.gz",
+      "bytes": 426217,
+      "sha256": "f58b1ce5cb889f56c0c8a572687b56e1b067ed47cc529ad63bf17ad51fe5a7ae"
+    },
+    {
+      "path": "PTMul/backgrounds.csv",
+      "bytes": 24182,
+      "sha256": "1a24340dbc18961187ad58574315886c9a2c0737bd325ee27dca7ea69dbac7df"
+    },
+    {
+      "path": "PTMul/source_rows.csv.gz",
+      "bytes": 86360,
+      "sha256": "21bfff76f4a41fa9a872e45c0ef8143c1a5c069644a0fc7ddfb00a14fce2a62e"
+    },
+    {
+      "path": "PTMul/units_scores.csv.gz",
+      "bytes": 156527,
+      "sha256": "39a09ca6554aaa02a272e74a522a229af136b3268edaee1c117b6db552ef2e3d"
+    },
+    {
+      "path": "ThermoMutDB/backgrounds.csv",
+      "bytes": 56017,
+      "sha256": "763b3c4088ab51d0c4ae8aa27efbfdf48e23b05c0e229257fb58bdedb0d53905"
+    },
+    {
+      "path": "ThermoMutDB/source_rows.csv.gz",
+      "bytes": 56049,
+      "sha256": "cda2bf4984ed27dfa7949fb5285f58fbda9bf1f2b271824952aa30d03a7c2e98"
+    },
+    {
+      "path": "ThermoMutDB/units_scores.csv.gz",
+      "bytes": 101923,
+      "sha256": "d6ca4923b8422669d4d62cc2f6dd62fb67758e3bff2208f21759899cfe574192"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+family,dataset,n_registered_ddg,backgrounds_registered_ddg,n_common,backgrounds_common
+FireProt_author_single,fireprot_single,3397,218,3289,140
+FireProt_direct,fireprotdb_ge3,384,98,313,36
+GeoStab,m1261,1254,264,1064,115
+GeoStab,s669,669,100,607,54
+MegaScale,megascale_double,120349,131,120349,131
+MegaScale,megascale_single,240290,238,239539,237
+PTMul,ptmul,909,89,859,51
+ThermoMutDB,thermomutdb_ge3,407,114,314,38

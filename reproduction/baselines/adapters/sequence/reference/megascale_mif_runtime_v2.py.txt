@@ -1,0 +1,169 @@
+"""Production-control draft v2. Compound layer identity; original scientific core unchanged."""
+import fcntl
+import json
+import math
+import os
+from pathlib import Path
+import struct
+import zlib
+import megascale_mif_common_v1 as c
+
+PANELS = {1: 'megascale_single', 2: 'megascale_double'}
+CONTROL_CAP = 128 << 10
+
+
+def composite(panel, opaque):
+    c.require(panel in PANELS.values() and len(opaque) == 64 and set(opaque) <= set('0123456789abcdef'), 'compound_identity')
+    return panel + '__' + opaque
+
+
+def roster(inp):
+    expected = ['opaque_background_sha256', 'layer_1_single_2_double', 'evidence_sha256', 'length', 'accepted_IDs', 'unique_WT_targets', 'native_raw_parser_status']
+    c.require(inp['background_columns'] == expected, 'input_roster_columns')
+    result = [{'composite_id': composite(PANELS[row[1]], row[0]), 'layer': PANELS[row[1]],
+               'opaque_background_sha256': row[0], 'rows': row[4], 'unique_WT_targets': row[5]} for row in inp['backgrounds']]
+    result.sort(key=lambda row: (0 if row['layer'] == 'megascale_single' else 1, row['opaque_background_sha256']))
+    c.require(len(result) == len({row['composite_id'] for row in result}) == 369, 'composite_roster_not_369')
+    for panel, n, rows in [('megascale_single', 238, 240290), ('megascale_double', 131, 124412)]:
+        rr = [row for row in result if row['layer'] == panel]
+        c.require(len(rr) == n and sum(row['rows'] for row in rr) == rows, 'compound_layer_count')
+    return result
+
+
+def roster_sha(rr):
+    return c.h(c.encode(rr))
+
+
+def source_map(refs):
+    result = {}
+    for opaque, reference, shard in c.backgrounds(refs):
+        key = composite(shard['panel_id'], opaque)
+        c.require(key not in result, 'duplicate_compound_source')
+        result[key] = (reference, shard)
+    c.require(len(result) == 369, 'compound_source_count')
+    return result
+
+
+def validate_bundle(blob, metadata):
+    c.require(len(blob) >= 12, 'truncated_bundle')
+    a, b, d = struct.unpack_from('<III', blob)
+    c.require(12 + a + b + d == len(blob), 'bundle_lengths')
+    raw, mask, reasons = [zlib.decompress(part) for part in (blob[12:12+a], blob[12+a:12+a+b], blob[12+a+b:])]
+    n = metadata['n']
+    c.require(len(raw) == 8 * n and len(mask) == (n + 7) // 8 and len(reasons) == metadata['NA'], 'decoded_lengths')
+    c.require(c.h(raw) == metadata['raw_score_sha256'] and c.h(mask) == metadata['raw_validity_sha256'] and c.h(reasons) == metadata['raw_reasons_sha256'], 'decoded_SHA')
+    if n % 8:
+        c.require(mask[-1] >> (n % 8) == 0, 'bitmap_padding')
+    invalid = 0
+    for i in range(n):
+        value = struct.unpack_from('<d', raw, 8 * i)[0]
+        valid = bool(mask[i // 8] & (1 << (i % 8)))
+        c.require(math.isfinite(value) if valid else math.isnan(value), 'NA_zero_or_nonfinite')
+        invalid += not valid
+    c.require(invalid == metadata['NA'] and all(code == 1 for code in reasons), 'NA_reasons')
+
+
+def usage(path):
+    total = 0
+    for root, dirs, files in os.walk(path, followlinks=False):
+        c.require(not any((Path(root) / name).is_symlink() for name in dirs), 'control_symlink')
+        for name in files:
+            file = Path(root) / name
+            try:
+                st = file.lstat()
+            except FileNotFoundError:
+                continue
+            c.require(not file.is_symlink(), 'control_symlink')
+            total += st.st_size
+    return total
+
+
+def write_control(root, relative, value, shared, immutable=False, snapshot_reserve=0):
+    root = Path(root).resolve(); shared = Path(shared).resolve()
+    c.require(root.is_relative_to(shared / 'megascale_review') and root != shared / 'megascale_review', 'separate_control_subdir')
+    path = root / relative; blob = c.encode(value)
+    c.require(path.resolve().is_relative_to(root) and not path.is_symlink() and len(blob) <= 32768, 'control_artifact_bound')
+    with (shared / 'results_ingest.lock').open('rb') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if immutable and path.exists():
+            c.require(path.read_bytes() == blob, 'immutable_control_differs'); return
+        c.require(usage(root) + len(blob) <= CONTROL_CAP and usage(shared) + len(blob) + snapshot_reserve <= 67108864, 'control_or_O_peak')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_name(path.name + '.part')
+        c.require(not part.exists() and not part.is_symlink(), 'control_part_needs_identity_review')
+        with part.open('xb') as stream:
+            stream.write(blob); stream.flush(); os.fsync(stream.fileno())
+        os.replace(part, path)
+
+
+def ticks(pid):
+    try:
+        fields = Path('/proc', str(pid), 'stat').read_text().rsplit(')', 1)[1].split()
+        return None if fields[0] == 'Z' else fields[19]
+    except (OSError, IndexError):
+        return None
+
+
+def approve_resume(args, previous, previous_path, job_sha, io):
+    c.require(args.resume_release and args.resume_sha, 'previous_attempt_requires_root_identity_review')
+    release = c.ref({'path': args.resume_release, 'sha256': args.resume_sha})
+    c.require(release.get('approved') is True and release.get('scope') == 'resume_same_job_after_identity_review', 'resume_scope')
+    c.require(release['job_sha256'] == job_sha and release['prior_state_sha256'] == c.audit.sha(previous_path), 'resume_SHA_binding')
+    c.require(str(release['previous_PID']) == str(previous['pid']) and str(release['previous_start_ticks']) == str(previous['start_ticks']), 'resume_process_binding')
+    c.require(str(ticks(previous['pid'])) != str(previous['start_ticks']), 'previous_process_still_live_no_restart')
+    io.write('MIF/attempt_history/' + c.audit.sha(previous_path) + '.json', previous_path.read_bytes(), immutable=True)
+    return release
+
+
+def seal_full_layers(io, index, cfg, whole, index_sha):
+    """CPU artifact audit only; whole-layer completion requires exact original ID digests."""
+    receipt_hashes = {}
+    for entry in index['jobs']:
+        folder = Path(entry['output_dir'])
+        done = c.ref({'path': str(folder / 'completion.json'), 'sha256': c.audit.sha(folder / 'completion.json')})
+        c.require(done['job_sha256'] == entry['sha256'] and done['rows'] == entry['rows'], 'final_job_completion')
+        runtime = c.ref({'path': str(io.root / done['runtime_receipt_relative']), 'sha256': done['runtime_receipt_sha256']})
+        c.require(runtime['status'] == 'passed' and runtime['job_sha256'] == entry['sha256'], 'final_runtime_gate')
+        for key, digest in runtime['background_receipts']:
+            c.require(key not in receipt_hashes, 'duplicate_final_compound_receipt')
+            receipt_hashes[key] = digest
+    c.require(set(receipt_hashes) == {row['composite_id'] for row in whole}, 'final_compound_roster')
+    ids = {panel: set() for panel in PANELS.values()}
+    counts = {panel: {'backgrounds': 0, 'scored_IDs': 0, 'NA': 0} for panel in PANELS.values()}
+    proofs = []
+    for member in whole:
+        key = member['composite_id']; panel = member['layer']
+        receipt = c.ref({'path': str(io.root / ('MIF/scores/' + key + '.json')), 'sha256': receipt_hashes[key]})
+        c.require(receipt['composite_id'] == key and receipt['layer'] == panel and receipt['metadata']['n'] == member['rows'], 'final_receipt_layer')
+        manifest = c.ref({'path': str(io.root / ('shared_index/' + key + '.json')), 'sha256': receipt['index_manifest_sha256']})
+        c.require(manifest['layer'] == panel and manifest['n'] == member['rows'] and manifest['offset_file'] == 'shared_index/' + key + '.offsets.z', 'final_index_layer')
+        raw_z = (io.root / manifest['offset_file']).read_bytes()
+        c.require(c.h(raw_z) == manifest['offset_zlib_sha256'], 'final_offset_z_SHA')
+        raw = zlib.decompress(raw_z)
+        c.require(len(raw) == 4 * member['rows'] and c.h(raw) == manifest['offset_raw_sha256'], 'final_offset_raw_SHA')
+        offsets = struct.unpack('<' + 'I' * member['rows'], raw)
+        c.require(all(a < b for a, b in zip(offsets, offsets[1:])), 'final_offsets_order')
+        reconstructed = [manifest['ID_prefix'] + str(offset) for offset in offsets]
+        c.require(c.h(''.join(value + '\n' for value in sorted(reconstructed)).encode()) == manifest['sorted_IDs_LF_sha256'], 'final_shard_ID_SHA')
+        c.require(not ids[panel].intersection(reconstructed), 'final_duplicate_source_ID')
+        ids[panel].update(reconstructed)
+        blob = (io.root / ('MIF/scores/' + key + '.bin')).read_bytes()
+        c.require(c.h(blob) == receipt['score_file_sha256'], 'final_score_SHA')
+        validate_bundle(blob, receipt['metadata'])
+        counts[panel]['backgrounds'] += 1
+        counts[panel]['NA'] += receipt['metadata']['NA']
+        counts[panel]['scored_IDs'] += member['rows'] - receipt['metadata']['NA']
+        proofs.append([key, receipt_hashes[key], receipt['index_manifest_sha256'], receipt['score_file_sha256']])
+    for panel, (n, backgrounds, expected_digest) in c.audit.EXPECTED.items():
+        digest = c.h(''.join(value + '\n' for value in sorted(ids[panel])).encode())
+        c.require(len(ids[panel]) == n and counts[panel]['backgrounds'] == backgrounds and digest == expected_digest, 'final_whole_layer_ID_contract')
+        counts[panel].update(source_IDs=n, sorted_IDs_LF_sha256=digest, all_finite_predictions=counts[panel]['NA'] == 0)
+    result = {'schema': 'megascale_MIF_full_layers_v2', 'status': 'complete_canonical_ID_inventory_scores_sealed_no_metrics',
+              'method': 'MIF', 'index_sha256': index_sha, 'input_audit_sha256': c.INPUT_AUDIT_SHA,
+              'input_acceptance_sha256': cfg['input_acceptance']['sha256'], 'layers': counts,
+              'compound_backgrounds': 369, 'rows': 364702, 'ordered_artifact_proof_sha256': c.h(c.encode(proofs)),
+              'readout': 'frozen_WT_single_mask_additive', 'F11_or_old8167_recomputed': False,
+              'labels_or_metrics_read_or_computed': False, 'public_snapshot_modified': False}
+    c.require(len(c.encode(result)) <= 32768, 'whole_layer_receipt_32KiB')
+    io.write('MIF/full_layer_completion_v2.json', c.encode(result), immutable=True)
+    return result

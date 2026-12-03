@@ -1,0 +1,13 @@
+{
+  "host": "pro6000-2",
+  "pid": 3349713,
+  "start_ticks": "521266818",
+  "comm": "NecToPopComp",
+  "argv": [
+    "/cluster/data/hushantong/NecTo-main/.runtime/bin/NecToPopComp",
+    "/cluster/data/hushantong/NecTo-main/.runtime/NecTo_population_boot.py"
+  ],
+  "session": "NecTo-PopComp-20261201",
+  "socket": "/cluster/data/hushantong/state/pro6000-2/tmux.sock",
+  "output": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1"
+}

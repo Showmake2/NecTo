@@ -1,0 +1,22 @@
+{
+  "schema": "NecTo-unified-inference-v1",
+  "input": "reproduction/baselines/examples/input.csv",
+  "fingerprint": "6306c68d1343ca088b1dd25b33790700f1aa31d08e7974d7ec7c6572bd078fb4",
+  "rows": 3,
+  "methods": [
+    "NecTo",
+    "ESM-2"
+  ],
+  "counts": {
+    "NecTo": {
+      "scored": 3
+    },
+    "ESM-2": {
+      "missing_asset": 3
+    }
+  },
+  "gaps": 3,
+  "complete": false,
+  "output_csv_sha256": "a7b15c3f25b6d9e07bd05d4e469f9b00787d866d732aee1beb60105cff962cea",
+  "scientific_boundary": "Real model inference statuses are separate from historical paper prediction parity; see per-method protocol metadata."
+}

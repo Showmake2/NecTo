@@ -1,0 +1,207 @@
+"""Adapters for third-party sparse Potts energy tables.
+
+PottsMPNN and TERMinator/COORDinator both emit a self edge followed by a
+directed k-nearest-neighbour table.  Their downstream energy contracts differ:
+PottsMPNN's reference scorer sums every directed entry, whereas TERMinator's
+``.etab`` exporter collapses directed copies to one mean table per unordered
+residue pair.  This module makes that distinction explicit before reusing the
+project's canonical undirected energy and mutation-scoring code.
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+import numpy as np
+import pandas as pd
+
+from .analysis.variant_scoring import decomposition_tables, energy, mutation_state
+from .cim.pottsenergy_adapter import PottsEnergyTables
+
+
+PairReduction = Literal["directed_sum", "unique_pair_mean"]
+
+
+def structuredca_to_tables(model: object) -> PottsEnergyTables:
+    """Export StructureDCA DCAModel's own RSA-weighted Hamiltonian.
+
+    Source alphabet is ACDEFGHIKLMNPQRSTVWY followed by gap. Its native
+    energy is minus h minus one J per unordered contact; RSA weights multiply
+    h and J separately. No PottsEnergy parameters participate in this adapter.
+    """
+    h = np.asarray(model.h, dtype=np.float64)
+    contacts = np.asarray(model.contacts, dtype=bool)
+    wh, wJ = np.asarray(model.wh, dtype=np.float64), np.asarray(model.wJ, dtype=np.float64)
+    length = len(h)
+    if h.shape != (length, 21) or contacts.shape != (length, length):
+        raise ValueError("unexpected StructureDCA alphabet/contacts")
+    if not np.array_equal(contacts, contacts.T) or not np.allclose(wJ, wJ.T, atol=0, rtol=0):
+        raise ValueError("StructureDCA contact or RSA reciprocity failed")
+    left, right = np.where(np.triu(contacts, k=1))
+    pairs, error = [], 0.0
+    for i, j in zip(left, right, strict=True):
+        forward = np.asarray(model.J[int(i), int(j)], dtype=np.float64)[:20, :20]
+        reverse = np.asarray(model.J[int(j), int(i)], dtype=np.float64)[:20, :20].T
+        error = max(error, float(np.abs(forward-reverse).max()))
+        pairs.append(-forward * wJ[i, j])
+    if error > 1e-7:
+        raise ValueError(f"StructureDCA coupling reciprocity failed: {error}")
+    unary = -h[:, :20] * wh[:, None]
+    pair = np.asarray(pairs, dtype=np.float64).reshape(-1, 20, 20)
+    if not np.isfinite(unary).all() or not np.isfinite(pair).all():
+        raise ValueError("nonfinite StructureDCA parameters")
+    return PottsEnergyTables(unary=unary, pair=pair, edge_src=left, edge_dst=right,
+                             mask=np.ones(length, dtype=bool), max_reciprocity_error=error)
+
+
+def score_sparse_frame(
+    frame: pd.DataFrame,
+    reference: str,
+    tables: PottsEnergyTables,
+    *,
+    mutation_column: str = "mutant",
+    audit_limit: int = 256,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    """Score sparse mutants without scanning every structural edge per row."""
+
+    if mutation_column not in frame:
+        raise KeyError(f"mutation column missing: {mutation_column}")
+    singles, cycles, native, base_energy = decomposition_tables(tables, reference)
+    additive = np.empty(len(frame), dtype=np.float64)
+    coupling = np.empty(len(frame), dtype=np.float64)
+    max_reconstruction_error = 0.0
+    for output_index, mutation in enumerate(frame[mutation_column].astype(str)):
+        changes = mutation_state(mutation, reference)
+        positions = sorted(changes)
+        additive_value = sum(singles[position, changes[position]] for position in positions)
+        coupling_value = 0.0
+        for left_offset, left in enumerate(positions):
+            for right in positions[left_offset + 1 :]:
+                cycle = cycles.get((left, right))
+                if cycle is not None:
+                    coupling_value += cycle[changes[left], changes[right]]
+        additive[output_index] = additive_value
+        coupling[output_index] = coupling_value
+        if output_index < audit_limit:
+            mutant = native.copy()
+            for position in positions:
+                mutant[position] = changes[position]
+            direct = base_energy - energy(tables, mutant)
+            max_reconstruction_error = max(
+                max_reconstruction_error,
+                abs(direct - additive_value - coupling_value),
+            )
+    if max_reconstruction_error > 1.0e-8:
+        raise RuntimeError(
+            f"external Potts decomposition failed: {max_reconstruction_error}"
+        )
+    return additive, coupling, additive + coupling, max_reconstruction_error
+
+
+def _as_etab(array: object) -> np.ndarray:
+    values = np.asarray(array)
+    if values.ndim == 3 and values.shape[-1] == 400:
+        values = values.reshape(*values.shape[:2], 20, 20)
+    if values.ndim != 4 or values.shape[-2:] != (20, 20):
+        raise ValueError(
+            "sparse etab must have shape [length,neighbors,20,20] or "
+            "[length,neighbors,400]"
+        )
+    if not np.isfinite(values).all():
+        raise ValueError("sparse etab contains non-finite values")
+    return values.astype(np.float64, copy=False)
+
+
+def sparse_etab_to_tables(
+    etab: object,
+    edge_index: object,
+    *,
+    pair_reduction: PairReduction,
+    real_length: int | None = None,
+) -> PottsEnergyTables:
+    """Convert a third-party kNN etab to canonical undirected tables.
+
+    ``real_length`` permits COORDinator inputs shorter than its fixed 30-neighbor
+    graph to be padded for inference.  Padded sources and endpoints are removed
+    here, before any sequence energy is evaluated.
+    """
+
+    values = _as_etab(etab)
+    neighbours = np.asarray(edge_index, dtype=np.int64)
+    if neighbours.ndim != 2 or neighbours.shape != values.shape[:2]:
+        raise ValueError("edge_index shape does not match sparse etab")
+    padded_length, neighbor_count = neighbours.shape
+    length = padded_length if real_length is None else int(real_length)
+    if length < 1 or length > padded_length:
+        raise ValueError("real_length is outside the sparse etab")
+    if neighbor_count < 1:
+        raise ValueError("sparse etab has no self-edge slot")
+    expected_self = np.arange(length, dtype=np.int64)
+    if not np.array_equal(neighbours[:length, 0], expected_self):
+        raise ValueError("the first sparse-etab slot must be the self edge")
+    if np.any(neighbours < 0) or np.any(neighbours >= padded_length):
+        raise ValueError("edge_index contains an invalid endpoint")
+    if pair_reduction not in {"directed_sum", "unique_pair_mean"}:
+        raise ValueError(f"unsupported pair reduction: {pair_reduction}")
+
+    unary = np.diagonal(values[:length, 0], axis1=-2, axis2=-1).copy()
+    sources = np.repeat(np.arange(length, dtype=np.int64), neighbor_count - 1)
+    targets = neighbours[:length, 1:].reshape(-1)
+    directed_tables = values[:length, 1:].reshape(-1, 20, 20)
+    valid = targets < length
+    sources = sources[valid]
+    targets = targets[valid]
+    directed_tables = directed_tables[valid]
+    nonself = sources != targets
+    sources = sources[nonself]
+    targets = targets[nonself]
+    directed_tables = directed_tables[nonself]
+
+    if len(sources) == 0:
+        return PottsEnergyTables(
+            unary=unary,
+            pair=np.empty((0, 20, 20), dtype=np.float64),
+            edge_src=np.empty(0, dtype=np.int64),
+            edge_dst=np.empty(0, dtype=np.int64),
+            mask=np.ones(length, dtype=bool),
+            max_reciprocity_error=0.0,
+        )
+
+    left = np.minimum(sources, targets)
+    right = np.maximum(sources, targets)
+    oriented = directed_tables.copy()
+    reverse = sources > targets
+    oriented[reverse] = oriented[reverse].transpose(0, 2, 1)
+    keys = left * length + right
+    order = np.argsort(keys, kind="stable")
+    keys = keys[order]
+    oriented = oriented[order]
+    starts = np.flatnonzero(np.r_[True, keys[1:] != keys[:-1]])
+    counts = np.diff(np.r_[starts, len(keys)])
+    summed = np.add.reduceat(oriented, starts, axis=0)
+    pair = (
+        summed
+        if pair_reduction == "directed_sum"
+        else summed / counts[:, None, None]
+    )
+
+    max_error = 0.0
+    for start, count in zip(starts, counts, strict=True):
+        if count < 2:
+            continue
+        group = oriented[start : start + count]
+        group_mean = group.mean(axis=0)
+        max_error = max(
+            max_error,
+            float(np.max(np.abs(group - group_mean), initial=0.0)),
+        )
+
+    unique_keys = keys[starts]
+    return PottsEnergyTables(
+        unary=unary,
+        pair=pair,
+        edge_src=(unique_keys // length).astype(np.int64, copy=False),
+        edge_dst=(unique_keys % length).astype(np.int64, copy=False),
+        mask=np.ones(length, dtype=bool),
+        max_reciprocity_error=max_error,
+    )

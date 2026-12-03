@@ -1,0 +1,102 @@
+{
+  "state": "passed",
+  "checks": [
+    {
+      "mode": "source",
+      "state": "passed",
+      "startup": {
+        "pid": 454504,
+        "argv": [
+          "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-Web",
+          "-m",
+          "necto_web",
+          "--no-browser",
+          "--device",
+          "cpu",
+          "--port",
+          "60173",
+          "--receipt",
+          "/cluster/data/hushantong/NecTo-main/web/output/LinuxIdentitySmoke/source-startup.json"
+        ],
+        "process": "NecTo-Web",
+        "comm": "NecTo-Web",
+        "start_ticks": 525612917
+      },
+      "executable": "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-Web",
+      "health": {
+        "ready": true,
+        "reason": null,
+        "device": "cpu",
+        "model": {
+          "model_id": "NecTo_BB150k_seed42_20261115_v1",
+          "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+          "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+          "parameters": 8123469,
+          "step": 150000,
+          "seed": 42,
+          "device": "cpu",
+          "checkpoint": "/cluster/data/hushantong/NecTo-main/code/weights/necto_BB150k.pt"
+        },
+        "capabilities": [
+          "stability",
+          "binding"
+        ],
+        "atom_explanations": {
+          "enabled": true,
+          "reason": null
+        },
+        "inference_source": "frozen_model_forward_pass",
+        "reference_replay": false
+      }
+    },
+    {
+      "mode": "module",
+      "state": "passed",
+      "startup": {
+        "pid": 454638,
+        "argv": [
+          "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-Web",
+          "-m",
+          "necto_web",
+          "--no-browser",
+          "--device",
+          "cpu",
+          "--port",
+          "34557",
+          "--receipt",
+          "/cluster/data/hushantong/NecTo-main/web/output/LinuxIdentitySmoke/module-startup.json"
+        ],
+        "process": "NecTo-Web",
+        "comm": "NecTo-Web",
+        "start_ticks": 525613267
+      },
+      "executable": "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-Web",
+      "health": {
+        "ready": true,
+        "reason": null,
+        "device": "cpu",
+        "model": {
+          "model_id": "NecTo_BB150k_seed42_20261115_v1",
+          "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+          "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+          "parameters": 8123469,
+          "step": 150000,
+          "seed": 42,
+          "device": "cpu",
+          "checkpoint": "/cluster/data/hushantong/NecTo-main/code/weights/necto_BB150k.pt"
+        },
+        "capabilities": [
+          "stability",
+          "binding"
+        ],
+        "atom_explanations": {
+          "enabled": true,
+          "reason": null
+        },
+        "inference_source": "frozen_model_forward_pass",
+        "reference_replay": false
+      }
+    }
+  ],
+  "all_test_servers_reaped": true
+}

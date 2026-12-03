@@ -1,0 +1,21 @@
+{
+  "schema": "NecTo-baseline-documentation-validation-v1",
+  "date": "2026-12-01",
+  "main_roster_audit_passed": true,
+  "folding_external_methods": 13,
+  "binding_external_methods": 13,
+  "union_methods": 16,
+  "archived_files": 32,
+  "archived_original_wrappers": 23,
+  "exact_selected_weight_pins": 17,
+  "historical_sealed_workers": 4,
+  "label_free_request_exports_passed": true,
+  "external_models_downloaded": 0,
+  "external_inference_calls": 0,
+  "portable_external_reinference_entries": 0,
+  "portable_tools": [
+    "audit.py",
+    "export_requests.py"
+  ],
+  "unknowns": "See method-specific known_gaps. Source restoration and metadata are not a claim of full third-party baseline reproduction."
+}

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Draft MIF native full-graph adapter. Import has no torch/model/network side effects."""
+import fcntl, gzip, hashlib, importlib, json, os, socket, sys, urllib.request
+from pathlib import Path
+from mif_asset_common import digest, metadata, require, verify_source, tree_bytes
+
+AA='ACDEFGHIKLMNPQRSTVWY'
+ALPHABET='ACDEFGHIKLMNPQRSTVWYBZXJOU*-#@'
+WEIGHT_SHA='9e9bf274e792cf4a13b7288df69e509f193a835ddbeecb3a86aa12604f80dec8'
+AUDIT_SHA='248c31a03762ba7c0a0d8941a3acd23404c1c0f57be44d772d813e5703cd5a50'
+PROTOCOL_SHA='0b2c33ec85b30d1607059f731cc10d1df15238eac4b45a97146ae72b4cd93c3c'
+
+def load(path):return json.loads(Path(path).read_text(encoding='utf-8'))
+def encode(x):return json.dumps(x,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+def ref(x):
+    require(digest(Path(x['path']))==x['sha256'],'Referenced SHA mismatch: '+x['path'])
+    return load(x['path'])
+def deny(*a,**k):raise RuntimeError('Network/model acquisition forbidden by MIF adapter')
+
+def bounded_write(run,path,blob,atomic=True):
+    run=Path(run).resolve();path=Path(path).resolve();require(path.is_relative_to(run),'Output path escape')
+    require(run.is_relative_to(Path('/vdb/projects/hst/workspace/Hst/ProteinPotts/runs')),'Wrong output run')
+    with (run/'results_ingest.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        with (run/'prosst4096_storage.lock').open('a') as storage_lock:
+            fcntl.flock(storage_lock,fcntl.LOCK_EX)
+            require(tree_bytes(run)+len(blob)+32768<67108864,'Shared64MiB output peak exceeded')
+            path.parent.mkdir(parents=True,exist_ok=True)
+            target=path.with_suffix(path.suffix+'.part') if atomic else path
+            require(not target.is_symlink() and not path.is_symlink(),'Output symlink refused')
+            target.write_bytes(blob)
+            if atomic:os.replace(target,path)
+
+def checked_backend(cfg,device):
+    require(ref(cfg['protocol'])['primary_protocol']=='WT_single_mask_additive','Wrong protocol')
+    require(cfg['protocol']['sha256']==PROTOCOL_SHA,'Unrecognized protocol')
+    audit=ref(cfg['parameter_audit']);require(cfg['parameter_audit']['sha256']==AUDIT_SHA,'Wrong CPU audit')
+    require(audit['status']=='strict_MIF_CPU_loaded_counted_no_inference' and audit['model_forward_calls']==0,'CPU audit invalid')
+    repo=Path(cfg['source_root']).resolve();data=metadata(cfg['metadata_path']);verify_source(repo,data)
+    weight=Path(audit['checkpoint']['path']);require(digest(weight)==WEIGHT_SHA,'Checkpoint SHA mismatch')
+    socket.create_connection=deny;socket.socket.connect=deny;socket.socket.connect_ex=deny
+    urllib.request.urlopen=deny;urllib.request.urlretrieve=deny
+    import torch,numpy as np
+    torch.set_num_threads(1);torch.set_num_interop_threads(1)
+    torch.hub.load_state_dict_from_url=deny;torch.hub.download_url_to_file=deny
+    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    sys.path.insert(0,str(repo));native=importlib.import_module('sequence_models.pretrained')
+    require(Path(native.__file__).resolve()==repo/'sequence_models/pretrained.py','Wrong imported native module')
+    from sequence_models.constants import PROTEIN_ALPHABET,MASK
+    from sequence_models.collaters import SimpleCollater,StructureCollater
+    from sequence_models.pdb_utils import process_coords,parse_PDB
+    require(PROTEIN_ALPHABET==ALPHABET and MASK=='#','Native alphabet mismatch')
+    payload=torch.load(weight,map_location='cpu',weights_only=True)
+    require(payload['model']=='mif','Only MIF permitted')
+    gnn=native.load_gnn(payload);strict=gnn.load_state_dict(payload['model_state_dict'],strict=True)
+    require(not strict.missing_keys and not strict.unexpected_keys,'Strict load failed')
+    model=native.MIF(gnn,cnn=None).eval()
+    require(sum(x.numel() for x in model.parameters())==3442338,'Parameter count mismatch')
+    require(all(x.dtype==torch.float32 and bool(torch.isfinite(x).all()) for x in model.parameters()),'Nonfinite/nonFP32 parameters')
+    for x in model.parameters():x.requires_grad_(False)
+    model.to(device)
+    return dict(torch=torch,np=np,model=model,device=device,parse_PDB=parse_PDB,process_coords=process_coords,
+                collater=StructureCollater(SimpleCollater(ALPHABET,pad=True),n_connections=30))
+
+def mapping_acceptance(reference):
+    policy=ref(reference)
+    require(policy.get('schema')=='mif_input_mapping_v1' and policy.get('policy')=='canonical_observed_envelope_keep_internal_known_sequence_v1','Wrong input mapping policy')
+    require((policy.get('root_acceptance') or {}).get('approved') is True,'Root input mapping amendment acceptance required')
+    return policy
+
+def canonical_input(payload,expected_sha,backend,mapping_reference):
+    mapping_acceptance(mapping_reference)
+    require(digest(Path(payload))==expected_sha,'Canonical payload SHA mismatch')
+    torch=backend['torch'];np=backend['np'];raw=torch.load(payload,map_location='cpu',weights_only=False)
+    seq=raw['seq'];xyz=raw['xyz'];mask=raw['mask'].bool()
+    require(isinstance(seq,str) and len(seq)>1 and set(seq)<=set(AA+'X-'),'Invalid canonical sequence')
+    require(tuple(xyz.shape)==(len(seq),14,3) and tuple(mask.shape)==(len(seq),14),'Invalid canonical shapes')
+    obs=mask & torch.isfinite(xyz).all(-1);seen=torch.nonzero(obs.any(-1)).flatten().tolist()
+    require(seen,'No observed canonical atoms')
+    lo,hi=seen[0],seen[-1]
+    require(digest(Path(raw['source']))==raw['source_sha256'],'Original source provenance SHA mismatch')
+    frozen_map=raw['reference_to_PDB'];require(isinstance(frozen_map,dict),'Unsupported frozen reference_to_PDB mapping')
+    observed_mapping=[]
+    for i in seen:
+        require(str(i+1) in frozen_map and len(frozen_map[str(i+1)])==2,'Observed canonical index lacks original PDB mapping')
+        observed_mapping.append((int(frozen_map[str(i+1)][0]),str(frozen_map[str(i+1)][1]).strip()))
+    require(len(set(observed_mapping))==len(observed_mapping),'Original PDB residue mapping is not one-to-one')
+    require(not any(c=='-' and bool(obs[i].any()) for i,c in enumerate(seq)),'gap_token_has_observed_atoms_policy_pending')
+    coords=xyz[lo:hi+1,:3].double().numpy().copy();valid=obs[lo:hi+1,:3].numpy()
+    coords[~valid]=np.nan
+    native_seq=seq[lo:hi+1].replace('-','X')  # explicit accepted observed envelope; every internal position retained
+    identity=dict(original_length=len(seq),length=len(native_seq),observed_start_index=lo,observed_end_index=hi,
+                  original_sequence_sha256=hashlib.sha256(seq.encode()).hexdigest(),
+                  native_sequence_sha256=hashlib.sha256(native_seq.encode()).hexdigest(),
+                  internal_gap_to_X=seq[lo:hi+1].count('-'),X_tokens=seq[lo:hi+1].count('X'),
+                  missing_NCAC_positions=int((~obs[lo:hi+1,:3].all(-1)).sum()),
+                  internal_positions_removed=0,terminal_positions_outside_native_observed_envelope=lo+len(seq)-1-hi,
+                  coordinate_dtype='canonical values cast float64 for native geometry; FP32 model inputs',
+                  canonical_to_native_mapping='native_index=canonical_index-observed_start_index')
+    identity.update(original_source_sha256=raw['source_sha256'],chain=raw['chain'],normalization=raw.get('normalization'),
+                    original_reference_to_PDB_mapping_reused=True,realignment=False)
+    return native_seq,coords,obs[lo:hi+1,:3].all(-1).tolist(),identity
+
+def remap_record(record,seq,valid,identity):
+    require(record.get('reference_sequence_sha256',identity['original_sequence_sha256'])==identity['original_sequence_sha256'],'Original WT sequence SHA mismatch')
+    mapped=[]
+    for pos,mut in record['changes']:
+        j=pos-identity['observed_start_index']
+        require(0<=j<len(seq) and seq[j] in AA and mut in AA and mut!=seq[j] and valid[j],'Original target lost or invalid in explicit native envelope')
+        mapped.append([j,mut])
+    require(len(mapped)==record['order']==len({x[0] for x in mapped}),'Original mutation order/coverage mismatch')
+    return dict(record,changes=mapped)
+
+def canonical_parser_oracle(payload,expected_sha,identity,b,temporary_pdb,run_root):
+    """Representation-only canonical numbering; source provenance, not new structure generation."""
+    torch=b['torch'];np=b['np'];require(digest(Path(payload))==expected_sha,'Payload changed')
+    raw=torch.load(payload,map_location='cpu',weights_only=False)
+    source=Path(raw['source']);require(digest(source)==raw['source_sha256'],'Original PDB provenance SHA mismatch')
+    chain=raw['chain'];mapping=raw['reference_to_PDB'];require(isinstance(mapping,dict),'Unsupported frozen residue mapping schema')
+    import gzip as gz
+    atoms={};openfun=gz.open if str(source).endswith('.gz') else open
+    with openfun(source,'rt',encoding='utf-8',errors='replace') as handle:
+        source_lines=handle.readlines()
+    first_model=next((i for i,line in enumerate(source_lines) if line.startswith('MODEL')),None)
+    selected_lines=source_lines[first_model+1:] if first_model is not None else source_lines
+    for line in selected_lines:
+        if line.startswith('ENDMDL') or line.startswith('MODEL'):break
+        if line.startswith('HETATM') and line[17:20]=='MSE':line='ATOM  '+line[6:17]+'MET'+line[20:]
+        if not line.startswith('ATOM') or line[21:22]!=chain or line[16:17] not in (' ','A'):continue
+        key=(int(line[22:26]),line[26:27].strip());name=line[12:16].strip()
+        atoms.setdefault(key,{})[name]=np.array([float(line[x:x+8]) for x in (30,38,46)])
+    xyz=raw['xyz'];mask=raw['mask'].bool();obs=mask & torch.isfinite(xyz).all(-1);seq=raw['seq']
+    three='ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR'.split()
+    lines=[];serial=0;max_source_diff=0.;known=('N','CA','C','O','CB')
+    for i in range(len(seq)):
+        if not bool(obs[i].any()):continue
+        require(str(i+1) in mapping,'Observed canonical residue lacks frozen reference_to_PDB')
+        key0=mapping[str(i+1)];key=(int(key0[0]),str(key0[1]).strip());require(key in atoms,'Frozen source residue missing')
+        observed_names=[]
+        for slot,name in enumerate(known):
+            if not bool(obs[i,slot]):continue
+            require(name in atoms[key],'Observed canonical atom absent from source PDB')
+            value=xyz[i,slot].double().numpy()
+            max_source_diff=max(max_source_diff,float(np.max(np.abs(value-atoms[key][name]))))
+            observed_names.append((name,value))
+        if not observed_names:
+            extra=next(((name,value) for name,value in atoms[key].items() if name not in ('N','CA','C')),None)
+            require(extra is not None,'Cannot witness sidechain-only canonical observed boundary')
+            observed_names.append(extra)  # existing observed source atom, ignored by MIF N/CA/C parser
+        residue=three[AA.index(seq[i])] if seq[i] in AA else 'UNK'
+        for name,value in observed_names:
+            serial+=1;coordinates=''.join(f'{float(v):8.3f}' for v in value)
+            require(len(coordinates)==24 and serial<=99999 and i+1<=9999,'Canonical PDB formatting bound exceeded')
+            lines.append(f'ATOM  {serial:5d} {name:>4s} {residue} A{i+1:4d}    {coordinates}  1.00  0.00          {name[0]:>2s}\n')
+    require(max_source_diff<=.00051,'Canonical/source coordinate provenance mismatch')
+    bounded_write(run_root,temporary_pdb,(''.join(lines)+'TER\nEND\n').encode('ascii'),atomic=False)
+    coords,parser_seq,observed_numbers=b['parse_PDB'](str(temporary_pdb),chain='A')
+    lo=identity['observed_start_index'];hi=identity['observed_end_index']
+    require(coords.shape==(hi-lo+1,3,3) and len(parser_seq)==hi-lo+1,'Native canonical-numbered parser envelope mismatch')
+    require(int(observed_numbers.min())==lo and int(observed_numbers.max())==hi,'Native parser observed boundary mismatch')
+    original=xyz[lo:hi+1,:3].double().numpy();valid=obs[lo:hi+1,:3].numpy()
+    require(np.array_equal(np.isfinite(coords).all(-1),valid),'Native canonical parser NCA C masks differ')
+    delta=float(np.max(np.abs(coords[valid]-original[valid]))) if valid.any() else 0.
+    require(delta<=.00051,'PDB representation roundtrip coordinate error exceeded')
+    return dict(status='canonical_native_parser_envelope_and_source_provenance_passed',
+                original_PDB_sha256=raw['source_sha256'],chain=chain,native_lo=lo,native_hi=hi,
+                canonical_numbering='original canonical index+1',parser_length=len(parser_seq),
+                reference_to_PDB_mapping='existing1-based canonical string -> original residue number and insertion code; not realigned',
+                source_coordinate_max_abs_A=max_source_diff,PDB_roundtrip_max_abs_A=delta,
+                known_WT_sequence_not_replaced_by_parser_X=True,raw_original_PDB_numbering_length_equivalence_claim=False)
+
+def make_geometry(seq,coords,b):
+    torch=b['torch'];np=b['np']
+    require(coords.shape==(len(seq),3,3),'Geometry length mismatch')
+    maps=b['process_coords']({'N':coords[:,0],'CA':coords[:,1],'C':coords[:,2]})
+    tensors=tuple(torch.tensor(x,dtype=torch.float32) for x in maps)
+    base=b['collater']([[seq,*[x.clone() for x in tensors]]])
+    require(base[0].shape==(1,len(seq)) and base[1].shape==(1,len(seq),10),'Native graph shape mismatch')
+    require(all(bool(torch.isfinite(x).all()) for x in (base[1],base[2],base[4])),'Nonfinite native graph')
+    return tensors,base
+
+def graph_batch(seq,centers,base,b):
+    torch=b['torch'];src=base[0].repeat(len(centers),1)
+    for j,center in enumerate(centers):
+        require(0<=center<len(seq) and seq[center] in AA,'Invalid target center')
+        src[j,center]=ALPHABET.index('#')
+        require(int((src[j]==ALPHABET.index('#')).sum())==1,'Not exactly one mask')
+    return (src,*[x.expand(len(centers),*x.shape[1:]).contiguous() for x in base[1:]])
+
+def native_reference_graph(seq,center,maps,b):
+    masked=seq[:center]+'#'+seq[center+1:]
+    return b['collater']([[masked,*[x.clone() for x in maps]]])
+
+def forward_targets(graph,centers,b):
+    torch=b['torch'];graph=tuple(x.to(b['device']) for x in graph)
+    with torch.inference_mode():
+        logits=b['model'](*graph,result='logits')
+    require(tuple(logits.shape)==(len(centers),graph[0].shape[1],30),'Native full-graph output shape mismatch')
+    selected=logits[torch.arange(len(centers),device=logits.device),torch.tensor(centers,device=logits.device)].detach().cpu()
+    require(bool(torch.isfinite(selected).all()),'Nonfinite target logits')
+    return selected
+
+def score_centers(seq,coords,centers,b,batch_size=2):
+    require(batch_size in (1,2),'Only smoke-certified batch sizes1/2 in v1')
+    maps,base=make_geometry(seq,coords,b);result={}
+    for begin in range(0,len(centers),batch_size):
+        group=centers[begin:begin+batch_size]
+        logits=forward_targets(graph_batch(seq,group,base,b),group,b)
+        for i,center in enumerate(group):result[center]=logits[i]
+    return result
+
+def score_record(record,original_seq,valid,logits,b,allow_self=False):
+    torch=b['torch'];changes=record['changes']
+    require(len(changes)==record['order']>0 and len({x[0] for x in changes})==len(changes),'Invalid mutation order/duplicates')
+    values=[]
+    for pos,mut in changes:
+        require(isinstance(pos,int) and 0<=pos<len(original_seq),'Target position invalid')
+        wt=original_seq[pos];require(wt in AA and mut in AA and valid[pos],'Target AA/backbone invalid')
+        require(allow_self or mut!=wt,'Unexpected WT self variant')
+        lp=torch.log_softmax(logits[pos],dim=-1)
+        values.append(float(lp[ALPHABET.index(mut)]-lp[ALPHABET.index(wt)]))
+    return sum(values)
+
+def checked_input_audit(reference):
+    summary=ref(reference);base=Path(reference['path']).parent
+    require(summary['status']=='input_audit_complete_no_predictions' and summary['original_ids']==8167
+            and summary['distinct_payload_shas']==379 and summary['records_deleted']==0,'Input audit not accepted')
+    for name,row in summary['files'].items():
+        require(digest(base/name)==row['sha256'],'Input audit compressed file SHA mismatch')
+    lines=gzip.decompress((base/'row_status.jsonl.gz').read_bytes()).decode().splitlines()
+    rows=[json.loads(line) for line in lines];require(len(rows)==8167,'Audit lost original IDs')
+    byid={(r['dataset'],r['id']):r for r in rows};require(len(byid)==8167,'Audit duplicate original IDs')
+    backgrounds=json.loads(gzip.decompress((base/'backgrounds.json.gz').read_bytes()))
+    return summary,byid,backgrounds

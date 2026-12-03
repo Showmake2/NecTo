@@ -1,0 +1,29 @@
+{
+  "method": "ESM-2",
+  "sha256": "12a12a5f0527666f564eb6192f7587b5ca99ce139f0b258c927c3e79c58d13d3",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 3
+  },
+  "model_forwards": 3,
+  "execution": {
+    "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+    "device": "cuda:3",
+    "invoked": true,
+    "command": [
+      "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/run.py",
+      "--method",
+      "ESM-2",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/ESM-2/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/ESM-2/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/ESM-2/config.json",
+      "--device",
+      "cuda:3"
+    ],
+    "exit_code": 0
+  }
+}

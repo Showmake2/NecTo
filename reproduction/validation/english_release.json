@@ -1,0 +1,194 @@
+{
+  "schema": "NecTo-English-release-validation-v1",
+  "status": "passed",
+  "Han_values": 0,
+  "text_scan": {
+    "files": 2682,
+    "text_files": 1882,
+    "gzip_text_files": 41,
+    "zip_archives": 746,
+    "zip_text_members": 2127,
+    "raw_Han_checked": true,
+    "Unicode_escapes_checked": true,
+    "decoded_JSON_checked": true
+  },
+  "binary_metadata_scan": {
+    "counts": {
+      "zip_containers": 746,
+      "pickle_streams": 709,
+      "pickle_string_operands": 140010,
+      "npy_headers": 219,
+      "npy_unicode_arrays": 4,
+      "npy_object_pickles": 0,
+      "sqlite_files": 0,
+      "sqlite_text_cells": 0,
+      "legacy_pickle_files": 0
+    },
+    "Han_values": 0,
+    "parse_errors": 0,
+    "unpickling_executed": false
+  },
+  "scientific_data": {
+    "unchanged_files": 2121,
+    "unchanged_bytes": 3007394654,
+    "all_SHA256_identical": true
+  },
+  "scientific_code": {
+    "mathematical_AST_unchanged": true,
+    "import_and_math_checks": [
+      {
+        "path": "data/paper/result_02/supplementary/original_folding_supplement.py",
+        "import_passed": true,
+        "math_checks_passed": true,
+        "scientific_AST_unchanged": true
+      },
+      {
+        "path": "data/paper/result_03/contacts/original_merge_six_classes.py",
+        "import_passed": true,
+        "math_checks_passed": true,
+        "scientific_AST_unchanged": true
+      },
+      {
+        "path": "data/paper/result_04/original_aggregate_shares.py",
+        "import_passed": true,
+        "math_checks_passed": true,
+        "scientific_AST_unchanged": true
+      }
+    ],
+    "core_source_pins_verified": 43,
+    "upstream_model_source_protocol_and_execution_fields_unchanged": true,
+    "local_archive_hashes_verified": 32,
+    "original_source_SHA256_retained": true
+  },
+  "main_checkpoint_SHA256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "request_exports": [
+    {
+      "path": "reproduction/baselines/validation/folding_requests.jsonl.gz",
+      "source_rows": 1215,
+      "all_fields_except_input_path_identical": true
+    },
+    {
+      "path": "reproduction/baselines/validation/binding_requests.jsonl.gz",
+      "source_rows": 1,
+      "all_fields_except_input_path_identical": true
+    }
+  ],
+  "comparator_metadata_fields_removed": 70,
+  "localized_metadata_and_text": [
+    {
+      "path": "data/paper/source_manifest.json",
+      "original_sha256": "2e7549bbb634c25a041fac4c2ad040cd4f6c33b23659054c19a9a29f440fabb6",
+      "sha256": "aa26948f223e035c6d2eaec692e07b5b0fecc99aef27e1ee61a78ad4279cce87"
+    },
+    {
+      "path": "data/paper/result_02/supplementary/local_source_manifest.json",
+      "original_sha256": "76ae0c6c2ebf303eef95e834efce620f181aa61b571b9c60e7088e1b64b2e2f6",
+      "sha256": "05933feae6fcce5ec183897da0c7844488b6d59c52ca0013abf002dc864546c0"
+    },
+    {
+      "path": "data/paper/result_02/supplementary/original_folding_supplement.py",
+      "original_sha256": "6224d09c8f8f9a5f549cf1451806201312d6d7be124c10a3ad9be3d7cfeab7c8",
+      "sha256": "47db8531a8eb2e1365468314fe90cdc1b334536beec0aaf36b2e036bb2c13842"
+    },
+    {
+      "path": "data/paper/result_03/contacts/original_merge_six_classes.py",
+      "original_sha256": "627d34120a62d5c8844ccb0ca4200e380658bd76f071fc9e195a7b32681d6abc",
+      "sha256": "dd4c34c1ca6521cb68a1fc26a33ae28cb8d3a407a567d938a47d315c3e1243d4"
+    },
+    {
+      "path": "data/paper/result_04/original_aggregate_shares.py",
+      "original_sha256": "dab92830a2ce52204c0ed0d0b24c876e5f75e3c0323acf195b5f5b56a3e17ccb",
+      "sha256": "d6591cccbc7d6f02fafe51164ad842273330b20ddead6a159240db0fc85faa97"
+    },
+    {
+      "path": "reproduction/manuscript_results.json",
+      "original_sha256": "b6fc30a6aa464d6d2a28dee4681608a493f2428e1aea60c8c13fe3f2bf699353",
+      "sha256": "7d5a2da7fc3a5c6f4f941283341c23a9e89b05130d9ea167b9c6a0d94747b89f"
+    },
+    {
+      "path": "reproduction/baselines/source_index.json",
+      "original_sha256": "84828938af46af936c1e8a811202abca93a4f3f1d9d8f36864c15cdf8d1ff78e",
+      "sha256": "b624afb17a633feff2c95f722de442d21957a1b50caa5552b0f79743ff3323f8"
+    },
+    {
+      "path": "reproduction/baselines/adapters/sequence/provenance.json",
+      "original_sha256": "acecacab00a8d0c45f3f2a9cda29cd5e1ca6625dc0b9bf4c987ad7487e16cbce",
+      "sha256": "d5c791ebcfe05a91445eea185b3b47fe9be7ffa13e7312b97e6d9da5c90ec79b"
+    },
+    {
+      "path": "reproduction/baselines/archive/msa_dca_coupling_ensemble.py.txt",
+      "original_sha256": "f3178ff38a289f2a03132302597e046f6a4038af9cbf4f93c516c5f1387cae12",
+      "sha256": "bbfd78937876e8f7ad17ca2b61e08bf3f2ea64516974a1ec8ac8bb8679e61c3e"
+    },
+    {
+      "path": "reproduction/baselines/validation/binding_requests.jsonl.gz",
+      "original_sha256": "33acade769c5b87f9b0bc7683d651b0e9a7121604804dababa254f289ba1a8a8",
+      "sha256": "f8715be7cc8912cb32cda6cc15121738606e7e7829f9079deda649a63b4e454a"
+    },
+    {
+      "path": "reproduction/baselines/validation/folding_requests.jsonl.gz",
+      "original_sha256": "e16f5824a4247918611cb0470058def742f358b7370f48334ff1775d5e8d980b",
+      "sha256": "af3829f31b23d2ffadf99644b43c6ef583c10cc7c91f512c8ae0f71666075d85"
+    },
+    {
+      "path": "reproduction/baselines/validation/final_control_check/receipt.json",
+      "original_sha256": "1dd1ac3634c691e99abeb9353ac35fa45fb09ff9bdf45c46d46a78f5b5b235fe",
+      "sha256": "1c05152f62e5775f365fa573ad81cbc885d6367e631c5c4a35604190af2728b6"
+    },
+    {
+      "path": "reproduction/validation/clean_analysis_environment.json",
+      "original_sha256": "70a710d0e190d6196beefef4cfb816612ca91ca0fbd85460d8c82394de91a654",
+      "sha256": "44939ea88b68d868b688c539507c33bbf780b44ee001c2ea8a0dc6a2f65a025e"
+    },
+    {
+      "path": "reproduction/validation/final_qa_20261201.json",
+      "original_sha256": "899ebe8fea9b2ce8805fb4919f105ac771e95179268f7639eaabb803690ef06f",
+      "sha256": "f5474f600b5442c05ab096aa2f1764098ee0c6fe072a02c590ed5f0b4e5eff11"
+    },
+    {
+      "path": "reproduction/validation/fresh_contact_analysis_interface.json",
+      "original_sha256": "d0f29710a6571dcc357d4788618de4aa4c3778ce5efdf84ca70f3c0fb6cecc0c",
+      "sha256": "15d5727c37d3284b7a63ec25ae927f1c2ce05a1a29f7f719a1ba2823ab76dd89"
+    },
+    {
+      "path": "reproduction/validation/manuscript_drift.json",
+      "original_sha256": "9d6a0cfab48fc0f0401a272b15ee9ffc866c683a9eb7a364dc033d1606a6b8b6",
+      "sha256": "71a6334bbb09b888af2c73f180950ef61b12d24343ad89b50de485299fbc8d3b"
+    },
+    {
+      "path": "reproduction/validation/manuscript_ui_revision_20261201.json",
+      "original_sha256": "d468631a33a0c31951a61ecae9963c1782453b69655a9a454e95797b71a75bd8",
+      "sha256": "75a0959735061a573a6eddf79a4e4dc9616e2aec6abad13ae712f72d359212a7"
+    },
+    {
+      "path": "reproduction/validation/numerical_coverage_20261201.json",
+      "original_sha256": "fb739f9038782298503db63b2f6233be9f2f172053209af1cd5858d8d4986783",
+      "sha256": "f305a609db41fc83406bfee1a70a839b7fe87c0dec86491e6f711b4019b75faa"
+    },
+    {
+      "path": "reproduction/validation/windows_R5_forward.json",
+      "original_sha256": "d4a21f0b0c2f7561479adefc3f1b689d8dea961ee41d707c8dc0f9225a465202",
+      "sha256": "b0c4dce684ee8a3c9d9e60400bbdf9f5839ceffce9a95afa651dcf7663b1e9f8"
+    },
+    {
+      "path": "reproduction/baselines/methods.json",
+      "original_sha256": "4cdbbcf4debae7d14debc3c8565ecef6978875cc5e6efd866cba6c61020a4f5f",
+      "sha256": "7308abc0e22aa98279e1fc1e5d2f9cf7d22bb6990dd2ab2ffdf8b8fdbe210187"
+    },
+    {
+      "path": "reproduction/baselines/validation/folding_requests.jsonl.gz.receipt.json",
+      "original_sha256": "ade9b2f75a0bf712aede3faba633730272fc7fb4ada113530c160e72ccdb3041",
+      "sha256": "d4062c2ba1ef764f77ee2be76595459ab0bd5ad343084602dac59207ced63f52"
+    },
+    {
+      "path": "reproduction/baselines/validation/binding_requests.jsonl.gz.receipt.json",
+      "original_sha256": "7d7816779fc56e065050f2d85240e1f58d6d3dcc2d6ded3377d6b545a5fb6e9e",
+      "sha256": "38e564cfd45476ba78a92451174a86845deb47714719c8a82ed8146f12a93c14"
+    }
+  ],
+  "originals_and_locator_mapping": "External maintainer archive",
+  "model_forward": false,
+  "training": false,
+  "weights_modified": false,
+  "unpickling_executed": false
+}

@@ -1,0 +1,352 @@
+{
+  "help_checks": [
+    {
+      "script": "reproduction/run.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/infer.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/compare_predictions.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/infer_learning_curve.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/infer_result03.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/infer_result05.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "reproduction/infer_contacts.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "script": "data/manage.py",
+      "help_exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "documentation_script_commands": [
+    {
+      "document": "README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": "README.md",
+      "script": "web/check_health.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "NecTo-main/data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "NecTo-main/data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/compare_predictions.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_learning_curve.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_result05.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/check_health.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_test_web.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "unknown_flags": [],
+      "delegated_parser": "web/src/necto_web/server.py"
+    },
+    {
+      "document": ".agents/skills/necto-reproduce/SKILL.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": ".agents/skills/necto-reproduce/SKILL.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_02/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_02/README.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_03/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_03/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_04/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_04/README.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_05/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_05/README.md",
+      "script": "reproduction/infer_result05.py",
+      "exists": true,
+      "unknown_flags": []
+    }
+  ]
+}

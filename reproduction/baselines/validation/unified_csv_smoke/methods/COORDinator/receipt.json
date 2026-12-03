@@ -1,0 +1,29 @@
+{
+  "method": "COORDinator",
+  "sha256": "24c5d3bef4b4c13629d37edbcc4b6394e92fdaa9cea2e64a3b0c7ef3d0fcf542",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 3
+  },
+  "model_forwards": 2,
+  "execution": {
+    "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+    "device": "cpu",
+    "invoked": true,
+    "command": [
+      "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "--method",
+      "COORDinator",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/COORDinator/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/COORDinator/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/COORDinator/config.json",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 0
+  }
+}

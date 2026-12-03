@@ -1,0 +1,20 @@
+[
+  {
+    "original_name": "worker_coordinator.py",
+    "source_sha256": "b4d6956e1fa5f7efa6628418ec36fb273b024a902ab95b4c988b44a807707b86",
+    "functions": [
+      "native_patch",
+      "energy_helpers"
+    ]
+  },
+  {
+    "original_name": "native_bridge.py",
+    "source_sha256": "a09b1962f2fa103ef5caeb62871d7641259646703101b59fcd6138654bb3dcda",
+    "functions": [
+      "contexts",
+      "effective_changes",
+      "source_atoms",
+      "context_PDB_bytes"
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "common.py",
+      "bytes": 5996,
+      "sha256": "007b72d9a95a8e4ff5c463a25be4ce32e1ad7f4b8ac172d4325909a20caefae5"
+    },
+    {
+      "path": "config.example.json",
+      "bytes": 610,
+      "sha256": "ab872b1633e2880f5b80ec79a00c2e92fbe9f5b0cdec6676d427983bcbc01d63"
+    },
+    {
+      "path": "models.py",
+      "bytes": 20353,
+      "sha256": "2602dccb1ed3451f402f5b30ebf6a5eb88461ac119c530a548ea84ad111fc85c"
+    },
+    {
+      "path": "native_helpers.py",
+      "bytes": 5993,
+      "sha256": "0513e34e4e0c38f87fcaffaeae25865de9d0e9438e0a5bee53ef7224b4e20da1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7406,
+      "sha256": "c0aa094736f3e65d2665751cdb308b54ffbae2d00adf8a3ed2f12a8006274223"
+    },
+    {
+      "path": "run.py",
+      "bytes": 6282,
+      "sha256": "83b27d692910f11584c58197baaa4bcee24e97f8e6db5d8972b27e5e552d9082"
+    },
+    {
+      "path": "source_provenance.json",
+      "bytes": 494,
+      "sha256": "7494dac07a0d6ee5baf84afcde0bce38ea506841135049c4de8ade9e94560330"
+    },
+    {
+      "path": "validation/binding_smoke_completion.json",
+      "bytes": 2493,
+      "sha256": "2fe665fdaeccd8880a7b7a2d40b0fa4506511d7c8cc5176f856cb57d4491c191"
+    },
+    {
+      "path": "validation/Caliby_binding.jsonl",
+      "bytes": 18176,
+      "sha256": "aa956a508cc8a55ef92300dc18919b4a846dc9767504ed9db953394bdb303954"
+    },
+    {
+      "path": "validation/COORDinator_binding.jsonl",
+      "bytes": 15687,
+      "sha256": "8a979c7bcd563a711a7b63c50b8dc581babd461eb043e93e5420874d940d7800"
+    },
+    {
+      "path": "validation/COORDinator_folding.jsonl",
+      "bytes": 16481,
+      "sha256": "e080e323e38d9691442c4037ccd3ecabbf3025e1b11764f30511e8382b053cd3"
+    },
+    {
+      "path": "validation/COORDinator_requested_cuda_cpu_reference.jsonl",
+      "bytes": 16675,
+      "sha256": "880ac76da7111cfe7a7e96900713d2448c820895b67a924cb8ba3ee99b5c54a1"
+    },
+    {
+      "path": "validation/folding_smoke_completion.json",
+      "bytes": 1594,
+      "sha256": "53c94f532433fcc92316b7385a3c206b17e1d34453a0f98bd237d4ca98bff4cb"
+    },
+    {
+      "path": "validation/potts_batch_audit.json",
+      "bytes": 1257,
+      "sha256": "42a049c9829f3e47aef05d028400ba86feb627309b8966262f283a1d0fe0e6e7"
+    },
+    {
+      "path": "validation/PottsMPNN_binding.jsonl",
+      "bytes": 6153,
+      "sha256": "e3cc6346b8bdf8c0bdfc4d65b2ca962d9565794cc766e9c6293af90604c5cbb3"
+    },
+    {
+      "path": "validation/PottsMPNN_folding.jsonl",
+      "bytes": 6499,
+      "sha256": "ba2c09bb113fedae01502a694b2dbd3890fdc400c7fe68ef0708c9d9404c4e88"
+    },
+    {
+      "path": "validation/ProteinMPNN_binding.jsonl",
+      "bytes": 7946,
+      "sha256": "59840809142b3c1c2bee1f99e513a418a027ff2b452a5baea492cdfc71d5ae58"
+    },
+    {
+      "path": "validation/ProteinMPNN_folding.jsonl",
+      "bytes": 8736,
+      "sha256": "2b00d2a7ba27be2acf71382f9e80f5f4a900e4d449a32cc4c623cc3f81cb63c6"
+    },
+    {
+      "path": "validation/resources_before.json",
+      "bytes": 157,
+      "sha256": "203ce8a58591c990087b0b32f8931373a1760958d9ec9a52ba75170e9ed9408b"
+    },
+    {
+      "path": "validation/summary.json",
+      "bytes": 4722,
+      "sha256": "306ee851bf29bcd15dcd61553824b8a37703a7a9904a40187e1ab56288c030b6"
+    }
+  ]
+}

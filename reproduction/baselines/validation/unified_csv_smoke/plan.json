@@ -1,0 +1,64 @@
+{
+  "methods": [
+    {
+      "method": "NecTo",
+      "python": "/cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/necto/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "ProteinMPNN",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "PottsMPNN",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "COORDinator",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "Caliby",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "configured": true,
+      "eligible_rows": 2,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "ESM-2",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    },
+    {
+      "method": "MIF",
+      "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "runner": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/run.py",
+      "configured": true,
+      "eligible_rows": 3,
+      "validation": "configuration inspection only; no forward or paper parity established"
+    }
+  ],
+  "rows": 3,
+  "valid": 3,
+  "invalid": {},
+  "model_forward": false
+}

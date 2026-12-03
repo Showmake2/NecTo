@@ -1,0 +1,486 @@
+{
+  "status": "complete_transfer_pending_server_hash_and_code_audit",
+  "destination": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096",
+  "files": [
+    {
+      "name": "model/config.json",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/config.json",
+      "bytes": 1086,
+      "sha256": "6747bb70d0ff6404b528643890d4a66a9d390735b9fb7fe2cf20ef48fc2388b3",
+      "official_lfs_sha256": null,
+      "official_git_blob": "e01e3b70f0c10a70af9ab98f69dda9883d698885",
+      "seconds": 2.3439999998081475
+    },
+    {
+      "name": "model/configuration_prosst.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/configuration_prosst.py",
+      "bytes": 2553,
+      "sha256": "c2ef4d754543e7bafb49c6e0db71ef57b574c57b3d67c40b78d9d6bce371e32b",
+      "official_lfs_sha256": null,
+      "official_git_blob": "1051c200a4aa7fb47384ceceb7ee97930ca2612b",
+      "seconds": 3.672000000020489
+    },
+    {
+      "name": "model/model.safetensors",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/model.safetensors",
+      "bytes": 474912136,
+      "sha256": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db",
+      "official_lfs_sha256": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db",
+      "official_git_blob": "051974fcfcb79c7a4524ee0107f27f902b42152e",
+      "seconds": 415.2960000000894
+    },
+    {
+      "name": "model/modeling_prosst.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/modeling_prosst.py",
+      "bytes": 53274,
+      "sha256": "6cf93c4a069173483359789f9d27b980d6efd47f91a9a678481b98b158f5147c",
+      "official_lfs_sha256": null,
+      "official_git_blob": "4b99cb5cb27f415be5a1b6bfa965761396a3203c",
+      "seconds": 1.968000000109896
+    },
+    {
+      "name": "model/special_tokens_map.json",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/special_tokens_map.json",
+      "bytes": 125,
+      "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "official_lfs_sha256": null,
+      "official_git_blob": "ba0f9b53dbbf27934f7555e5d31e37bdea9317f1",
+      "seconds": 3.280999999959022
+    },
+    {
+      "name": "model/tokenizer_config.json",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/tokenizer_config.json",
+      "bytes": 1100,
+      "sha256": "4936dbd615e4bf865502171fcf6e281f9e77d31061439ee7fa1e1396cb6bf182",
+      "official_lfs_sha256": null,
+      "official_git_blob": "e9886afbec7dc152ddd01fca2e5fc4c2a8d34337",
+      "seconds": 3.219000000040978
+    },
+    {
+      "name": "model/vocab.txt",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/vocab.txt",
+      "bytes": 70,
+      "sha256": "89b5c54e41dff9efbc23323f0750ab329585cb01ccb77144dd8838adddaf358c",
+      "official_lfs_sha256": null,
+      "official_git_blob": "3cfdb58d88fbd85e2b5fe1f9889a19df0e494229",
+      "seconds": 2.1880000000819564
+    },
+    {
+      "name": "source/LICENSE.txt",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/LICENSE.txt",
+      "bytes": 19577,
+      "sha256": "2041baa50c3d0f068b03c30d5fb28704faab1f42e7c6fd49f3abe9d4e231fee8",
+      "official_lfs_sha256": null,
+      "official_git_blob": "93ca885b5128de608950460e9f02431047af161f",
+      "seconds": 2.969000000040978
+    },
+    {
+      "name": "source/prosst/structure/__init__.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "official_lfs_sha256": null,
+      "official_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "seconds": 1.202999999979511
+    },
+    {
+      "name": "source/prosst/structure/build_graph.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/build_graph.py",
+      "bytes": 4604,
+      "sha256": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70",
+      "official_lfs_sha256": null,
+      "official_git_blob": "ff4ac4d7b10c603a62c01aad9c9a80a950be7d1f",
+      "seconds": 1.3590000001713634
+    },
+    {
+      "name": "source/prosst/structure/build_subgraph.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/build_subgraph.py",
+      "bytes": 3622,
+      "sha256": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2",
+      "official_lfs_sha256": null,
+      "official_git_blob": "cd8a96ffa7232ca10fb338dc1d8c7fdfab4fbdda",
+      "seconds": 2.3280000002123415
+    },
+    {
+      "name": "source/prosst/structure/encoder/__init__.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/encoder/__init__.py",
+      "bytes": 33,
+      "sha256": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142",
+      "official_lfs_sha256": null,
+      "official_git_blob": "2a9678d4bdecd18efc6b4707caf9ce4d69e70232",
+      "seconds": 1.047000000020489
+    },
+    {
+      "name": "source/prosst/structure/encoder/gvp.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/encoder/gvp.py",
+      "bytes": 6284,
+      "sha256": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f",
+      "official_lfs_sha256": null,
+      "official_git_blob": "6ea1cf702c2a835102b1e92149e088c11ec10474",
+      "seconds": 1.5
+    },
+    {
+      "name": "source/prosst/structure/encoder/layer.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/encoder/layer.py",
+      "bytes": 14758,
+      "sha256": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec",
+      "official_lfs_sha256": null,
+      "official_git_blob": "56d33662310f8eddbaf70d24ed9fbc738f7eb5c7",
+      "seconds": 1.1869999999180436
+    },
+    {
+      "name": "source/prosst/structure/get_sst_seq.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/get_sst_seq.py",
+      "bytes": 18064,
+      "sha256": "5f5f83bf4ed00ce39afa0bbe985830bd7d2749517259f58f7eb84d1ef9500ed6",
+      "official_lfs_sha256": null,
+      "official_git_blob": "2af13992a1f0b174a7cc9428bd3736949ed83d14",
+      "seconds": 1.2349999998696148
+    },
+    {
+      "name": "source/prosst/structure/static/4096.joblib",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/static/4096.joblib",
+      "bytes": 27332076,
+      "sha256": "391ad839ef5019058486661547e34cea6e94234e3d52526659ee43bd1460d97c",
+      "official_lfs_sha256": null,
+      "official_git_blob": "c3066f3d5343d6330f08f81c4b0f8d70ad4771d1",
+      "seconds": 35.07799999997951
+    },
+    {
+      "name": "source/prosst/structure/static/AE.pt",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/static/AE.pt",
+      "bytes": 23669861,
+      "sha256": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3",
+      "official_lfs_sha256": null,
+      "official_git_blob": "c6a964ae61f2230f79f2ea9edfaa23001291bc1a",
+      "seconds": 28.5
+    },
+    {
+      "name": "source/prosst/structure/utils/data_utils.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/prosst/structure/utils/data_utils.py",
+      "bytes": 6521,
+      "sha256": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576",
+      "official_lfs_sha256": null,
+      "official_git_blob": "7b1530b85114ddcc9769c2a02385b8de5f66756b",
+      "seconds": 1.0309999999590218
+    },
+    {
+      "name": "source/requirements.txt",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/requirements.txt",
+      "bytes": 3683,
+      "sha256": "dfc082d63ab81bc51b93eb51a9d67f077ae71f752514a44f256872972f97e49a",
+      "official_lfs_sha256": null,
+      "official_git_blob": "fed57ebd7b59f44ddba5dc14a250c27f1805d642",
+      "seconds": 2.077999999979511
+    },
+    {
+      "name": "source/zero_shot/proteingym_benchmark.py",
+      "remote": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source/zero_shot/proteingym_benchmark.py",
+      "bytes": 4083,
+      "sha256": "524ed3b4e0f9732e34580856ae347ade89d3f2db2cb4603db8f204ac864db5dc",
+      "official_lfs_sha256": null,
+      "official_git_blob": "03d74b7f7a2dced7623eb66e748cca11501ddf5e",
+      "seconds": 2.422000000020489
+    }
+  ],
+  "started": 1791799946.9520576,
+  "HF_revision": "63b0181e1540d45922e2e405281a6da7125c8e2e",
+  "GitHub_revision": "13bd56495641a84cd5475eaef7aa98b14fdc6ed5",
+  "HF_files": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "bc5f30d6632ac0efdc7be2e9095e9e9579af2e33",
+      "size": 5174
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "e01e3b70f0c10a70af9ab98f69dda9883d698885",
+      "size": 1086
+    },
+    {
+      "rfilename": "configuration_prosst.py",
+      "blobId": "1051c200a4aa7fb47384ceceb7ee97930ca2612b",
+      "size": 2553
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "051974fcfcb79c7a4524ee0107f27f902b42152e",
+      "size": 474912136,
+      "lfs": {
+        "sha256": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db",
+        "size": 474912136,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "modeling_prosst.py",
+      "blobId": "4b99cb5cb27f415be5a1b6bfa965761396a3203c",
+      "size": 53274
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "ba0f9b53dbbf27934f7555e5d31e37bdea9317f1",
+      "size": 125
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "e9886afbec7dc152ddd01fca2e5fc4c2a8d34337",
+      "size": 1100
+    },
+    {
+      "rfilename": "vocab.txt",
+      "blobId": "3cfdb58d88fbd85e2b5fe1f9889a19df0e494229",
+      "size": 70
+    }
+  ],
+  "GitHub_assets": [
+    {
+      "path": "prosst/structure/static/1024.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "556385d1ca537571f5c5db4f605e56b2387fee25",
+      "size": 21040620,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/556385d1ca537571f5c5db4f605e56b2387fee25"
+    },
+    {
+      "path": "prosst/structure/static/128.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d104dd2b30ee514557955b1baf88a1040160bb33",
+      "size": 19205612,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/d104dd2b30ee514557955b1baf88a1040160bb33"
+    },
+    {
+      "path": "prosst/structure/static/20.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cba5b40e460279796be5f26f675491187deac1d",
+      "size": 18984427,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/3cba5b40e460279796be5f26f675491187deac1d"
+    },
+    {
+      "path": "prosst/structure/static/2048.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15b04132585b23973d159d7ae85f01177cb20661",
+      "size": 23137772,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/15b04132585b23973d159d7ae85f01177cb20661"
+    },
+    {
+      "path": "prosst/structure/static/4096.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3066f3d5343d6330f08f81c4b0f8d70ad4771d1",
+      "size": 27332076,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/c3066f3d5343d6330f08f81c4b0f8d70ad4771d1"
+    },
+    {
+      "path": "prosst/structure/static/512.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f83c7e45ceec8fb0a462af1725267d0ec9475e",
+      "size": 19992044,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/62f83c7e45ceec8fb0a462af1725267d0ec9475e"
+    },
+    {
+      "path": "prosst/structure/static/64.joblib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6661e4a70de11e59df2ee82d491de1368a49c278",
+      "size": 19074540,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/6661e4a70de11e59df2ee82d491de1368a49c278"
+    },
+    {
+      "path": "prosst/structure/static/AE.pt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6a964ae61f2230f79f2ea9edfaa23001291bc1a",
+      "size": 23669861,
+      "url": "https://api.github.com/repos/ai4protein/ProSST/git/blobs/c6a964ae61f2230f79f2ea9edfaa23001291bc1a"
+    }
+  ],
+  "range_transfer": {
+    "prefix": 114294784,
+    "total": 474912136,
+    "segments_done": [
+      [
+        139460608,
+        147849215
+      ],
+      [
+        131072000,
+        139460607
+      ],
+      [
+        147849216,
+        156237823
+      ],
+      [
+        122683392,
+        131071999
+      ],
+      [
+        114294784,
+        122683391
+      ],
+      [
+        156237824,
+        164626431
+      ],
+      [
+        164626432,
+        173015039
+      ],
+      [
+        173015040,
+        181403647
+      ],
+      [
+        189792256,
+        198180863
+      ],
+      [
+        198180864,
+        206569471
+      ],
+      [
+        181403648,
+        189792255
+      ],
+      [
+        214958080,
+        223346687
+      ],
+      [
+        223346688,
+        231735295
+      ],
+      [
+        240123904,
+        248512511
+      ],
+      [
+        206569472,
+        214958079
+      ],
+      [
+        231735296,
+        240123903
+      ],
+      [
+        248512512,
+        256901119
+      ],
+      [
+        256901120,
+        265289727
+      ],
+      [
+        273678336,
+        282066943
+      ],
+      [
+        265289728,
+        273678335
+      ],
+      [
+        290455552,
+        298844159
+      ],
+      [
+        298844160,
+        307232767
+      ],
+      [
+        282066944,
+        290455551
+      ],
+      [
+        307232768,
+        315621375
+      ],
+      [
+        324009984,
+        332398591
+      ],
+      [
+        332398592,
+        340787199
+      ],
+      [
+        315621376,
+        324009983
+      ],
+      [
+        340787200,
+        349175807
+      ],
+      [
+        357564416,
+        365953023
+      ],
+      [
+        365953024,
+        374341631
+      ],
+      [
+        349175808,
+        357564415
+      ],
+      [
+        374341632,
+        382730239
+      ],
+      [
+        382730240,
+        391118847
+      ],
+      [
+        391118848,
+        399507455
+      ],
+      [
+        407896064,
+        416284671
+      ],
+      [
+        416284672,
+        424673279
+      ],
+      [
+        399507456,
+        407896063
+      ],
+      [
+        424673280,
+        433061887
+      ],
+      [
+        458227712,
+        466616319
+      ],
+      [
+        449839104,
+        458227711
+      ],
+      [
+        441450496,
+        449839103
+      ],
+      [
+        466616320,
+        474912135
+      ],
+      [
+        433061888,
+        441450495
+      ]
+    ]
+  },
+  "finished": 1791800465.1024342
+}

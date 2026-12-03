@@ -1,0 +1,123 @@
+{
+  "schema": "NecTo-web-original-UI-restoration-v2",
+  "model": "NecTo_BB150k_seed42_20261115_v1",
+  "copied_sources": [
+    {
+      "path": "src/necto_web/structures.py",
+      "sha256": "8e38b18cf52ff4d7a90d4b793aaf05cf1f0ee37dee869045cdc12e4f0c85a119",
+      "source": "ProteinPotts/release/NecTo/src/necto/structures.py",
+      "source_sha256": "f93865537e97e836503402fc6f028624a6febe18e847e88391be7d298f1d3bb6",
+      "note": "First-model display parser; unused historical search validator removed."
+    },
+    {
+      "path": "src/necto_web/static/vendor/3Dmol-min.js",
+      "sha256": "bcf422137a34b4e206413a8a83a67c24a1ace84e282bf3b164f6bda6aeb42a20",
+      "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/vendor/3Dmol-min.js",
+      "source_sha256": "bcf422137a34b4e206413a8a83a67c24a1ace84e282bf3b164f6bda6aeb42a20",
+      "note": "Unmodified offline renderer."
+    },
+    {
+      "path": "src/necto_web/static/vendor/3Dmol-LICENSE",
+      "sha256": "4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861",
+      "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/vendor/3Dmol-LICENSE",
+      "source_sha256": "4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861",
+      "note": "Original licence retained."
+    },
+    {
+      "path": "src/necto_web/examples/1UBQ.pdb",
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/examples/1UBQ.pdb",
+      "source_sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "note": "Structural smoke-test input; not a manuscript result."
+    }
+  ],
+  "new_implementation": "server.py/backend.py compatibility calls the separately packaged frozen BB150k Engine. Original manuscript frontend is restored with the changes recorded above; no legacy A1 inference source or prediction replay is used.",
+  "updated": "2026-12-01",
+  "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "original_frontend": {
+    "source_directory": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static",
+    "selection_reason": "The current Figure 5 capture script explicitly serves this directory; current Figure 5a image is byte-identical to the compact website capture.",
+    "files": [
+      {
+        "path": "src/necto_web/static/index.html",
+        "sha256": "411d0f8dbba0a2631d8f0c9db314d3e30d9a63ddaa8ff8988a6186b32764deb0",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/index.html",
+        "source_sha256": "13c8b9e3e2948cac64608af3ab106d2f88068599f685b6448083b5bee5cdfad2",
+        "unchanged": false,
+        "note": "Original manuscript shell. Remove visible UI/model version badges and unserved design link; NecTo-stab display name; current atom/masked-pair scientific labels; Paper 7KQ1 load-only example; optional compact-layout script."
+      },
+      {
+        "path": "src/necto_web/static/style.css",
+        "sha256": "e664c45c0cc49d0098de0c2002eac12d86f2cde5e81f8ce854ea4331fa1568cc",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/style.css",
+        "source_sha256": "e664c45c0cc49d0098de0c2002eac12d86f2cde5e81f8ce854ea4331fa1568cc",
+        "unchanged": true,
+        "note": "Unmodified original complete-site layout."
+      },
+      {
+        "path": "src/necto_web/static/app.js",
+        "sha256": "77d63da36a2ef26675acf4074204a4ec3340d7e711a0398292dc5caa741d9bcc",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/app.js",
+        "source_sha256": "2c3ce75b628ab12a7bf6e64da34fc0344a3008b34699a7c7ae61847b533dc6ac",
+        "unchanged": false,
+        "note": "Original controls/search/results/residue explorer; verified readiness handling; current atom/masked-pair readout labels without partner subtraction; no visible model version badge; load-only 7KQ1 A/B example."
+      },
+      {
+        "path": "src/necto_web/static/atom-inspector.js",
+        "sha256": "f3a9e5f5195326a4f92b51601940fb8ea2d100a0c899bb1e855d2e71f16d98d0",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/atom-inspector.js",
+        "source_sha256": "98c305b5a5a94d25c0cdd4d671f74a1e5cac1e878e0d9b731e8516a24400967d",
+        "unchanged": false,
+        "note": "Original atom inspector, WT/Mut/delta, ranking, picking, CSV/JSON and networks. Retain strict BB150k/I JSON contract; disable without ready model; paper B146R default; original capture font-size override; remove visible version text. CSV exports include model/checkpoint/input SHA and partner lists alongside the original target and atom fields."
+      },
+      {
+        "path": "src/necto_web/static/contribution-links.js",
+        "sha256": "8679d881967d8a89ee1dcfe5cf2b9773ce794e6383ad99c5c22dcffe7960cc6b",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/contribution-links.js",
+        "source_sha256": "8679d881967d8a89ee1dcfe5cf2b9773ce794e6383ad99c5c22dcffe7960cc6b",
+        "unchanged": true,
+        "note": "Unmodified original residue-link rendering."
+      },
+      {
+        "path": "src/necto_web/static/contribution-network.js",
+        "sha256": "90010d8d18b9645e5949f6cb02095b54ede5b703bb1377ccc773515353fd5fb1",
+        "source": "ProteinPotts/sites/necto-design-workbench-20261125/src/necto_web/static/contribution-network.js",
+        "source_sha256": "90010d8d18b9645e5949f6cb02095b54ede5b703bb1377ccc773515353fd5fb1",
+        "unchanged": true,
+        "note": "Unmodified original residue-network rendering."
+      }
+    ]
+  },
+  "figure5_display": {
+    "capture_source": "ProteinPotts/results/2026-11-30_Figure5_%E5%8E%9F%E5%AD%90%E7%BA%A7%E8%A7%A3%E9%87%8A%E9%A2%84%E8%A7%88/artwork/NecTo_capture_compact_website.cjs",
+    "capture_source_sha256": "0dd7e2ef8d36f123a4e6b7a9fddb4c1061319dbd20e73021483e45f2dc39cb87",
+    "reference_image": "ProteinPotts/results/2026-11-30_Figure5_%E5%8E%9F%E5%AD%90%E7%BA%A7%E8%A7%A3%E9%87%8A%E9%A2%84%E8%A7%88/NecTo%E7%BD%91%E7%AB%99_%E7%B4%A7%E5%87%91%E5%AE%9E%E5%B1%8F.png",
+    "reference_image_sha256": "a2a4b193329285703f26020e7968bcc97eb3fb34a7e2fa4c14c217a4873f202a",
+    "default": "Complete original website, all controls available.",
+    "optional_query": "?layout=figure5",
+    "files": [
+      {
+        "path": "src/necto_web/static/figure5-compact.css",
+        "sha256": "840fc92863682db4ae095ee2a0f442e12d98d5f1351fba33e0ddef08e8f9b8db",
+        "derivation": "Original capture stylesheet literal, leading/trailing whitespace stripped."
+      },
+      {
+        "path": "src/necto_web/static/figure5-layout.js",
+        "sha256": "29da04bc39bf9690fa4d78a265bb9fceb4d43dfb6d7c7cc2372392f74e4f6d3d",
+        "derivation": "New opt-in stylesheet loader; display-only, no inference code."
+      }
+    ],
+    "visible_version_policy": "Author requested no visible UI or model version numbers. Health, JSON validation and export metadata retain the verified checkpoint identity.",
+    "replay_boundary": "The historical figure capture used saved illustration responses. Neither that capture program nor its replay responses are imported by the live app.",
+    "original_capture_source_sha256": "c6e1fdb7965c9f7cc53dd82812053f6eeaa5e1f35c697309e9e31afeecbd4259",
+    "original_reference_image_sha256": "0fa085c3b59958985646aebe8a4e52f56e7a8542b88097c98de4627e8ba24733",
+    "version_removal_note": "The author subsequently removed only the two visible version labels from the original capture source and manuscript image. CSS, structure and numerical values are preserved."
+  },
+  "paper_example": {
+    "path": "src/necto_web/examples/7KQ1.pdb",
+    "sha256": "8e50fa6277a6dc95d6197b566c9b5fcce64962b108fd82085a4645b0f7d5406a",
+    "source": "NecTo-main/data/paper/result_05/pcna/7KQ1.pdb",
+    "source_sha256": "8e50fa6277a6dc95d6197b566c9b5fcce64962b108fd82085a4645b0f7d5406a",
+    "context": "All deposited chains remain in uploaded PDB. A/B are selected as scoring partners. User must click Explain variant; no automatic inference or replay."
+  }
+}

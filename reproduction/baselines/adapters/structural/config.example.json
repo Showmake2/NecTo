@@ -1,0 +1,21 @@
+{
+  "methods": {
+    "ProteinMPNN": {
+      "source_dir": "/path/to/pinned/ProteinMPNN",
+      "checkpoint": "/path/to/v_48_020.pt"
+    },
+    "PottsMPNN": {
+      "source_dir": "/path/to/pinned/PottsMPNN",
+      "checkpoint": "/path/to/pottsmpnn_msa_20.pt"
+    },
+    "COORDinator": {
+      "source_dir": "/path/to/pinned/terminator_public",
+      "checkpoint": "/path/to/multichain_coordinator/net_best.pt",
+      "model_hparams": "/path/to/multichain_coordinator/model_hparams.json"
+    },
+    "Caliby": {
+      "source_dir": "/path/to/pinned/caliby",
+      "checkpoint": "/path/to/caliby.ckpt"
+    }
+  }
+}

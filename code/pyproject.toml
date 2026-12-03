@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "necto-bb150k"
+version = "2.0.0"
+description = "Frozen NecTo BB150k model and auditable manuscript inference"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3"]
+
+[project.scripts]
+NecTo = "necto.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["necto*", "proteinpotts*", "pottsenergy*", "models*", "candidates*", "evaluation*"]
+
+[tool.setuptools.package-data]
+"necto._vendor.proteinmpnn" = ["LICENSE*"]
+necto = ["source_seals.json"]

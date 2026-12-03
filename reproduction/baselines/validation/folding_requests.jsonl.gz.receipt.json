@@ -1,0 +1,12 @@
+{
+  "task": "folding",
+  "jobs": 1,
+  "requests": 1215,
+  "full_manifest": false,
+  "output_sha256": "af3829f31b23d2ffadf99644b43c6ef583c10cc7c91f512c8ae0f71666075d85",
+  "model_forward": false,
+  "coordinate_view": null,
+  "note": "This prepares current task inputs. It does not certify equality to a historical external-method geometry/token/MSA preprocessing path.",
+  "original_output_sha256": "e16f5824a4247918611cb0470058def742f358b7370f48334ff1775d5e8d980b",
+  "path_format": "Repository-relative paths"
+}

@@ -1,0 +1,29 @@
+{
+  "method": "NecTo",
+  "sha256": "7a105b11afb495538554f10363dc336213a4df782254b1916d6e3d62ebc490de",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 3
+  },
+  "model_forwards": 3,
+  "execution": {
+    "python": "/cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python",
+    "device": "cuda:3",
+    "invoked": true,
+    "command": [
+      "/cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/necto/run.py",
+      "--method",
+      "NecTo",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/NecTo/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/NecTo/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/NecTo/config.json",
+      "--device",
+      "cuda:3"
+    ],
+    "exit_code": 0
+  }
+}

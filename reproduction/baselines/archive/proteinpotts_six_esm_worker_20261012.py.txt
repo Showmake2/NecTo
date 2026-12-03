@@ -1,0 +1,60 @@
+from pathlib import Path
+import sys,os,json,time,hashlib,traceback,re,collections,argparse,shutil
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
+import torch,numpy as np,pandas as pd,esm
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts');O=P/'runs/six_model_zeroshot_20261012';G=P/'runs/benchmark_gap_audit_20261012';sys.path.insert(0,str(P.parent/'PottsEnergy/src'));from pottsenergy.ppi import load_complex,ALPHABET
+weight=Path('/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt');state={'status':'preparing','pid':os.getpid(),'device':'cuda:0','checkpoint':str(weight),'started':time.time(),'precision':'original_checkpoint_FP32'}
+def save():
+    p=O/'esm_fp32_state.json';q=p.with_suffix('.tmp');q.write_text(json.dumps(state,indent=2));q.replace(p)
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();save()
+try:
+    torch.set_num_threads(2);torch.set_num_interop_threads(2);torch.cuda.set_device(0);torch.cuda.set_per_process_memory_fraction(.12,0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    core=pd.read_csv(O/'benchmark_v1/genotypes.csv',keep_default_na=False);queries={};variants=[]
+    def add_query(seq,pos):
+        sid=hashlib.sha256(seq.encode()).hexdigest();entry=queries.setdefault(sid,{'sequence':seq,'positions':set()});entry['positions'].add(pos);return sid
+    for (path,left,right),rows in core.groupby(['pdb_path','left_chains','right_chains'],sort=True):
+        st=load_complex(path,left,right);chain_ix={ch:[i for i,k in enumerate(st.residue_ids) if k[0]==ch] for ch in sorted(set(k[0] for k in st.residue_ids))};seqs={ch:''.join(st.sequence[i] for i in ix) for ch,ix in chain_ix.items()};where={i:(ch,j) for ch,ix in chain_ix.items() for j,i in enumerate(ix)}
+        for r in rows.itertuples():
+            events=[]
+            for token in r.genotype.split(';'):
+                i,aa=map(int,token.split(':'));ch,pos=where[i];seq=seqs[ch];sid=add_query(seq,pos);events.append((sid,pos,seq[pos],ALPHABET[aa]))
+            variants.append({'dataset_id':'core','variant_id':r.variant_id,'group_id':r.group_id,'events':events})
+    metadata=json.loads((G/'proteingym_selected_metadata.json').read_text());contracts={r['assay_id']:r for r in json.loads((O/'DMS_assay_contract.json').read_text())}
+    for meta in metadata:
+        name=meta['DMS_id'];seq=meta['target_seq'];rows=pd.read_csv(contracts[name]['path'])
+        for idx,r in rows.iterrows():
+            events=[]
+            for t in r.mutant.split(':'):
+                aa,pos,bb=t[0],int(t[1:-1])-1,t[-1];assert seq[pos]==aa;events.append((add_query(seq,pos),pos,aa,bb))
+            variants.append({'dataset_id':name,'variant_id':f'{name}:{idx}','group_id':name,'events':events})
+    assert sha(weight)=='ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c'
+    torch.serialization.add_safe_globals([argparse.Namespace])
+    state.update(status='loading_frozen_ESM2',unique_WT_sequences=len(queries),masked_position_contexts=sum(len(x['positions']) for x in queries.values()),variants=len(variants),checkpoint_sha256=sha(weight));save();model,alphabet=esm.pretrained.load_model_and_alphabet_local(str(weight));model=model.eval().float().to('cuda:0')
+    for p in model.parameters():p.requires_grad_(False)
+    convert=alphabet.get_batch_converter();cache_dir=O/'ESM2_context_cache_FP32';cache_dir.mkdir(exist_ok=True);tables={};aa_ids=[alphabet.get_idx(a) for a in ALPHABET];completed=0
+    for sid,q in sorted(queries.items()):
+        dest=cache_dir/(sid+'.npz');positions=sorted(q['positions']);seq=q['sequence'];records=[]
+        if dest.exists():
+            saved=np.load(dest);assert saved['positions'].tolist()==positions;table=saved['logprobs']
+        else:
+            values=[]
+            for start in range(0,len(positions),4):
+                part=positions[start:start+4];windows=[];offsets=[]
+                for pos in part:
+                    begin=max(0,min(pos-511,len(seq)-1022)) if len(seq)>1022 else 0;end=min(len(seq),begin+1022);windows.append(('opaque_WT',seq[begin:end]));offsets.append(pos-begin+1)
+                _,_,tokens=convert(windows);tokens=tokens.to('cuda:0')
+                for i,j in enumerate(offsets):tokens[i,j]=alphabet.mask_idx
+                with torch.inference_mode():logits=model(tokens,repr_layers=[],return_contacts=False)['logits'].float().log_softmax(-1)
+                values.extend(logits[i,j,aa_ids].detach().cpu().numpy() for i,j in enumerate(offsets))
+            table=np.stack(values);np.savez_compressed(dest,positions=np.array(positions),logprobs=table)
+        assert np.isfinite(table).all();tables[sid]={p:table[i] for i,p in enumerate(positions)};completed+=1;state.update(status='scoring',completed_sequences=completed,seconds=time.time()-state['started']);save()
+    rows=[]
+    for v in variants:
+        score=sum(float(tables[sid][pos][ALPHABET.index(mt)]-tables[sid][pos][ALPHABET.index(wt)]) for sid,pos,wt,mt in v.pop('events'));rows.append({**v,'score':score,'origin':'frozen_ESM2_original_FP32_WT_masked_marginals_sum'})
+    frame=pd.DataFrame(rows);folder=O/'predictions';folder.mkdir(exist_ok=True);outputs=[]
+    for dataset,g in frame.groupby('dataset_id',sort=True):
+        dest=folder/('ESM2_'+dataset+'.csv');archive=O/'diagnostics/ESM2_FP16';archive.mkdir(parents=True,exist_ok=True)
+        if dest.exists() and not (archive/dest.name).exists():shutil.copyfile(dest,archive/dest.name)
+        tmp=dest.with_suffix('.tmp');g.to_csv(tmp,index=False);tmp.replace(dest);outputs.append({'dataset_id':dataset,'rows':len(g),'path':str(dest),'sha256':sha(dest)})
+    state.update(status='complete',outputs=outputs,finished=time.time(),score_contract='Chain-wise WT masked log odds; all effective substitutions summed; unique contiguous context window of maximum 1022 residues centered at queried site for longer WT; no binding labels or model parameter fitting.');save()
+except Exception as e:state.update(status='failed',error=repr(e),traceback=traceback.format_exc());save();raise

@@ -1,0 +1,102 @@
+{
+  "state": "complete",
+  "archives": [
+    {
+      "path": "NecTo-training-population-complement.tar",
+      "bytes": 2522859520,
+      "sha256": "f5170de666ce0849329b8724112e4f4cf50084d330fef9e123c323b6bd2d8189",
+      "files": [
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1/files/inputs.pack",
+          "path": "NecTo-main/data/training/population-complement/inputs.pack",
+          "bytes": 1811238188,
+          "sha256": "05f4965f3020f1ab057a9ef69d5ced484a4aa1ba2bdc531ee8f397df19ae95d3",
+          "stat_before": {
+            "bytes": 1811238188,
+            "mtime_ns": 1796054706781472036,
+            "device": 50,
+            "inode": 463870761680369058
+          },
+          "stat_after": {
+            "bytes": 1811238188,
+            "mtime_ns": 1796054706781472036,
+            "device": 50,
+            "inode": 463870761680369058
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1/files/index.sqlite",
+          "path": "NecTo-main/data/training/population-complement/index.sqlite",
+          "bytes": 12234752,
+          "sha256": "30a1851b9fe30dd082e93e8210772669ea23a03998625925501d864b52486c42",
+          "stat_before": {
+            "bytes": 12234752,
+            "mtime_ns": 1796054706800141947,
+            "device": 50,
+            "inode": 4210865651652621730
+          },
+          "stat_after": {
+            "bytes": 12234752,
+            "mtime_ns": 1796054706800141947,
+            "device": 50,
+            "inode": 4210865651652621730
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1/files/population_index.sqlite",
+          "path": "NecTo-main/data/training/population-complement/population_index.sqlite",
+          "bytes": 699371520,
+          "sha256": "df98e1e7d749f3387b7db1a2a1acd1194baf49a8dffdbbd1e60060c1b5b4b97d",
+          "stat_before": {
+            "bytes": 699371520,
+            "mtime_ns": 1796054719761209588,
+            "device": 50,
+            "inode": 4285175045504234914
+          },
+          "stat_after": {
+            "bytes": 699371520,
+            "mtime_ns": 1796054719761209588,
+            "device": 50,
+            "inode": 4285175045504234914
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1/files/provenance.json",
+          "path": "NecTo-main/data/training/population-complement/provenance.json",
+          "bytes": 878,
+          "sha256": "6491ac9a5380f867cd75d87a4b1fe262291acc83e97983d96f711833a876c36b",
+          "stat_before": {
+            "bytes": 878,
+            "mtime_ns": 1796054733937269759,
+            "device": 50,
+            "inode": 8431864402405619106
+          },
+          "stat_after": {
+            "bytes": 878,
+            "mtime_ns": 1796054733937269759,
+            "device": 50,
+            "inode": 8431864402405619106
+          }
+        }
+      ]
+    }
+  ],
+  "schema": "NecTo_training_population_complement_v1",
+  "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+  "replay_index_sha256": "92cfadb25f9d714fe63ee6f8e4ff5b8a424f18c0db888550402742943d08a7ef",
+  "portable_replay_index_sha256": "2211d1c3b2a110cce5feeb4605e026ad0673ca8776fa7cff5c2545ba26406836",
+  "records": 29300,
+  "selected_bytes": 1811238188,
+  "source_normalizer_sha256": "cb0cc1676db2e5369aab016cf760ba53dac98642e65ba14c0330f7217cb32b34",
+  "replay_index_modified": false,
+  "draws_modified": false,
+  "full_population_counts": {
+    "monitor": 1280,
+    "train": 1281209
+  },
+  "normalized_content_checks": 29300,
+  "blob_SHA256_checks": 29300,
+  "path_resolution": "All pack_path values are relative to NecTo-main/data/training",
+  "population_index_is_additional": true,
+  "original_replay_index_unchanged": true
+}

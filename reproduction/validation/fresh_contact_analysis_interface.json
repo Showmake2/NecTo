@@ -1,0 +1,59 @@
+{
+  "result": 4,
+  "execution": "raw_query_reanalysis",
+  "model_forward": 0,
+  "checkpoints": 16,
+  "query_count": 48338,
+  "bootstrap": 5000,
+  "share_max_error": 1.304929719836423e-09,
+  "magnitude_max_error": 1.510605215915284e-08,
+  "endpoints": [
+    {
+      "class_id": "cation_pi",
+      "n_contacts": 30,
+      "n_structures": 26,
+      "n_clusters": 25,
+      "mean_contact": 0.4904031721469546
+    },
+    {
+      "class_id": "nonpolar",
+      "n_contacts": 9223,
+      "n_structures": 194,
+      "n_clusters": 192,
+      "mean_contact": 0.19214008170433847
+    },
+    {
+      "class_id": "salt_bridge",
+      "n_contacts": 521,
+      "n_structures": 138,
+      "n_clusters": 136,
+      "mean_contact": 0.4870570221267446
+    },
+    {
+      "class_id": "sc_bb_hbond",
+      "n_contacts": 2805,
+      "n_structures": 192,
+      "n_clusters": 190,
+      "mean_contact": 0.2865165010825375
+    },
+    {
+      "class_id": "sc_sc_hbond",
+      "n_contacts": 201,
+      "n_structures": 86,
+      "n_clusters": 85,
+      "mean_contact": 0.2853001337955789
+    },
+    {
+      "class_id": "t_pi_pi",
+      "n_contacts": 127,
+      "n_structures": 60,
+      "n_clusters": 60,
+      "mean_contact": 0.7073728160998531
+    }
+  ],
+  "all_main_figure_numeric_panels_reproduced": true,
+  "all_paper_panels_reproduced": false,
+  "remaining": "Independent HBPLUS/PROBE/RING annotation and original model inference are separate source-dependent stages. Supplemental self-ablation curves are bundled under result_02.",
+  "fresh_raw_input": "reproduction/output/fresh-contact-interface-v1/inputs",
+  "reference_tolerance": 3e-05
+}

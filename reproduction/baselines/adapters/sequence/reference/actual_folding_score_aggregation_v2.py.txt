@@ -1,0 +1,389 @@
+"""All direct-stability endpoints: merge mutation orders within experiments.
+CPU statistics only. No neural model import or forward; payload sequences read on CPU. Saved scores immutable.
+Hydrophobic Core abundance is a separate supplementary endpoint.
+"""
+import os
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='2')
+from pathlib import Path
+import io
+import json,csv,hashlib,math,zlib,struct,collections,sqlite3,time,gzip,signal,datetime
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
+from sklearn.metrics import ndcg_score
+signal.alarm(1800)
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts');O=P/'runs/comparison_tables_20261015'
+N=P/'runs/megascale_stability_extension_20261016';V=Path('/vdc/projects/hst/outputs/ProteinPotts')
+OUT=V/'figure2_all_stability_20261021_v1'
+assert os.popen('findmnt -n -o UUID --mountpoint /vdc').read().strip()=='699ea0e8-9ea1-41d5-88ed-0fc0a7054cdc'
+assert os.popen('findmnt -n -o UUID --mountpoint /vdb').read().strip()=='c7f49769-09c5-4f22-ada3-4f11f050c088'
+OUT.mkdir(exist_ok=True);(OUT/'code').mkdir(exist_ok=True)
+READS={};started=time.monotonic()
+def raw(p,expected=None):
+    p=Path(p);b=p.read_bytes();h=hashlib.sha256(b).hexdigest()
+    if expected:assert h==expected,str(p)
+    READS[str(p)]=h;return b
+def load(p,expected=None):return json.loads(raw(p,expected))
+def ref(r):return load(r['path'],r['sha256'])
+def sha_bytes(b):return hashlib.sha256(b).hexdigest()
+def csvrows(p,expected=None):return list(csv.DictReader(raw(p,expected).decode('utf-8-sig').splitlines()))
+def key(x):return sha_bytes(json.dumps(x,sort_keys=True).encode())
+def finite(x):
+    try:return math.isfinite(float(x))
+    except (TypeError,ValueError):return False
+def normalize(x):
+    if x is None:return 'missing'
+    s=str(x).strip()
+    if s.lower() in ['','none','nan','na','n/a','null','missing','not provided']:return 'missing'
+    try:return format(float(s),'.12g')
+    except ValueError:return s
+SMALL=['S669','S571','M1261','PTMul','ThermoMutDB_ge3','FireProtDB_ge3','FireProt_single']
+CASES=['Cianferoni_SH3','Hydrophobic_Core']
+DATASETS=['megascale_single','megascale_double']+[s.lower() for s in SMALL+CASES]
+DSNAME={s.lower():s for s in SMALL+CASES};DSNAME.update({s:s for s in DATASETS[:2]})
+METHODS=['NecTo','ProteinMPNN','PottsMPNN','COORDinator','ESM-IF1','MIF','ESM-2','ESM-1v','SaProt','VenusREM','StructureDCA','FoldX','Pythia','ProSST-4096']
+R=[];EXCLUSIONS=[];BGINFO={};MERGE_SOURCE=collections.defaultdict(set)
+def add(ds,identity,wth,changes,endpoint,y,condition,family,source_label,old_group='',scope='main'):
+    assert finite(y)
+    changes=sorted([(int(i),str(aa)) for i,aa in changes])
+    assert len({i for i,a in changes})==len(changes)
+    genotype=key([wth,changes])
+    condition=[normalize(c) for c in condition]
+    group=key([family,wth,endpoint,condition])
+    if group not in BGINFO:BGINFO[group]=dict(group=group,family=family,endpoint=endpoint,reference_sequence_sha256=wth,condition=json.dumps(condition),scope=scope)
+    R.append(dict(id=identity,dataset=ds,source_label=source_label,group=group,old_group=old_group,genotype=genotype,y=float(y),order=len(changes),scope=scope,endpoint=endpoint))
+    MERGE_SOURCE[group].add(ds)
+# Independent canonical identities from label-free prepared manifests.
+B=P/'prepared/nine_tables_dl_20261016';identity_info={}
+all_identity_rows=[];reference_by_payload={}
+for ds in SMALL+CASES:
+    manifest=load(B/'all_stability_inputs_v1/manifests'/(ds+'.json'))
+    for unit in manifest['groups']:
+        for row in unit['rows']:
+            all_identity_rows.append(row)
+            if 'reference_sequence_sha256' in row:
+                payload=row['payload_sha256']
+                assert payload not in reference_by_payload or reference_by_payload[payload]==row['reference_sequence_sha256']
+                reference_by_payload[payload]=row['reference_sequence_sha256']
+for row in all_identity_rows:
+    assert row['id'] not in identity_info
+    payload=row['payload_sha256']
+    if payload not in reference_by_payload:
+        import torch
+        b=raw(row['payload'],payload)
+        seq=torch.load(io.BytesIO(b),map_location='cpu',weights_only=False)['seq']
+        reference_by_payload[payload]=sha_bytes(seq.encode())
+    identity_info[row['id']]=dict(wt=reference_by_payload[payload],changes=row['changes'],order=row['order'],payload=payload)
+geo=load(P/'runs/dedicated_dataset_repair_20261015/geo_records.json')
+rawgeo={ds:csvrows(P/'runs/dedicated_benchmark_audit_20261015'/(ds+'.csv')) for ds in ['S669','S571','M1261']}
+for r in geo:
+    ds=r['dataset']
+    if r['status']!='usable':
+        EXCLUSIONS.append(dict(dataset=ds,id=ds+':'+str(r['source_row']),reason='frozen_source_input_unusable'));continue
+    src=rawgeo[ds][r['source_row']];identity=ds+':'+str(r['source_row']);info=identity_info[identity]
+    assert info['wt']==sha_bytes(r['WT_sequence'].encode())
+    changes=[(i,b) for i,(a,b) in enumerate(zip(r['WT_sequence'],r['MUT_sequence'])) if a!=b]
+    assert set(changes)=={tuple(v) for v in info['changes']}
+    cond=[src.get('pH'),src.get('temp')]
+    # Missing conditions cannot justify merging independent source datasets.
+    if any(normalize(v)=='missing' for v in cond):cond.append('unresolved_source:'+ds)
+    add(ds.lower(),identity,info['wt'],changes,'dTm' if ds=='S571' else 'ddG',r['label'],cond,'GeoStab',ds)
+direct=load(P/'runs/dedicated_dataset_repair_20261015/finalized_direct_records.json')
+pt=load(P/'runs/dataset_coverage_review_20261015/canonical_tests/PTMul_measurements.json')
+pt_byrow={str(r['source_row']):r for r in pt};freq=collections.Counter(r['identity'] for r in pt)
+thermoraw={str(r['id']):r for r in load(P/'runs/dedicated_benchmark_audit_20261015/ThermoMutDB.json')}
+fireraw={str(r['EXPERIMENT_ID']):r for r in csvrows(P/'runs/dedicated_benchmark_audit_20261015/FireProtDB_curated.csv')}
+for r in direct:
+    ds=r['dataset']
+    if ds not in ['PTMul','ThermoMutDB_ge3','FireProtDB_ge3']:continue
+    identity=ds+':'+r['record'];info=identity_info[identity]
+    if ds=='PTMul':
+        source=pt_byrow[r['record']]
+        if freq[source['identity']]>1:
+            EXCLUSIONS.append(dict(dataset=ds,id=identity,reason='frozen_primary_ambiguous_duplicate_genotype'));continue
+        assert float(source['label'])==float(r['label'])
+        add(ds.lower(),identity,info['wt'],info['changes'],'ddG',r['label'],['conditions_unreported','PTMul'],'PTMul','PTMul',r['input']['sha256'])
+    else:
+        fire=ds=='FireProtDB_ge3';src=(fireraw if fire else thermoraw)[r['record']]
+        fields=[('DDG','ddG',-1),('DTM','dTm',1),('TM','Tm',1)] if fire else [('ddG','ddG',1),('dTm','dTm',1)]
+        cond=[src.get(k) for k in (['PH','EXP_TEMPERATURE','METHOD','PUBLICATION_DOI'] if fire else ['ph','temperature','method','DOI'])]
+        for field,endpoint,sign in fields:
+            if finite(r['label'].get(field)):
+                add(ds.lower(),identity,info['wt'],info['changes'],endpoint,float(r['label'][field])*sign,cond,'FireProt_direct' if fire else 'ThermoMutDB','FireProt' if fire else 'ThermoMutDB')
+single=load(P/'runs/dataset_coverage_review_20261015/canonical_tests/FireProt_source_strata.json')['single']
+for r in single:
+    identity='FireProt_single:'+str(r['experiment_id']);info=identity_info[identity]
+    add('fireprot_single',identity,info['wt'],info['changes'],'ddG',-float(r['ddG']),[r.get('pH'),'temperature_unreported_in_author_table'],'FireProt_author_single','FireProt')
+# Existing two-case labels retain original author batch and WT-control policy.
+casebase=B/'nonMSA_stability_metrics_v1';casecontract=load(casebase/'contract.json')
+label_ref=casecontract['label_manifest'];case_labels=ref(label_ref)['rows']
+for r in case_labels:
+    ds=r['dataset'];identity=r['id']
+    if r['WT_control']:
+        EXCLUSIONS.append(dict(dataset=ds,id=identity,reason='WT_control_retained_in_predictions_not_mutant_ranking'));continue
+    info=identity_info[identity]
+    cond=[r.get('author_batch')] if ds=='Cianferoni_SH3' else [r.get('reference'),r.get('conditions')]
+    add(ds.lower(),identity,info['wt'],info['changes'],'absolute_dG' if ds=='Cianferoni_SH3' else 'abundance_fitness',r['y'],cond,ds,'SH3' if ds=='Cianferoni_SH3' else 'Hydrophobic Core',r['group'],'main' if ds=='Cianferoni_SH3' else 'supplementary')
+# MegaScale single and double source rosters merged within frozen assay background.
+job=load(P/'runs/nmi_interaction_study_20261013/evaluation/C0_terminal_predictions_v1/job_F11_seed42_v1.json');index=ref(job['shard_index'])
+records={r['id']:r for r in load(P/'runs/reproduction_fixed100k_20261010/megascale_inputs/records.json')}
+mega=[]
+for source in index['shards']:
+    shard=ref(source)
+    if shard['track']!='stability':continue
+    panel=shard['panel_id'];bg=shard['background_id'];ck=panel+'__'+sha_bytes(bg.encode());manifest=load(N/'shared_index'/f'{ck}.json')
+    assert manifest['source_shard_sha256']==source['sha256']
+    offsets_raw=zlib.decompress(raw(N/manifest['offset_file'],manifest['offset_zlib_sha256']));assert sha_bytes(offsets_raw)==manifest['offset_raw_sha256']
+    offsets=np.frombuffer(offsets_raw,dtype='<u4')
+    ids=[manifest['ID_prefix']+str(int(i)) for i in offsets]
+    assert len(ids)==manifest['n'] and sha_bytes(''.join(i+'\n' for i in sorted(ids)).encode())==manifest['sorted_IDs_LF_sha256']
+    record=records[('megascale_single:' if panel=='megascale_single' else 'megascale:')+bg]
+    rows=csvrows(record['input_csv'],record['input_sha256']);wt=shard['structure']['reference'];wth=sha_bytes(wt.encode());lookup={r['input_id']:r['mutant'] for r in shard['rows']}
+    for identity,off in zip(ids,offsets):
+        row=rows[off];assert row['mutant']==lookup[identity]
+        changes=[];mut=list(wt)
+        for token in row['mutant'].split(':'):
+            pos=int(token[1:-1])-1;aa=token[-1];assert wt[pos]==token[0] and wt[pos]!=aa;changes.append((pos,aa));mut[pos]=aa
+        assert ''.join(mut)==row['mutated_sequence']
+        add(panel,identity,wth,changes,'ddG',row['DMS_score'],['frozen_assay:'+bg],'MegaScale','MegaScale',bg)
+    mega.append(dict(panel=panel,bg=bg,key=ck,ids=ids,source=source,shard=shard,manifest=manifest))
+frame=pd.DataFrame(R)
+assert frame.loc[frame.scope=='main','id'].nunique()==372882
+assert frame.loc[frame.scope=='supplementary','id'].nunique()==24934
+# Repeated measurements in a matched group/genotype receive a fixed arithmetic
+# mean label. Every method reuses exactly this label, regardless of score coverage.
+units=frame.groupby(['scope','group','genotype'],sort=True).agg(y=('y','mean'),order=('order','first'),records=('id','nunique'),source_labels=('source_label',lambda s:';'.join(sorted(set(s)))),datasets=('dataset',lambda s:';'.join(sorted(set(s))))).reset_index()
+assert (frame.groupby(['scope','group','genotype']).order.nunique()==1).all()
+units['unit_id']=[key([g,t]) for g,t in zip(units.group,units.genotype)]
+frame=frame.merge(units[['scope','group','genotype','unit_id']],on=['scope','group','genotype'],validate='many_to_one')
+protocol=dict(created_at_UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='all direct stability endpoints, SH3 included; abundance supplementary only',methods=METHODS,source_layers=SMALL+['Cianferoni_SH3','megascale_single','megascale_double'],background='reference sequence + experimental endpoint + source experimental context and reported conditions; unknown source conditions separated',merge_mutation_orders=True,combine_GeoStab_S669_M1261_when_known_conditions_match=True,duplicate_unit='matched background and final genotype; labels arithmetic mean before any score reads; repeated model predictions arithmetic mean',minimum_unique_genotypes=2,SPCC='Spearman average tied ranks; undefined constant score/label or n<2 -> NA',NDCG='high-stability NDCG@k; k=max(1,floor(0.1*n)); relevance=(y-min(y))/(max(y)-min(y)); linear gain; log2 discount; tie-averaged DCG',aggregate='unique-variant-count-weighted means for both SPCC and NDCG; boxplots unweighted across eligible backgrounds',partial_coverage='native coverage with visible marker; pairwise common-genotype statistics exported; missing never zero',WT_controls='exclude from mutant-ranking metrics; retain predictions/source',PTMul='retain frozen 909 unambiguous source layer; 4 ambiguous rows recorded separately',performance_used_to_choose_rule=False,new_forward_calls=0)
+(OUT/'protocol.json').write_text(json.dumps(protocol,indent=2))
+frame.to_csv(OUT/'source_record_manifest.csv.gz',index=False,compression='gzip')
+units.to_csv(OUT/'genotype_endpoint_units.csv.gz',index=False,compression='gzip')
+pd.DataFrame(BGINFO.values()).assign(source_layers=lambda q:q.group.map(lambda g:';'.join(sorted(MERGE_SOURCE[g])))).to_csv(OUT/'background_definitions.csv',index=False)
+pd.DataFrame(EXCLUSIONS).to_csv(OUT/'exclusions.csv',index=False)
+composition=[]
+for source_label,g in frame[frame.scope=='main'].groupby('source_label',sort=False):
+    # Coverage counts unique reference/mutant genotype pairs, before endpoints.
+    z=g.drop_duplicates('genotype');composition.append(dict(dataset=source_label,source_record_IDs=g.id.nunique(),unique_genotypes=z.genotype.nunique(),single=int((z.order==1).sum()),double=int((z.order==2).sum()),three_or_more=int((z.order>=3).sum()),endpoints=';'.join(sorted(set(g.endpoint)))))
+pd.DataFrame(composition).to_csv(OUT/'dataset_composition.csv',index=False)
+
+def put(pred,identity,value):
+    assert identity not in pred,('duplicate_prediction_ID',identity)
+    pred[identity]=float(value) if finite(value) else None
+def standard_small(namespace):
+    result={};idx=load(namespace/'job_index.json')
+    for entry in idx['jobs']:
+        if entry['dataset'] not in SMALL:continue
+        j=load(entry['path'],entry['sha256']);d=Path(entry.get('output_dir',str(namespace/'predictions'/entry['id'])));done=load(d/'completion.json');assert done['job_sha256']==entry['sha256']
+        pred={}
+        for f in d.glob('*.json'):
+            z=load(f)
+            if 'predictions' not in z:continue
+            assert z['job_sha256']==entry['sha256']
+            for row in z['predictions']:put(pred,row['id'],row['prediction'])
+        source_records=j['records'] if 'records' in j else ref(j['source_job'])['records']
+        assert set(pred)=={r['id'] for r in source_records}
+        result[entry['dataset'].lower()]=pred
+    return result
+def compact(root):
+    result={ds:{} for ds in DATASETS[:2]}
+    for m in mega:
+        rec=load(root/f"{m['key']}.json");meta=rec['metadata'];b=raw(root/f"{m['key']}.bin",rec['score_file_sha256'])
+        if b.startswith(b'SG64Z001'):
+            version,n=struct.unpack_from('<II',b,8);assert version==1 and n==len(m['ids']) and meta['NA']==0
+            values=zlib.decompress(b[16:]);bits=bytes([255])*((n+7)//8)
+        else:
+            a,c,d=struct.unpack_from('<III',b);assert len(b)==12+a+c+d
+            values=zlib.decompress(b[12:12+a]);bits=zlib.decompress(b[12+a:12+a+c])
+        assert len(values)==8*len(m['ids']) and sha_bytes(values)==meta['raw_score_sha256']
+        vals=np.frombuffer(values,dtype='<f8')
+        for i,(identity,value) in enumerate(zip(m['ids'],vals)):put(result[m['panel']],identity,float(value) if bits[i//8]&(1<<(i%8)) else None)
+    return result
+def esm_all(sub):
+    audit=load(V/sub/'all11_audit.json');result={}
+    for entry in audit['datasets']:
+        ds=entry['dataset'];panel=ds.lower()
+        if panel not in DATASETS:continue
+        pred={}
+        for unit in entry['units']:
+            for row in ref(unit)['predictions']:put(pred,row['id'],row['prediction'])
+        assert len(pred)==entry['rows'];result[panel]=pred
+    return result
+def get_predictions(method):
+    ns={'NecTo':'','ProteinMPNN':'proteinmpnn','PottsMPNN':'pottsmpnn','COORDinator':'coordinator','MIF':'mif_stability','ESM-2':'esm2','Pythia':'pythia_stability','ProSST-4096':'prosst4096'}
+    if method in ns:
+        result=standard_small(O/ns[method])
+        if method=='NecTo':
+            result.update({ds:{} for ds in DATASETS[:2]})
+            for m in mega:
+                folder=Path(job['output_root'])/'shards'/m['source']['id'];receipt=load(folder/'receipt.json');b=raw(folder/'predictions.jsonl',receipt['predictions_sha256']);lookup={row['input_id']:row['prediction'] for row in map(json.loads,b.splitlines())}
+                for identity in m['ids']:put(result[m['panel']],identity,lookup[identity])
+        elif method=='ProSST-4096':
+            result.update({ds:{} for ds in DATASETS[:2]})
+            manifests=load(N/'ProSST4096/production_recovery_v4/mixed_artifact_manifest_v4.json');bykey={r['composite_key']:r for r in manifests}
+            for m in mega:
+                e=bykey[m['key']];receipt=ref(e['receipt']);b=raw(e['vector']['path'],e['vector']['sha256'])
+                assert b[:8]==b'PSSTF32\0';version,n=struct.unpack_from('<II',b,8);assert version==1 and n==len(m['ids']) and receipt['metadata']['NA']==0
+                assert sha_bytes(b[16:])==receipt['metadata']['raw_score_sha256']
+                values=np.frombuffer(b[16:],dtype='<f4');assert len(values)==len(m['ids'])
+                for identity,value in zip(m['ids'],values):put(result[m['panel']],identity,value)
+        else:
+            root={'ProteinMPNN':'ProteinMPNN','PottsMPNN':'PottsMPNN','COORDinator':'COORDinator_CPU_reference_v1','MIF':'MIF','ESM-2':'ESM2','Pythia':'Pythia'}[method]
+            result.update(compact(N/root/'scores'))
+        return result
+    if method in ['ESM-IF1','ESM-1v']:return esm_all('esmif1_metrics_20261018_v5' if method=='ESM-IF1' else 'esm1v_metrics_20261018_v1')
+    if method=='SaProt':
+        info=load(V/'SaProt_completion_20261018/missing50_statistics_v2/groups.json');scores=ref(info['score_table'])['datasets'];result={ds.lower():scores[ds] for ds in SMALL};result.update(compact(N/'SaProt_MegaScale_production_v1/scores'));return result
+    if method=='VenusREM':
+        result={}
+        for panel in DATASETS:
+            ds=DSNAME[panel];b=raw(V/'nine_tables_venusrem_20261018/prediction_ledger'/(ds+'.jsonl'));pred={}
+            for row in map(json.loads,b.splitlines()):put(pred,row['id'],row['prediction'])
+            result[panel]=pred
+        return result
+    if method=='StructureDCA':
+        result={}
+        for panel,ds in [(s.lower(),s) for s in SMALL+CASES]+[('megascale_single','megascale_single_native_complete'),('megascale_double','megascale_double')]:
+            candidate=load(V/'structuredca_20261018/metrics'/ds/'candidate.json');contract=ref(candidate['contract']);r=contract['predictions'];pred={}
+            for row in csvrows(r['path'],r['sha256']):put(pred,row['id'],row['score'])
+            result[panel]=pred
+        return result
+    if method=='FoldX':
+        db=V/'nine_tables_physics_20261016/predictions.sqlite3';con=sqlite3.connect('file:'+str(db)+'?mode=ro',uri=True);con.execute('begin')
+        rows=con.execute("select r.dataset,p.id,p.prediction,p.artifact_path,p.artifact_sha from predictions p join requests r on p.method=r.method and p.id=r.id where p.method='FoldX_stability' order by p.id").fetchall();con.close()
+        result={ds:{} for ds in DATASETS}
+        for ds,identity,value,path,h in rows:
+            if ds.lower() not in result:continue
+            raw(path,h);put(result[ds.lower()],identity,value)
+        (OUT/'FoldX_readonly_snapshot.json').write_text(json.dumps(rows));return result
+    raise ValueError(method)
+
+
+# Standard sources plus independently frozen two-case native prediction units.
+case_predictions=collections.defaultdict(dict)
+for file in (casebase/'results').glob('*.json'):
+    q=load(file)
+    if q.get('dataset') not in CASES or q.get('method') not in METHODS:continue
+    ref(q['job']);ref(q['completion']);ds=q['dataset'].lower();pred={}
+    for unit in q['units']:
+        z=ref(unit)
+        for r in z['predictions']:put(pred,r['id'],r['prediction'])
+    assert len(pred)==q['source_rows_including_controls']
+    assert ds not in case_predictions[q['method']]
+    case_predictions[q['method']][ds]=pred
+def predictions_for(method):
+    z=get_predictions(method)
+    for ds,pred in case_predictions[method].items():
+        assert ds not in z or z[ds]==pred
+        z[ds]=pred
+    return z
+def ranks(values):
+    values=np.asarray(values,dtype=float);order=np.argsort(values,kind='stable');s=values[order];out=np.empty(len(s),dtype=float)
+    bounds=np.r_[0,np.flatnonzero(s[1:]!=s[:-1])+1,len(s)]
+    for left,right in zip(bounds[:-1],bounds[1:]):out[order[left:right]]=(left+1+right)/2
+    return out
+def independent_rho(y,s):
+    a=ranks(y);b=ranks(s);a-=a.mean();b-=b.mean();return float(np.dot(a,b)/math.sqrt(np.dot(a,a)*np.dot(b,b)))
+def independent_ndcg(y,s,k):
+    rel=(y-y.min())/np.ptp(y);order=np.argsort(s,kind='stable')[::-1];ss=s[order];rr=rel[order]
+    starts=np.r_[0,np.flatnonzero(ss[1:]!=ss[:-1])+1];sizes=np.diff(np.r_[starts,len(s)])
+    block_gain=np.add.reduceat(rr,starts)/sizes
+    discount=np.zeros(len(s));discount[:k]=1/np.log2(np.arange(k)+2)
+    dcg=float(np.dot(block_gain,np.add.reduceat(discount,starts)))
+    ideal=float(np.dot(np.sort(rel)[::-1][:k],discount[:k]))
+    return dcg/ideal
+ALL=[];SUM=[];COVER=[];PAIR=[];POINTS=[];native_coverage=[];BASE=None
+max_rho_error=0.;max_ndcg_error=0.
+def summarize(method,view,table):
+    results=[]
+    for scope in ['main','supplementary']:
+        for metric in ['SPCC','NDCG']:
+            q=table[(table.scope==scope)&table[metric].notna()]
+            weight=int(q.n.sum())
+            results.append(dict(method=method,scope=scope,view=view,metric=metric,n_backgrounds=len(q),n_variant_endpoint_pairs=weight,weighted_mean=math.fsum(q.n*q[metric])/weight if weight else None,equal_background_mean=float(q[metric].mean()) if len(q) else None,median=float(q[metric].median()) if len(q) else None))
+    return results
+def metrics(method,scored,view='native_coverage'):
+    global max_rho_error,max_ndcg_error
+    out=[]
+    for (scope,bg),g in scored.groupby(['scope','group'],sort=True):
+        n=len(g);y=g.y.to_numpy();s=g.score.to_numpy();rr=None;nn=None
+        reason='fewer_than_two_unique_genotypes' if n<2 else 'constant_label' if np.ptp(y)==0 else None
+        if reason is None:
+            if np.ptp(s)>0:
+                rr=float(spearmanr(y,s).statistic);check=independent_rho(y,s);max_rho_error=max(max_rho_error,abs(rr-check));assert abs(rr-check)<1e-12
+            k=max(1,int(np.floor(.1*n)));rel=(y-y.min())/np.ptp(y)
+            nn=float(ndcg_score(rel[None],s[None],k=k,ignore_ties=False));check=independent_ndcg(y,s,k);max_ndcg_error=max(max_ndcg_error,abs(nn-check));assert abs(nn-check)<1e-12
+        out.append(dict(method=method,view=view,scope=scope,group=bg,family=BGINFO[bg]['family'],endpoint=BGINFO[bg]['endpoint'],n=n,SPCC=rr,NDCG=nn,k=max(1,int(np.floor(.1*n))),SPCC_NA_reason=reason or ('constant_prediction' if rr is None else ''),NDCG_NA_reason=reason or '',unit_IDs_LF_sha256=sha_bytes(''.join(v+'\n' for v in sorted(g.unit_id)).encode())))
+    return pd.DataFrame(out)
+for method in METHODS:
+    preds=predictions_for(method);lookup={}
+    for ds,pred in preds.items():
+        if ds not in DATASETS:continue
+        for identity,value in pred.items():
+            assert identity not in lookup
+            lookup[identity]=value
+    z=frame.copy();z['score']=z.id.map(lookup)
+    valid=z[np.isfinite(z.score.astype(float))].copy()
+    # Labels were already aggregated from the complete source measurement set.
+    pp=valid.groupby('unit_id',sort=True).score.mean().rename('score')
+    scored=units.merge(pp,on='unit_id',how='inner',validate='one_to_one')
+    scores_file=OUT/(method.replace('/','_')+'_genotype_scores.csv.gz')
+    scored[['unit_id','score']].to_csv(scores_file,index=False,compression='gzip')
+    table=metrics(method,scored);ALL.extend(table.to_dict('records'));SUM.extend(summarize(method,'native_coverage',table))
+    for scope in ['main','supplementary']:
+        total=units[units.scope==scope];got=scored[scored.scope==scope]
+        COVER.append(dict(method=method,scope=scope,source_genotype_endpoint_pairs=len(total),scored_genotype_endpoint_pairs=len(got),coverage_fraction=len(got)/len(total),missing_genotype_endpoint_pairs=len(total)-len(got),source_backgrounds=total.group.nunique(),scored_backgrounds=got.group.nunique()))
+    for ds,g in frame.groupby('dataset'):
+        COVER.append(dict(method=method,scope='source_layer:'+ds,source_genotype_endpoint_pairs=g.unit_id.nunique(),scored_genotype_endpoint_pairs=valid[valid.dataset==ds].unit_id.nunique(),coverage_fraction=valid[valid.dataset==ds].unit_id.nunique()/g.unit_id.nunique(),missing_genotype_endpoint_pairs=g.unit_id.nunique()-valid[valid.dataset==ds].unit_id.nunique(),source_backgrounds=g.group.nunique(),scored_backgrounds=valid[valid.dataset==ds].group.nunique()))
+    if method=='NecTo':BASE=scored[['unit_id','score']].rename(columns={'score':'necto_score'})
+    else:
+        common=scored.merge(BASE,on='unit_id',how='inner',validate='one_to_one')
+        aa=metrics('NecTo',common.drop(columns='score').rename(columns={'necto_score':'score'}),'paired_common_genotypes')
+        bb=metrics(method,common.drop(columns='necto_score'),'paired_common_genotypes')
+        for metric in ['SPCC','NDCG']:
+            # Both methods must have a defined metric in the same backgrounds.
+            good=set(aa.loc[aa[metric].notna(),'group'])&set(bb.loc[bb[metric].notna(),'group'])
+            for scope in ['main','supplementary']:
+                a=aa[(aa.scope==scope)&aa.group.isin(good)];b=bb[(bb.scope==scope)&bb.group.isin(good)]
+                assert a[['group','n','unit_IDs_LF_sha256']].to_dict('records')==b[['group','n','unit_IDs_LF_sha256']].to_dict('records')
+                n=int(a.n.sum())
+                PAIR.append(dict(method=method,scope=scope,metric=metric,common_defined_backgrounds=len(a),common_variant_endpoint_pairs=n,NecTo_weighted_mean=math.fsum(a.n*a[metric])/n if n else None,other_weighted_mean=math.fsum(b.n*b[metric])/n if n else None))
+    pd.DataFrame(ALL).to_csv(OUT/'per_background_in_progress.csv',index=False)
+    (OUT/'state.json').write_text(json.dumps(dict(status='running',completed_method=method,seconds=time.monotonic()-started)))
+    print(method,len(scored),len(table),flush=True)
+pd.DataFrame(ALL).to_csv(OUT/'per_background.csv',index=False)
+pd.DataFrame(SUM).to_csv(OUT/'summary.csv',index=False)
+pd.DataFrame(COVER).to_csv(OUT/'coverage.csv',index=False)
+pd.DataFrame(PAIR).to_csv(OUT/'paired_common_genotypes.csv',index=False)
+merged_bg=[dict(group=g,datasets=';'.join(sorted(s)),n_source_layers=len(s)) for g,s in MERGE_SOURCE.items() if len(s)>1]
+pd.DataFrame(merged_bg).to_csv(OUT/'merged_backgrounds.csv',index=False)
+# Learning curve: saved MegaScale only, using the same duplicate/weight contract.
+curve_root=V/'f11_ablation_supplement_20261018_v1/learning_curves';EV=P/'runs/nmi_interaction_study_20261013/evaluation'
+mf=frame[frame.dataset.isin(DATASETS[:2])];mu=units[units.group.isin(set(mf.group))]
+curve_summary=[];curve_groups=[]
+for step in [20000,25000,50000,75000,100000]:
+    if step in [20000,100000]:
+        root=EV/('S1_terminal_predictions_v1/s1-baseline-seed42-20k-v1/predictions' if step==20000 else 'C0_terminal_predictions_v1/c0-f11-seed42-100k-v1/predictions');files=sorted((root/'shards').glob('stability_*/predictions.jsonl'))
+    else:
+        root=curve_root/f'predictions/curve-f11-seed42-step{step:06d}-v1';files=sorted((root/'shards').glob('stability_*/predictions.json'))
+    pred={}
+    for f in files:
+        b=raw(f);rr=[json.loads(line) for line in b.splitlines()] if f.suffix=='.jsonl' else json.loads(b)['predictions']
+        for r in rr:
+            if r['input_id'].startswith('megascale'):
+                assert r['input_id'] not in pred;pred[r['input_id']]=r['prediction']
+    z=mf.copy();z['score']=z.id.map(pred);assert np.isfinite(z.score).all()
+    pp=z.groupby('unit_id').score.mean().rename('score')
+    scored=mu.merge(pp,on='unit_id',how='inner');tab=metrics('NecTo',scored,'curve')
+    for r in tab.to_dict('records'):r['step']=step;curve_groups.append(r)
+    summary=summarize('NecTo','curve',tab)
+    for r in summary:
+        if r['scope']=='main':r['step']=step;curve_summary.append(r)
+pd.DataFrame(curve_summary).to_csv(OUT/'learning_curve_summary.csv',index=False)
+pd.DataFrame(curve_groups).to_csv(OUT/'learning_curve_per_background.csv',index=False)
+(OUT/'source_reads.json').write_text(json.dumps(READS,indent=2))
+# A source hash inventory and exact unit ledger stay remote for reproducibility.
+receipt=dict(status='complete',created_at_UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),new_model_imports=0,new_model_forward_calls=0,methods=len(METHODS),direct_source_IDs=int(frame.loc[frame.scope=='main','id'].nunique()),supplementary_mutant_source_IDs=int(frame.loc[frame.scope=='supplementary','id'].nunique()),direct_genotype_endpoint_pairs=int((units.scope=='main').sum()),supplementary_genotype_pairs=int((units.scope=='supplementary').sum()),direct_backgrounds=int(units.loc[units.scope=='main','group'].nunique()),main_SPCC_points=sum(r['scope']=='main' and finite(r['SPCC']) for r in ALL),main_NDCG_points=sum(r['scope']=='main' and finite(r['NDCG']) for r in ALL),maximum_independent_rho_difference=max_rho_error,maximum_independent_ndcg_difference=max_ndcg_error,source_files=len(READS),seconds=time.monotonic()-started,protocol_sha256=sha_bytes((OUT/'protocol.json').read_bytes()),script_sha256=sha_bytes(Path(__file__).read_bytes()))
+receipt['files']={p.name:dict(bytes=p.stat().st_size,sha256=sha_bytes(p.read_bytes())) for p in OUT.iterdir() if p.is_file() and p.name not in ['completion.json','state.json']}
+(OUT/'completion.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt,indent=2))

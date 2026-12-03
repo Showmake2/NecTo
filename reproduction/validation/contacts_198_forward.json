@@ -1,0 +1,57 @@
+{
+  "schema": "NecTo-contact-forward-v1",
+  "model_forward": true,
+  "process": {
+    "pid": 3290313,
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/infer_contacts.py",
+      "--steps",
+      "150000",
+      "--device",
+      "cuda:0",
+      "--batch-size",
+      "8",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/contacts-198-final-v2"
+    ],
+    "host": "pro6000-2",
+    "start_ticks": "521067488",
+    "comm": "NecToReproduce",
+    "gpu_process_rows": [
+      "3290313, NecTo-Contacts"
+    ]
+  },
+  "steps": [
+    {
+      "step": 150000,
+      "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+      "structures": 198,
+      "queries": 48338,
+      "reference_comparison": {
+        "num": {
+          "finite_mask_equal": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "passed": true
+        },
+        "den": {
+          "finite_mask_equal": true,
+          "max_abs_error": 8.568167686462402e-07,
+          "passed": true
+        },
+        "share": {
+          "finite_mask_equal": true,
+          "max_abs_error": 1.6906729917165464e-06,
+          "passed": true
+        },
+        "wt_signed": {
+          "finite_mask_equal": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "passed": true
+        }
+      }
+    }
+  ],
+  "full_cohort": true,
+  "all_checkpoints": false,
+  "device": "cuda:0"
+}

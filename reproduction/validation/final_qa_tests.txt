@@ -1,0 +1,172 @@
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "binding": {
+      "passed": false,
+      "full_cohort": false,
+      "error": "Fresh prediction IDs are absent from the frozen source",
+      "status": "unknown_prediction_ids",
+      "unexpected_prediction_ids": 1,
+      "unexpected_id_examples": [
+        "extra"
+      ]
+    }
+  },
+  "all_passed": false
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "binding": {
+      "passed": false,
+      "full_cohort": false,
+      "error": "Fresh prediction IDs are absent from the frozen source",
+      "status": "unknown_prediction_ids",
+      "unexpected_prediction_ids": 1,
+      "unexpected_id_examples": [
+        "extra"
+      ]
+    }
+  },
+  "all_passed": false
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "binding": {
+      "passed": false,
+      "full_cohort": false,
+      "error": "Non-finite/NA prediction scores are unsupported, not scored",
+      "status": "unsupported_predictions",
+      "provided_prediction_ids": 2,
+      "scored_prediction_ids": 1,
+      "unsupported_prediction_ids": 1,
+      "unsupported_id_examples": [
+        "b"
+      ]
+    }
+  },
+  "all_passed": false
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "binding": {
+      "passed": false,
+      "full_cohort": false,
+      "error": "Non-finite/NA prediction scores are unsupported, not scored",
+      "status": "unsupported_predictions",
+      "provided_prediction_ids": 2,
+      "scored_prediction_ids": 1,
+      "unsupported_prediction_ids": 1,
+      "unsupported_id_examples": [
+        "b"
+      ]
+    }
+  },
+  "all_passed": false
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "stability": {
+      "source_ids": 1,
+      "expected_source_ids": 3,
+      "complete_units": 1,
+      "expected_units": 2,
+      "full_cohort": false,
+      "coverage": {
+        "provided_prediction_ids": 1,
+        "expected_prediction_ids": 3,
+        "missing_prediction_ids": 2,
+        "missing_id_examples": [
+          "a",
+          "b"
+        ],
+        "unexpected_prediction_ids": 0,
+        "unsupported_prediction_ids": 0
+      },
+      "maximum_absolute_error": 0.0,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "stability": {
+      "source_ids": 1,
+      "expected_source_ids": 3,
+      "complete_units": 1,
+      "expected_units": 2,
+      "full_cohort": false,
+      "coverage": {
+        "provided_prediction_ids": 1,
+        "expected_prediction_ids": 3,
+        "missing_prediction_ids": 2,
+        "missing_id_examples": [
+          "a",
+          "b"
+        ],
+        "unexpected_prediction_ids": 0,
+        "unsupported_prediction_ids": 0
+      },
+      "maximum_absolute_error": 0.0,
+      "passed": true
+    }
+  },
+  "all_passed": false
+}
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "stability": {
+      "passed": false,
+      "full_cohort": false,
+      "error": "Non-finite/NA prediction scores are unsupported, not scored",
+      "status": "unsupported_predictions",
+      "provided_prediction_ids": 3,
+      "scored_prediction_ids": 2,
+      "unsupported_prediction_ids": 1,
+      "unsupported_id_examples": [
+        "b"
+      ]
+    }
+  },
+  "all_passed": false
+}
+test_empty_group_does_not_claim_verified_model (test_data_archives.ArchiveChecks.test_empty_group_does_not_claim_verified_model) ... ok
+test_input_integrity (test_data_archives.ArchiveChecks.test_input_integrity) ... ok
+test_partial_download_checks_only_declared_groups (test_data_archives.ArchiveChecks.test_partial_download_checks_only_declared_groups)
+Optional model archives must not block software/paper-data reanalysis. ... ok
+test_round_trip_and_changed_file_rejected (test_data_archives.ArchiveChecks.test_round_trip_and_changed_file_rejected) ... ok
+test_traversal_rejected_before_writes (test_data_archives.ArchiveChecks.test_traversal_rejected_before_writes) ... ok
+test_binding_rejects_unknown_and_unsupported_records (test_prediction_comparison.PredictionComparisonChecks.test_binding_rejects_unknown_and_unsupported_records) ... ok
+test_folding_finite_subset_has_explicit_incomplete_coverage (test_prediction_comparison.PredictionComparisonChecks.test_folding_finite_subset_has_explicit_incomplete_coverage) ... ok
+test_development_flag_cannot_bypass_failed_integrity (test_runner_integrity.RunnerIntegrityChecks.test_development_flag_cannot_bypass_failed_integrity) ... {
+  "status": "failed",
+  "failures": [
+    {
+      "path": "raw.csv"
+    }
+  ]
+}
+ok
+test_unsealed_run_stops_before_creating_output (test_runner_integrity.RunnerIntegrityChecks.test_unsealed_run_stops_before_creating_output) ... {
+  "status": "unsealed",
+  "action": "Use the supplied release manifest. Maintainer development runs may explicitly use --allow-unsealed."
+}
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.340s
+
+OK

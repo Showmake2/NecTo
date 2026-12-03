@@ -1,0 +1,205 @@
+"""Bind existing remote assets into exact, unreleased two-source inference jobs.
+
+Standard-library-only preparation. No model imports, forward calls, downloads,
+queue submissions or changes to historical jobs. Every created runtime is false.
+"""
+from pathlib import Path
+import argparse, collections, functools, hashlib, json, os
+import prepare_observed_dataset as observed
+
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts')
+O=P/'runs/comparison_tables_20261015'
+N=P/'runs/megascale_stability_extension_20261016'
+B=P/'prepared/nine_tables_dl_20261016'
+AUTH='0086be7ff8ead2fb0ee0a91112cd4048ef5882de6f78098dda260bdfb501a2d8'
+DATASETS={'Hydrophobic_Core':24935,'Cianferoni_SH3':17}
+
+def need(value,message):
+    if not value:raise RuntimeError(message)
+
+@functools.lru_cache(maxsize=None)
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb')as f:
+        for raw in iter(lambda:f.read(8<<20),b''):h.update(raw)
+    return h.hexdigest()
+
+def ref(path):
+    path=Path(path);need(path.is_file(),'Missing real file: '+str(path))
+    return {'path':str(path),'sha256':sha(str(path))}
+
+def checked(reference):
+    need(sha(reference['path'])==reference['sha256'],'Changed frozen asset: '+reference['path'])
+    return json.loads(Path(reference['path']).read_bytes())
+
+def load(path):return checked(ref(path))
+
+def verify_refs(value,seen=None):
+    if seen is None:seen=set()
+    if isinstance(value,dict):
+        if isinstance(value.get('path'),str)and isinstance(value.get('sha256'),str)and len(value['sha256'])==64:
+            key=(value['path'],value['sha256'])
+            if key not in seen:
+                need(sha(key[0])==key[1],'Changed frozen asset: '+key[0]);seen.add(key)
+        for v in value.values():verify_refs(v,seen)
+    elif isinstance(value,list):
+        for v in value:verify_refs(v,seen)
+    return seen
+
+def save(path,value):
+    path=Path(path);raw=(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if path.exists():need(path.read_bytes()==raw,'Preserve different prepared file: '+str(path))
+    else:
+        with path.open('xb')as f:f.write(raw)
+    return ref(path)
+
+def canonical_manifest(source,reference):
+    dataset=source['dataset'];rows=source['records'];need(len(rows)==DATASETS[dataset],'Complete new-source roster required')
+    by=collections.defaultdict(list);ids=[]
+    for r in rows:
+        need(set(r)<={'id','dataset','payload','payload_sha256','changes','order','input_origin','reference_sequence_sha256'},'Labels in prediction rows')
+        need(r['dataset']==dataset and r['order']==len(r['changes'])==len({p for p,a in r['changes']}),'Original genotype order differs')
+        need(sha(r['payload'])==r['payload_sha256'],'Changed original payload')
+        by[(r['payload'],r['payload_sha256'])].append(r);ids.append(r['id'])
+    need(len(set(ids))==len(ids),'Original IDs duplicated')
+    groups=[{'kind':'canonical','key':hashlib.sha256((dataset+digest).encode()).hexdigest(),
+        'payload':{'path':path,'sha256':digest},'rows':rr,'source':reference}for(path,digest),rr in sorted(by.items())]
+    return {'schema':'remaining_stability_dataset_inputs_v1','dataset':dataset,'groups':groups,'rows':len(rows),
+        'ordered_IDs_sha256':hashlib.sha256(('\n'.join(r['id']for g in groups for r in g['rows'])+'\n').encode()).hexdigest(),
+        'source':reference,'labels_read':False}
+
+def contract(folder,name='backend_contract.json'):
+    path=O/folder/name;reference=ref(path);value=checked(reference);verify_refs(value);return reference,value
+
+def make_backends(scripts,private,prosst_preflight):
+    result={};blocked=[]
+    core='/vdb/projects/hst/envs/ProteinPotts/core/bin/python'
+    aux='/vdb/projects/hst/envs/PottsBinding/zero_shot_aux/bin/python'
+    def add(method,b,device='cuda:0',python=core,structural=False,extra=None):
+        bindings=verify_refs(b)
+        need(Path(python).is_file(),'Missing original interpreter: '+python)
+        result[method]={'backend':b,'device':device,'python':python,'structural':structural,'verified_asset_files':len(bindings),'extra':extra or {}}
+    def attempt(method,fn):
+        try:fn()
+        except (RuntimeError,OSError,KeyError,ValueError,StopIteration)as error:blocked.append({'method':method,'status':'blocked_preparation','reason':str(error),'new_forward_calls':0})
+    def necto():
+        old=load(O/'jobs/necto-v3-s669.json');model=old['model'];verify_refs(model)
+        C=P/'runs/nmi_interaction_study_20261013/evaluation/C2_fixed_context_v1'
+        sources=[ref(p)for root in (P/'src/proteinpotts',C)for p in sorted(root.glob('*.py'))]
+        need(sources,'NecTo original construction sources absent')
+        add('NecTo',{'readout':old['readout'],'native_worker':ref(O/'comparison_native_worker_20261015.py'),
+            'model':model,'source_files':sources,'batch_size':2,'max_tokens':2048})
+    attempt('NecTo',necto)
+    def esm():
+        cr,c=contract('esm2')
+        add('ESM-2',{'readout':c['readout'],'backend_contract':cr,'source_files':c['source_files']+[c['regression']],
+            'weights':[c['checkpoint']]},python=c['python'])
+    attempt('ESM-2',esm)
+    for method,folder,worker in [('PottsMPNN','pottsmpnn','worker_pottsmpnn.py'),('ProteinMPNN','proteinmpnn','worker_proteinmpnn.py')]:
+        def coupled(method=method,folder=folder,worker=worker):
+            cp=O/folder/'backend_contract.json'
+            if method=='ProteinMPNN'and not cp.exists():cp=O/'proteinmpnn_backend_contract.json'
+            cr=ref(cp);c=checked(cr);verify_refs(c)
+            add(method,{'readout':c['readout'],'backend_contract':cr,'native_input_worker':ref(O/worker),
+                'batch_size':128,'max_batch_residues':32768})
+        attempt(method,coupled)
+    def mif():
+        old=load(O/'mif_stability/jobs/mif-v2-fireprotdb_ge3.json');b=old['backend'];audit=checked(b['parameter_audit']);metadata=load(b['metadata_path'])
+        sources=[]
+        for item in metadata['sources']:
+            path=Path(b['source_root'])/item['path'];need(path.stat().st_size==item['bytes'],'MIF source size differs')
+            git=hashlib.sha1(b'blob '+str(path.stat().st_size).encode()+b'\0'+path.read_bytes()).hexdigest()
+            need(git==item['git_blob'],'MIF frozen source git blob differs');sources.append(ref(path))
+        adapter=ref(O/'mif_review/mif_native_adapter_v2.py');common=ref(O/'mif_review/mif_asset_common.py')
+        add('MIF',{'readout':'WT_single_mask_additive','source_files':sources+[b['protocol'],b['parameter_audit'],ref(b['metadata_path']),common],
+            'source_root':b['source_root'],'MIF':audit['checkpoint']},python=aux,
+            extra={'MIF_adapter':adapter,'MIF_mapping':old['input_mapping_protocol']})
+    attempt('MIF',mif)
+    def pythia():
+        cr,c=contract('pythia_stability')
+        bridge=O/'remaining_method_readiness_20261016/ppi_C0_native_bridge_CANDIDATE_v2.py'
+        add('Pythia',{'backend_contract':cr,'native_worker':ref(O/'worker_pythia_stability.py'),
+            'source_context_bridge':ref(bridge)},python=aux,structural=True)
+    attempt('Pythia',pythia)
+    def coordinator():
+        cr,c=contract('coordinator')
+        cpuref=ref(N/'COORDinator_CPU_reference_v1/runtime_config_v1.json');cpu=checked(cpuref);verify_refs(cpu)
+        helper=ref(N/'COORDinator_preparation/code/coordinator_megascale_common_v1.py')
+        need(helper['sha256']==cpu['coordinator_common_sha256']and cr==cpu['backend_contract'],'Original CPU compatibility source differs')
+        add('COORDinator',{'backend_contract':cr,'native_worker':ref(O/'worker_coordinator.py'),
+            'cpu_reference_common':helper,'cpu_reference_runtime':cpuref,
+            'readout':cpu['readout'],'private_tmp':str(private)},device='cpu',
+            python='/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python')
+    attempt('COORDinator',coordinator)
+    def prosst():
+        cr,c=contract('prosst4096');programs={Path(v['path']).name:v for v in c['program_files']}
+        ae=next(v for v in c['assets']if Path(v['path']).name=='AE.pt')
+        preflight_ref=ref(prosst_preflight);preflight=checked(preflight_ref)
+        need(preflight['schema']=='ProSST_two_new_sources_input_preflight_v1'and preflight['model_forward_calls']==0,'New source ProSST route facts required')
+        add('ProSST-4096',{'backend_contract':cr,'readout':c['readout'],'native_common':programs['common.py'],
+            'native_probe':programs['native_probe.py'],'source_files':c['native_source_files'],
+            'assets':c['assets'],'AE':ae,'implementation_dir':c['source_root'],'model_dir':c['model_dir'],
+            'private_tmp':str(private),'input_preflight':preflight_ref},python=c['python'])
+    attempt('ProSST-4096',prosst)
+    def saprot():
+        root=O/'saprot_seven_production_v1';job=load(root/'jobs/SaProt_M1261.json');cfg=checked(job['config'])
+        common=Path(cfg['programs']['saprot_production_common_v1.py']['path'])
+        need(sha(str(common))==job['common_sha256'],'Original SaProt production common differs')
+        # Verify all frozen dependencies now; no p.bind/model import in preparation.
+        verify_refs(cfg)
+        add('SaProt',{'readout':job['readout'],'native_production_common':ref(common),
+            'existing_config':job['config'],'private_tmp':str(private)},python=aux)
+    attempt('SaProt',saprot)
+    blocked.extend([{'method':'ESM-1v','status':'blocked_missing_assets','reason':'All five exact native ensemble checkpoints are not verified complete; no downloads in this preparation'},
+                    {'method':'MIF-ST','status':'blocked_missing_assets','reason':'Exact CARP+MIF-ST composite assets are not verified complete; no downloads in this preparation'}])
+    return result,blocked
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,default=B/'stability_two_new_sources_v1')
+    parser.add_argument('--inputs',type=Path,default=B/'inputs');args=parser.parse_args();out=args.out.resolve();scripts=Path(__file__).resolve().parent
+    need(out.is_relative_to(B)and out!=B,'Owned preparation child required')
+    auth=ref(O/'resource_authorization_unbounded_20261016.json');need(auth['sha256']==AUTH,'Original actual-resource authorization differs')
+    private=out/'private_tmp';private.mkdir(parents=True,exist_ok=True)
+    manifests={}
+    for dataset,n in DATASETS.items():
+        cp=args.inputs/(dataset+'.canonical_source.json');op=args.inputs/(dataset+'.observed_source.json')
+        canonical=canonical_manifest(load(cp),ref(cp));observed_manifest=observed.prepare(load(op),ref(op))
+        need(canonical['rows']==observed_manifest['rows']==n,'Complete original IDs required')
+        need({r['id']for g in canonical['groups']for r in g['rows']}=={r['id']for g in observed_manifest['groups']for r in g['rows']},'Canonical/original-PDB IDs differ')
+        manifests[dataset]={'canonical':save(out/'inputs'/(dataset+'.canonical_manifest.json'),canonical),
+            'observed':save(out/'inputs'/(dataset+'.observed_manifest.json'),observed_manifest)}
+    methods,blocked=make_backends(scripts,private,args.inputs/'ProSST_native_input_preflight_v1.json');jobs=[]
+    for method,binding in methods.items():
+        worker=scripts/('infer_structure_dataset.py'if binding['structural']else'infer_dataset.py')
+        code=[ref(v)for v in sorted(scripts.glob('*.py'))]
+        runtime={'schema':'nine_tables_new_source_runtime_prepared_v1','approved':False,'production_forward_allowed':False,
+            'authorization':auth,'worker_sha256':sha(str(worker)),'device':binding['device'],'backend':binding['backend'],
+            'private_tmp':str(private),'source_files':code,'current_user_confirmation_required':True,**binding['extra']}
+        runtime_ref=save(out/'runtimes'/(method+'.json'),runtime)
+        for dataset,count in DATASETS.items():
+            manifest_ref=manifests[dataset]['observed'if binding['structural']else'canonical'];manifest=checked(manifest_ref)
+            jid='newsource-'+method.lower().replace('-','')+'-'+dataset.lower()
+            job={'schema':'nine_tables_new_source_job_prepared_v1','id':jid,'method':method,'dataset':dataset,'rows':count,
+                'runtime':runtime_ref,'input_manifest':manifest_ref,'group_range':[0,len(manifest['groups'])],
+                'identity_gate':str(O/'megascale_review'/(jid+'.gate.json')),
+                'max_seconds':86400 if dataset=='Hydrophobic_Core'else 3600,'estimated_peak_vram_mib':0 if binding['device']=='cpu'else 12288,
+                'labels_present':False,'prepared_only':True,'first_native_numeric_gate_required_after_confirmation':True}
+            job_ref=save(out/'jobs'/(jid+'.json'),job)
+            status='bound_prepared_waiting_user_confirmation'
+            if method=='ProSST-4096':
+                facts=checked(binding['backend']['input_preflight'])['datasets'][dataset]
+                need(facts['source']==checked(manifest_ref)['source'],'ProSST preflight/source differs')
+                if not facts['metadata_ready']:status='bound_blocked_route_B_or_missing_targets'
+            jobs.append({'method':method,'dataset':dataset,'rows':count,'status':status,
+                'job':job_ref,'runtime':runtime_ref,'worker':ref(worker),'python':binding['python'],'device':binding['device'],
+                'command':[binding['python'],str(worker),'--job',job_ref['path'],'--sha',job_ref['sha256']],
+                'requires':'New immutable approved runtime/job refs plus exact job added to current-batch confirmation; GPU jobs additionally require actual global8 PID/start_ticks/GPU_UUID gate',
+                'verified_backend_asset_files':binding['verified_asset_files'],'output_root':str(N/'remaining_stability_batch_v1'/method/dataset)})
+    index={'schema':'nine_tables_two_new_sources_prepared_index_v1','status':'prepared_only_no_forward_no_submission',
+        'approved':False,'production_forward_allowed':False,'jobs':jobs,'blocked':blocked,'manifests':manifests,
+        'program':ref(Path(__file__)),'new_model_imports':0,'new_forward_calls':0,'old_jobs_modified':False}
+    index_ref=save(out/'job_index.json',index)
+    print(json.dumps({'status':index['status'],'index':index_ref,'bound_jobs':len(jobs),'methods':list(methods),'blocked':blocked,'new_forward_calls':0}))
+
+if __name__=='__main__':main()

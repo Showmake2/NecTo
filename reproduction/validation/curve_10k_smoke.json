@@ -1,0 +1,38 @@
+{
+  "schema": "NecTo-benchmark-checkpoint-forward-v1",
+  "training_repeated": false,
+  "process": {
+    "pid": 3313857,
+    "argv": [
+      "NecTo-Curve",
+      "-m",
+      "reproduction.infer_learning_curve",
+      "--steps",
+      "10000",
+      "--task",
+      "binding",
+      "--max-jobs",
+      "1",
+      "--device",
+      "cpu",
+      "--output",
+      "reproduction/output/curve-10k-smoke-v2"
+    ],
+    "host": "pro6000-2",
+    "start_ticks": "521140432",
+    "comm": "NecToReproduce"
+  },
+  "steps": [
+    {
+      "step": 10000,
+      "checkpoint_sha256": "56b9233539b85a3338f8f9eff0814a97199ae355085588e9fdd5e6d7a3d5f813",
+      "tasks": {
+        "binding": {
+          "jobs": 1,
+          "prediction_count": 1,
+          "full_cohort": false
+        }
+      }
+    }
+  ]
+}

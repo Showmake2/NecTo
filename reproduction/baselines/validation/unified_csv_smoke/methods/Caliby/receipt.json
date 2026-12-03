@@ -1,0 +1,29 @@
+{
+  "method": "Caliby",
+  "sha256": "9b28fa30dff19dd33c374c6fdbb2803111df472d1a1d10f3e625f83bc4de5cf4",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 2
+  },
+  "model_forwards": 1,
+  "execution": {
+    "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+    "device": "cuda:3",
+    "invoked": true,
+    "command": [
+      "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "--method",
+      "Caliby",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/Caliby/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/Caliby/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/Caliby/config.json",
+      "--device",
+      "cuda:3"
+    ],
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "b": {
+    "units": 367676,
+    "orders": [
+      244356,
+      121707,
+      1613
+    ],
+    "backgrounds": 1116,
+    "identity_counts": [
+      56,
+      55,
+      117,
+      328
+    ],
+    "sequence_count": 556,
+    "ID_LF_sha256": "ba6d60739560164e92478411aaa165bc68e9c57e31cae907b3ea61e971ac81ad",
+    "family_unit_counts": {
+      "Cianferoni_SH3": 17,
+      "FireProt_author_single": 3397,
+      "FireProt_direct": 384,
+      "GeoStab": 1923,
+      "MegaScale": 360639,
+      "PTMul": 909,
+      "ThermoMutDB": 407
+    }
+  },
+  "b_folding_ddG_only": {
+    "units": 367659,
+    "orders": [
+      244356,
+      121707,
+      1596
+    ],
+    "backgrounds": 1114,
+    "identity_counts": [
+      56,
+      55,
+      117,
+      328
+    ],
+    "sequence_count": 556,
+    "ID_LF_sha256": "accefed876b3ef5cd2a16280b0bba5ee46428b52c4a0e114ca5fcc1d03caa8da",
+    "family_unit_counts": {
+      "FireProt_author_single": 3397,
+      "FireProt_direct": 384,
+      "GeoStab": 1923,
+      "MegaScale": 360639,
+      "PTMul": 909,
+      "ThermoMutDB": 407
+    }
+  },
+  "c": {
+    "observations": 366334,
+    "backgrounds": 664,
+    "proteins": 432,
+    "ID_LF_sha256": "d544d30cb4e807f8ad484e9e591f0ad54bcd1285263023603c01cffa04fab4df",
+    "SPCC_weighted": 0.6667397800386713,
+    "PCC_z": 0.6643924667252452,
+    "RMSE_z": 0.8192771610081131,
+    "ranges_x_y": [
+      [
+        -5.911177235643887,
+        6.330035302468652
+      ],
+      [
+        -5.076135449904566,
+        4.806721225099209
+      ]
+    ],
+    "ranking": [
+      {
+        "rank": 1,
+        "method": "NecTo",
+        "weighted_spearman": 0.6667397800386713
+      },
+      {
+        "rank": 2,
+        "method": "PottsMPNN",
+        "weighted_spearman": 0.6479647341119215
+      },
+      {
+        "rank": 3,
+        "method": "VenusREM",
+        "weighted_spearman": 0.6362914616053724
+      },
+      {
+        "rank": 4,
+        "method": "ESM-IF1",
+        "weighted_spearman": 0.6220770714409637
+      },
+      {
+        "rank": 5,
+        "method": "Pythia",
+        "weighted_spearman": 0.6182974814498461
+      },
+      {
+        "rank": 6,
+        "method": "ProSST-4096",
+        "weighted_spearman": 0.6177591650402685
+      },
+      {
+        "rank": 7,
+        "method": "StructureDCA",
+        "weighted_spearman": 0.6112958654496513
+      },
+      {
+        "rank": 8,
+        "method": "ProteinMPNN",
+        "weighted_spearman": 0.6103584244122326
+      },
+      {
+        "rank": 9,
+        "method": "FoldX",
+        "weighted_spearman": 0.5958201627348925
+      },
+      {
+        "rank": 10,
+        "method": "MIF",
+        "weighted_spearman": 0.5884567027455968
+      },
+      {
+        "rank": 11,
+        "method": "COORDinator",
+        "weighted_spearman": 0.5785347344336358
+      },
+      {
+        "rank": 12,
+        "method": "SaProt",
+        "weighted_spearman": 0.5699770573215803
+      },
+      {
+        "rank": 13,
+        "method": "ESM-2",
+        "weighted_spearman": 0.5075641321333451
+      },
+      {
+        "rank": 14,
+        "method": "ESM-1v",
+        "weighted_spearman": 0.4542091994916652
+      }
+    ],
+    "ci95_NecTo_minus_PottsMPNN": [
+      0.006877889812146864,
+      0.0318453788030907
+    ],
+    "source": "Historic frozen Fig. 2 common observations restricted to energy endpoints. No absolute_dG entry meets the full-method common-cohort requirement.",
+    "standardization": "population SD independently within each experimental background, as in the original figure",
+    "full": {
+      "observations": 367104,
+      "backgrounds": 667,
+      "proteins": 434,
+      "SPCC_weighted": 0.6666312984414348,
+      "SPCC_protein_equal": 0.5376565166506108,
+      "PCC_z": 0.6644736937064997,
+      "RMSE_z": 0.8191780103170498
+    },
+    "full_folding_ddG_only": {
+      "observations": 367088,
+      "backgrounds": 666,
+      "proteins": 434,
+      "SPCC_weighted": 0.6666349798837891,
+      "SPCC_protein_equal": 0.5376938688284388,
+      "PCC_z": 0.6644787266194094,
+      "RMSE_z": 0.8191718664365746
+    },
+    "SH3_absolute_dG_full": {
+      "observations": 16,
+      "backgrounds": 1,
+      "proteins": 1,
+      "SPCC_weighted": 0.582167966508467,
+      "SPCC_protein_equal": 0.582167966508467,
+      "PCC_z": 0.5490035728179223,
+      "RMSE_z": 0.949733043736057
+    }
+  },
+  "b_definition": "All registered units whose labeled endpoint is folding ddG or absolute folding dG",
+  "endpoint_counts": {
+    "Tm": {
+      "units": 344,
+      "backgrounds": 111
+    },
+    "absolute_dG": {
+      "units": 17,
+      "backgrounds": 2
+    },
+    "dTm": {
+      "units": 1073,
+      "backgrounds": 225
+    },
+    "ddG": {
+      "units": 367659,
+      "backgrounds": 1114
+    }
+  },
+  "c_density": {
+    "coordinate_rows": 366334,
+    "plotted_center_rows": 366334,
+    "distinct_center_pixels": 140832,
+    "radius_px": 3.6,
+    "bounds_alpha_px": [
+      65,
+      53,
+      1528,
+      1205
+    ],
+    "bins": [
+      240,
+      228
+    ],
+    "normalized_density_at_centers_quantiles": [
+      5.140508437762037e-05,
+      0.08562326505780221,
+      0.40416160225868225,
+      0.8266628384590149,
+      0.9994270205497742
+    ]
+  },
+  "inputs": {
+    "raw_units_scores.csv.gz": "511da90b03d9a86d13bb6cbf7dd091b7f63689673a73202bfcc486655cf735bc",
+    "raw_backgrounds.csv.gz": "15fbdae82e33b7e324e436a51d068d638deef8b9770ab605f3c919a45f5700b8",
+    "exposure_protein_exposure_homology.csv": "a132d8c898d32d257b63610bb41cd36b6cf62464e91c35792ed08d019482ff68",
+    "old_scatter_coordinates.npz": "0bd5694a6e1c22adae8c46613711c9a128747af6f519678d186a711bcf6a7002",
+    "frozen_subgroup_receipt": "2d9d2c7494e287ddd78935c301bc0645d360a7f2faf5e9c5cc364dff86177a30",
+    "density_renderer": "0f75d4619b3260ccd0e4de12f3163419c063311ae29b6261c98406dd6287eaea"
+  },
+  "outputs": {
+    "scatter_coordinates.npz": "a36515f40cce59e24a882c4ec0b67fe064d0b4e0deb63d68220c6c13ef1f5435",
+    "scatter_c.png": "9f1237b4a8c11973443191d815c62feda11036d2dd5a3758c2207c436d83c648",
+    "comparison.csv": "843881655f6e84e2c07d8fcc65cc9c93edb7540b1d872e219949e1f2da0f4484"
+  },
+  "model_forward": 0,
+  "full_model_audit": "model_only_metrics.json",
+  "SH3_source": {
+    "study": "Cianferoni et al., Protein Science 2025, Fig. 1c & §5.4",
+    "doi": "https://doi.org/10.1002/pro.70210",
+    "raw_column": "exp. ΔG",
+    "unit": "kcal/mol"
+  }
+}

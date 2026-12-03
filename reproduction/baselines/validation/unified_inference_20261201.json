@@ -1,0 +1,269 @@
+{
+  "schema": "NecTo-unified-inference-validation-v1",
+  "date": "2026-12-01",
+  "status": "real_small_scope_forwards_passed_not_full_benchmark_reproduction",
+  "external_method_count": 16,
+  "external_methods_with_real_forward": [
+    "COORDinator",
+    "Caliby",
+    "CarbonDesign",
+    "ESM-1v",
+    "ESM-2",
+    "ESM-IF1",
+    "FAMPNN",
+    "FoldX",
+    "MIF",
+    "PottsMPNN",
+    "ProSST-4096",
+    "ProteinMPNN",
+    "Pythia",
+    "SaProt",
+    "StructureDCA",
+    "VenusREM"
+  ],
+  "evidence": [
+    {
+      "method": "Caliby",
+      "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+      "score": -0.33537749061360955,
+      "protocol_id": "Caliby_native_complex_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/Caliby_binding.jsonl",
+      "file_sha256": "aa956a508cc8a55ef92300dc18919b4a846dc9767504ed9db953394bdb303954"
+    },
+    {
+      "method": "COORDinator",
+      "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+      "score": -1.4860843792557716,
+      "protocol_id": "COORDinator_native_complex_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/COORDinator_binding.jsonl",
+      "file_sha256": "8a979c7bcd563a711a7b63c50b8dc581babd461eb043e93e5420874d940d7800"
+    },
+    {
+      "method": "COORDinator",
+      "id": "M1261:397",
+      "score": -1.2689173314720392,
+      "protocol_id": "COORDinator_native_complex_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/COORDinator_folding.jsonl",
+      "file_sha256": "e080e323e38d9691442c4037ccd3ecabbf3025e1b11764f30511e8382b053cd3"
+    },
+    {
+      "method": "COORDinator",
+      "id": "M1261:397",
+      "score": -1.2689173314720392,
+      "protocol_id": "COORDinator_CPU_reference_complex_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/COORDinator_requested_cuda_cpu_reference.jsonl",
+      "file_sha256": "880ac76da7111cfe7a7e96900713d2448c820895b67a924cb8ba3ee99b5c54a1"
+    },
+    {
+      "method": "PottsMPNN",
+      "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+      "score": -0.352294921875,
+      "protocol_id": "PottsMPNN_native_directed_C_minus_L_minus_R_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/PottsMPNN_binding.jsonl",
+      "file_sha256": "e3cc6346b8bdf8c0bdfc4d65b2ca962d9565794cc766e9c6293af90604c5cbb3"
+    },
+    {
+      "method": "PottsMPNN",
+      "id": "M1261:397",
+      "score": -3.2410888671875,
+      "protocol_id": "PottsMPNN_native_directed_single_geometry_WT_minus_MUT_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/PottsMPNN_folding.jsonl",
+      "file_sha256": "ba2c09bb113fedae01502a694b2dbd3890fdc400c7fe68ef0708c9d9404c4e88"
+    },
+    {
+      "method": "ProteinMPNN",
+      "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+      "score": -0.029938936233520508,
+      "protocol_id": "ProteinMPNN_binding_complex_meanLL_one_order_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/ProteinMPNN_binding.jsonl",
+      "file_sha256": "59840809142b3c1c2bee1f99e513a418a027ff2b452a5baea492cdfc71d5ae58"
+    },
+    {
+      "method": "ProteinMPNN",
+      "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+      "score": -0.03609049320220947,
+      "protocol_id": "ProteinMPNN_binding_complex_meanLL_one_order_v1",
+      "file": "reproduction/baselines/adapters/structural/validation/ProteinMPNN_binding.jsonl",
+      "file_sha256": "59840809142b3c1c2bee1f99e513a418a027ff2b452a5baea492cdfc71d5ae58"
+    },
+    {
+      "method": "ProteinMPNN",
+      "id": "M1261:397",
+      "score": -4.3096160888671875,
+      "protocol_id": "ProteinMPNN_folding_payload_seed_full_sumLL_one_order_v3",
+      "file": "reproduction/baselines/adapters/structural/validation/ProteinMPNN_folding.jsonl",
+      "file_sha256": "2b00d2a7ba27be2acf71382f9e80f5f4a900e4d449a32cc4c623cc3f81cb63c6"
+    },
+    {
+      "method": "ProteinMPNN",
+      "id": "M1261:398",
+      "score": -6.5510711669921875,
+      "protocol_id": "ProteinMPNN_folding_payload_seed_full_sumLL_one_order_v3",
+      "file": "reproduction/baselines/adapters/structural/validation/ProteinMPNN_folding.jsonl",
+      "file_sha256": "2b00d2a7ba27be2acf71382f9e80f5f4a900e4d449a32cc4c623cc3f81cb63c6"
+    },
+    {
+      "method": "ESM-1v",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -8.004315280914307,
+      "protocol_id": "ESM1v5_WT_single_mask_chain_focal1022_mean_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/ESM_1v.jsonl",
+      "file_sha256": "793f89fd02b56bae2ea6401bccdf1f17b8a83893dd1dd03d861815322886d4ce"
+    },
+    {
+      "method": "ESM-2",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -5.931196212768555,
+      "protocol_id": "ESM2_WT_single_mask_chain_focal1022_sum_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/ESM_2.jsonl",
+      "file_sha256": "9625792a2ce7fb70a031bf3383394598a52582438197ce687829b67a062e0db4"
+    },
+    {
+      "method": "ESM-IF1",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -9.801992416381836,
+      "protocol_id": "IF1_changed_chains_target_first_multichain_full_sumLL_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/ESM_IF1.jsonl",
+      "file_sha256": "618f790c1fdddb1bccbba184c611fd7ed3d37b011a5cac3f943c5ea973b11567"
+    },
+    {
+      "method": "MIF",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -3.7443199157714844,
+      "protocol_id": "MIF4_physical_chain_WT_single_mask_additive_v2",
+      "file": "reproduction/baselines/adapters/sequence/validation/MIF.jsonl",
+      "file_sha256": "ffbf92b07db2a25dc5c7083ec92df9ebfec42f2f0d6cda247943cfe0582bf500"
+    },
+    {
+      "method": "ProSST-4096",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -5.01409912109375,
+      "protocol_id": "ProSST4096_WT_visible_chain_native_quantizer_logodds_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/ProSST_4096.jsonl",
+      "file_sha256": "80d67bbfd7662411bc38ee07d641e71dbed3284edf82425055b6912790afc2dc"
+    },
+    {
+      "method": "Pythia",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -7.432297706604004,
+      "protocol_id": "Pythia_c_plus_p_native_single_logratio_WT_additive_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/Pythia.jsonl",
+      "file_sha256": "846815c7242832fe7e4f7147fcd57744624fcbfe232e8ff378650aef12fe3f1e"
+    },
+    {
+      "method": "SaProt",
+      "id": "NecTo-smoke-1UBQ-K27R",
+      "score": -8.098908045856769,
+      "protocol_id": "SaProt650MPDB_WT3Di_joint_AAmask_marginal21_sum_v1",
+      "file": "reproduction/baselines/adapters/sequence/validation/SaProt.jsonl",
+      "file_sha256": "124459fae1230950e523d1b556dcfadcc5cc7959690221263b4266da86425c18"
+    },
+    {
+      "method": "CarbonDesign",
+      "id": "NecTo-special-smoke-K27R",
+      "score": -4.862170513137244,
+      "protocol_id": "CarbonDesign_native_chainwise_MRF_mut_minus_WT",
+      "file": "reproduction/baselines/adapters/special/validation/CarbonDesign.jsonl",
+      "file_sha256": "94a7ed348243a4151962a609d1f4e7e3c7390a6734502b9e4617bd64c9d223a1"
+    },
+    {
+      "method": "CarbonDesign",
+      "id": "NecTo-special-smoke-K27R-D32N",
+      "score": -5.990456410916522,
+      "protocol_id": "CarbonDesign_native_chainwise_MRF_mut_minus_WT",
+      "file": "reproduction/baselines/adapters/special/validation/CarbonDesign.v2.jsonl",
+      "file_sha256": "90b8a77e85830c40ceb71d060d442496a101c1a6473fc23635cf3cc7c1f8ad4b"
+    },
+    {
+      "method": "FAMPNN",
+      "id": "NecTo-special-smoke-K27R",
+      "score": -3.238250732421875,
+      "protocol_id": "FAMPNN_0.3_cath_native_complex_v5_sidechains50",
+      "file": "reproduction/baselines/adapters/special/validation/FAMPNN.jsonl",
+      "file_sha256": "9f31327c6e074b84132a3a98cc14d367fda090c857c432ddb17a7d80ee405a6b"
+    },
+    {
+      "method": "FAMPNN",
+      "id": "NecTo-special-smoke-K27R-D32N",
+      "score": -3.9271488189697266,
+      "protocol_id": "FAMPNN_0.3_cath_native_complex_v5_sidechains50",
+      "file": "reproduction/baselines/adapters/special/validation/FAMPNN.v2.jsonl",
+      "file_sha256": "7cbf51edd783cfe3554ecf329fc2b3dd101934ab30e111259ab3c3063bbd451a"
+    },
+    {
+      "method": "FoldX",
+      "id": "NecTo-special-smoke-K27R",
+      "score": -0.5124831400000001,
+      "protocol_id": "FoldX_RepairPDB_BuildModel5_paired_negative_ddG",
+      "file": "reproduction/baselines/adapters/special/validation/FoldX.jsonl",
+      "file_sha256": "b2ea82ebcc27462392d91fe6161cc3dee9f9fa3a391ec75faf2d655f21e94d74"
+    },
+    {
+      "method": "StructureDCA",
+      "id": "NecTo-special-smoke-K27R",
+      "score": -4.117576599121094,
+      "protocol_id": "StructureDCA_joint_genotype_negative_eval_mutation",
+      "file": "reproduction/baselines/adapters/special/validation/StructureDCA.v2.jsonl",
+      "file_sha256": "453b276104482ea0abd0bd0d87ea61c7c8b3b397cffc3fd7f5dd13286c715f19"
+    },
+    {
+      "method": "VenusREM",
+      "id": "NecTo-special-smoke-K27R",
+      "score": -1.7016570568084717,
+      "protocol_id": "VenusREM_ProSST2048_WTvisible_chain_additive_alpha0.8",
+      "file": "reproduction/baselines/adapters/special/validation/VenusREM.v2.jsonl",
+      "file_sha256": "b60550da01febe2e14b197fb6ff37f1fb98f2559d21ca702ee6167286e77c20e"
+    }
+  ],
+  "unified_csv": {
+    "rows": 3,
+    "methods": [
+      "NecTo",
+      "ProteinMPNN",
+      "PottsMPNN",
+      "COORDinator",
+      "Caliby",
+      "ESM-2",
+      "MIF"
+    ],
+    "scored_cells": 20,
+    "not_applicable_cells": 1,
+    "gaps": 0,
+    "original_ids_order_and_audit_column_preserved": true,
+    "receipt": "validation/unified_csv_smoke/receipt.json",
+    "predictions": "validation/unified_csv_smoke/predictions.csv",
+    "predictions_sha256": "1164268b582f625e1a1babd2cf729ce35651ace70c0e0041a0b7c7fbabcc91fc",
+    "control_code_snapshot": "Original exact executed code hashes are recorded in contract.json; subsequent resume/raw-output fixes are validated separately by pipeline_qa.json."
+  },
+  "structural_reference_parity": "adapters/structural/validation/summary.json",
+  "sequence_cache_noop_missing_checks": "adapters/sequence/validation/smoke_receipt.json",
+  "special_asset_recovery": "adapters/special/validation/summary.json",
+  "pipeline_qa": "validation/pipeline_qa.json",
+  "full_external_benchmark_rerun": false,
+  "all_historical_predictions_reinferred": false,
+  "all_method_task_preprocessing_parity_certified": false,
+  "unresolved": [
+    "Complete input-specific MSA/fitted-parameter distribution for all paper proteins is not reconstructed by the one-UBQ MSA smoke.",
+    "Third-party model weights/environments must be obtained separately; FoldX requires the reviewer own licensed installation.",
+    "Some historical worker-to-export branches are not fully traced. New protocol IDs and outputs cannot overwrite archived paper predictions.",
+    "Native FP32 batch/device reductions produce small observed reference differences; exact shared-cohort metrics must be checked before claiming reproduction."
+  ],
+  "final_control_check": {
+    "scope": "After independent control-flow and compact-memory fixes: new real NecTo CPU inference on 3 CSV rows plus explicit unconfigured ESM-2 failures.",
+    "receipt": "validation/final_control_check/receipt.json",
+    "expected_exit_code": 2,
+    "NecTo_scored": 3,
+    "ESM_2_missing_asset": 3,
+    "unit_tests_passed": 13,
+    "skill_validation": "passed",
+    "pipeline_sha256": "dca2f3bc03741387a3a95e9a8686afe388f1b8edcd5210c343082efb42aa5224"
+  },
+  "bounded_memory_validation": {
+    "report": "validation/pipeline_qa.json",
+    "synthetic_metadata_bytes": 16791212,
+    "full_validation_peak_bytes": 17390274,
+    "compact_validation_peak_bytes": 1086830,
+    "raw_provenance_preserved_byte_for_byte": true,
+    "scope": "Python allocation peak for the synthetic validator experiment, not total process RAM or a full-benchmark speed claim."
+  }
+}

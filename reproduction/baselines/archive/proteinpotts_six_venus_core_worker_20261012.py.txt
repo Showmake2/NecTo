@@ -1,0 +1,131 @@
+from pathlib import Path
+import os,sys,json,time,hashlib,traceback,urllib.request,urllib.parse,tarfile,re,collections,importlib.util,argparse,http.client
+ENV='/vdb/projects/hst/envs/PottsBinding/zero_shot_aux/bin/python'
+if sys.executable!=ENV:os.execv(ENV,[ENV,'-u',__file__])
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
+import torch,numpy as np,pandas as pd
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts');O=P/'runs/six_model_zeroshot_20261012';V=O/'VenusREM';A=Path('/vdb/projects/hst/models/PottsBinding/VenusREM_2025');B=Path('/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5');M=V/'MSA';M.mkdir(exist_ok=True);state={'status':'retrieving_real_MSA','pid':os.getpid(),'started':time.time(),'MSAs':{},'exclusions':{},'alpha':.8,'device':'cuda:2'}
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def save():
+ p=O/'venus_core_state.json';t=p.with_suffix('.tmp');t.write_text(json.dumps(state,indent=2));t.replace(p)
+op=urllib.request.build_opener(urllib.request.ProxyHandler({}));base='https://api.colabfold.com'
+def get(path,data=None,limit=1024*1024*1024):
+ for attempt in range(4):
+  try:
+   # Each retry needs a fresh Request: proxy handlers mutate its host and selector.
+   req=urllib.request.Request(base+path,data=data,headers={'User-Agent':'ProteinPotts-public-zero-shot-benchmark/1.0','Accept-Encoding':'identity'})
+   began=time.monotonic()
+   with op.open(req,timeout=40) as r:
+    chunks=[];size=0
+    while True:
+     block=r.read(64*1024)
+     if not block:break
+     if time.monotonic()-began>3600:raise TimeoutError('Transfer exceeded fixed one hour wall-clock budget')
+     chunks.append(block);size+=len(block);assert size<=limit
+     if path.startswith('/result/download/') and size//(1024*1024)!=(size-len(block))//(1024*1024):state.update(download_bytes=size,download_attempt=attempt+1,download_route='direct',download_seconds=time.monotonic()-began);save()
+    return b''.join(chunks)
+  except (OSError,http.client.IncompleteRead) as e:
+   state.update(last_transfer_error=repr(e),transfer_attempt=attempt+1);save()
+   if attempt==3:raise
+   time.sleep(3)
+save()
+try:
+ torch.set_num_threads(2);torch.set_num_interop_threads(2);torch.cuda.set_device(2);torch.cuda.set_per_process_memory_fraction(.12,2);torch.manual_seed(20261012);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ data=json.loads((V/'core_inputs.json').read_text());seqs=data['queries'];pending=[]
+ for key,seq in seqs.items():
+  if len(seq)<20:state['exclusions'][key]='WT_query_shorter_than_20_residues_for_retrieval';continue
+  if (M/(key+'.a2m')).exists():state['MSAs'][key]={'path':str(M/(key+'.a2m'))}
+  pending.append(key)
+ state['MSA_queries']=len(pending);save()
+ for b,start in enumerate(range(0,len(pending),100)):
+  keys=pending[start:start+100];ticketfile=M/(f'batch{b}_ticket.json');query=''.join(f'>{101+i}\n{seqs[key]}\n' for i,key in enumerate(keys));(M/(f'batch{b}_queries.fasta')).write_text(query)
+  if ticketfile.exists():ticket=json.loads(ticketfile.read_text())
+  else:
+   ticket=None
+   for attempt in range(4):
+    ticket=json.loads(get('/ticket/msa',urllib.parse.urlencode({'q':query,'mode':'env'}).encode(),limit=100000));print('MSA_SUBMIT',b,ticket,flush=True)
+    if ticket.get('id') and ticket.get('status') not in ['RATELIMIT','UNKNOWN']:break
+    time.sleep(20)
+   assert ticket and ticket.get('id') and ticket.get('status') not in ['ERROR','MAINTENANCE','RATELIMIT','UNKNOWN'],ticket;ticketfile.write_text(json.dumps(ticket))
+  jid=ticket['id'];state.update(MSA_batch=b,MSA_ticket=jid,MSA_ticket_status=ticket['status']);save();started=time.monotonic()
+  while ticket['status'] in ['PENDING','RUNNING','UNKNOWN']:
+   if time.monotonic()-started>1800:raise TimeoutError('Current real MSA search exceeded 30 minutes')
+   time.sleep(15);ticket=json.loads(get('/ticket/'+jid,limit=100000));state['MSA_ticket_status']=ticket['status'];save()
+  assert ticket['status']=='COMPLETE',ticket;tarpath=M/(f'batch{b}_results.tar.gz')
+  if not tarpath.exists():
+   raw=get('/result/download/'+jid);tmp=tarpath.with_suffix('.tmp');tmp.write_bytes(raw);tmp.replace(tarpath)
+  blocks=collections.defaultdict(list)
+  with tarfile.open(tarpath,'r:gz') as tf:
+   for filename in ['uniref.a3m','bfd.mgnify30.metaeuk30.smag30.a3m']:
+    found=[x for x in tf.getmembers() if x.name.rsplit('/',1)[-1]==filename];assert len(found)==1;text=tf.extractfile(found[0]).read().decode();current=None;new=True
+    for line in text.splitlines(True):
+     if '\x00' in line:line=line.replace('\x00','');new=True
+     if not line.strip():continue
+     if line.startswith('>') and new:current=int(line[1:].strip());new=False
+     blocks[current].append(line)
+  for i,key in enumerate(keys):
+   raw=''.join(blocks[101+i]);rawpath=M/(key+'.a3m');rawpath.write_text(raw);records=[];head=None;parts=[]
+   for line in raw.splitlines():
+    if line.startswith('>'):
+     if head is not None:records.append((head,re.sub('[a-z.]','',''.join(parts))))
+     head=line;parts=[]
+    else:parts.append(line.strip())
+   if head is not None:records.append((head,re.sub('[a-z.]','',''.join(parts))))
+   assert records and records[0][1]==seqs[key];seen=set();clean=[]
+   for h,s in records:
+    assert len(s)==len(seqs[key])
+    if (s==seqs[key] and clean) or h in seen:continue
+    seen.add(h);clean.append((h,s))
+   if len(clean)<3 or sum(s!=seqs[key] for h,s in clean)<2:state['exclusions'][key]='fewer_than_two_genuine_non_WT_homologs';continue
+   clean[0]=('>WT_'+key+'/1-'+str(len(seqs[key])),seqs[key]);f=M/(key+'.a2m');f.write_text(''.join(h+'\n'+s+'\n' for h,s in clean));state['MSAs'][key]={'path':str(f),'sha256':sha(f),'records':len(clean),'query_exact':True,'ticket':jid,'tar_sha256':sha(tarpath)}
+  save()
+ state.update(status='tokenizing_verified_WT_structures',MSA_ready=len(state['MSAs']));save()
+ expected=json.loads((P.parent/'PottsBinding/runs/table5_comparison/20261005-historical-msa-recovery/teacher_asset_requirements.json').read_text())
+ for n,digest in expected.items():assert sha(A/n)==digest
+ state['weight_asset_hashes']=expected;save();os.environ['HF_MODULES_CACHE']=str(V/'hf_modules');os.environ['HF_HOME']=str(V/'hf_cache')
+ # Native author checkpoint, fixed verified assets; the quantizer's checkpoint loader requires its stored namespace.
+ torch.serialization.add_safe_globals([argparse.Namespace])
+ sys.path.insert(0,str(B/'src'));from structure.get_sst_seq import SSTPredictor;import structure.get_sst_seq as quantizer;quantizer.iter_parallel_map=lambda func,data,workers=2:iter(map(func,data))
+ predictor=SSTPredictor(model_path=str(B/'src/structure/static/AE.pt'),cluster_dir=str(A),cluster_model=['2048.joblib'],num_processes=0,num_threads=2,max_batch_nodes=5000,device='cuda:2');tokens={};tokenfolder=V/'tokens';tokenfolder.mkdir(exist_ok=True)
+ aa3=dict(zip('ACDEFGHIKLMNPQRSTVWYX',['ALA','CYS','ASP','GLU','PHE','GLY','HIS','ILE','LYS','LEU','MET','ASN','PRO','GLN','ARG','SER','THR','VAL','TRP','TYR','UNK']))
+ for c in data['contexts']:
+  cid=c['context_id'];key=c['query_id']
+  if key not in state['MSAs']:continue
+  try:
+   lines=[];serial=1
+   for i,(aa,coords) in enumerate(zip(c['WT_sequence'],c['X']),1):
+    for atom,(x,y,z) in zip(['N','CA','C','O'],coords):lines.append(f'ATOM  {serial:5d} {atom:>4s} {aa3[aa]:>3s} A{i:4d}    {x:8.3f}{y:8.3f}{z:8.3f}{1:6.2f}{90:6.2f}          {atom[0]:>2s}\n');serial+=1
+   f=tokenfolder/(cid+'.pdb');f.write_text(''.join(lines)+'TER\nEND\n');rr=predictor.predict_from_pdb(str(f));assert len(rr)==1 and rr[0]['aa_seq']==c['WT_sequence'];tok=rr[0]['2048_sst_seq'];assert len(tok)==len(c['WT_sequence']);tokens[cid]=tok;(tokenfolder/(cid+'.json')).write_text(json.dumps({'tokens':tok,'WT_sequence_sha256':key,'WT_PDB_sha256':sha(f)}))
+  except Exception as e:state['exclusions'][cid]='structure_tokenization_failed: '+repr(e)
+  state['tokenized_contexts']=len(tokens);save()
+ del predictor;torch.cuda.empty_cache()
+ from transformers import AutoModelForMaskedLM,AutoTokenizer
+ model=AutoModelForMaskedLM.from_pretrained(str(A),trust_remote_code=True,local_files_only=True).eval().to('cuda:2');tokenizer=AutoTokenizer.from_pretrained(str(A),trust_remote_code=True,local_files_only=True);vocab=tokenizer.get_vocab()
+ for p in model.parameters():p.requires_grad_(False)
+ sys.path.insert(0,str(P.parent/'PottsEnergy/src'));sys.path.insert(0,str(P.parent/'PottsEnergy/scripts'));from run_unified_venusrem_fast import stream_count_matrix
+ spec=importlib.util.spec_from_file_location('official_venus_fitness',B/'compute_fitness.py');official=importlib.util.module_from_spec(spec);spec.loader.exec_module(official);profiles={};counts={}
+ with torch.inference_mode():
+  for c in data['contexts']:
+   cid=c['context_id'];key=c['query_id']
+   if cid not in tokens:continue
+   try:
+    wt=c['WT_sequence'];ss=torch.tensor([[1,*[int(x)+3 for x in tokens[cid]],2]],device='cuda:2');enc=tokenizer([wt],return_tensors='pt');assert enc['input_ids'].shape==ss.shape;out=model(input_ids=enc['input_ids'].to('cuda:2'),attention_mask=enc['attention_mask'].to('cuda:2'),ss_input_ids=ss);logp=out.logits[0,1:-1,:].float().log_softmax(-1)
+    if key not in counts:
+     path=Path(state['MSAs'][key]['path']);count,start,stop,num=stream_count_matrix(path,tokenizer,len(wt));assert (start,stop)==(0,len(wt)) and num>=3
+     if len(counts)<3:
+      # Validate the streaming operator against native tokenization on real retrieved records.
+      lines=path.read_text().splitlines();small=V/('native_count_check_'+str(len(counts))+'.a2m');small.write_text('\n'.join(lines[:256])+'\n');matrix,s0,e0=official.count_matrix_from_residue_alignment(tokenizer,official.read_multi_fasta(small));native=torch.stack([torch.bincount(matrix[:,j],minlength=tokenizer.vocab_size) for j in range(matrix.shape[1])]).float();fast,ss0,ee0,n0=stream_count_matrix(small,tokenizer,len(wt));assert torch.equal(native,fast) and (s0,e0)==(ss0,ee0);state.setdefault('native_count_checks',[]).append({'query':key,'records':n0,'equal':True});save()
+     counts[key]=count/count.sum(1,keepdim=True)
+    fused=.2*logp+.8*torch.log_softmax(counts[key].to('cuda:2'),-1);profiles[cid]=fused[:,[vocab[a] for a in 'ACDEFGHIKLMNPQRSTVWY']].double().cpu().numpy();assert np.isfinite(profiles[cid]).all()
+   except Exception as e:state['exclusions'][cid]='frozen_model_scoring_failed: '+repr(e)
+   state.update(status='scoring',scored_contexts=len(profiles));save()
+ byid={c['context_id']:c for c in data['contexts']};AA='ACDEFGHIKLMNPQRSTVWY';rows=[];missing=[]
+ for r in data['variants']:
+  if any(cid not in profiles for cid,j,a in r['events']):missing.append({'variant_id':r['variant_id'],'reason':'one_or_more_native_VenusREM_chain_profiles_unavailable'});continue
+  s=sum(float(profiles[cid][j,AA.index(a)]-profiles[cid][j,AA.index(byid[cid]['WT_sequence'][j])]) for cid,j,a in r['events']);rows.append({'variant_id':r['variant_id'],'group_id':r['group_id'],'dataset_id':'core','score':s,'origin':'frozen_VenusREM_2025_native_alpha0.8_real_ColabFold_MSA_chainwise_mutation_log_odds'})
+ pd.DataFrame(rows,columns=['variant_id','group_id','dataset_id','score','origin']).to_csv(O/'predictions/VenusREM_core.csv',index=False);pd.DataFrame(missing).to_csv(V/'excluded_variants.csv',index=False);state.update(status='complete_with_explicit_native_input_coverage',scored_variants=len(rows),excluded_variants=len(missing),finished=time.time());save()
+except Exception as e:state.update(status='failed',error=repr(e),traceback=traceback.format_exc());save();raise

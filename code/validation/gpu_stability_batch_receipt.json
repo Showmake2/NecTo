@@ -1,0 +1,623 @@
+{
+  "identity": {
+    "model_id": "NecTo_BB150k_seed42_20261115_v1",
+    "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "parameters": 8123469,
+    "step": 150000,
+    "seed": 42,
+    "device": "cuda:0",
+    "checkpoint": "/cluster/data/hushantong/NecTo-main/code/weights/necto_BB150k.pt",
+    "gpu_process_rows": [
+      [
+        "3298659",
+        "/cluster/data/hushantong/NecTo-main/.runtime/core-cli/bin/NecToInfer"
+      ]
+    ]
+  },
+  "source_manifest_sha256": "59d2041a5f338f04d8c7a4ddbbf98c371c18430db47d890c4a6f83d26de26f6a",
+  "jobs_completed": 1,
+  "jobs_total": 795,
+  "full_cohort_complete": false,
+  "inference_forwards": 65,
+  "prediction_count": 1215,
+  "protocol": "S_atom + S_HH; declared joint mask including noops; owning WT48 no-refill",
+  "jobs": [
+    {
+      "job_id": "00487a4f5a037326b8f4ade810d8f3afe1aee16280889b6a0b9b62668ce1cf7c",
+      "forward_calls": 65,
+      "mask_groups": 65,
+      "maximum_closure_error": 4.440892098500626e-16,
+      "common_g0_sha256": "af8c4d85ef6e9a8666a7af957fef01aaf4796defb1b69a1454beba0120dcf4e9",
+      "graph": "owning _dist(x0 CA, full WT validity), k48, no refill",
+      "masks": [
+        {
+          "target_positions": [
+            0
+          ],
+          "rows": 19,
+          "atom_records": 57,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ae0798d0ecaed2b778eddebf18f071a561c53658c05e76cedecc27cafbdbc577"
+        },
+        {
+          "target_positions": [
+            1
+          ],
+          "rows": 19,
+          "atom_records": 108,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ec817ca76a98978fd35c8a49070d06a35c30fe54b17747cef9a8ebdc3210a820"
+        },
+        {
+          "target_positions": [
+            2
+          ],
+          "rows": 19,
+          "atom_records": 165,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "5115575ce8c23c0ad10e14be241924af996691766a722a3fd57c0d8d5e1af137"
+        },
+        {
+          "target_positions": [
+            3
+          ],
+          "rows": 18,
+          "atom_records": 128,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "0f2da56caa0e912698f328885b55b919dbb740d4b369d75bcc6e1aae0ab79e3a"
+        },
+        {
+          "target_positions": [
+            4
+          ],
+          "rows": 19,
+          "atom_records": 83,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "e6a1c07f14394eed4b911b83badba8c2e9c049bd08af94789f16bfe0c3db9f54"
+        },
+        {
+          "target_positions": [
+            5
+          ],
+          "rows": 19,
+          "atom_records": 152,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "329a6a9bbc1d28f7bf9502df392510e9a32406d6ade27a18f78fb785d222dafc"
+        },
+        {
+          "target_positions": [
+            6
+          ],
+          "rows": 16,
+          "atom_records": 185,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "fae36d9a11513e4d3d3ba7f011ed581ba6fe6d9357a43977ed4c30c8de878f29"
+        },
+        {
+          "target_positions": [
+            7
+          ],
+          "rows": 19,
+          "atom_records": 100,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "a64251de34ddfb80ca5e97a89f57cf74be36220800eb9352b1f8b978064f2efa"
+        },
+        {
+          "target_positions": [
+            8
+          ],
+          "rows": 18,
+          "atom_records": 153,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "9caf4e51e270f6a228ea4a77ba942abba9763e9d660b4a19bca48c0efed2fdc5"
+        },
+        {
+          "target_positions": [
+            9
+          ],
+          "rows": 19,
+          "atom_records": 79,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "d5b5a5cad2189a54c910b14e0d0a6b5b73dfba674557110f49644162a6f6039c"
+        },
+        {
+          "target_positions": [
+            10
+          ],
+          "rows": 19,
+          "atom_records": 85,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "a475471f18bbabb57832a81cd9fd905c004843f23a406f8013c8da7107b54ad3"
+        },
+        {
+          "target_positions": [
+            11
+          ],
+          "rows": 19,
+          "atom_records": 59,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "bf558dd0298151d39a476cc97f06b68d361d6de7c62183f487aa22d5523d9dbc"
+        },
+        {
+          "target_positions": [
+            12
+          ],
+          "rows": 19,
+          "atom_records": 130,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ff9feecd4890e9754c57de9970ea594e8294b6e6e0dc026f0d056c2b23b2c105"
+        },
+        {
+          "target_positions": [
+            13
+          ],
+          "rows": 19,
+          "atom_records": 77,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ee010b6469e65b46e6bd28bd1c35729d0fd8fadf33ed4d33f7d7c28981418995"
+        },
+        {
+          "target_positions": [
+            14
+          ],
+          "rows": 19,
+          "atom_records": 98,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "03876ed95bad806f50c16c4a0bd8fafb4fe6d7f8df2332d0102521bc61a902cd"
+        },
+        {
+          "target_positions": [
+            15
+          ],
+          "rows": 19,
+          "atom_records": 67,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "99fef3c0c5c64f37b9ca1458bf9e649b3daeb2fd5f1c61a16f345e31bc82a3d3"
+        },
+        {
+          "target_positions": [
+            16
+          ],
+          "rows": 19,
+          "atom_records": 113,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "9f8cbf595ddfffe0e359adb6545abc7be65737d4c42ab781a3fc0c9b456152c2"
+        },
+        {
+          "target_positions": [
+            17
+          ],
+          "rows": 17,
+          "atom_records": 180,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "5dfea514eb68835c2fa99570e6887ba6a117c8de30eb3574cc5f8f0a75b65215"
+        },
+        {
+          "target_positions": [
+            18
+          ],
+          "rows": 18,
+          "atom_records": 110,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "9286e961dbd9812c3c469622f87f19e0ccb67f4dbd842db16b78af872cdb0756"
+        },
+        {
+          "target_positions": [
+            19
+          ],
+          "rows": 19,
+          "atom_records": 106,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "f4921749cf1833bd13c08fde8ba4fbd6239e2da4b12c5add931c47e82c3f143d"
+        },
+        {
+          "target_positions": [
+            20
+          ],
+          "rows": 18,
+          "atom_records": 160,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "db35f2f0047149265f43e72d0e540fc03c98241af000b3eb79aabbcb228c6c90"
+        },
+        {
+          "target_positions": [
+            21
+          ],
+          "rows": 17,
+          "atom_records": 165,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "e93db5c6f93dffa06cf25ac0d0e84189ac323134718e8fd7d3b7da49160d9e33"
+        },
+        {
+          "target_positions": [
+            22
+          ],
+          "rows": 18,
+          "atom_records": 93,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "4d1b654f59474b87eae038c87bb0641ac8a53e0e703d97f8d2a6a485543236fc"
+        },
+        {
+          "target_positions": [
+            23
+          ],
+          "rows": 19,
+          "atom_records": 104,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "78ee33e68c6cad742142b499e03e2d19692734ae005e5d70dff46197a094bec2"
+        },
+        {
+          "target_positions": [
+            24
+          ],
+          "rows": 19,
+          "atom_records": 163,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "f38a0c2d6bb88d69bea8fa258148ffc7ad05efe24adee1370e6d87139e00a6e2"
+        },
+        {
+          "target_positions": [
+            25
+          ],
+          "rows": 19,
+          "atom_records": 139,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "8a76ac65d5adb0257ecaf0f5ffc8572fce5893e4cd0b42f86e826967bce20f4a"
+        },
+        {
+          "target_positions": [
+            26
+          ],
+          "rows": 18,
+          "atom_records": 96,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "2c1cda20b93ced5ca8276b25c0897e898c4c9c2f8379897f702ee095c52e23cb"
+        },
+        {
+          "target_positions": [
+            27
+          ],
+          "rows": 19,
+          "atom_records": 108,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "577e8c5ae054a4b3e3d16f045b3bbafd96b4c0178cc9fb093e0158dc387464e7"
+        },
+        {
+          "target_positions": [
+            28
+          ],
+          "rows": 19,
+          "atom_records": 160,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "a4a1d87d9d11537bd9bf44e1956e343515dfe6cb22ba904bc6c26874528e81e0"
+        },
+        {
+          "target_positions": [
+            29
+          ],
+          "rows": 19,
+          "atom_records": 113,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "4ddf9132f8540254efe795a71363630b0a8e3c186d30737932823c9e75ac644f"
+        },
+        {
+          "target_positions": [
+            30
+          ],
+          "rows": 19,
+          "atom_records": 104,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ca4f5149d13c40367dd3814e8614681243b62ddd5c5e184e08ac1d22500a78c9"
+        },
+        {
+          "target_positions": [
+            31
+          ],
+          "rows": 19,
+          "atom_records": 63,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "fb29facec7612b2b86eb8b4c8f302387eb6ec2b5f525915daa517621f4efa996"
+        },
+        {
+          "target_positions": [
+            32
+          ],
+          "rows": 19,
+          "atom_records": 84,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "b5c71d14f7aa84f8e945201ff0c77baab843db769ac1cafcca75d3cea0761ab5"
+        },
+        {
+          "target_positions": [
+            33
+          ],
+          "rows": 19,
+          "atom_records": 110,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "d7f48c891bedaa013537c7d3d74179e6f5495b31c0e60cb934931f10adbadc2a"
+        },
+        {
+          "target_positions": [
+            34
+          ],
+          "rows": 19,
+          "atom_records": 62,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "8c9b659fbe8d27fe42df33337db9c9ba1c8500045bda543ccd7a6c2d853b1942"
+        },
+        {
+          "target_positions": [
+            35
+          ],
+          "rows": 19,
+          "atom_records": 63,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "b0fdd0fc7f4d6b8e55789b52c3eb2f1526968c014e0d2a5f8b5d5ed8855fad45"
+        },
+        {
+          "target_positions": [
+            36
+          ],
+          "rows": 19,
+          "atom_records": 120,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "62226e7c40e574cd95d733510ce6c569b2d504c9f14f4788ac3c3f6564947959"
+        },
+        {
+          "target_positions": [
+            37
+          ],
+          "rows": 19,
+          "atom_records": 104,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "0f76824d26bb006c65b19d43dfeb616b72ce827210bb0659a53a23d14f3b519e"
+        },
+        {
+          "target_positions": [
+            38
+          ],
+          "rows": 19,
+          "atom_records": 73,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "8787ef4ccdb3c442651a085745879d77458ac014e7228cbed15bce89b1e14f2b"
+        },
+        {
+          "target_positions": [
+            39
+          ],
+          "rows": 19,
+          "atom_records": 129,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "986c09c4273e8923df76a4b006b691de47afe6ef1fbb949ca9b7fe50add02f6a"
+        },
+        {
+          "target_positions": [
+            40
+          ],
+          "rows": 18,
+          "atom_records": 153,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "ab5251317d48b1a0ef2fa3243576d4220fdd9ea3cb644bee5ee5f8120524e3aa"
+        },
+        {
+          "target_positions": [
+            41
+          ],
+          "rows": 19,
+          "atom_records": 87,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "f85ec259aa92354b77cfdbc37b59754cd9a026aa7fac1ea4764ebc1aacac8c05"
+        },
+        {
+          "target_positions": [
+            42
+          ],
+          "rows": 19,
+          "atom_records": 133,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "f453c4bc20c7cfd7a40fc7ffdccfc18cf019606c04ca4073315fc151b98bd063"
+        },
+        {
+          "target_positions": [
+            43
+          ],
+          "rows": 19,
+          "atom_records": 182,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "8d340c8afe852368937837af77fae12b668029617c36d596b600923663b3c935"
+        },
+        {
+          "target_positions": [
+            44
+          ],
+          "rows": 18,
+          "atom_records": 122,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "51ad0d5d7538651d8b5c235f53b5b916299b2677c5c57eaf0d104502b4d002a6"
+        },
+        {
+          "target_positions": [
+            45
+          ],
+          "rows": 19,
+          "atom_records": 116,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "bc5cf07b74703ae094a4ac8da83f1ff41913fa193653df000ad435c45d357a1a"
+        },
+        {
+          "target_positions": [
+            46
+          ],
+          "rows": 18,
+          "atom_records": 185,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "3bcd6f483d818952dd1cb4e0d1a7a705e4275d4b97e2d6a25182a9881f0e8157"
+        },
+        {
+          "target_positions": [
+            47
+          ],
+          "rows": 19,
+          "atom_records": 173,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "50195285d84f508253753e1dbcd76a0a7312a0f2573edd12a90b4c5d4d77cef6"
+        },
+        {
+          "target_positions": [
+            48
+          ],
+          "rows": 19,
+          "atom_records": 107,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "0faa3568e9ca707f9c4fdb9373f203822c101c615ec98a3b2f245b13f6b47bd0"
+        },
+        {
+          "target_positions": [
+            49
+          ],
+          "rows": 19,
+          "atom_records": 157,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "87a41cd4d63499ae147475c4d59e5d53534844014a0d4c6457ed61cc8fe51703"
+        },
+        {
+          "target_positions": [
+            50
+          ],
+          "rows": 18,
+          "atom_records": 209,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "699d629afe19592c915bfc48476f51d2940a28de9c43e304a7e0f57e3dc51856"
+        },
+        {
+          "target_positions": [
+            51
+          ],
+          "rows": 19,
+          "atom_records": 138,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "dc77535a3537c16627a56c5c57da861e78561b34d02ee8f5bd6e34d5f4fcc09b"
+        },
+        {
+          "target_positions": [
+            52
+          ],
+          "rows": 19,
+          "atom_records": 95,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "2afb37d068db7960fb28b0592e9dddd5c43d0031594e293edbe90e6c2e6d6096"
+        },
+        {
+          "target_positions": [
+            53
+          ],
+          "rows": 18,
+          "atom_records": 78,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "425858fd354193d54b8023bf3a36ac6360e31dc9e790cf304a20494b530b0dea"
+        },
+        {
+          "target_positions": [
+            54
+          ],
+          "rows": 19,
+          "atom_records": 63,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "83901715f7bd3c4fd94d11e3c94b14e8b3c6dc468b84a6923f33c1f8cbafd885"
+        },
+        {
+          "target_positions": [
+            55
+          ],
+          "rows": 19,
+          "atom_records": 114,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "d1757f68bcbafe545a53fa7071a860ff5401a91834db4c9510d3aa712e2ca139"
+        },
+        {
+          "target_positions": [
+            56
+          ],
+          "rows": 19,
+          "atom_records": 146,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "79705f5711b703337a98d21c9d1f678d2e3f32049b9021eeb18e6263f8aa9673"
+        },
+        {
+          "target_positions": [
+            57
+          ],
+          "rows": 19,
+          "atom_records": 88,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "1fc380648087169da086d61f0eb5b726e396923433168d43d17337dc53b1e3a8"
+        },
+        {
+          "target_positions": [
+            58
+          ],
+          "rows": 19,
+          "atom_records": 89,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "db141242dc913c2844575587919aaf97c72fe5592f1c760a731f1c7e07ae77fb"
+        },
+        {
+          "target_positions": [
+            59
+          ],
+          "rows": 19,
+          "atom_records": 134,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "4c27cc3ef2f189958c2734df3532ab273739fa8aba70193de95b4d4a8c2fefc8"
+        },
+        {
+          "target_positions": [
+            60
+          ],
+          "rows": 19,
+          "atom_records": 102,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "50ae4dd939601f44a1d15d90f4b4b930c320cb21f1f759aaa35841abd0a40900"
+        },
+        {
+          "target_positions": [
+            61
+          ],
+          "rows": 19,
+          "atom_records": 58,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "9d478d4fb1df73f22b51bc6f9fdfa16db41ab41f008a3ebf3b713edcf8fd1030"
+        },
+        {
+          "target_positions": [
+            62
+          ],
+          "rows": 19,
+          "atom_records": 62,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "d5083a3c95eb9fc5b0676f02f93f551fbf5594e37a899788bf3e6c11dd04c2bd"
+        },
+        {
+          "target_positions": [
+            63
+          ],
+          "rows": 17,
+          "atom_records": 87,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "b67c7c5e04c40a25838ba5971c598d3d4e39f9ddddb329b6ec2ff75e96190e78"
+        },
+        {
+          "target_positions": [
+            64
+          ],
+          "rows": 19,
+          "atom_records": 28,
+          "HH_unordered_pairs": 0,
+          "target_mask_sha256": "2ccc1ceb1041efbf582b4decc50878234c2d2adb7829ffa23c92ed64105c8a38"
+        }
+      ],
+      "endpoint_checks": "WT and first/last MUT of every bounded readout chunk; all components <=1e-8"
+    }
+  ]
+}

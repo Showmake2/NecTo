@@ -1,0 +1,33 @@
+{
+  "method": "VenusREM",
+  "counts": {
+    "scored": 1
+  },
+  "seconds": 9.504894495010376,
+  "input_sha256": "cb5cd168ae0f108fa714ac84ef01c8360a64b5b681ad2011153f0158415ff58b",
+  "config_sha256": "dd7722e2c4cf140feba916c7959e0c7f0e9b56eb2ed52f55075691ef7bd0688d",
+  "output_sha256": "b60550da01febe2e14b197fb6ff37f1fb98f2559d21ca702ee6167286e77c20e",
+  "device": "cuda:2",
+  "process": {
+    "host": "pro6000-2",
+    "pid": 1011680,
+    "start_ticks": "526943985",
+    "comm": "NecTo-Special",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/.runtime/bin/NecTo-Special",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/run.py",
+      "--method",
+      "VenusREM",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/smoke.requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/VenusREM.v2.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/config.venus-smoke.json",
+      "--device",
+      "cuda:2"
+    ]
+  },
+  "prediction_replay": false,
+  "full_benchmark_rerun": false
+}

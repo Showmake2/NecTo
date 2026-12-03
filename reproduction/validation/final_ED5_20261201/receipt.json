@@ -1,0 +1,44 @@
+{
+  "result": 3,
+  "execution": "per_structure_and_atom_source_reanalysis",
+  "model_forward": 0,
+  "matched_structures": 756,
+  "atom_rows": 7777,
+  "max_20_channel_sum_abs": 3.939494490623474e-07,
+  "matched_contact_summary_rows": 30,
+  "matched_contact_max_error": 0.0,
+  "allocation_max_error": 3.3306690738754696e-16,
+  "allocation_cohorts": {
+    "designed": {
+      "structures": 19,
+      "complete_pairs": 232
+    },
+    "native_": {
+      "structures": 22,
+      "complete_pairs": 1030
+    }
+  },
+  "self_raw_site_analysis": {
+    "raw_sites": 246095,
+    "rsa_records": 246158,
+    "bootstrap": 2000,
+    "max_error_against_frozen": 4.440892098500626e-16,
+    "fresh_source": false,
+    "ED5": {
+      "structures": 756,
+      "sequence_blocks": 557,
+      "structures_buried_gap_above_surface": 756,
+      "mean_surface_minus_buried": -0.8063239128711959,
+      "ci_low": -0.828180234886371,
+      "ci_high": -0.7841540345983882,
+      "candidate_pairs": 190,
+      "maximum_reference_error": 8.881784197001252e-16
+    }
+  },
+  "six_contact_candidate_rows": 18,
+  "all_main_figure_numeric_panels_reproduced": true,
+  "all_paper_panels_reproduced": false,
+  "remaining": "Fresh model inference is available as the separate infer_result03.py entry. Six illustrative candidate scores are read from frozen reference channels; original artwork rendering is separate.",
+  "supplementary_numeric_scope_verified": "reproduction/validation/numerical_coverage_20261201.json",
+  "coverage_note": "All current statistical numerical panels for this result are recalculated from bundled raw site/contact/atom or per-background records. Experimental, external annotation, model rerun and Office rendering stages are separate."
+}

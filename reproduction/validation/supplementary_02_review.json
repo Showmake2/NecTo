@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only ledger validation and static review of new ED1-4 helper; no bootstrap or model execution",
+  "supplementary_source_sha256": "f2be11cc32e1372fdbdb6061875114dd21c05c34474da666dfb81f549b18bea0",
+  "folding_mapping": {
+    "membership_rows": 369093,
+    "mapping_rows": 369093,
+    "membership_ids_unique": true,
+    "mapping_ids_unique": true,
+    "same_id_set": true,
+    "empty_dataset_rows": 0,
+    "empty_genotype_rows": 0,
+    "background_endpoint_counts": {
+      "ddG": 1114,
+      "dTm": 225,
+      "Tm": 111,
+      "absolute_dG": 2
+    }
+  },
+  "binding_filtered_mapping": {
+    "rows": 4697,
+    "ids_unique": true,
+    "same_original_prediction_id_set": true,
+    "context_mismatches": 0,
+    "mutation_order_mismatches": 0,
+    "nonfinite_I_scores": 0
+  },
+  "static_review": {
+    "observation_multiplicity": "Binding starts from parent selected 5089 unique observations, maps filtered predictions by prediction ID without deduplicating observations, and weights background Spearman by actual len(group).",
+    "common_cohort": "Folding uses parent 366334-unit/664-background chosen cohort; cross-source removal rechecks >=3 and nonconstant 14-method eligibility. Binding preserves parent 5089-observation/255-background common cohort.",
+    "randomness": "Folding paired helper: seed 20261029, 5000 related-block draws. Folding identity bins: seed 20261028 reset per bin per supplied contract. Binding: seed 20261104, 10000 related-block draws. Sparse binding strata keep absent CI rather than fabricated zero.",
+    "reference_assertions": "One-to-one keyed comparisons require matched row counts and strict 2e-12 numerical agreement, preserving expected NaN CIs. Current ledger IDs and context/order bindings independently checked here.",
+    "blocker": null
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "NecTo-paper-RF14-post-forward-comparison-v1",
+  "id": "M1261:676",
+  "unit_id": "f54147b20261aba2ac205427b97916a008bb335e12b64df33ee9b183f47ac250",
+  "source_saved_scores": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+  "source_membership": "data/paper/result_02/inference/stability/source_row_membership.csv.gz",
+  "sequence": "Scores were independently generated from the RF14/model inputs before reading the saved baseline columns. Experimental values were not used for inference or comparison.",
+  "results": [
+    {
+      "method": "MIF",
+      "fresh_score": 3.4198038578033447,
+      "frozen_score": 3.419804096221924,
+      "absolute_difference": 2.384185791015625e-07,
+      "model_forward": true,
+      "gpu_identity": [
+        [
+          "1077338",
+          "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-RF14Ctl"
+        ]
+      ],
+      "adapter_code": {
+        "run.py": "ce11d8824fd0ddca82d408588668cc14270748b1bd07f82b9905fc793834532c",
+        "kernels.py": "b37aa6a586502b2abf99b680dfa179c209826a0b45d5d55d8625b9141ced2c4a",
+        "common.py": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "ESM-IF1",
+      "fresh_score": 0.615966796875,
+      "frozen_score": 0.61602783203125,
+      "absolute_difference": 6.103515625e-05,
+      "model_forward": true,
+      "gpu_identity": [
+        [
+          "1077461",
+          "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-RF14Ctl"
+        ]
+      ],
+      "adapter_code": {
+        "run.py": "ce11d8824fd0ddca82d408588668cc14270748b1bd07f82b9905fc793834532c",
+        "kernels.py": "b37aa6a586502b2abf99b680dfa179c209826a0b45d5d55d8625b9141ced2c4a",
+        "common.py": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "Pythia",
+      "fresh_score": 0.3101397156715393,
+      "frozen_score": 0.3101397156715393,
+      "absolute_difference": 0.0,
+      "model_forward": true,
+      "gpu_identity": [
+        [
+          "1078321",
+          "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-RF14Ctl"
+        ]
+      ],
+      "adapter_code": {
+        "run.py": "ce11d8824fd0ddca82d408588668cc14270748b1bd07f82b9905fc793834532c",
+        "kernels.py": "b37aa6a586502b2abf99b680dfa179c209826a0b45d5d55d8625b9141ced2c4a",
+        "common.py": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    }
+  ],
+  "boundary": "Single-source-row numerical comparison, not full-dataset reproduction; IF1 difference is reported, not forced to exact equality."
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "NecTo-sequence-seven-small-forwards-v1",
+  "process": {
+    "host": "pro6000-2",
+    "pid": 1006213,
+    "start_ticks": "526936486",
+    "comm": "NecTo-SeqCtl",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-SeqCtl",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/validation/run_smokes.py"
+    ]
+  },
+  "elapsed_seconds": 145.6809732913971,
+  "device": "GPU-54b632c1-45fb-6b4f-dce3-2a546e6b0de9",
+  "methods": [
+    {
+      "method": "MIF",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -3.7443199157714844,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -3.7443199157714844,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "Pythia",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -7.432297706604004,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -7.432297706604004,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "ESM-IF1",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -9.801992416381836,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -9.801992416381836,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "ProSST-4096",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -5.01409912109375,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -5.01409912109375,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "SaProt",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -8.098908045856769,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -8.098908045856769,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "ESM-2",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -5.931196212768555,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -5.931196212768555,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    },
+    {
+      "method": "ESM-1v",
+      "exit": 0,
+      "outputs": [
+        {
+          "id": "NecTo-smoke-1UBQ-K27R",
+          "status": "scored",
+          "score": -8.004315280914307,
+          "reason": null,
+          "model_forward": true
+        },
+        {
+          "id": "NecTo-smoke-repeat",
+          "status": "scored",
+          "score": -8.004315280914307,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-noop",
+          "status": "noop",
+          "score": 0.0,
+          "reason": null,
+          "model_forward": false
+        },
+        {
+          "id": "NecTo-smoke-missing-input",
+          "status": "unsupported",
+          "score": null,
+          "reason": "Input file is absent: /nonexistent/NecTo.pdb",
+          "model_forward": false
+        }
+      ]
+    }
+  ]
+}

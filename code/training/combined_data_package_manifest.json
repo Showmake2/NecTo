@@ -1,0 +1,246 @@
+{
+  "schema": "NecTo_BB150k_complete_D0_population_archives_v1",
+  "state": "complete_unpublished",
+  "archive_root": "NecTo-main/data/training",
+  "training_records": 1281209,
+  "monitor_records": 1280,
+  "archives": [
+    {
+      "path": "NecTo-training-raw-000.tar",
+      "bytes": 755200000,
+      "sha256": "614fa7a4aa2bd143b10e659053cb1ea6f4309700c16f6a72e15d5112852ad2da",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-000.tar"
+    },
+    {
+      "path": "NecTo-training-raw-001.tar",
+      "bytes": 657868800,
+      "sha256": "2b196d700135d457e271988f07e34bfed69d0defb26998d1292067f0d8ee3424",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-001.tar"
+    },
+    {
+      "path": "NecTo-training-raw-002.tar",
+      "bytes": 596776960,
+      "sha256": "303f5abd945d3b0a7ddc3a68803c2717b26466f59f8b25bec33a77c174f93690",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-002.tar"
+    },
+    {
+      "path": "NecTo-training-raw-003.tar",
+      "bytes": 541112320,
+      "sha256": "4491d24a791504ac970c54425c3ddbc301245b7b06e26827519a4c487f499e7e",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-003.tar"
+    },
+    {
+      "path": "NecTo-training-raw-004.tar",
+      "bytes": 482816000,
+      "sha256": "ed07407a829c052cc76651d62931dd8d8f4a60242d4fa4ecf738958fcc630629",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-004.tar"
+    },
+    {
+      "path": "NecTo-training-raw-005.tar",
+      "bytes": 423669760,
+      "sha256": "d5617dcc6237f3930c534a2002dc8c600aca1bb1cbf5266e2e3a7e6de416fa65",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-005.tar"
+    },
+    {
+      "path": "NecTo-training-raw-006.tar",
+      "bytes": 378787840,
+      "sha256": "34dc6a5e28106e3f9e750d1917b67091e2cc988e2ec9a62fa77fa20d7240d4ab",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-006.tar"
+    },
+    {
+      "path": "NecTo-training-raw-007.tar",
+      "bytes": 348579840,
+      "sha256": "d40f22e6e97e216cf6c4fb686ddb0bc17a19d91ff520632de8f1fbb43216d015",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-007.tar"
+    },
+    {
+      "path": "NecTo-training-raw-008.tar",
+      "bytes": 310896640,
+      "sha256": "5fbbf4792f2e6bc5da8f4f4130fe6887559dafbc082d44500d2d06a22e7d83d6",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-008.tar"
+    },
+    {
+      "path": "NecTo-training-raw-009.tar",
+      "bytes": 282122240,
+      "sha256": "e8ff9745ba276503a6108870617b85215a48f632ac11332e61b68c7ef275bc0a",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-009.tar"
+    },
+    {
+      "path": "NecTo-training-raw-010.tar",
+      "bytes": 259358720,
+      "sha256": "e80e698c7407c6c5fabd29e34d5310ae5e11ae5bc0267ed937bec8e388ba473d",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-010.tar"
+    },
+    {
+      "path": "NecTo-training-raw-011.tar",
+      "bytes": 14315356160,
+      "sha256": "0ee1db5d1c1e062544a7bd47e9d54035e8ffac45532060d95e212d20653f397d",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-011.tar"
+    },
+    {
+      "path": "NecTo-training-raw-012.tar",
+      "bytes": 10396897280,
+      "sha256": "bd644407bb3162eceb354e51ece0b46187ea2abcad86245591c29520a1f25f16",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-012.tar"
+    },
+    {
+      "path": "NecTo-training-raw-013.tar",
+      "bytes": 8176209920,
+      "sha256": "cb802095cb63c631f7b3737598f9150b38d19c72c3297c9497ebb295145c6360",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-013.tar"
+    },
+    {
+      "path": "NecTo-training-raw-014.tar",
+      "bytes": 6606940160,
+      "sha256": "0ab4af30c0b61d6d412296867026982fe721ec4c70ee1425970f0e265ed574dd",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-014.tar"
+    },
+    {
+      "path": "NecTo-training-raw-015.tar",
+      "bytes": 5500160000,
+      "sha256": "a2a5034922e1fa8a6c00f805b3c81719d3bda0b3082a75ab7e8c5a9f0b0ecfc2",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-015.tar"
+    },
+    {
+      "path": "NecTo-training-raw-016.tar",
+      "bytes": 4652595200,
+      "sha256": "069c3caedc6333ca9ab78179f2711e37085fdb11e10ed70590ad1160ba611ea1",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-016.tar"
+    },
+    {
+      "path": "NecTo-training-raw-017.tar",
+      "bytes": 3966832640,
+      "sha256": "a270f91b94767b1f58fa1ab780b30b638ad78353e80918ca8ba47a112a74da6f",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-017.tar"
+    },
+    {
+      "path": "NecTo-training-raw-018.tar",
+      "bytes": 3413012480,
+      "sha256": "03887ed2973eba6cdbcddd93d84db9814abbde2741a5642b92094521442c0fe0",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-018.tar"
+    },
+    {
+      "path": "NecTo-training-raw-019.tar",
+      "bytes": 2955059200,
+      "sha256": "d3b432faf18f4b584261c42d63e7c6ee461b490e91ce4c0f5b364700c1c90626",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-019.tar"
+    },
+    {
+      "path": "NecTo-training-raw-020.tar",
+      "bytes": 2587279360,
+      "sha256": "ecbebde4ba03079785a3a7e74a6ad3c042dec2523936b7c5817e399864a5050c",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-020.tar"
+    },
+    {
+      "path": "NecTo-training-raw-021.tar",
+      "bytes": 2247905280,
+      "sha256": "dd1f0cc992f43befab116b130cc5644d6f22f0af48e33d48bc4687d82ea6a351",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-021.tar"
+    },
+    {
+      "path": "NecTo-training-raw-022.tar",
+      "bytes": 1952215040,
+      "sha256": "f318ae3b32e4be37ee03c5fedfa2ac73c34d3322bfcd8a9600156f8df4619e2b",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-022.tar"
+    },
+    {
+      "path": "NecTo-training-raw-023.tar",
+      "bytes": 1735690240,
+      "sha256": "36eca0448b08c7f6b56c108e03d6670ba16802f0e51d104fb470b6c0092c7448",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-023.tar"
+    },
+    {
+      "path": "NecTo-training-raw-024.tar",
+      "bytes": 1542635520,
+      "sha256": "d2d0e8b95182257433486a973ad4062e032d3786799c2a5d4f7bc93af52439a8",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-024.tar"
+    },
+    {
+      "path": "NecTo-training-raw-025.tar",
+      "bytes": 1347891200,
+      "sha256": "f02bccd7dce20b32f2da77b993f4e84cc774bb256e1384b88b00290d5e1dc85c",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-025.tar"
+    },
+    {
+      "path": "NecTo-training-raw-026.tar",
+      "bytes": 1201274880,
+      "sha256": "d8673416586b444878673e0436039fca8c4e6760bb49e8ec822845eb36f3c22c",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-026.tar"
+    },
+    {
+      "path": "NecTo-training-raw-027.tar",
+      "bytes": 1079029760,
+      "sha256": "c511742a752a97512c7c38793a48444957b846c92947fe41c31712377435170f",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-027.tar"
+    },
+    {
+      "path": "NecTo-training-raw-028.tar",
+      "bytes": 962068480,
+      "sha256": "39a8a9e1965da111bc95231aad626999a357fa4cd0cf97c40170c7eec2069230",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-028.tar"
+    },
+    {
+      "path": "NecTo-training-raw-029.tar",
+      "bytes": 849582080,
+      "sha256": "c22362dc74be66069923460e6ad16c1110c7742d0529d48bdba14cff8ea50d54",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-029.tar"
+    },
+    {
+      "path": "NecTo-training-raw-030.tar",
+      "bytes": 759244800,
+      "sha256": "fbe34abc90f5cb98ccf27c12984dba760e5d098853c107e76cb49bd22658bf9a",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-raw-030.tar"
+    },
+    {
+      "path": "NecTo-training-metadata.tar",
+      "bytes": 4917524480,
+      "sha256": "8f8be46cfdfdc9a6a10fc7d4bf743c4d2162200d4736f89b22395eb475854140",
+      "group": "frozen_replay",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/NecTo-training-metadata.tar"
+    },
+    {
+      "path": "NecTo-training-population-complement.tar",
+      "bytes": 2522859520,
+      "sha256": "f5170de666ce0849329b8724112e4f4cf50084d330fef9e123c323b6bd2d8189",
+      "group": "population_complement",
+      "author_server_path": "/cluster/data/hushantong/NecTo-main/data/training-population-complement-v1/NecTo-training-population-complement.tar"
+    }
+  ],
+  "archive_count": 33,
+  "archive_bytes": 88725452800,
+  "coordinate_packs": 32,
+  "original_replay_index": "metadata/portable_index.sqlite",
+  "complete_population_index": "population-complement/population_index.sqlite",
+  "original_replay_unchanged": true
+}

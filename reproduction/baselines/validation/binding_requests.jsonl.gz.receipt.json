@@ -1,0 +1,12 @@
+{
+  "task": "binding",
+  "jobs": 1,
+  "requests": 1,
+  "full_manifest": false,
+  "output_sha256": "f8715be7cc8912cb32cda6cc15121738606e7e7829f9079deda649a63b4e454a",
+  "model_forward": false,
+  "coordinate_view": "native",
+  "note": "This prepares current task inputs. It does not certify equality to a historical external-method geometry/token/MSA preprocessing path.",
+  "original_output_sha256": "33acade769c5b87f9b0bc7683d651b0e9a7121604804dababa254f289ba1a8a8",
+  "path_format": "Repository-relative paths"
+}

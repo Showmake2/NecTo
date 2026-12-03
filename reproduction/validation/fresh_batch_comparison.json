@@ -1,0 +1,23 @@
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "stability": {
+      "source_ids": 1215,
+      "expected_source_ids": 372882,
+      "complete_units": 1215,
+      "expected_units": 369093,
+      "full_cohort": false,
+      "maximum_absolute_error": 2.0062077965121716e-05,
+      "passed": true
+    },
+    "binding": {
+      "prediction_ids": 1,
+      "expected_prediction_ids": 4697,
+      "full_cohort": false,
+      "maximum_absolute_error": 2.3587926945012327e-07,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

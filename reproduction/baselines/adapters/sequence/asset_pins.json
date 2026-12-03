@@ -1,0 +1,44 @@
+{
+  "ProSST-4096": {
+    "model/config.json": "6747bb70d0ff6404b528643890d4a66a9d390735b9fb7fe2cf20ef48fc2388b3",
+    "model/configuration_prosst.py": "c2ef4d754543e7bafb49c6e0db71ef57b574c57b3d67c40b78d9d6bce371e32b",
+    "model/model.safetensors": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db",
+    "model/modeling_prosst.py": "6cf93c4a069173483359789f9d27b980d6efd47f91a9a678481b98b158f5147c",
+    "model/special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+    "model/tokenizer_config.json": "4936dbd615e4bf865502171fcf6e281f9e77d31061439ee7fa1e1396cb6bf182",
+    "model/vocab.txt": "89b5c54e41dff9efbc23323f0750ab329585cb01ccb77144dd8838adddaf358c",
+    "source/prosst/structure/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/prosst/structure/build_graph.py": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70",
+    "source/prosst/structure/build_subgraph.py": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2",
+    "source/prosst/structure/encoder/__init__.py": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142",
+    "source/prosst/structure/encoder/gvp.py": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f",
+    "source/prosst/structure/encoder/layer.py": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec",
+    "source/prosst/structure/get_sst_seq.py": "5f5f83bf4ed00ce39afa0bbe985830bd7d2749517259f58f7eb84d1ef9500ed6",
+    "source/prosst/structure/static/4096.joblib": "391ad839ef5019058486661547e34cea6e94234e3d52526659ee43bd1460d97c",
+    "source/prosst/structure/static/AE.pt": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3",
+    "source/prosst/structure/utils/data_utils.py": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576"
+  },
+  "SaProt": {
+    "config.json": "927bf8961c93e0667cecb6f928aa7077e1a7f55c8483ae58173f155261f1c3b3",
+    "restore_completion_v1.json": "0980f0f63c996b34200936907a35b1160aa03678f913cfad0a87b12e113663ff",
+    "restore_exit_v1.json": "7a9abd55b38f198c3cfe7a3e7953f4fa2a998a592445eb7c52048331114f86f9",
+    "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+    "tokenizer_config.json": "bfd8a81f4215e59174634eec71eea99aa1841d8692bdf5c60e9ecaa12904fde8",
+    "vocab.txt": "d4289b3ff55d50b1aa33a3141ec344fc2a69cb3dca43aeefe9fccfee371ffd28"
+  },
+  "MIF": {
+    "setup.py": "b747d508534cb6d6621aebf890f2d5795909d307",
+    "sequence_models/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sequence_models/constants.py": "a7a9e4cf013db57bdec01bd1a54c388bc1ce6bc7",
+    "sequence_models/pretrained.py": "38c34c00dc39380b28afd93dc5d9a8f8844cf220",
+    "sequence_models/convolutional.py": "444b38e91fe545f4e27fc163c005650b9163904b",
+    "sequence_models/gnn.py": "c371b8d6488bf64ebe57cc4e32ca80fbb67d437f",
+    "sequence_models/structure.py": "744ffa0b035879a1a0d1bceaaef41db988c3db28",
+    "sequence_models/layers.py": "fb06c99bc181bf48adcef0439d2402f68b6e28af",
+    "sequence_models/collaters.py": "f2cb6e6ad36ce9b98c32845fd7dc749adfa0beb3",
+    "sequence_models/utils.py": "892109b1ac814d408db4bb658996ddb45f8042c1",
+    "sequence_models/trRosetta_utils.py": "fcb7c0a2927d194cb5775f72f82a0bf662ae76f7",
+    "sequence_models/pdb_utils.py": "5d15030c7fd409636317529ced08fa5c3b3f17d6",
+    "scripts/extract_mif.py": "4ad7b2de1faa268ed776dfb6d979cd91152943d8"
+  }
+}

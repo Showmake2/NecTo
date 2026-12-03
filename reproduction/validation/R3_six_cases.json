@@ -1,0 +1,135 @@
+{
+  "schema": "NecTo-Result3-forward-v1",
+  "model": {
+    "model_id": "NecTo_BB150k_seed42_20261115_v1",
+    "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "parameters": 8123469,
+    "step": 150000,
+    "seed": 42,
+    "device": "cpu",
+    "checkpoint": "/cluster/data/hushantong/NecTo-main/code/weights/necto_BB150k.pt"
+  },
+  "process": {
+    "host": "pro6000-2",
+    "pid": 3274644,
+    "argv": [
+      "NecTo-R3",
+      "-m",
+      "reproduction.infer_result03",
+      "--mode",
+      "all",
+      "--device",
+      "cpu",
+      "--limit-structures",
+      "1",
+      "--output",
+      "reproduction/output/R3-forward-smoke-v1"
+    ],
+    "comm": "NecTo-R3",
+    "start_ticks": 521018844
+  },
+  "new_model_forwards": true,
+  "contacts": {
+    "cases": 6,
+    "comparisons": [
+      {
+        "pdb": "35SB",
+        "max_abs_error": 7.974449545145035e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26r1/output_c05_35SB/raw_atom_output.json.gz",
+          "sha256": "2318c386da929abc41e242ea4b7c47226c570632de893e0f30920ab14bddedab"
+        }
+      },
+      {
+        "pdb": "9WYU",
+        "max_abs_error": 5.550682544708252e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26wave2/output_c13_9WYU/raw_atom_output.json.gz",
+          "sha256": "9eb2041e0c73b4154237f887b2edbdafa85a66335a53915e2089ecaf476d68e7"
+        }
+      },
+      {
+        "pdb": "36BS",
+        "max_abs_error": 8.887314415506609e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26wave3/output_c09_36BS/raw_atom_output.json.gz",
+          "sha256": "0950dfaac33b854301586e86bf326fdf3280437cae3b65ebe3ece0a09260e0db"
+        }
+      },
+      {
+        "pdb": "9N2Y",
+        "max_abs_error": 1.2594697706980185e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26wave2/output_c08_9N2Y/raw_atom_output.json.gz",
+          "sha256": "cd1a7dfea02bcd5dd5cb7d6924e77e2d2590f7d2ea7637d640332139552ae571"
+        }
+      },
+      {
+        "pdb": "9N30",
+        "max_abs_error": 8.509960025548935e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26wave2/output_c10_9N30/raw_atom_output.json.gz",
+          "sha256": "b56a7f635cbaed0099f29052eeca43e480e9a4ff0253f15c4e4e2b3aa7c387e5"
+        }
+      },
+      {
+        "pdb": "12WM",
+        "max_abs_error": 3.0081719160079956e-07,
+        "atol": 3e-05,
+        "passed": true,
+        "source": {
+          "path": "source/figure3_contacts_holdout26mono2/output_c01_12WM/raw_atom_output.json.gz",
+          "sha256": "373aac430a325613a711ce1738c0c6f575d54950c3b8a45393953142ed9c084b"
+        }
+      }
+    ],
+    "all_passed": true
+  },
+  "self": {
+    "structures": 1,
+    "eligible_positions": 41,
+    "full_panel": false,
+    "max_h_error": 4.76837158203125e-07,
+    "max_self_input_error": 2.384185791015625e-07,
+    "atol": 3e-05,
+    "all_passed": true,
+    "native_rsa_recomputed": false,
+    "per_structure": [
+      {
+        "protein_id": "895758",
+        "eligible_positions": 41,
+        "raw_positions": 41,
+        "max_h_error": 4.76837158203125e-07,
+        "max_input_error": 2.384185791015625e-07,
+        "exposure_audit": {
+          "schema": "NecTo_query_batched_exact_H30_v1",
+          "target_chunk": 32,
+          "point_chunk": 120,
+          "atom_chunk": 256,
+          "targets": 41,
+          "directions": 960,
+          "retained_pairs": 1922,
+          "visible_pairs": 13644,
+          "maximum_padded_atoms": 70,
+          "approximation": false,
+          "each_query_excludes_own_sidechain": true,
+          "fraction_arithmetic": "Python integer/960 copied to FP64",
+          "distance_arithmetic": "frozen squared_sum_in_slow_order(x^2+y^2+z^2)"
+        }
+      }
+    ]
+  },
+  "elapsed_seconds": 8.59549879655242,
+  "all_requested_checks_passed": true
+}

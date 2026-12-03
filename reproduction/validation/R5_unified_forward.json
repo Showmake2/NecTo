@@ -1,0 +1,47 @@
+{
+  "schema": "NecTo-main-forward-run-v1",
+  "scope": "smoke",
+  "device": "cpu",
+  "process": {
+    "pid": 3303120,
+    "argv": [
+      "reproduction/infer.py",
+      "--result",
+      "5",
+      "--scope",
+      "smoke",
+      "--device",
+      "cpu",
+      "--output",
+      "reproduction/output/R5-unified-smoke-v1",
+      "--allow-unsealed"
+    ],
+    "host": "pro6000-2",
+    "start_ticks": "521104554",
+    "comm": "NecToReproduce"
+  },
+  "integrity": {
+    "status": "unsealed",
+    "reason": "release_manifest.json has not been generated"
+  },
+  "started_utc": "2026-11-30T15:34:22.770930+00:00",
+  "jobs": [
+    {
+      "result": 5,
+      "argv": [
+        "/cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python",
+        "/cluster/data/hushantong/NecTo-main/reproduction/infer_result05.py",
+        "--device",
+        "cpu",
+        "--output",
+        "/cluster/data/hushantong/NecTo-main/reproduction/output/R5-unified-smoke-v1/result_05"
+      ],
+      "exit_code": 0,
+      "log": "01_result_05.log"
+    }
+  ],
+  "status": "smoke_completed",
+  "completed_utc": "2026-11-30T15:34:40.984473+00:00",
+  "all_paper_results_validated": false,
+  "coverage_note": "Inspect per-task forward/reference receipts. External-method inference, contact-tool annotations and training are separate stages."
+}

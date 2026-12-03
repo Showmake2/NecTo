@@ -1,0 +1,73 @@
+"""Full frozen PPI sources through the SHA-bound successful native FAMPNN AST."""
+import argparse,ast,contextlib,gc,hashlib,json,os,signal,sys,tempfile,time,traceback
+from pathlib import Path
+import FAMPNN_PPI_common_v1 as r
+def tick(pid):return Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19]
+def block(nodes,filename,ns):exec(compile(ast.Module(body=nodes,type_ignores=[]),filename,'exec'),ns)
+class Sink:
+ def __init__(self):self.bytes=0;self.hash=hashlib.sha256()
+ def write(self,s):b=s.encode();self.bytes+=len(b);self.hash.update(b);return len(s)
+ def flush(self):pass
+def main():
+ ap=argparse.ArgumentParser()
+ for x in ('gpu-spec','spec-sha','job','sha'):ap.add_argument('--'+x,required=True)
+ a=ap.parse_args();cfg=r.ref({'path':a.gpu_spec,'sha256':a.spec_sha});job=r.ref({'path':a.job,'sha256':a.sha})
+ r.need(cfg['driver']['sha256']==r.sha(__file__) and cfg['job']=={'path':a.job,'sha256':a.sha} and cfg['approved'] is cfg['production_approved'] is True,'actual released worker/spec/job')
+ for v in cfg['sources']:r.need(r.sha(v['path'])==v['sha256'],'all released sources')
+ deadline=time.monotonic()+30;gatepath=Path(job['identity_gate'])
+ while not gatepath.exists():r.need(time.monotonic()<deadline,'real parent gate before framework');time.sleep(.05)
+ gate=json.loads(gatepath.read_bytes());r.need(gate['pid']==os.getpid() and str(gate['start_ticks'])==tick(os.getpid()) and gate['parent_pid']==os.getppid() and str(gate['parent_start_ticks'])==tick(os.getppid()) and gate['contract_sha256']==a.sha and gate['runtime_spec_sha256']==a.spec_sha and gate['gpu_uuid']==os.environ['CUDA_VISIBLE_DEVICES'],'actual PIDticks/UUID shared parent admission')
+ root=Path(cfg['private_tmp']);st=root.lstat();r.need([st.st_dev,st.st_ino,st.st_uid,st.st_mode]==gate['private_tmp_identity'] and os.environ['TMPDIR']==str(root) and not root.is_symlink(),'owned private root')
+ contract=r.accepted(job);bridge,_=r.bridge(job);native=bridge.parser(contract['path_resolution_witness'])
+ manifest=r.ref(job['source_manifest']);r.need(manifest==r.roster(job),'full254/4890 frozen roster unchanged');records={v['ordinal']:v for v in manifest['records']}
+ ns={'__name__':'frozen_FAMPNN_full_scientific_capsule','__file__':job['native_source']['path']};tree=ast.parse(Path(ns['__file__']).read_bytes());mainnode=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+ block([n for n in tree.body if not (isinstance(n,ast.FunctionDef) and n.name=='main') and not isinstance(n,ast.If)],ns['__file__'],ns)
+ parameter_contract=r.ref(contract['parameter_contract']);parameter_report=r.ref(contract['parameter_report']);r.need(r.sha(parameter_contract['checkpoint']['path'])==parameter_contract['checkpoint']['sha256'],'same weight')
+ proofs=[]
+ for v in parameter_contract['source_allowlist']:
+  raw=Path(v['path']).read_bytes();r.need(len(raw)==v['bytes'] and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==v['git_blob'],'original official code/score.yaml')
+  proofs.append([v['path'],hashlib.sha256(raw).hexdigest()])
+ r.need(hashlib.sha256(json.dumps(proofs,separators=(',',':')).encode()).hexdigest()==parameter_report['source_proof_sha256'],'same official source proof')
+ import socket,urllib.request
+ urllib.request.urlopen=urllib.request.urlretrieve=ns['no_network'];socket.create_connection=socket.socket.connect=socket.socket.connect_ex=ns['no_network']
+ ns.update(device='cuda:0',method='FAMPNN',weight=Path(parameter_contract['checkpoint']['path']),parameter_report=parameter_report,bridge=bridge,private_root=root,cfg=dict(contract,finite_probe_wall_seconds=job['max_seconds'],other_live_physical_increment_bytes=cfg['other_live_storage_reservations_bytes']))
+ begin=next(i for i,n in enumerate(mainnode.body) if isinstance(n,ast.Import) and any(v.name=='torch' for v in n.names))
+ stop=next(i for i,n in enumerate(mainnode.body) if isinstance(n,ast.Assign) and any(isinstance(v,ast.Name) and v.id=='scores' for v in n.targets))
+ science=next(n for n in mainnode.body if isinstance(n,ast.With) and any(isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='TemporaryDirectory' for x in [it.context_expr for it in n.items]))
+ ns['started']=time.monotonic();signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('finite FAM full worker')));signal.alarm(job['max_seconds'])
+ units=[];reused={};failure=None;sink=Sink();job['_job_sha256']=a.sha
+ for v in job['resume_artifacts']:
+  u=r.ref(v);r.validate_unit(u,job,records[u['ordinal']]);r.need(u['ordinal'] not in reused,'unique explicit resume');reused[u['ordinal']]=u
+ try:
+  with contextlib.redirect_stdout(sink):
+   block(mainnode.body[begin:stop],ns['__file__'],ns)
+   torch,np=ns['torch'],ns['np'];r.need(ns['diffusion']['num_steps']==50,'frozen original 50 packing steps')
+   for ordinal in job['source_ordinals']:
+    record=records[ordinal]
+    if ordinal in reused:units.append(reused[ordinal]);continue
+    source,structure,ids=bridge.load_source(record['source'],native);r.need(len(ids)==record['rows'] and r.digest_ids(source['rows'])==record['ordered_IDs_LF_sha256'] and source['structure']['sha256']==record['source_PDB_sha256'],'full original source identity')
+    cases=source['rows'];contexts=bridge.contexts(structure);not_applicable=None
+    # Native input-only applicability precedes every new score for this source.
+    with tempfile.TemporaryDirectory(prefix='FAM_input_',dir=root) as tmp:
+     for kind,info in contexts.items():
+      path=Path(tmp)/(kind+'.pdb');path.write_bytes(bridge.context_PDB_bytes(source['structure']['path'],structure,info))
+      try:batch=ns['process_single_pdb'](ns['load_feats_from_pdb'](str(path)))
+      except (ValueError,KeyError,IndexError) as e:not_applicable={'reason':'native_input_exception','context':kind,'type':type(e).__name__,'message_sha256':hashlib.sha256(str(e).encode()).hexdigest()};break
+      seq=''.join(ns['rc'].idx_to_restype_with_x[int(x)] for x in batch['aatype']);xyz=batch['x'][:,[ns['rc'].atom_order[x] for x in ('N','CA','C','O')],:].numpy();expected=structure.coordinates[info['native_candidate_indices']]
+      if seq!=info['sequence'] or xyz.shape!=expected.shape or not bool(np.isfinite(xyz).all()) or (xyz.size and float(np.max(np.abs(xyz-expected)))>ns['GATES']['FAMPNN_NCACO_atol_A']):not_applicable={'reason':'native_sequence_or_NCACO_not_applicable','context':kind};break
+      chain=[list(ns['load_feats_from_pdb'](str(path))['chain_id_mapping'])[int(x)] for x in batch['chain_index']]
+      if chain!=[structure.residue_ids[i][0] for i in info['native_candidate_indices']]:not_applicable={'reason':'native_chain_identity_not_applicable','context':kind};break
+    if not_applicable:
+     units.append(r.unit(job,record,[None]*len(cases),{str(i):not_applicable for i in range(len(cases))},{'native_score_seq_calls':0,'native_applicability':'not_applicable_as_observed_no_repair'}));continue
+    ns.update(source=source,structure=structure,cases=cases,context=contexts,scores={v['input_id']:{} for v in cases},systems={},calls={'native_parameter_tables':0,'native_author_score_samples':0,'native_score_seq':0})
+    block([science],ns['__file__'],ns);r.need(not ns['temporary'].exists(),'normal native scratch cleanup')
+    values=[]
+    for row in cases:
+     v=ns['scores'][row['input_id']];r.need(set(v)=={'complex','left','right'} and all(np.isfinite(x) for x in v.values()),'all contexts finite');values.append(v['complex']-v['left']-v['right'])
+    proof={'native_score_seq_calls':ns['calls']['native_score_seq'],'native_applicability':'accepted','native_systems_sha256':hashlib.sha256(r.encoded(ns['systems'])).hexdigest(),'gates':ns['GATES'],'simultaneous_multiple':True,'CPU_GPU_equivalence_claimed':False,'strict_load_calls':ns['strict_calls'],'checkpoint':parameter_contract['checkpoint'],'official_source_proof_sha256':parameter_report['source_proof_sha256']}
+    units.append(r.unit(job,record,values,{},proof));ns['torch'].cuda.empty_cache();gc.collect()
+ except BaseException as e:failure={'type':type(e).__name__,'message_sha256':hashlib.sha256(str(e).encode()).hexdigest(),'frames':[[Path(x.filename).name,x.name,x.lineno] for x in traceback.extract_tb(e.__traceback__)[-8:]]}
+ complete=failure is None and [u['ordinal'] for u in units]==job['source_ordinals'];signal.alarm(0)
+ out={'schema':'FAMPNN_PPI_worker_bundle_v1','status':'passed_full_fixed_range' if complete else 'failed_partial_units_retained_no_retry','method':'FAMPNN','job_sha256':a.sha,'source_manifest':job['source_manifest'],'units':units,'rows':sum(u['rows'] for u in units),'NA':sum(u['NA'] for u in units),'failure':failure,'reused_units':len(reused),'native_source':job['native_source'],'native_probe':job['native_probe'],'pid':os.getpid(),'start_ticks':tick(os.getpid()),'private_library_stdout_bytes':sink.bytes,'private_library_stdout_sha256':sink.hash.hexdigest(),'labels_read':False,'public_snapshot_modified':False}
+ print(r.encoded(out).decode(),flush=True);return 0 if complete else 2
+if __name__=='__main__':raise SystemExit(main())

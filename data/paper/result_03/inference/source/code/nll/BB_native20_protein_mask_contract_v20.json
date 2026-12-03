@@ -1,0 +1,337 @@
+{
+  "schema": "NecTo_BB_native20_NLL_panel_contract_v20",
+  "state": "adopted_versioned_native20",
+  "adoption_date": "2026-11-15",
+  "adoption": "User explicitly approved a separate20AA validation convention retaining763 structures and reporting X processing; no direct comparison to old21class NLL.",
+  "panel_root": "/vdc/projects/hst/outputs/ProteinPotts/necto_joint_monitor_all17_20261023_v2",
+  "original_contract": {
+    "path": "/vdc/projects/hst/outputs/ProteinPotts/necto_joint_monitor_all17_20261023_v2/contract.json",
+    "sha256": "edc83f58ac814d5151c39231cc26376b21885a6fa3bca6cfb45658c2ce9e67bc"
+  },
+  "actual_panel_probe": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/nll/panel_probe.json",
+    "sha256": "ff588563b7fb21f3d8500c127b112a74e1dee9d5cdde6c62e447978a249e5960"
+  },
+  "original_summary_source": {
+    "path": "/vdc/projects/hst/outputs/ProteinPotts/necto_joint_monitor_all17_20261023_v2/code/panel_common.py",
+    "sha256": "5a409d04c5d7591b593397a6d65817f908dcc56404cfb6fafaa79f36b811b289"
+  },
+  "source_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/longest_config_rc3.json",
+    "sha256": "3567b0eb7b76cb9b803d6eefe643449026f3c4708648c63b671a0c3db30d0040"
+  },
+  "adapter": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/releases/R1_v3_20261108_rc3/code/adapter/d0_adapter.py",
+    "sha256": "fbb9496be4cd716fb2b36b3eaa4c826cb66999d84f1ec49580c543fd41d62878"
+  },
+  "evaluation_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/configs/PPI_CSV.json",
+    "sha256": "4996625dd4b80cff23bfb82a4ada1e4ec13b24f8267dec22bf957eccc80eac14"
+  },
+  "steps": [
+    10000,
+    20000,
+    30000,
+    40000,
+    50000,
+    60000,
+    70000,
+    80000,
+    90000,
+    100000,
+    110000,
+    120000,
+    130000,
+    140000,
+    150000
+  ],
+  "seed": 42,
+  "structures": 763,
+  "primary_structures": 762,
+  "pdb_secondary_structures": 1,
+  "mask_modes": [
+    "single",
+    "pair",
+    "block",
+    "all"
+  ],
+  "full_rows_per_step": 3052,
+  "requested_positions": "Exact original ordered fixed masks including X; no replacement/resampling.",
+  "encoder_and_energy_targets": "Requested intersect standard20AA and original valid observed N/CA/C/O/frame. Invalid known requested AA or zero native20 target mask hard-fails; no structure/mask is dropped.",
+  "loss_targets": "Identical to encoder/energy targets; sitePLL conditional on native labels at other standard20AA energy targets only.",
+  "unknown_context": "Frozen D0 adapter: native label buffer -1; input sequence20; SC/chemical atoms absent always; never an energy target or active HH condition. Valid observed BB/topology retained as geometric context, without inferring protein/ligand origin from X or inventing a native20 label.",
+  "requested_hidden_positions": "Requested knownAA are masked by energy targets; requested X and every other unknown are always identity/SC-hidden by D0. Encoder targets differ from identity-hidden positions.",
+  "weighting": "Original unchanged panel_common.summarize: primary sources equal; within-source equal70cluster fractional multicluster membership; four masks equal. PDB singleton secondary only. Per-mask means retained; target-weighted values descriptive.",
+  "counts_by_source_kind": {
+    "afdb|all": {
+      "requested": 45932,
+      "excluded_X": 0,
+      "supervised": 45932,
+      "structures": 258
+    },
+    "afdb|block": {
+      "requested": 14417,
+      "excluded_X": 0,
+      "supervised": 14417,
+      "structures": 258
+    },
+    "afdb|pair": {
+      "requested": 516,
+      "excluded_X": 0,
+      "supervised": 516,
+      "structures": 258
+    },
+    "afdb|single": {
+      "requested": 258,
+      "excluded_X": 0,
+      "supervised": 258,
+      "structures": 258
+    },
+    "pdb|all": {
+      "requested": 833,
+      "excluded_X": 8,
+      "supervised": 825,
+      "structures": 1
+    },
+    "pdb|block": {
+      "requested": 381,
+      "excluded_X": 4,
+      "supervised": 377,
+      "structures": 1
+    },
+    "pdb|pair": {
+      "requested": 2,
+      "excluded_X": 0,
+      "supervised": 2,
+      "structures": 1
+    },
+    "pdb|single": {
+      "requested": 1,
+      "excluded_X": 0,
+      "supervised": 1,
+      "structures": 1
+    },
+    "plinder|all": {
+      "requested": 118700,
+      "excluded_X": 52,
+      "supervised": 118648,
+      "structures": 187
+    },
+    "plinder|block": {
+      "requested": 37795,
+      "excluded_X": 18,
+      "supervised": 37777,
+      "structures": 187
+    },
+    "plinder|pair": {
+      "requested": 374,
+      "excluded_X": 0,
+      "supervised": 374,
+      "structures": 187
+    },
+    "plinder|single": {
+      "requested": 187,
+      "excluded_X": 0,
+      "supervised": 187,
+      "structures": 187
+    },
+    "teddymer|all": {
+      "requested": 80690,
+      "excluded_X": 0,
+      "supervised": 80690,
+      "structures": 317
+    },
+    "teddymer|block": {
+      "requested": 26237,
+      "excluded_X": 0,
+      "supervised": 26237,
+      "structures": 317
+    },
+    "teddymer|pair": {
+      "requested": 634,
+      "excluded_X": 0,
+      "supervised": 634,
+      "structures": 317
+    },
+    "teddymer|single": {
+      "requested": 317,
+      "excluded_X": 0,
+      "supervised": 317,
+      "structures": 317
+    }
+  },
+  "requested_targets_per_kind": {
+    "single": 763,
+    "pair": 1526,
+    "block": 78830,
+    "all": 246155
+  },
+  "excluded_X_target_visits": {
+    "single": 0,
+    "pair": 0,
+    "block": 22,
+    "all": 60
+  },
+  "supervised_targets_per_kind": {
+    "single": 763,
+    "pair": 1526,
+    "block": 78808,
+    "all": 246095
+  },
+  "unknown_unique_nodes": 60,
+  "changed_targets_only_not_structure_or_source_weights": true,
+  "new_split_created": false,
+  "old_NLL21_direct_comparison_allowed": false,
+  "old_training_NLL_used": false,
+  "noise": 0,
+  "batch_size": 1,
+  "precision": "FP32_no_autocast_no_TF32",
+  "dropout": false,
+  "gate_input_id": 67146,
+  "gate_kinds": [
+    "single",
+    "pair",
+    "all"
+  ],
+  "gate_step": 150000,
+  "closure_log_probability_atol": 1e-05,
+  "closure": "One preselected first supervised site per gate mask; enumerate20 labels on same encoded h+c+HH table; compare normalized canonical FP64 negative-energy endpoints with frozen native20 logits (FP32). Fixed absolute tolerance1e-5, no adaptive relaxation.",
+  "affected_masks": [
+    {
+      "input_id": 67146,
+      "source": "plinder",
+      "kind": "all",
+      "requested": 280,
+      "excluded_X_indices": [
+        268,
+        270,
+        271,
+        273,
+        274,
+        275
+      ],
+      "supervised": 274
+    },
+    {
+      "input_id": 26886,
+      "source": "plinder",
+      "kind": "all",
+      "requested": 362,
+      "excluded_X_indices": [
+        163
+      ],
+      "supervised": 361
+    },
+    {
+      "input_id": 1360721,
+      "source": "pdb",
+      "kind": "block",
+      "requested": 381,
+      "excluded_X_indices": [
+        46,
+        255,
+        627,
+        671
+      ],
+      "supervised": 377
+    },
+    {
+      "input_id": 1360721,
+      "source": "pdb",
+      "kind": "all",
+      "requested": 833,
+      "excluded_X_indices": [
+        2,
+        46,
+        211,
+        255,
+        420,
+        464,
+        627,
+        671
+      ],
+      "supervised": 825
+    },
+    {
+      "input_id": 46141,
+      "source": "plinder",
+      "kind": "block",
+      "requested": 406,
+      "excluded_X_indices": [
+        0,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        841,
+        842,
+        847,
+        848,
+        849,
+        850,
+        853,
+        856
+      ],
+      "supervised": 388
+    },
+    {
+      "input_id": 46141,
+      "source": "plinder",
+      "kind": "all",
+      "requested": 859,
+      "excluded_X_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        835,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858
+      ],
+      "supervised": 814
+    }
+  ]
+}

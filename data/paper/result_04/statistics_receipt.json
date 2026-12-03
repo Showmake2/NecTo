@@ -1,0 +1,127 @@
+{
+  "steps": [
+    0,
+    10000,
+    20000,
+    30000,
+    40000,
+    50000,
+    60000,
+    70000,
+    80000,
+    90000,
+    100000,
+    110000,
+    120000,
+    130000,
+    140000,
+    150000
+  ],
+  "raw": {
+    "0": {
+      "sha256": "e2fb915e589968d321d7aabd591421716d4526d422e2efc14bfde5fcf1e25c1e",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "10000": {
+      "sha256": "e8ab28b81731f06cbcbe82209f65d027d9f3f49f151bc54a65695b094fd13772",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "20000": {
+      "sha256": "a45f9d2bec3867fe901e30e5e4372df36812e6cc7461ba441749213ceaf1bbf7",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "30000": {
+      "sha256": "7f6c4ce54fe0dc44b767cc800058bb8cd248a7c8a8964f35a44f4f491f7b2bbf",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "40000": {
+      "sha256": "0f9eaeab3cd90b2621a8d1cb723e4775292078440f19ab0182a03fb16fa481d7",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "50000": {
+      "sha256": "12983b6509cd1400bf2abadad23eddb1e410044b947774b575c586837147012b",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "60000": {
+      "sha256": "588c3db3aecff93c904468502903940e8e7f0841dcd481bf8a2b43fce9ec9811",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "70000": {
+      "sha256": "915de6c21f2911e9d58b6ba5aa3058e3c7b329facf979a27f037b65aa9849fc2",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "80000": {
+      "sha256": "3aae9c852668de9b20808d464482aee4280821516e3abed30313e10947ed2da6",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "90000": {
+      "sha256": "042758107c3ed29d79c89e3307c4c2dabeb2bb8c3c80be9b298e392ae72d6865",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "100000": {
+      "sha256": "7ff5601485b06e521099847585ae7231861a70c20af734a7f603901205d2d6de",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "110000": {
+      "sha256": "cdbfed90b129db141d6aec327a03e97495dd0f75e81343b46ad1d8f515ebe857",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "120000": {
+      "sha256": "e4c229e5383c9f745c1199211bb8533f99818347d69db6e5269ea3dfae35411b",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "130000": {
+      "sha256": "440f6afad148fb27eced02a77a6d959a15216c0fd3a4f0708ce749b680267567",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "140000": {
+      "sha256": "216e3ba3c26f8f0788fe68dc2732ea7d286883303a7d85565fad6543eb70144a",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    },
+    "150000": {
+      "sha256": "3d14768a474def6c2b20311493eaf5162a05dc404e13ae11a3d83ef8cc54728b",
+      "finite_queries": 48293,
+      "incomplete_members": 45,
+      "complete_zero_denominator": 0
+    }
+  },
+  "registry_sha256": "288a43bfe3f586ae4a3a893616e90c52a79c8082dd379c060aa3da7ef6f1e5f4",
+  "output_csv_sha256": "20e0b58c3a35da1232ac8cc4a9548e2a0b08c907c9dd2676a74941a9b54c24bd",
+  "zero_denominator": "undefined, omitted; complete trajectory required",
+  "support": "per-query 14-bit partner atom mask, observed member count, partner count and expected count identical across checkpoints",
+  "weighting": "equal background queries per contact then equal contacts within structure, equal structures per sequence cluster, equal clusters",
+  "checks": "each mean independently recomputed as explicit inverse-frequency weighted sum over matched queries; denominator and share matched per query",
+  "row_count": 96,
+  "bootstrap": 5000,
+  "complete": true
+}

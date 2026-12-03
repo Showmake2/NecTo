@@ -1,0 +1,43 @@
+{
+  "schema": "NecTo-unified-inference-v1",
+  "input": "/cluster/data/hushantong/NecTo-main/.runtime/unified-smoke/input.csv",
+  "fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "rows": 3,
+  "methods": [
+    "NecTo",
+    "ProteinMPNN",
+    "PottsMPNN",
+    "COORDinator",
+    "Caliby",
+    "ESM-2",
+    "MIF"
+  ],
+  "counts": {
+    "NecTo": {
+      "scored": 3
+    },
+    "ProteinMPNN": {
+      "scored": 3
+    },
+    "PottsMPNN": {
+      "scored": 3
+    },
+    "COORDinator": {
+      "scored": 3
+    },
+    "Caliby": {
+      "not_applicable": 1,
+      "scored": 2
+    },
+    "ESM-2": {
+      "scored": 3
+    },
+    "MIF": {
+      "scored": 3
+    }
+  },
+  "gaps": 0,
+  "complete": true,
+  "output_csv_sha256": "1164268b582f625e1a1babd2cf729ce35651ace70c0e0041a0b7c7fbabcc91fc",
+  "scientific_boundary": "Real model inference statuses are separate from historical paper prediction parity; see per-method protocol metadata."
+}

@@ -1,0 +1,77 @@
+"""ESM-1v-only worker: frozen five-member masked-marginal scoring with scoped
+PyTorch 2.6 Namespace loading (argparse.Namespace is the single added class).
+Canonical and frozen MegaScale inputs. No scoring changes."""
+from pathlib import Path
+import argparse,hashlib,json,os,sys,time
+sys.path.insert(0, '/vdb/projects/hst/workspace/Hst/ProteinPotts/prepared/nine_tables_dl_20261016/ops/stability_remaining_batch_v1')
+import stable_io_v1 as io
+from inference_backends import ESM1v as FrozenESM1v, fixed, offline
+FROZEN_WEIGHTS=[
+ '9519ee60f1cddad3c101afb1f42612499e188534969c3f682e94850870f70433',
+ '5b7b095e8eafc53ccfe5994b954fb756bfe7a081f22b4caa1ed59b77b90bcf81',
+ 'bc5cb2f2a1b35def284e2b2833ae58c803ca9c61b16b72c1dd54c54e76df0b67',
+ '44750a28c09f7ba9e7ccb7aeaba812cbbe90eb2a8a2c658dc5fa165f7090a15a',
+ '69ffd06be29aaaf105eda919f23e5ac4a6872e7907fbf1f087fd942abdb3adf7']
+import argparse as _ap
+class ESM1v(FrozenESM1v):
+    def __init__(self,cfg,device):
+        if cfg['readout']!=self.protocol or len(cfg['weights'])!=5: raise RuntimeError('Frozen five-member ensemble contract required')
+        if [w['sha256'] for w in cfg['weights']]!=FROZEN_WEIGHTS: raise RuntimeError('Only the five frozen official ESM-1v checkpoints may use this loader')
+        for reference in cfg['weights']+cfg['source_files']: fixed(reference)
+        torch=offline()
+        # Official esm.pretrained keeps its original weights-only torch.load calls.
+        # The metadata Namespace is the single added class; no unrestricted pickle
+        # mode, monkeypatch, checkpoint rewrite, model forward or tensor conversion.
+        with torch.serialization.safe_globals([_ap.Namespace]): super().__init__(cfg,device)
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('--job',required=True); p.add_argument('--sha',required=True); a=p.parse_args()
+    job=io.ref({'path':a.job,'sha256':a.sha}); cfg=io.ref(job['runtime']); io.authorize(cfg,a.job,a.sha)
+    if job['method']!='ESM-1v' or cfg['device']!='cuda:0' or cfg['approved'] is not True or cfg['production_forward_allowed'] is not True or cfg['worker_sha256']!=io.sha(__file__):
+        raise RuntimeError('Exact released ESM-1v-only worker required')
+    io.gate(job,a.sha)
+    manifest=io.ref(job['input_manifest'])
+    if manifest['dataset']!=job['dataset'] or manifest['labels_read']: raise RuntimeError('Frozen original label-free source required')
+    groups=manifest['groups'][job['group_range'][0]:job['group_range'][1]]
+    if not groups: raise RuntimeError('Empty original source range')
+    out=io.ROOT/job['method']/job['dataset']; out.mkdir(parents=True,exist_ok=True); done=out/(job['id']+'.completion.json')
+    if done.exists():
+        v=json.loads(done.read_bytes())
+        if v['job_sha256']!=a.sha: raise RuntimeError('Existing completion belongs to another job')
+        for r in v['units']: io.ref(r)
+        print(json.dumps({'status':'reused_completed_no_forward','rows':v['rows']})); return
+    pending=[]; units=[]
+    for g in groups:
+        pth=out/(g['key']+'.json')
+        if pth.exists():
+            v=json.loads(pth.read_bytes())
+            if v['job_sha256']!=a.sha or v['source']!=g['source'] or [r['id'] for r in v['predictions']]!=[r['id'] for r in g['rows']]: raise RuntimeError('Retained unit identity mismatch')
+            units.append({'path':str(pth),'sha256':io.sha(pth)})
+        else: pending.append((g,pth))
+    if pending:
+        model=ESM1v(cfg['backend'],cfg['device'])
+        import torch
+        started=time.monotonic()
+        for g,pth in pending:
+            if time.monotonic()-started>job['max_seconds']: raise TimeoutError('Finite inference range expired; preserve completed units')
+            rows=g['rows']
+            if g['kind']=='canonical':
+                if io.sha(g['payload']['path'])!=g['payload']['sha256']: raise RuntimeError('Canonical payload changed')
+                sequence=torch.load(g['payload']['path'],map_location='cpu',weights_only=False)['seq']
+            elif g['kind']=='mega':
+                sequence=g['sequence']
+            else: raise RuntimeError('No accepted input representation')
+            seqsha=hashlib.sha256(sequence.encode()).hexdigest()
+            for r in rows:
+                if 'reference_sequence_sha256' in r and r['reference_sequence_sha256']!=seqsha: raise RuntimeError('Original reference sequence changed')
+                if type(r['order']) is not int or r['order']<0 or len(r['changes'])!=r['order'] or len({pos for pos,aa in r['changes']})!=r['order']: raise RuntimeError('Original mutation order mismatch')
+                if any(type(pos) is not int or not 0<=pos<len(sequence) or sequence[pos] not in io.AA or aa not in io.AA or sequence[pos]==aa for pos,aa in r['changes']): raise RuntimeError('Original mutation target mismatch')
+            values,proof=model.score(sequence,rows)
+            if len(values)!=len(rows): raise RuntimeError('Missing predictions')
+            vector=io.pack(values); io.unpack(vector)
+            io.write(pth,{'schema':'remaining_stability_prediction_unit_v1','job_sha256':a.sha,'method':job['method'],'dataset':job['dataset'],'source':g['source'],
+                'predictions':[{'id':r['id'],'prediction':v,'order':r['order']} for r,v in zip(rows,values)],'vector':vector,'native_proof':proof,'labels_read':False})
+            units.append({'path':str(pth),'sha256':io.sha(pth)})
+    result={'status':'complete_dataset_range_no_metrics','job_sha256':a.sha,'method':job['method'],'dataset':job['dataset'],
+            'rows':sum(len(g['rows']) for g in groups),'units':units,'labels_read':False,'public_snapshot_modified':False}
+    io.write(done,result); print(json.dumps({k:v for k,v in result.items() if k!='units'}))
+if __name__=='__main__': main()

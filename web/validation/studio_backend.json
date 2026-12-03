@@ -1,0 +1,91 @@
+{
+  "state": "passed",
+  "tests_passed": 4,
+  "sources": [
+    {
+      "path": "src/necto_web/backend.py",
+      "sha256": "f64e966440b110a4c7dfa3a1b4cad54f4b5f32f38dc8da64834ec3476c6bfde9"
+    },
+    {
+      "path": "src/necto_web/studio.py",
+      "sha256": "beb7387bc7c612e344da2bfe5ecb2e16955e5b640fcaf77842d1fcd00a045b59"
+    },
+    {
+      "path": "src/necto_web/server.py",
+      "sha256": "43fa2f557171f5486b7d4394423ab0641b51ab5ca7a2dc4b3743f574740bea9a"
+    },
+    {
+      "path": "src/necto_web/process.py",
+      "sha256": "eacca418806ae4db57f12b915ad5d336aaf710c484d9ebcde7e22dcef7905b75"
+    },
+    {
+      "path": "NecTo_web.py",
+      "sha256": "77dcb48ae0e1b866150da7a63f6ed5e953aa83f2198bc0d8e01811d8ca1c2267"
+    },
+    {
+      "path": "tests/test_web.py",
+      "sha256": "66fdde308df31e094d150ea43875214b47c47dd07565a061969b12a71de8fe94"
+    }
+  ],
+  "notes": "Scientific assertions passed. The test fixture now bounds Windows log-handle cleanup after child termination.",
+  "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "figure5": {
+    "alternative_count": 19,
+    "reference_score": 0.9228486981863853,
+    "R_rank": 3,
+    "tolerance": 1E-05,
+    "His44_O": {
+      "chain": "A",
+      "number": 44,
+      "insertion": "",
+      "residue": "HIS",
+      "atom_name": "O",
+      "atom_kind": "backbone",
+      "target_position": 262,
+      "neighbor_position": 43,
+      "wt": -0.007732667960226536,
+      "mutant": -0.08511621505022049,
+      "delta": 0.07738354708999395,
+      "contribution": 0.07738354708999395,
+      "serial": 328
+    },
+    "absolute_error": 1.6680888847986353E-06,
+    "score": 0.9228470300975005,
+    "atom_count": 74
+  },
+  "test_seconds": 86.746,
+  "checks": [
+    "missing checkpoint diagnostic and fail-closed inference",
+    "CSRF token and loopback Host restrictions",
+    "real BB150k explicit prediction",
+    "original ddg screen and candidate explanation",
+    "score-conserving atom / masked-pair residue allocation",
+    "legacy explanation and result CSV/JSON downloads",
+    "fresh Figure5 S146R atom forward / labels / ranking",
+    "joint two-substitution PPI screen matches direct current core I, with one nonzero cross-partner HH term retained",
+    "joint atom plus HH and residue allocations reconcile to the direct core score",
+    "atom JSON preserves uploaded structure SHA256 and the actual left/right context"
+  ],
+  "runtime": "Windows Python 3.12 / torch 2.8 CPU",
+  "reference_replay": false,
+  "test_runs": [
+    {
+      "outcome": "OK",
+      "tests": 3,
+      "seconds": 28.594
+    },
+    {
+      "outcome": "OK",
+      "tests": 1,
+      "selector": "test_joint_ppi",
+      "seconds": 58.152
+    },
+    {
+      "purpose": "rerun after adding atom input/context provenance",
+      "tests": 1,
+      "selector": "test_studio_screen",
+      "outcome": "OK",
+      "seconds": 13.706
+    }
+  ]
+}

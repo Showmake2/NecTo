@@ -1,0 +1,361 @@
+{
+  "host": "pro6000-2",
+  "assets": [
+    {
+      "role": "D0_manifest",
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/data/D0_manifest_v1/D0_manifest.sqlite",
+      "bytes": 790089728,
+      "readable": true,
+      "sha256_status": "not_rehashed_in_inventory"
+    },
+    {
+      "role": "pool",
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_coupling_only_20261110/data/merged.sqlite",
+      "bytes": 2626256896,
+      "readable": true,
+      "sha256_status": "not_rehashed_in_inventory"
+    },
+    {
+      "role": "draw_index",
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/index.sqlite",
+      "bytes": 699371520,
+      "readable": true,
+      "sha256_status": "not_rehashed_in_inventory"
+    },
+    {
+      "role": "draws_A1",
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/draws_A1.npy",
+      "bytes": 25600128,
+      "readable": true,
+      "sha256_status": "not_rehashed_in_inventory"
+    },
+    {
+      "role": "schedule",
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/schedule.npy",
+      "bytes": 76800128,
+      "readable": true,
+      "sha256_status": "not_rehashed_in_inventory"
+    }
+  ],
+  "packs": [
+    {
+      "pack_path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/inputs_150k_200k.pack",
+      "rows": 13646,
+      "indexed_bytes": 755197222,
+      "exists": true,
+      "readable": true,
+      "bytes": 755197222,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_00.pack",
+      "rows": 11157,
+      "indexed_bytes": 657865459,
+      "exists": true,
+      "readable": true,
+      "bytes": 657865459,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_01.pack",
+      "rows": 10025,
+      "indexed_bytes": 596765487,
+      "exists": true,
+      "readable": true,
+      "bytes": 596765487,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_02.pack",
+      "rows": 9089,
+      "indexed_bytes": 541106527,
+      "exists": true,
+      "readable": true,
+      "bytes": 541106527,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_03.pack",
+      "rows": 8157,
+      "indexed_bytes": 482811215,
+      "exists": true,
+      "readable": true,
+      "bytes": 482811215,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_04.pack",
+      "rows": 7189,
+      "indexed_bytes": 423660375,
+      "exists": true,
+      "readable": true,
+      "bytes": 423660375,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_05.pack",
+      "rows": 6460,
+      "indexed_bytes": 378785142,
+      "exists": true,
+      "readable": true,
+      "bytes": 378785142,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_06.pack",
+      "rows": 5744,
+      "indexed_bytes": 348569034,
+      "exists": true,
+      "readable": true,
+      "bytes": 348569034,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_07.pack",
+      "rows": 5156,
+      "indexed_bytes": 310893062,
+      "exists": true,
+      "readable": true,
+      "bytes": 310893062,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_08.pack",
+      "rows": 4725,
+      "indexed_bytes": 282113665,
+      "exists": true,
+      "readable": true,
+      "bytes": 282113665,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_09.pack",
+      "rows": 4328,
+      "indexed_bytes": 259347978,
+      "exists": true,
+      "readable": true,
+      "bytes": 259347978,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/data/inputs.pack",
+      "rows": 193937,
+      "indexed_bytes": 14315351107,
+      "exists": true,
+      "readable": true,
+      "bytes": 14315351107,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_00.pack",
+      "rows": 149326,
+      "indexed_bytes": 10396892692,
+      "exists": true,
+      "readable": true,
+      "bytes": 10396892692,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_01.pack",
+      "rows": 121775,
+      "indexed_bytes": 8176202225,
+      "exists": true,
+      "readable": true,
+      "bytes": 8176202225,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_02.pack",
+      "rows": 101947,
+      "indexed_bytes": 6606927507,
+      "exists": true,
+      "readable": true,
+      "bytes": 6606927507,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_03.pack",
+      "rows": 86615,
+      "indexed_bytes": 5500155031,
+      "exists": true,
+      "readable": true,
+      "bytes": 5500155031,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_04.pack",
+      "rows": 73925,
+      "indexed_bytes": 4652586755,
+      "exists": true,
+      "readable": true,
+      "bytes": 4652586755,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_05.pack",
+      "rows": 64181,
+      "indexed_bytes": 3966821547,
+      "exists": true,
+      "readable": true,
+      "bytes": 3966821547,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_06.pack",
+      "rows": 55823,
+      "indexed_bytes": 3413005151,
+      "exists": true,
+      "readable": true,
+      "bytes": 3413005151,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_07.pack",
+      "rows": 48529,
+      "indexed_bytes": 2955054311,
+      "exists": true,
+      "readable": true,
+      "bytes": 2955054311,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_08.pack",
+      "rows": 42764,
+      "indexed_bytes": 2587271508,
+      "exists": true,
+      "readable": true,
+      "bytes": 2587271508,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_09.pack",
+      "rows": 37292,
+      "indexed_bytes": 2247902366,
+      "exists": true,
+      "readable": true,
+      "bytes": 2247902366,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_10.pack",
+      "rows": 32784,
+      "indexed_bytes": 1952210134,
+      "exists": true,
+      "readable": true,
+      "bytes": 1952210134,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_11.pack",
+      "rows": 29039,
+      "indexed_bytes": 1735681233,
+      "exists": true,
+      "readable": true,
+      "bytes": 1735681233,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_12.pack",
+      "rows": 25589,
+      "indexed_bytes": 1542631585,
+      "exists": true,
+      "readable": true,
+      "bytes": 1542631585,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_13.pack",
+      "rows": 22635,
+      "indexed_bytes": 1347885711,
+      "exists": true,
+      "readable": true,
+      "bytes": 1347885711,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_14.pack",
+      "rows": 20177,
+      "indexed_bytes": 1201266733,
+      "exists": true,
+      "readable": true,
+      "bytes": 1201266733,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_15.pack",
+      "rows": 18053,
+      "indexed_bytes": 1079025645,
+      "exists": true,
+      "readable": true,
+      "bytes": 1079025645,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_16.pack",
+      "rows": 16069,
+      "indexed_bytes": 962063887,
+      "exists": true,
+      "readable": true,
+      "bytes": 962063887,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_17.pack",
+      "rows": 14284,
+      "indexed_bytes": 849570242,
+      "exists": true,
+      "readable": true,
+      "bytes": 849570242,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    },
+    {
+      "pack_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_18.pack",
+      "rows": 12769,
+      "indexed_bytes": 759238467,
+      "exists": true,
+      "readable": true,
+      "bytes": 759238467,
+      "global_sha256": null,
+      "integrity": "Each indexed blob has blob_sha/content_sha; full pack hash not yet computed"
+    }
+  ],
+  "index_counts": {
+    "monitor": 1280,
+    "train": 1251909
+  },
+  "pack_count": 31,
+  "pack_bytes": 81284859003,
+  "all_packs_readable": true,
+  "source": "Current H30_atom_bb_allKreg formal config data_location + original D0 manifest",
+  "full_training_data_copied": false
+}

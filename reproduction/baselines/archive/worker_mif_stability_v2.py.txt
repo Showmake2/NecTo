@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Independent MIF stability worker draft v2. Explicit root release+passed GPU smoke required.
+Preserves all source IDs including NA; no PPI, training, install, download or label access.
+"""
+import argparse, collections, fcntl, math, os, signal, sys, time
+from pathlib import Path
+import mif_native_adapter_v2 as m
+from mif_asset_common import require, digest, verify_mount
+
+EXPECTED={'S669':669,'S571':557,'M1261':1254,'PTMul':913,'ThermoMutDB_ge3':488,'FireProtDB_ge3':887,'FireProt_single':3399}
+FIELDS={'id','dataset','payload','payload_sha256','changes','order','input_origin','reference_sequence_sha256'}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--job',required=True)
+    p.add_argument('--sha',required=True);p.add_argument('--device',default='cuda:0');a=p.parse_args()
+    require(digest(Path(a.job))==a.sha,'Job SHA mismatch');job=m.load(a.job)
+    release=job.get('root_release') or {}
+    require(job.get('schema')=='mif_stability_worker_v2' and release.get('approved') is True,'Root worker release missing')
+    require(release.get('global_slot_admission_required') is True,'Root global8-slot admission contract missing')
+    require(job['worker_sha256']==digest(Path(__file__)) and job['adapter_sha256']==digest(Path(m.__file__)),'Worker/adapter SHA mismatch')
+    require(job['dataset'] in EXPECTED and job['rows']==EXPECTED[job['dataset']],'Nonfrozen or nonstability roster')
+    verify_mount();m.mapping_acceptance(job['input_mapping_protocol'])
+    require(job['primary_protocol']=='WT_single_mask_additive','Wrong primary scoring protocol')
+    for authorization in job['authorizations']:m.ref(authorization)
+    smoke=m.ref(job['GPU_smoke'])
+    require(smoke['status']=='passed' and smoke['device']=='cuda:0' and smoke.get('CPU_GPU_score_agreement_passed') is True,'GPU/CPU smoke not accepted')
+    require(smoke['adapter_sha256']==job['adapter_sha256'] and smoke['checkpoint_sha256']==m.WEIGHT_SHA,'Smoke backend mismatch')
+    require(smoke['input_mapping_protocol_sha256']==job['input_mapping_protocol']['sha256']
+            and smoke['input_audit_summary_sha256']==job['input_audit']['sha256'],'Smoke input/mapping contract mismatch')
+    summary,audit_rows,backgrounds=m.checked_input_audit(job['input_audit'])
+    source=m.ref(job['source_job']);records=source['records']
+    require(any(x['path']==job['source_job']['path'] and x['sha256']==job['source_job']['sha256'] for x in summary['source_jobs']),'Source job not in full8167-ID audit')
+    require(source['dataset']==job['dataset'] and len(records)==job['rows'],'Source roster mismatch')
+    require(all(set(r)<=FIELDS for r in records),'Unexpected input fields/labels')
+    require(all((job['dataset'],r['id']) in audit_rows for r in records),'Original source ID absent from input audit')
+    require(a.device=='cuda:0' and os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-'),'Formal worker requires root-admitted GPU UUID')
+    require(job['batch_size'] in (1,2) and job['batch_size'] in smoke['certified_batch_sizes'],'Uncertified full-graph batch size')
+    require(0<job['max_seconds']<=900 and 0<job['output_peak_bytes']<=67108864,'Invalid bounded job budget')
+    run=Path(job['run_root']).resolve();out=Path(job['output_dir']).resolve()
+    require(out.is_relative_to(run) and out!=run,'Output path escape')
+    out.mkdir(parents=True,exist_ok=True);lock=(out/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if (out/'completion.json').exists():
+        old=m.load(out/'completion.json');require(old['job_sha256']==a.sha,'Existing completion belongs to another job');print('ALREADY_COMPLETE');return
+    started=time.monotonic()
+    def stop(signum,frame):raise TimeoutError('MIF15min job bound/interrupted; validated shards retained')
+    signal.signal(signal.SIGALRM,stop);signal.signal(signal.SIGTERM,stop);signal.alarm(job['max_seconds'])
+    report=dict(status='running',job_sha256=a.sha,source_job_sha256=job['source_job']['sha256'],
+                dataset=job['dataset'],original_rows=len(records),pid=os.getpid(),device_uuid=os.environ['CUDA_VISIBLE_DEVICES'],
+                labels_read=False,records_deleted=0,primary_protocol='WT_single_mask_additive',
+                checkpoint_sha256=m.WEIGHT_SHA,input_mapping_protocol_sha256=job['input_mapping_protocol']['sha256'])
+    report.update(gpu_admission_verified_in_worker=False,gpu_admission_authority='external root global8-slot launcher; GPU UUID prefix alone is not lease evidence')
+    try:
+        b=m.checked_backend(job['backend'],a.device);torch=b['torch'];groups=collections.defaultdict(list)
+        for r in records:groups[(r['payload'],r['payload_sha256'])].append(r)
+        predicted=0;na=0;total=0;completed=0
+        for (payload,payload_sha),rr in sorted(groups.items()):
+            key=m.encode([a.sha,payload,payload_sha]);shard=out/(m.hashlib.sha256(key).hexdigest()+'.json')
+            if shard.exists():
+                previous=m.load(shard);require(previous['job_sha256']==a.sha and previous['payload_sha256']==payload_sha,'Existing shard identity mismatch')
+                require([r['id'] for r in previous['predictions']]==[r['id'] for r in rr],'Existing shard lost original IDs')
+                results=previous['predictions']
+                require(all((r['prediction'] is None and r['status'].startswith('NA')) or (r['status']=='validated_prediction' and math.isfinite(r['prediction'])) for r in results),'Invalid restored prediction/NA state')
+            else:
+                results=[];identity={};mapped=[];rejected={}
+                try:
+                    seq,coords,valid,identity=m.canonical_input(payload,payload_sha,b,job['input_mapping_protocol'])
+                    for r in rr:
+                        audited=audit_rows[(job['dataset'],r['id'])]
+                        disallowed=[x for x in audited['reasons'] if x!='terminal_unobserved_context_policy_pending']
+                        try:
+                            require(not disallowed,'Input audit rejection: '+','.join(disallowed))
+                            mapped.append(m.remap_record(r,seq,valid,identity))
+                        except Exception as exc:rejected[r['id']]=type(exc).__name__+': '+str(exc)[:300]
+                except Exception as exc:
+                    mapped=[];rejected={r['id']:type(exc).__name__+': '+str(exc)[:300] for r in rr}
+                logits={}
+                if mapped:
+                    centers=sorted({pos for r in mapped for pos,mut in r['changes']})
+                    logits=m.score_centers(seq,coords,centers,b,job['batch_size'])
+                byid={r['id']:r for r in mapped}
+                for r in rr:
+                    if r['id'] in rejected:
+                        results.append(dict(id=r['id'],order=r['order'],prediction=None,status='NA_input_or_mapping',reason=rejected[r['id']],complete_targets=0))
+                    else:
+                        value=m.score_record(byid[r['id']],seq,valid,logits,b)
+                        require(math.isfinite(value),'Nonfinite score')
+                        results.append(dict(id=r['id'],order=r['order'],prediction=value,status='validated_prediction',complete_targets=r['order']))
+                blob=m.encode(dict(status='validated_predictions_and_explicit_NA',job_sha256=a.sha,payload_sha256=payload_sha,
+                    identity=identity,predictions=results,readout='WT_single_mask_additive_not_joint_not_original_Stability_PLL'))
+                require(len(blob)<=job['output_peak_bytes'],'Single shard exceeds job output allowance');m.bounded_write(run,shard,blob)
+            total+=len(results);predicted+=sum(r['status']=='validated_prediction' for r in results);na+=sum(r['prediction'] is None for r in results);completed+=1
+            report.update(rows=total,predicted_rows=predicted,NA_rows=na,complete_backgrounds=completed,
+                          elapsed_seconds=time.monotonic()-started,peak_cuda_reserved_mib=torch.cuda.max_memory_reserved()/1048576)
+            m.bounded_write(run,out/'state.json',m.encode(report))
+            own=sum(p.stat().st_size for p in out.rglob('*') if p.is_file() and not p.is_symlink())
+            require(own+32768<=job['output_peak_bytes'],'Job output allowance exceeded')
+            print(m.encode({k:report[k] for k in ('dataset','rows','predicted_rows','NA_rows','complete_backgrounds')}).decode(),flush=True)
+        require(total==len(records)==predicted+na,'Original source ID coverage mismatch')
+        report.update(status='succeeded_complete_ID_coverage',worker_sha256=job['worker_sha256'],adapter_sha256=job['adapter_sha256'],
+                      protocol_sha256=m.PROTOCOL_SHA,parameters=3442338,precision='FP32_no_autocast_no_TF32',
+                      gpu_hours=(time.monotonic()-started)/3600,all_original_source_IDs_preserved=True)
+        m.bounded_write(run,out/'completion.json',m.encode(report));signal.alarm(0)
+    except BaseException as exc:
+        report.update(status='failed_shards_retained_not_complete',error_type=type(exc).__name__,error=str(exc)[:700],elapsed_seconds=time.monotonic()-started)
+        m.bounded_write(run,out/'failure.json',m.encode(report));print(m.encode(report).decode(),file=sys.stderr);raise
+
+if __name__=='__main__':main()

@@ -1,0 +1,107 @@
+{
+  "structures": 4,
+  "eligible_positions": 184,
+  "full_panel": false,
+  "max_h_error": 7.152557373046875e-07,
+  "max_self_input_error": 2.384185791015625e-07,
+  "atol": 3e-05,
+  "all_passed": true,
+  "native_rsa_recomputed": true,
+  "rsa_comparison": {
+    "rows": 184,
+    "max_abs_error": 0.0,
+    "finite_mask_equal": true,
+    "atol": 1e-09,
+    "passed": true
+  },
+  "per_structure": [
+    {
+      "protein_id": "895758",
+      "eligible_positions": 41,
+      "raw_positions": 41,
+      "max_h_error": 4.76837158203125e-07,
+      "max_input_error": 2.384185791015625e-07,
+      "exposure_audit": {
+        "schema": "NecTo_query_batched_exact_H30_v1",
+        "target_chunk": 32,
+        "point_chunk": 120,
+        "atom_chunk": 256,
+        "targets": 41,
+        "directions": 960,
+        "retained_pairs": 1922,
+        "visible_pairs": 13644,
+        "maximum_padded_atoms": 70,
+        "approximation": false,
+        "each_query_excludes_own_sidechain": true,
+        "fraction_arithmetic": "Python integer/960 copied to FP64",
+        "distance_arithmetic": "frozen squared_sum_in_slow_order(x^2+y^2+z^2)"
+      }
+    },
+    {
+      "protein_id": "726630",
+      "eligible_positions": 44,
+      "raw_positions": 44,
+      "max_h_error": 4.76837158203125e-07,
+      "max_input_error": 2.384185791015625e-07,
+      "exposure_audit": {
+        "schema": "NecTo_query_batched_exact_H30_v1",
+        "target_chunk": 32,
+        "point_chunk": 120,
+        "atom_chunk": 256,
+        "targets": 44,
+        "directions": 960,
+        "retained_pairs": 2514,
+        "visible_pairs": 16645,
+        "maximum_padded_atoms": 84,
+        "approximation": false,
+        "each_query_excludes_own_sidechain": true,
+        "fraction_arithmetic": "Python integer/960 copied to FP64",
+        "distance_arithmetic": "frozen squared_sum_in_slow_order(x^2+y^2+z^2)"
+      }
+    },
+    {
+      "protein_id": "805386",
+      "eligible_positions": 48,
+      "raw_positions": 48,
+      "max_h_error": 7.152557373046875e-07,
+      "max_input_error": 2.384185791015625e-07,
+      "exposure_audit": {
+        "schema": "NecTo_query_batched_exact_H30_v1",
+        "target_chunk": 32,
+        "point_chunk": 120,
+        "atom_chunk": 256,
+        "targets": 48,
+        "directions": 960,
+        "retained_pairs": 2869,
+        "visible_pairs": 18334,
+        "maximum_padded_atoms": 113,
+        "approximation": false,
+        "each_query_excludes_own_sidechain": true,
+        "fraction_arithmetic": "Python integer/960 copied to FP64",
+        "distance_arithmetic": "frozen squared_sum_in_slow_order(x^2+y^2+z^2)"
+      }
+    },
+    {
+      "protein_id": "835898",
+      "eligible_positions": 51,
+      "raw_positions": 51,
+      "max_h_error": 4.76837158203125e-07,
+      "max_input_error": 2.384185791015625e-07,
+      "exposure_audit": {
+        "schema": "NecTo_query_batched_exact_H30_v1",
+        "target_chunk": 32,
+        "point_chunk": 120,
+        "atom_chunk": 256,
+        "targets": 51,
+        "directions": 960,
+        "retained_pairs": 2638,
+        "visible_pairs": 20054,
+        "maximum_padded_atoms": 99,
+        "approximation": false,
+        "each_query_excludes_own_sidechain": true,
+        "fraction_arithmetic": "Python integer/960 copied to FP64",
+        "distance_arithmetic": "frozen squared_sum_in_slow_order(x^2+y^2+z^2)"
+      }
+    }
+  ]
+}

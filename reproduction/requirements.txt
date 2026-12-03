@@ -1,0 +1,4 @@
+# Lightweight analysis environment; no model or GPU package is required here.
+numpy==2.3.5
+pandas==3.0.1
+matplotlib==3.9.2

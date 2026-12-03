@@ -1,0 +1,430 @@
+{
+  "status": "complete",
+  "pid": 2296768,
+  "models": [
+    {
+      "model": "PottsMPNN",
+      "repo": "KeatingLab/PottsMPNN",
+      "commit": "1716f99605ac6c2b916a64f40abfe66ee2468fe3",
+      "files": [
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/README.md",
+          "bytes": 16781,
+          "sha256": "e4bed9e75397f7180de09c15582248f649feebfb6f516e2b75b18c226c53529c",
+          "git_blob_sha1": "0a344a7cba289185e2b2086064477af9972624d2"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/data_utils.py",
+          "bytes": 35053,
+          "sha256": "c8964a27b76a6a692da62e54c07220838c8f78c2bf1cbb057e5a3f8b9a037139",
+          "git_blob_sha1": "96592153723e001bcb6b28a37fd6a49df8ea1300"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/energy_prediction.py",
+          "bytes": 6147,
+          "sha256": "68daa926a1b06133ec4035a9fd4aed57011fa8792ee33000f65413044cdd3083",
+          "git_blob_sha1": "552cc98f8248af9bcf563cb3614518c2fe04851e"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/env.yaml",
+          "bytes": 370,
+          "sha256": "d43d1b70a73c16fcf6a0c8c34ff0673abd0a60e8249f01aef6ad88da7c8088f4",
+          "git_blob_sha1": "2ad8f7a9d8520dfb8e699a30aaf7f933e8e0fa71"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/etab_utils.py",
+          "bytes": 15300,
+          "sha256": "c393b64127867555296987c7ad941591707fbee3898c4c7049074afd29fc2d24",
+          "git_blob_sha1": "7110cb8ffb813e071943e431e5bf6133bcf4e4b9"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/inputs/example_config_energy_prediction.yaml",
+          "bytes": 602,
+          "sha256": "3274622f937f2b9ed08ca651b3c7bd2846d9a5c32ce97ccdaf89acaa4075fde3",
+          "git_blob_sha1": "13989553946b9490fbd393020726ef7be001e896"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/potts_mpnn_utils.py",
+          "bytes": 66648,
+          "sha256": "5723b394610f04d66bd324d1db041167246539e125afc26780692f2b40f0c91d",
+          "git_blob_sha1": "9fb3eadc2a4d799a19ff6a724aba08f2bd523163"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/requirements.txt",
+          "bytes": 94,
+          "sha256": "40079f62d5138ad045eff605a11a34748c725d05c86dc4761b1f380f8596a9ed",
+          "git_blob_sha1": "5ac9e5b7720b300518a0c75c9b905a98137a7e07"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/run_utils.py",
+          "bytes": 62703,
+          "sha256": "9b21494bdcdda2a5db338922bba995265d9ffa77d3b8512638a53df29c9a3476",
+          "git_blob_sha1": "66d29110aa8f2742db2838f44a8c357db874b241"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/vanilla_model_weights/pottsmpnn_30.pt",
+          "bytes": 20685373,
+          "sha256": "0491d76eea58ddb0c90f55114caa35e679f4ce0c940f906e33aadf00f6d1b92c",
+          "git_blob_sha1": "03954e306cfde54c6812e354d563260e449a792d"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/vanilla_model_weights/pottsmpnn_msa_20.pt",
+          "bytes": 20690389,
+          "sha256": "91724231680a066384847a537fe2b1c9b40b06bbd272f3d8e0600b434cb45b93",
+          "git_blob_sha1": "47b23b98fc0bcaa6847f93c8b760a8d38b8d3de3"
+        }
+      ],
+      "status": "official_scoring_assets_restored",
+      "runtime_status": "Not installed or executed. VenusREM still needs external language-model weights and retrieval inputs; StructureDCA needs approved MSA/structure inputs and solver environment."
+    },
+    {
+      "model": "VenusREM",
+      "repo": "ai4protein/VenusREM",
+      "commit": "56a5d61abdf574b41f57a8ac1f58cab3cabe7179",
+      "files": [
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/README.md",
+          "bytes": 7518,
+          "sha256": "9e5b37354128aecdebc4cc32fea6140e8f3e6c75e7da9c9369d60db88422a7e0",
+          "git_blob_sha1": "743d4faa1248e2eef4e204c0e68b8f1ab8b7343a"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/compute_fitness.py",
+          "bytes": 19336,
+          "sha256": "97fef594eca83e693d4e5f12589656178f0d185f3255b310106627dcb21aba84",
+          "git_blob_sha1": "b812e1833a85e31e84d4f22d70f17db93d32bae1"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/requirements.txt",
+          "bytes": 4294,
+          "sha256": "1ebd708ee79b6919fe3c6a9f949d5015285a984fa71f5cda627248bdb1e0c452",
+          "git_blob_sha1": "43c338f7c7b1dca2ed51e1272b77091593467585"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/data_format_convert.py",
+          "bytes": 2307,
+          "sha256": "f10f82a416c95b3d872b9c3805be6b107ffc90f2884218bffdbb7273b7833026",
+          "git_blob_sha1": "36d24d1c6c2f129fc8a4e5aa4b3f72d8f29db008"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/get_msa.py",
+          "bytes": 3381,
+          "sha256": "eb4d8a9af88c09e64f1f376b0f063c9982947f3ffaab5abf164d4772d27cc873",
+          "git_blob_sha1": "b1a56a232f14f37497df6d861b83242d6a532d5d"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/get_sav.py",
+          "bytes": 1256,
+          "sha256": "707961d2bfa920fe4fbd51809488d309b68a3648216702338018ac65a6eb8eae",
+          "git_blob_sha1": "f351ad835bc53a2d665aacd9405e6d01bfd52f56"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/get_struc_aln.py",
+          "bytes": 4803,
+          "sha256": "a16451d2fabc677ea00d3ff8e0f5e7d57a5e48c7fae4e9951e38d515027aae6f",
+          "git_blob_sha1": "081e141abc74c29f8489a8350cd0f20f33f63572"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/get_struc_seq.py",
+          "bytes": 1726,
+          "sha256": "1207802c5468ac8cf1bf497a13a0e95698d0c8ef9afc0c1103ac89a2dfd85b93",
+          "git_blob_sha1": "5ae3b824da14c4976227e476d782b7ed42c191fa"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/get_substitutions.py",
+          "bytes": 2266,
+          "sha256": "a771fb7e7fc9484f7c315f2d9a6dc8fe5a968f0137738661580c074335291271",
+          "git_blob_sha1": "29493263e818e2d09d54260cbf3d439020e445f3"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/plot_attention_map.py",
+          "bytes": 1380,
+          "sha256": "3505fd12d4a2dc20a0648b13566a1d1e8e63579a51823c388afe263b8042af18",
+          "git_blob_sha1": "9d69fdb5516f52202aab19bf627d4b06333f8c06"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/select_msa.py",
+          "bytes": 2738,
+          "sha256": "17ffc169241cf3792589bb2ea644762f32539cc5473d63741534ae91460301cf",
+          "git_blob_sha1": "579b081d174c27a9d83c2c4020cef89bcf84a154"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/data/utils.py",
+          "bytes": 6746,
+          "sha256": "c8813e450aaab3f9266dfdcea5ddde1bc14df8435a17e25bcc20884522956cee",
+          "git_blob_sha1": "2e1a72a9dd5968ff16ebc45ca3be222652645997"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/plddt.py",
+          "bytes": 2030,
+          "sha256": "c71f1b68e1b412a6e000b6a57fccbbd034596d23122929816718e1573ce6f096",
+          "git_blob_sha1": "8a08ff3bca7725ea35d0765308f91d026d134815"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/build_graph.py",
+          "bytes": 4604,
+          "sha256": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70",
+          "git_blob_sha1": "ff4ac4d7b10c603a62c01aad9c9a80a950be7d1f"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/build_subgraph.py",
+          "bytes": 3622,
+          "sha256": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2",
+          "git_blob_sha1": "cd8a96ffa7232ca10fb338dc1d8c7fdfab4fbdda"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/encoder/__init__.py",
+          "bytes": 33,
+          "sha256": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142",
+          "git_blob_sha1": "2a9678d4bdecd18efc6b4707caf9ce4d69e70232"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/encoder/gvp.py",
+          "bytes": 6284,
+          "sha256": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f",
+          "git_blob_sha1": "6ea1cf702c2a835102b1e92149e088c11ec10474"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/encoder/layer.py",
+          "bytes": 14758,
+          "sha256": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec",
+          "git_blob_sha1": "56d33662310f8eddbaf70d24ed9fbc738f7eb5c7"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/get_sst_seq.py",
+          "bytes": 18000,
+          "sha256": "a0e1e21d0d2ffe3aa8e8b52a0db8daa4ea66a3f12e8a71ce5d5c42b1dcf3bb9c",
+          "git_blob_sha1": "eae7a5c8347c7970c6b40e9650e69a4658d662f9"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/static/AE.pt",
+          "bytes": 23669861,
+          "sha256": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3",
+          "git_blob_sha1": "c6a964ae61f2230f79f2ea9edfaa23001291bc1a"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/utils/data_utils.py",
+          "bytes": 6521,
+          "sha256": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576",
+          "git_blob_sha1": "7b1530b85114ddcc9769c2a02385b8de5f66756b"
+        }
+      ],
+      "status": "official_scoring_assets_restored",
+      "runtime_status": "Not installed or executed. VenusREM still needs external language-model weights and retrieval inputs; StructureDCA needs approved MSA/structure inputs and solver environment."
+    },
+    {
+      "model": "StructureDCA",
+      "repo": "3BioCompBio/StructureDCA",
+      "commit": "95f70b5c9eb70e0c28b8bd76725129bce4909a72",
+      "files": [
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/README.md",
+          "bytes": 6978,
+          "sha256": "5d7a943a51d21befad604e4526e397b6e8a635cc0865e912c1700504203fb28a",
+          "git_blob_sha1": "1f79d804b32a4bf0f42043ad7992900b6ffc655f"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/setup.py",
+          "bytes": 1402,
+          "sha256": "6a59bc73f5a3af47e11b96a9a4422501cdd6bb0fc0276b1d20df5d401ec3539d",
+          "git_blob_sha1": "c46f69e0d0b531886f17441d3cc76257a0d111cd"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/__init__.py",
+          "bytes": 710,
+          "sha256": "f420d60abd698e5c0272bacfb69116cb38611b163d00059f94f3f9748a6b91a9",
+          "git_blob_sha1": "324861a6aa0ebba6cb3eda8654cbbb457b2bc213"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/aligner/__init__.py",
+          "bytes": 162,
+          "sha256": "064f6bdc88dbd5dcd5b8f7c5788cfa96f7159ea4e0b3fd292399f97fe1bf05b9",
+          "git_blob_sha1": "f503cfdf1a973cd45b48ce13dad599e8601831e9"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/aligner/linear_extrapolation.py",
+          "bytes": 3779,
+          "sha256": "f2dd1fd8e1e167c3efb075a58437b9522ab148021de065996adae40220041ba3",
+          "git_blob_sha1": "8627638f240fd43c0601daa196465dca45ce3f93"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/aligner/structure_sequence_alignment.py",
+          "bytes": 18125,
+          "sha256": "9af11e76bc768b4340556477129939e89d6e38bacbc75f2c67c4118229f333a5",
+          "git_blob_sha1": "4152f08eddb8731b7c485301eb92c639f2db168d"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/cli.py",
+          "bytes": 8334,
+          "sha256": "53ee5c0048fb07c30668fee3cbf4a1d26afba6b364656fb55fa90e4877ff3234",
+          "git_blob_sha1": "269495f8dd3474a8235ef1791ae167e423f063e3"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/__init__.py",
+          "bytes": 101,
+          "sha256": "aec0bdb3e9d64a129978ace29fc5af6d5d0b337afd36566d675036da301e48dc",
+          "git_blob_sha1": "38c7f39461b7a4d9a9179a5e188ab6355dd3dae7"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/data_structures/__init__.py",
+          "bytes": 341,
+          "sha256": "3a4d2f756ec91869390d3bd852e725e0201e7ba809336832edfbb490000696b6",
+          "git_blob_sha1": "4905bfe8214adb3a03b022ef906e1cc9ae852d43"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/data_structures/sparse_J.py",
+          "bytes": 11220,
+          "sha256": "06fd2fbfe1f8e71902acb3789acad78327cb537be685aa34b7eef71eebdc9fa4",
+          "git_blob_sha1": "1f8c2f06d70db8581a621d077ba2c9a85b465dc2"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/data_structures/sparse_matrix.py",
+          "bytes": 3509,
+          "sha256": "7e91638ff9718b75f8bd33b6ef0a6475b274d4699ad19f7c20481962f54ec1e3",
+          "git_blob_sha1": "c844a13e15f89bee123c4e4b60f82d9cbfb11f1e"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/dca_model.py",
+          "bytes": 35828,
+          "sha256": "9b4d152455c103ef2b75b9ad20333378a719b454e67333b65815fbaba89935bd",
+          "git_blob_sha1": "5b4acac1cb8ac53f7f13094c780cec5477eca99f"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/dca_solvers/__init__.py",
+          "bytes": 280,
+          "sha256": "23cf14779919651506762438110a601fa2cfc7e5499cf32bf1f8675a3fbe29cc",
+          "git_blob_sha1": "36312ec829138866b90b7818a76657657ffb015e"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/dca_solvers/dca_solver.py",
+          "bytes": 4096,
+          "sha256": "c07fa4171a114c837b5ddb9cc0bef8132f95ec58899b930c62cb1cfc9e7111b3",
+          "git_blob_sha1": "8deca31a11c0afa7f44156f0fa41a989c023b5b6"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/dca_solvers/plmdca/__init__.py",
+          "bytes": 67,
+          "sha256": "c5a893b155adf43babaece93b43a1a3d63d32161a2ee0554bcb86990cdc60e41",
+          "git_blob_sha1": "ce1715631f12276f5e3dc72d291901890105083b"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/dca_solvers/plmdca/plmdca.py",
+          "bytes": 9225,
+          "sha256": "76c405631c2de0490ecfa8222da06cf4eec32bf1d406fcc752496d790b0e586e",
+          "git_blob_sha1": "f155583e27132188d465d4722b5cec4b80edb07e"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/dca_model/gauge.py",
+          "bytes": 6969,
+          "sha256": "adbc638ec2bef26a86899a28a874c89bdb885c871e954f4187780fda8510f6dc",
+          "git_blob_sha1": "502468bcbe25b957559af1362be5416f65a4abf4"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/__init__.py",
+          "bytes": 365,
+          "sha256": "79dd8e94d5cb327fb9b176187aeba015000907ae1c568ad444191b3a7d127ea4",
+          "git_blob_sha1": "6d4db0cf060a1467f5499696ce76f9a1e95d787c"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/amino_acid.py",
+          "bytes": 17143,
+          "sha256": "121588f912155ce233692bf4d4136671b7d46e74d554e7a4b9f77c14f8cbaaed",
+          "git_blob_sha1": "8a5fb31c69646485e56d6427781e516d66a819e3"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/fasta_reader.py",
+          "bytes": 6400,
+          "sha256": "a0b63147ec0367ecec3bfbc5971f4c4cac0cff54eedf62e15d1c7f1ecf4564b0",
+          "git_blob_sha1": "971b466ab2271295f293d9283c6c4a528b807c1c"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/msa.py",
+          "bytes": 6713,
+          "sha256": "9986d8d6f96f656ee7bb5e17442840cd9b2bc1d45f6a5f39c3820cf30785ebbf",
+          "git_blob_sha1": "efa9f535c676226dfa364f8f22f99e2f0349fee0"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/mutation.py",
+          "bytes": 4552,
+          "sha256": "6a0a7993efb5b8f8cf3a49b22d1d7d896ef90f49c0404b7835deec66fdf7749c",
+          "git_blob_sha1": "57aef3effce4fa26591d5cc34e06da21bf78fdbd"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/pairwise_alignment.py",
+          "bytes": 13839,
+          "sha256": "e61b2cda707304dafafcfbb769f3d0d5b93c94f3dcde3a98b0fe73aa0335bb74",
+          "git_blob_sha1": "ed4d11ccf2f0de5b53006c5915e7775283a87b92"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/sequence/sequence.py",
+          "bytes": 7309,
+          "sha256": "ee55253225c46b1a71604b8940dbea17213b48f999b2876af47b470d87709b82",
+          "git_blob_sha1": "826cd5d81f5b0a52a9332a6a85be24bdc568a5b8"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structure/__init__.py",
+          "bytes": 244,
+          "sha256": "7745c66564d8d230c21eaac4d5f8c437688ee35c7bfb7714bbba4b48f8492f54",
+          "git_blob_sha1": "0cb0f7f1031341ae18b41fa9019b16264c69cb49"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structure/residue.py",
+          "bytes": 6283,
+          "sha256": "9ae2f8e43a49086aa421a5ba442ba65bd98c7717281514f4a43d20900039c518",
+          "git_blob_sha1": "6be877300aed66a248a0f85e7e94f7bbe591661b"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structure/rsa_io.py",
+          "bytes": 1498,
+          "sha256": "30126322e3788033a64a9cbd8e0113dab7613a2489ce923aecf6b17b4eb49d11",
+          "git_blob_sha1": "aead617f86dfcb2629c149cae385c3ab96878646"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structure/structure.py",
+          "bytes": 28535,
+          "sha256": "72993392ee8d54d6c53b3c9a193cb5960396a12af8ba1eea6f9f211143842a06",
+          "git_blob_sha1": "445e55b8451145a3986dcfe258698c7bac86205b"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structure/structure_reader.py",
+          "bytes": 2680,
+          "sha256": "fba5c2f3c351e94a238a65bf5348677cc4acd94f49a238b4d8ffe77da85ab4d9",
+          "git_blob_sha1": "b5c6ad2cf4dbc2b26bfea4a2799e39fbe29e865e"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/structuredca.py",
+          "bytes": 35718,
+          "sha256": "4878985867b02d240794625f3da36515b335bd16ac55120eb6b3896f58db4e27",
+          "git_blob_sha1": "0e7163c280207fa1ad446e2cfc9f5acbb0a17dc2"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/utils/__init__.py",
+          "bytes": 152,
+          "sha256": "a34d2a86da85b50a34025d11704548e6edd5207f8011794c26969ab2d319ee6b",
+          "git_blob_sha1": "bccbdf8c5dc88170f96f66dea0a37f085ffc6697"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/utils/logger.py",
+          "bytes": 2592,
+          "sha256": "0ae72ff95be5fd0500b6b1dc4c65d93f1b5deaf73edc1e1e878f01534de0f87a",
+          "git_blob_sha1": "61a96fdbbf29f22b761c7c0ab15635e5cb05f79b"
+        },
+        {
+          "path": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7/structuredca/utils/utils.py",
+          "bytes": 2632,
+          "sha256": "276e1fb5883d2a574ae6edb0afac600405ab8c1d074974ddf7966759e5daae88",
+          "git_blob_sha1": "67376be62cd936565d0d91aa8af6e7deea26329e"
+        }
+      ],
+      "status": "official_scoring_assets_restored",
+      "runtime_status": "Not installed or executed. VenusREM still needs external language-model weights and retrieval inputs; StructureDCA needs approved MSA/structure inputs and solver environment."
+    }
+  ],
+  "seconds": 172.9576778600458
+}

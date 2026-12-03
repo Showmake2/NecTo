@@ -1,0 +1,8 @@
+{
+  "base_worker": "/vdc/projects/hst/outputs/ProteinPotts/necto_a1_ablation_20261026_v1/code/base_worker.py",
+  "experiment": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/experiment.json",
+  "initial": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/initial.pt",
+  "monomer_root": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/monomer_library_v1",
+  "monomer_ready_sha256": "0124b88cbe0dd7b257c321f08c3c83f96497b56fb5d3bdbd9a5d7b7f7aa9c4a1",
+  "code_paths": []
+}

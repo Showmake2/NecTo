@@ -1,0 +1,2341 @@
+{
+  "schema": "NecTo-current-Result2-external-baselines-v1",
+  "date": "2026-12-01",
+  "main_figure_rosters": {
+    "folding": [
+      "PottsMPNN",
+      "VenusREM",
+      "ESM-IF1",
+      "Pythia",
+      "ProSST-4096",
+      "StructureDCA",
+      "ProteinMPNN",
+      "FoldX",
+      "MIF",
+      "COORDinator",
+      "SaProt",
+      "ESM-2",
+      "ESM-1v"
+    ],
+    "binding": [
+      "FoldX",
+      "PottsMPNN",
+      "FAMPNN",
+      "ProteinMPNN",
+      "ESM-IF1",
+      "COORDinator",
+      "Caliby",
+      "ESM-2",
+      "ESM-1v",
+      "SaProt",
+      "CarbonDesign",
+      "ProSST-4096",
+      "MIF"
+    ]
+  },
+  "main_union_count": 16,
+  "binding_saved_score_extras": [
+    "StructureDCA [RSA]",
+    "VenusREM"
+  ],
+  "current_own_model": "BB150k; do not use historical NecTo/A1 columns in old baseline exports",
+  "portable_tools": [
+    "audit.py",
+    "export_requests.py"
+  ],
+  "methods": [
+    {
+      "method": "COORDinator",
+      "display_names": [
+        "COORDinator"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/alexjli/terminator_public",
+      "checkpoint_identifier": "models/multichain_coordinator/net_best.pt",
+      "weight_asset_pins": [
+        {
+          "name": "net_best.pt",
+          "bytes": 5547135,
+          "sha256": "5287c6e46d07a65292ec74c597b6b06be17c2d6ef0e6d3ed5fca78cb27f1c951",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/terminator_public/models/multichain_coordinator/net_best.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/COORDinator/models/multichain_coordinator/net_best.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Native multichain net_best.pt; reciprocal mean and self once, FP64 energy accumulation. Recovered current native binding protocol is direct complex E(WT)-E(MUT), matching two current single/double reference scores exactly. CPU reference is explicit; historical cycle descriptions are distinct branches.",
+      "wrapper_sources": [
+        "archive/ppi_node2_native_worker.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods COORDinator --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "env.yaml",
+          "sha256": "9533a77b04a337176c0a71f16cd749a40e5b9d2b3048d989b114e5f238515ee5",
+          "bytes": 249
+        },
+        {
+          "path": "setup.py",
+          "sha256": "42ba52410d4fa958be380f73f043de53d7f4f69ae3b96169f841451ea8074a17",
+          "bytes": 2104
+        },
+        {
+          "path": "docs/conf.py",
+          "sha256": "bd200ba22662a692b7ecd4fed26b80881b4dd63f03d6eab6e0caf1c55b906821",
+          "bytes": 5266
+        },
+        {
+          "path": "scripts/analysis/dtermen2npEtabs.py",
+          "sha256": "9520677d01e509f8ed18de08e10c1cf02b4219c6d7d120f14609e1f18f654543",
+          "bytes": 2943
+        },
+        {
+          "path": "scripts/data/postprocessing/batch_arr_dTERMen.py",
+          "sha256": "2b74fe214d84223658c9e709b767c7e3729ee71b84275534e584a8bfa559b96e",
+          "bytes": 2597
+        },
+        {
+          "path": "scripts/data/postprocessing/fix_dTERMen.py",
+          "sha256": "9eb1e533a3d41c89563070d5d423157cf61370c6b9b8dc51f00500cd66a1f424",
+          "bytes": 1549
+        },
+        {
+          "path": "scripts/data/postprocessing/search_utils.py",
+          "sha256": "0703d336a41d6010aa2395858ffc84013be9c0ecacbb0bb46781e3552808113c",
+          "bytes": 1560
+        },
+        {
+          "path": "scripts/data/postprocessing/summarize_results.py",
+          "sha256": "ff3c53329286e5a3d64232db105a3ea9748db8c79c8f0cac1c59c9dabb1f20a8",
+          "bytes": 8454
+        },
+        {
+          "path": "scripts/data/postprocessing/to_etab.py",
+          "sha256": "547dabd39285ee873146058d9edb931940d1b6498c406a57209a011061d3b2e3",
+          "bytes": 7684
+        },
+        {
+          "path": "scripts/data/preprocessing/cleanStructs.py",
+          "sha256": "6057aa3127391b7b5f83427253400008be9d00ccdce382eba44033474191f5a0",
+          "bytes": 6500
+        },
+        {
+          "path": "scripts/data/preprocessing/generateDataset.py",
+          "sha256": "86665bbdebc45ef4487b0c46d7d852ec4fb40fd32ae3196985083df6acf6fd21",
+          "bytes": 8574
+        },
+        {
+          "path": "scripts/data/preprocessing/packageTensors.py",
+          "sha256": "425558441efd3cec4062ca5f054739f30fb67071c325c2a15237a1ae953b8199",
+          "bytes": 9848
+        },
+        {
+          "path": "scripts/data/preprocessing/parseCoords.py",
+          "sha256": "4f01a4de60e579fd8bad493c084c3400cfdb3cc778e9e604845f3e8eeddc9a3a",
+          "bytes": 3291
+        },
+        {
+          "path": "scripts/data/preprocessing/parseEtab.py",
+          "sha256": "c71057920ecb519ebd9808cdf2eb97cbc7143df80ff2f7eaf6108cf203151338",
+          "bytes": 4594
+        },
+        {
+          "path": "scripts/data/preprocessing/parseTERM.py",
+          "sha256": "55672c57aa704c08d541bdd9fcc45d90ff410f008ef4d5c6f8595bbf69959ffe",
+          "bytes": 5280
+        },
+        {
+          "path": "scripts/data/preprocessing/split_datasets.py",
+          "sha256": "6e43d6bdd11ba4b5eefefe3e1473f3fecad3819c35a6a78976919e2951605ae0",
+          "bytes": 2679
+        },
+        {
+          "path": "scripts/models/eval/eval.py",
+          "sha256": "e48c586078bfbb6e9b7e2160e1d757e664e886109639727e8f7e9c3662e54d4a",
+          "bytes": 4361
+        },
+        {
+          "path": "scripts/models/train/train.py",
+          "sha256": "04cfb31bf9a9796c7b050adac83fdc7c6afcee10287476e77a9ac9c42da530b0",
+          "bytes": 17450
+        },
+        {
+          "path": "terminator/__init__.py",
+          "sha256": "bf9839daf3dea9ee319d2c0412a36bd410523fd9cb23cf22c1497b41b92fda6e",
+          "bytes": 36
+        },
+        {
+          "path": "terminator/data/__init__.py",
+          "sha256": "14663b120180ba5472585363faf705f5a73926a1d528b2819904c2a83feb4b39",
+          "bytes": 38
+        },
+        {
+          "path": "terminator/data/data.py",
+          "sha256": "c54ab1d5c57e893f3158d3f206669874c862bfd79f5ccaed860e4b1dec9e173c",
+          "bytes": 58701
+        },
+        {
+          "path": "terminator/models/TERMinator.py",
+          "sha256": "55ced44fb63214cdff6445215586f777bc20d60f36d35b6149add48e7ef6b129",
+          "bytes": 10594
+        },
+        {
+          "path": "terminator/models/__init__.py",
+          "sha256": "69e8ace6cce10086d1d244ebd1e813394029e2b4f399144880779f24ab74121a",
+          "bytes": 32
+        },
+        {
+          "path": "terminator/models/layers/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/models/layers/condense.py",
+          "sha256": "df74456f9633cc090b5764060c912aa54ba490e565d1d71f569011fec6070e3a",
+          "bytes": 29771
+        },
+        {
+          "path": "terminator/models/layers/graph_features.py",
+          "sha256": "7e08d8e6c08adea0282c850797c49b6cc37db9ea5a1394d254d04c7d20c77eea",
+          "bytes": 23047
+        },
+        {
+          "path": "terminator/models/layers/gvp.py",
+          "sha256": "19211869413432a159764b35d64d34fa5aaba9f488f9ce13ba8412d51dc544cb",
+          "bytes": 14700
+        },
+        {
+          "path": "terminator/models/layers/s2s_modules.py",
+          "sha256": "8b0a7bc0b7b2910641dd1b29656a095a08ff1cc53950bc2154a053e022bfd0c8",
+          "bytes": 13839
+        },
+        {
+          "path": "terminator/models/layers/utils.py",
+          "sha256": "a4c68660ce95476b384cfdbaf3e195cca11d2b7fcd78dc525df86d251b980f89",
+          "bytes": 26293
+        },
+        {
+          "path": "terminator/models/layers/energies/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/models/layers/energies/gvp.py",
+          "sha256": "b2be863d1396f3504b9939f433bef894af7aa4b194af1d34061fa7e46565a89b",
+          "bytes": 7025
+        },
+        {
+          "path": "terminator/models/layers/energies/s2s.py",
+          "sha256": "fb28fbf8e09769f7422145a28d97f2529e7db8f87652907f4c3010401d5b57d7",
+          "bytes": 10496
+        },
+        {
+          "path": "terminator/models/layers/term/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/models/layers/term/graph/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/models/layers/term/graph/s2s.py",
+          "sha256": "80105382fe5b2b991e3f82223d338b57d8e7e570eb061de5c05c487080898772",
+          "bytes": 25247
+        },
+        {
+          "path": "terminator/models/layers/term/matches/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/models/layers/term/matches/attn.py",
+          "sha256": "6ee3d1bcd300f15e26e23c77cb8898b0793d154613caf33c48937797348a63f7",
+          "bytes": 9994
+        },
+        {
+          "path": "terminator/models/layers/term/matches/cnn.py",
+          "sha256": "73d1d9678410f5ace89858b5040257d2519ef023ae6822d9d43768c5575e7b14",
+          "bytes": 1784
+        },
+        {
+          "path": "terminator/tests/test_model_loop.py",
+          "sha256": "8f7c123e14d262641c3f68a394524822747654e855e7cbd3fd17e6fbda053c57",
+          "bytes": 18374
+        },
+        {
+          "path": "terminator/utils/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/utils/common.py",
+          "sha256": "342ec917f2e651f5c4c168826f3fc33cc1069ab0eba803d1c3b14e545852d544",
+          "bytes": 1125
+        },
+        {
+          "path": "terminator/utils/_np/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/utils/_np/etab.py",
+          "sha256": "bf5e449405a347a67ecb5a6ce6a162db378a2d0a1d46be347a8f1382677a0718",
+          "bytes": 1068
+        },
+        {
+          "path": "terminator/utils/model/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "terminator/utils/model/default_hparams.py",
+          "sha256": "a480ce90f21639872e41c5b9d403a8c827304f7cc3d4fdc9a77e4285377f96fb",
+          "bytes": 10602
+        },
+        {
+          "path": "terminator/utils/model/loop_utils.py",
+          "sha256": "6c5e5dca4baceb6140167927f57bb2b9949c5423935e842a2ed9da8dc9fb5314",
+          "bytes": 8979
+        },
+        {
+          "path": "terminator/utils/model/loss_fn.py",
+          "sha256": "6a11c39f9c9cac21817694eb569f2c9d6074ec857b2b57e4c6066ead82ec8904",
+          "bytes": 19208
+        },
+        {
+          "path": "terminator/utils/model/optim.py",
+          "sha256": "d749e53b6fa149e08fa7e70354c469d83240a2f1a75fbac750dcefccd0f8e676",
+          "bytes": 2290
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "COORDinator",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/COORDinator_genotype_scores.csv.gz": {
+              "bytes": 18979809,
+              "sha256": "b7783d073ed6b00497a5ca15a3664c99a2c44e70da5f057969bf9b34b1055067"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "COORDinator",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/structural/run.py",
+        "documentation": "reproduction/baselines/adapters/structural/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      },
+      "protocol_audit_correction": {
+        "binding": "The recovered current native worker uses direct complex E(WT)-E(MUT); both single and double 2OOB sample scores match the current frozen baseline exactly. Earlier cycle summaries are not a universal description.",
+        "full_export_lineage_certified": false
+      }
+    },
+    {
+      "method": "Caliby",
+      "display_names": [
+        "Caliby"
+      ],
+      "main_tasks": [
+        "binding"
+      ],
+      "official_entry": "https://github.com/ProteinDesignLab/caliby",
+      "checkpoint_identifier": "caliby.ckpt",
+      "weight_asset_pins": [
+        {
+          "name": "caliby.ckpt",
+          "bytes": 47462225,
+          "sha256": "4a1c22c5f1c62c62a3aa9c1e6bec65e63a37faeccad5cd6b7d94536cedb1ee74",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/caliby/model_params/caliby/caliby.ckpt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/Caliby/model_params/caliby/caliby.ckpt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Pinned caliby.ckpt; native AF3-AA Potts energy, seed0, batch1, no conformer/noise additions. Recovered current binding readout is direct complex E(WT)-E(MUT), matching two current single/double references exactly. Earlier cycle summaries do not identify every export.",
+      "wrapper_sources": [
+        "archive/ppi_node2_native_worker.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods Caliby --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "download_entry": "https://huggingface.co/ProteinDesignLab/caliby-weights/tree/main/caliby",
+      "upstream_code_asset_pins": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "517b2bddab749511df36300737a866f235f590e005f62addb35f1d7be95637e3",
+          "bytes": 1490
+        },
+        {
+          "path": "caliby/__init__.py",
+          "sha256": "25c166aa306c3224090f9037e94463ef120b87bc9f253c78ed5e97d8646f5c52",
+          "bytes": 554
+        },
+        {
+          "path": "caliby/api.py",
+          "sha256": "127074be6417b21d3047ddf662c995ccecd51933d938a6f808a029b8083fede0",
+          "bytes": 25073
+        },
+        {
+          "path": "caliby/checkpoint_utils.py",
+          "sha256": "45d20cc79a2beb3b18ba1816f9ecdd22f46cfdbbd235891f55f7c83312e49068",
+          "bytes": 7949
+        },
+        {
+          "path": "caliby/train_seq_denoiser.py",
+          "sha256": "b8873f059e5d8858c4c9b1475c929a37860a897c2a5f19913ae47a314e15c4b0",
+          "bytes": 6460
+        },
+        {
+          "path": "caliby/weights.py",
+          "sha256": "491a52786f6b32342c2d982806b1a111d623a068b67d9fd77603ee375dd366e0",
+          "bytes": 3185
+        },
+        {
+          "path": "caliby/data/const.py",
+          "sha256": "db27994e5d5d05f37826c0a47842b939aecc925e34f58757e867212cc62ce58e",
+          "bytes": 8671
+        },
+        {
+          "path": "caliby/data/data.py",
+          "sha256": "0644e3eb45bdcfc731fce9961abc971776c4ae8443a92758665b62b17df40052",
+          "bytes": 3319
+        },
+        {
+          "path": "caliby/data/io_utils.py",
+          "sha256": "7782789eaadc2aeba6e5e01797f2da60766512978ad7fc2b3ffed83576723278",
+          "bytes": 353
+        },
+        {
+          "path": "caliby/data/mask_selector.py",
+          "sha256": "5a94cec08c9dd76dc8495b68314e5c3d230c5b460d77c99df1e02061dda07eb9",
+          "bytes": 5541
+        },
+        {
+          "path": "caliby/data/sampler.py",
+          "sha256": "e1427bce88e1137aed804a53b5567a756363036f45c5515414b346f659e6ec5b",
+          "bytes": 530
+        },
+        {
+          "path": "caliby/data/datasets/atomworks_sd_dataset.py",
+          "sha256": "071c1eaf8744fd8df13c78fac7d5803453fb03e32f3ebe1c82a71bdf9fb8296f",
+          "bytes": 20450
+        },
+        {
+          "path": "caliby/data/feature/feature_utils.py",
+          "sha256": "41fd140557c272f45792dcaa0336bccea2c0278aa8be0b36f4d575cd0e88dcc2",
+          "bytes": 1313
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/build_metadata_parquet_shards.py",
+          "sha256": "49bdd261e64d16af46436b59a01a66c3454e67f2a5699696f89f058bafc433be",
+          "bytes": 4239
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/clean_pdbs.py",
+          "sha256": "eefe8b4db3d1b6f2f9c3a180c07df638eab203a001b2a1b034bc9f8826c18843",
+          "bytes": 4417
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/cluster_sequences.py",
+          "sha256": "c51ea6d368e5468b57efea5b7e9e69d6711c9667a9a3e68de8b47b17b090f403",
+          "bytes": 4292
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/make_pdb_name_lists.py",
+          "sha256": "2c08c963ae7002ac9f28dc1d06d71c404077a4aa744a4e0c4848a26c5a16c43d",
+          "bytes": 3172
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/merge_parquet_shards.py",
+          "sha256": "db3cbae58889f3505a51f174a1108e80940d8e3276dc96043ef948fc1e78f7e7",
+          "bytes": 1082
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/preprocess_examples.py",
+          "sha256": "6bb1b5bb36c96678b9d3d8fed53a6de95458ad660e91a497dbfe92e8fd881dc2",
+          "bytes": 3513
+        },
+        {
+          "path": "caliby/data/preprocessing/atomworks/sharding_utils.py",
+          "sha256": "9ea56ccecf78a87afe099412f505d8340bc37d49c0d6fe6c36e3ad8957dc0668",
+          "bytes": 973
+        },
+        {
+          "path": "caliby/data/preprocessing/helper_scripts/make_homooligomer_symmetry_pos.py",
+          "sha256": "3019d7e14b6d50e3cd465c75fe50f8b891bf36857857d86d54ac0d97f957868e",
+          "bytes": 1537
+        },
+        {
+          "path": "caliby/data/transform/encoding.py",
+          "sha256": "73629bf4e433940682d628e549cdfafb3885c4cc69b7d4a8a68f30f57978ce9a",
+          "bytes": 6397
+        },
+        {
+          "path": "caliby/data/transform/pad.py",
+          "sha256": "cfaff42356f781f317479edc07f8a22433883b7d0d1760ab557e8ab2894e578e",
+          "bytes": 2426
+        },
+        {
+          "path": "caliby/data/transform/preprocess.py",
+          "sha256": "7cde41afdbb242b1f6c4aa993bf4524a829443ab45ebc079722e60f883176acd",
+          "bytes": 3015
+        },
+        {
+          "path": "caliby/data/transform/preprocess_transforms.py",
+          "sha256": "b0e56517faa5e1f69a876130d915eb1020da0b2183263fb39c4d001bf8d31b7e",
+          "bytes": 1487
+        },
+        {
+          "path": "caliby/data/transform/sd_featurizer.py",
+          "sha256": "78de3072326ed1849300b677707e33eac7eafc13613fed00163c3d1e5b5e7dc1",
+          "bytes": 5048
+        },
+        {
+          "path": "caliby/data/transform/sd_featurizer_transforms.py",
+          "sha256": "006ca02028d7dfb7f08c7b9490487f574c8545ef23913bff18db410be0f0b794",
+          "bytes": 8317
+        },
+        {
+          "path": "caliby/eval/eval_utils/eval_metrics.py",
+          "sha256": "9f63c85bd0ef674fb7eb613589ff7f210b41ab7366ef3fb1c359528e945188ec",
+          "bytes": 12311
+        },
+        {
+          "path": "caliby/eval/eval_utils/eval_setup_utils.py",
+          "sha256": "b91dba1e96be94d2d0ad2f00fb270e5976bc074a7480b9bca407fbbdcf08a833",
+          "bytes": 12486
+        },
+        {
+          "path": "caliby/eval/eval_utils/folding_utils.py",
+          "sha256": "af6f4e7acd6833245665e9b74657f69b15caf0a7a532cfc36033975f0b082ffd",
+          "bytes": 4079
+        },
+        {
+          "path": "caliby/eval/eval_utils/inference_dataloader.py",
+          "sha256": "459948012db98fa94d6b1b1111f0bfc0ec1faa3dc8e22fcca6c81e0acb482222",
+          "bytes": 4273
+        },
+        {
+          "path": "caliby/eval/eval_utils/seq_des_utils.py",
+          "sha256": "47e6a5032339e69678f9f15c02b15d21daec4b5eabc34f59329a9da4e85ae561",
+          "bytes": 41227
+        },
+        {
+          "path": "caliby/eval/sampling/generate_ensembles.py",
+          "sha256": "3cc020dd472b7050ce53065518c1ebb9bcf590904f2b31a51e352435fbf9b24a",
+          "bytes": 2833
+        },
+        {
+          "path": "caliby/eval/sampling/score.py",
+          "sha256": "bacb3c5291e73a24c2d75c87571cd6d05595682b8ec2e558425a46f94da616e4",
+          "bytes": 2265
+        },
+        {
+          "path": "caliby/eval/sampling/score_ensemble.py",
+          "sha256": "6701dcff65694719f34627a116589c4cec250318179491c3ca1be560b79eef34",
+          "bytes": 2697
+        },
+        {
+          "path": "caliby/eval/sampling/seq_des.py",
+          "sha256": "1a17ffa4495211b57780ec526a85e2bf98efb4a3745489dba9f07afe739b384b",
+          "bytes": 2938
+        },
+        {
+          "path": "caliby/eval/sampling/seq_des_ensemble.py",
+          "sha256": "8b04b27f75eef69b639f4922dc7ad3c3a680c9b058a95d3828b63bf168e265e3",
+          "bytes": 3475
+        },
+        {
+          "path": "caliby/eval/sampling/sidechain_pack.py",
+          "sha256": "84baf972d1cb86140203c917555999c27d9da577527a3211d44e07ed78240260",
+          "bytes": 2298
+        },
+        {
+          "path": "caliby/model/lr_schedule.py",
+          "sha256": "aa3d2873640592fca8dce74c6400616a7baa630c6815b4b8e416f7fc37c082e9",
+          "bytes": 1127
+        },
+        {
+          "path": "caliby/model/ema/ema.py",
+          "sha256": "0e7569e84a1cdae951fdefd7dc25dbf99f203553053d6d2fca0cb7194f41041a",
+          "bytes": 12389
+        },
+        {
+          "path": "caliby/model/seq_denoiser/lit_sd_model.py",
+          "sha256": "fc8a0ba92c2e0568748b59cce6d2e032a7275beff1b8f7e5c23adcc07a9d4356",
+          "bytes": 6194
+        },
+        {
+          "path": "caliby/model/seq_denoiser/sd_loss.py",
+          "sha256": "dfc46ab98ac8dc5c1f5d1346f1d7811d5f72e727268ed8182cf92c13daed2a08",
+          "bytes": 8709
+        },
+        {
+          "path": "caliby/model/seq_denoiser/sd_model.py",
+          "sha256": "8eb6f1809866770186267a88230843be44e90007e1411d8c79ef0f27ee0cd75e",
+          "bytes": 5289
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/atom_mpnn_denoiser.py",
+          "sha256": "09f2e2a8baf8c5b2e22a49931e09c2714acca72719805c52d5a5dca1c9103b55",
+          "bytes": 29677
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/denoiser.py",
+          "sha256": "e78724b67919b58168ee9ebc416193bf55403f95508f2a67f7602848d96aaa98",
+          "bytes": 2463
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/scn_diffusion_module/__init__.py",
+          "sha256": "c3918f5339cc6a8850106579e33c1df168dd8ebc604275001c97a7d6fc504782",
+          "bytes": 161
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/scn_diffusion_module/dit_utils.py",
+          "sha256": "77f3bf9a88bfa9e74f67ee5989cf6949ceb7c08e2cb8980436ce4624479bb6a3",
+          "bytes": 4760
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/scn_diffusion_module/edm_interpolant.py",
+          "sha256": "11b118162aafde3d94f45ee618bf09c8ec7e80f93d9c7e62e33341eb2216de71",
+          "bytes": 8264
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/scn_diffusion_module/scn_diffusion_mlp.py",
+          "sha256": "7367337e7efaf1d62207bca8059436a9dbffc4debba6924718417b052d106cd6",
+          "bytes": 14255
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/seq_design/atom_mpnn.py",
+          "sha256": "18a2113b1732f1807d246ccb0f7b9b8600bd85897d47eaf52505258d51c11603",
+          "bytes": 20258
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/seq_design/mpnn_utils.py",
+          "sha256": "0b10bd606f994f7278579081f94fecb913e51044777ee306a2d0faf92f7a1bde",
+          "bytes": 1052
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/seq_design/potts.py",
+          "sha256": "1251bb1dec1d830274a0bcb85b0e751d63c2ca2e85b21af58c8ded484fe6ffa4",
+          "bytes": 46705
+        },
+        {
+          "path": "caliby/model/seq_denoiser/denoisers/seq_design/potts_state_space.py",
+          "sha256": "61ea92a5221bc9ba85e27f0fb4fd43d3e91b11455bd981ed1ed8aa2f9b57db56",
+          "bytes": 10729
+        },
+        {
+          "path": "chroma/constants/__init__.py",
+          "sha256": "3c21b6afd1226216344c11ffc0772aa19781a466e3bb25facf498dbe6be48326",
+          "bytes": 678
+        },
+        {
+          "path": "chroma/constants/geometry.py",
+          "sha256": "7cc4fe3710f5444841e878621d6b69ae8923f9b1e291df72e0e4f699cea2b4ee",
+          "bytes": 16272
+        },
+        {
+          "path": "chroma/constants/named_models.py",
+          "sha256": "92df7cd6a9b4c1987dcb210ee91d2089c714c8b50fec3157d39216ddccc632f7",
+          "bytes": 2033
+        },
+        {
+          "path": "chroma/constants/sequence.py",
+          "sha256": "ccbd50ba99473d480ce530ef5940e18e6dcf7c0f683ba38ed4378589340b265d",
+          "bytes": 2680
+        },
+        {
+          "path": "chroma/layers/attention.py",
+          "sha256": "c45b5296b379b74ba0c2ac6439bce50d9f07441bca28148135a6614bd45c9d73",
+          "bytes": 15540
+        },
+        {
+          "path": "chroma/layers/complexity.py",
+          "sha256": "b8f8b2d409de67a6cbb4ed795f0aa62b8f523696c20e6eea718720e5cd4b914a",
+          "bytes": 7112
+        },
+        {
+          "path": "chroma/layers/graph.py",
+          "sha256": "27e8c6b877dbd6667691e6cb1a2ec28742ad5e2588e21274dca3be818208149e",
+          "bytes": 44714
+        },
+        {
+          "path": "tests/test_mpnn_token_features.py",
+          "sha256": "6b0bcc5eb1c2dd9174ff71cced4510c955d825cd24232ad59fb44fec94bac62d",
+          "bytes": 2834
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": null,
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "Caliby",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/structural/run.py",
+        "documentation": "reproduction/baselines/adapters/structural/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      },
+      "protocol_audit_correction": {
+        "binding": "The recovered current native worker uses direct complex E(WT)-E(MUT); both single and double 2OOB sample scores match the current frozen baseline exactly. Earlier cycle summaries are not a universal description.",
+        "full_export_lineage_certified": false
+      }
+    },
+    {
+      "method": "CarbonDesign",
+      "display_names": [
+        "CarbonDesign"
+      ],
+      "main_tasks": [
+        "binding"
+      ],
+      "official_entry": "https://github.com/zhanghaicang/carbonmatrix_public",
+      "checkpoint_identifier": "carbondesign_default.ckpt",
+      "weight_asset_pins": [
+        {
+          "name": "carbondesign_default.ckpt",
+          "bytes": 147836655,
+          "sha256": "7b3304eb2ada41935a1ca1b12be835b0eb0587286ecebac127f4b9a98e4812cb",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public/params/carbondesign_default.ckpt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/CarbonDesign/params/carbondesign_default.ckpt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Native MRF(MUT) − MRF(WT), summed over changed physical chains with the auxiliary ESM-2 encoder. This is a chainwise readout, not an invented cross-partner binding cycle. Unsupported lengths/inputs remain missing.",
+      "wrapper_sources": [
+        "archive/nonMSA_guarded_worker.py.txt",
+        "archive/nonMSA_common.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods CarbonDesign --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "run_carbondesign.py",
+          "sha256": "66a9acd056562dca855783665f6aad34a5d26f915086aadf80c11f86aa0b2b85",
+          "bytes": 10893
+        },
+        {
+          "path": "carbondesign/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "carbondesign/common/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "carbondesign/common/residue_constants.py",
+          "sha256": "40351e690d7ea6d56fab053373def8ef95cd114a9b19176ef7a868f737ec67b8",
+          "bytes": 22245
+        },
+        {
+          "path": "carbondesign/common/utils.py",
+          "sha256": "49b623de0b196f482da1b3362a909fd06c6bf52d4540f6e7b383603d1c5d1789",
+          "bytes": 573
+        },
+        {
+          "path": "carbondesign/data/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "carbondesign/data/esm.py",
+          "sha256": "fd2a47e48de1f48e35a38df49ae97c79b69656a82f7e4ce3c3831973f92b793e",
+          "bytes": 2447
+        },
+        {
+          "path": "carbondesign/data/pdbio.py",
+          "sha256": "51aa9efefd3043cddc22b8f33713f639ce9d13191d10cf350d6e4a3f28da8e76",
+          "bytes": 2474
+        },
+        {
+          "path": "carbondesign/data/utils.py",
+          "sha256": "d73e62e31921994d42c1804e8676c2ad2d26d0f7383cf63cccd19ee5d1c0166f",
+          "bytes": 6724
+        },
+        {
+          "path": "carbondesign/model/__init__.py",
+          "sha256": "807bd99d148edbb7ab12545c080e6abb3bb438c76480d4aa74cce209fd187d52",
+          "bytes": 57
+        },
+        {
+          "path": "carbondesign/model/atom.py",
+          "sha256": "1f0cb193bf1d54d9656abff45f1bfc1dda0c665859f6de9d4ad2db8b88c51c08",
+          "bytes": 3224
+        },
+        {
+          "path": "carbondesign/model/carbondesign.py",
+          "sha256": "e2e7ad6ac6b682bb7e5877c7aa8bc86b615466bbc72f796952ed802e72ef50b3",
+          "bytes": 3015
+        },
+        {
+          "path": "carbondesign/model/common_modules.py",
+          "sha256": "0bc9f3acc077f09918db62d0a69eff2eb31f722a16f4cd341e8c2d8298191ba8",
+          "bytes": 4644
+        },
+        {
+          "path": "carbondesign/model/features.py",
+          "sha256": "1dfcdd25d7d997029874a1c1ce510f77a367b857db757a675c4184124625132c",
+          "bytes": 1924
+        },
+        {
+          "path": "carbondesign/model/folding.py",
+          "sha256": "b77bc3a937ac1be967344c61a327343e6da48856693d8698f6561be7923ef2ef",
+          "bytes": 2687
+        },
+        {
+          "path": "carbondesign/model/head.py",
+          "sha256": "f98cdb815194c5e0cd4ba0f8dca0919130cdc244e38f097c8da8982185616592",
+          "bytes": 3204
+        },
+        {
+          "path": "carbondesign/model/quat_affine.py",
+          "sha256": "4c31a5da7ef98ee476c2b715d4eb7de5a0261d5917311b42d4bccfd1477d3973",
+          "bytes": 3333
+        },
+        {
+          "path": "carbondesign/model/r3.py",
+          "sha256": "70e97b1fb323c1297af96a9943fd899f85094165ab069da8d5a92b1465b2c551",
+          "bytes": 2963
+        },
+        {
+          "path": "carbondesign/model/seqformer.py",
+          "sha256": "bcd64c19344f1caae91d234c9aa27bcea33276ee0820a6c9586c6f47dd6b6872",
+          "bytes": 20776
+        },
+        {
+          "path": "carbondesign/model/sidechain.py",
+          "sha256": "2eef009da276a4810b5d7bdab0c7079026557a5020bf78cda471c3a12b5c638e",
+          "bytes": 2480
+        },
+        {
+          "path": "carbondesign/model/utils.py",
+          "sha256": "a891c2fd68f87aa9a5ee15772ec726a4090ff909adc92a01d769b666333ee2b0",
+          "bytes": 5043
+        },
+        {
+          "path": "carbondesign/testloader/dataset_test.py",
+          "sha256": "ab03dc9aed829d23ef1cf0942e6e9051fa2cec8d2b679da53928f9959190b4a8",
+          "bytes": 13558
+        },
+        {
+          "path": "carbondesign/testloader/features.py",
+          "sha256": "0c764cd814ac0cb2c81667ab858b3f26f48ea9c1fde3b4f0588d7d539fedaa7d",
+          "bytes": 6459
+        },
+        {
+          "path": "carbondesign/testloader/geometry.py",
+          "sha256": "07033fa15128d7d988fb51e58134d446044a47fab3b2aeb608f75bf40f37d755",
+          "bytes": 8604
+        },
+        {
+          "path": "carbondesign/testloader/parser.py",
+          "sha256": "eb44b2a121c4546c4e3f695eeca89bc09a93a7a2805cc89282e750079e580f20",
+          "bytes": 6836
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": null,
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "CarbonDesign",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/special/run.py",
+        "documentation": "reproduction/baselines/adapters/special/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "ESM-1v",
+      "display_names": [
+        "ESM-1v"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/facebookresearch/esm",
+      "checkpoint_identifier": "five esm1v_t33_650M_UR90S members 1–5",
+      "weight_asset_pins": [
+        {
+          "name": "esm1v_t33_650M_UR90S_1.pt",
+          "bytes": 7828635339,
+          "sha256": "9519ee60f1cddad3c101afb1f42612499e188534969c3f682e94850870f70433",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_1.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-1v/esm1v_t33_650M_UR90S_1.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        },
+        {
+          "name": "esm1v_t33_650M_UR90S_2.pt",
+          "bytes": 7828635339,
+          "sha256": "5b7b095e8eafc53ccfe5994b954fb756bfe7a081f22b4caa1ed59b77b90bcf81",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_2.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-1v/esm1v_t33_650M_UR90S_2.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        },
+        {
+          "name": "esm1v_t33_650M_UR90S_3.pt",
+          "bytes": 7828635339,
+          "sha256": "bc5cb2f2a1b35def284e2b2833ae58c803ca9c61b16b72c1dd54c54e76df0b67",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_3.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-1v/esm1v_t33_650M_UR90S_3.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        },
+        {
+          "name": "esm1v_t33_650M_UR90S_4.pt",
+          "bytes": 7828635339,
+          "sha256": "44750a28c09f7ba9e7ccb7aeaba812cbbe90eb2a8a2c658dc5fa165f7090a15a",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_4.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-1v/esm1v_t33_650M_UR90S_4.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        },
+        {
+          "name": "esm1v_t33_650M_UR90S_5.pt",
+          "bytes": 7828635531,
+          "sha256": "69ffd06be29aaaf105eda919f23e5ac4a6872e7907fbf1f087fd942abdb3adf7",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_5.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-1v/esm1v_t33_650M_UR90S_5.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Five UR90S members 1–5; mean log-odds, frozen focal window up to 1,022 residues. Preserve multi-site context, per-chain handling and ensemble member identity; do not substitute one member for the ensemble.",
+      "wrapper_sources": [
+        "archive/ppi_node2_sequence_worker.py.txt",
+        "archive/infer_ESM1v_20261017.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods ESM-1v --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "download_url_template": "https://dl.fbaipublicfiles.com/fair-esm/models/{checkpoint_filename}",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "ESM-1v",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/ESM-1v_genotype_scores.csv.gz": {
+              "bytes": 18935531,
+              "sha256": "5c30c05222f79e1d7186edda03ed69028da433d7fb362b561b06c558d599aed7"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "ESM-1v",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "ESM-2",
+      "display_names": [
+        "ESM-2"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/facebookresearch/esm",
+      "checkpoint_identifier": "esm2_t33_650M_UR50D.pt",
+      "weight_asset_pins": [
+        {
+          "name": "esm2_t33_650M_UR50D.pt",
+          "bytes": 2604537549,
+          "sha256": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+          "archived_source": "/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-2/esm2_t33_650M_UR50D.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "`esm2_t33_650M_UR50D`; FP32 masked-marginal scoring with the frozen mutation/window adapter. Sequence-only input does not become partner-structure modeling. Preserve the original multi-site masking/context rule when regenerating scores.",
+      "wrapper_sources": [
+        "archive/ppi_node2_sequence_worker.py.txt",
+        "archive/proteinpotts_six_esm_worker_20261012.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods ESM-2 --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "download_url_template": "https://dl.fbaipublicfiles.com/fair-esm/models/{checkpoint_filename}",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "ESM-2",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/ESM-2_genotype_scores.csv.gz": {
+              "bytes": 18882862,
+              "sha256": "efb5f736ffb8d59158d2f609389c9f63757cfcd79ab838b937252e646926b589"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "ESM-2",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "ESM-IF1",
+      "display_names": [
+        "ESM-IF1"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/facebookresearch/esm",
+      "checkpoint_identifier": "esm_if1_gvp4_t16_142M_UR50.pt",
+      "weight_asset_pins": [
+        {
+          "name": "esm_if1_gvp4_t16_142M_UR50.pt",
+          "bytes": 1700450121,
+          "sha256": "be4ba36edec22a9bfaa4946ff6b2815f1f19d8a3d7e0eada8b796d5a0eae9fd4",
+          "archived_source": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM-IF1/esm_if1_gvp4_t16_142M_UR50.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ESM-IF1/esm_if1_gvp4_t16_142M_UR50.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Fixed `esm_if1_gvp4_t16_142M_UR50` weight and geometry. Native autoregressive sequence likelihood. The checked multichain PPI worker places each changed target chain first using the native multichain coordinate convention; it sums full-target log-likelihood differences over changed chains, retaining partner coordinates. GPU forward/CPU native loss summation is preserved.",
+      "wrapper_sources": [
+        "archive/ppi_node2_esmif1_worker.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods ESM-IF1 --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "download_url_template": "https://dl.fbaipublicfiles.com/fair-esm/models/{checkpoint_filename}",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "ESM-IF1",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/ESM-IF1_genotype_scores.csv.gz": {
+              "bytes": 18329073,
+              "sha256": "74242142d491894024eb517af163439a2d10f83086918825db48ce43fc5b2762"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "ESM-IF1",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "FAMPNN",
+      "display_names": [
+        "FAMPNN"
+      ],
+      "main_tasks": [
+        "binding"
+      ],
+      "official_entry": "https://github.com/richardshuai/fampnn",
+      "checkpoint_identifier": "fampnn_0_3_cath.pt",
+      "weight_asset_pins": [
+        {
+          "name": "fampnn_0_3_cath.pt",
+          "bytes": 33902872,
+          "sha256": "81112a9b8d436d9baf5233a3603bac911c75b9782ced59dae5a2726316802218",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn/weights/fampnn_0_3_cath.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/FAMPNN/weights/fampnn_0_3_cath.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Pinned fampnn_0_3_cath.pt; original single/multiple native routines, sidechain50, scale1.5, churn0,noise1. New native_complex_v5 direct score_seq and historical binding_cycle_v1 are separately selectable protocols; current full export lineage is not certified.",
+      "wrapper_sources": [
+        "archive/ppi_node2_native_worker.py.txt",
+        "archive/FAMPNN_PPI_worker_v1.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods FAMPNN --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "setup.py",
+          "sha256": "bb4056e81850ed8e364e9706944be56302f4da8496d7ac886849cc6d2c0ecbeb",
+          "bytes": 182
+        },
+        {
+          "path": "fampnn/sampling_utils.py",
+          "sha256": "21c8e6212ee62e9bdf7bd3d03fb7ebfcbbd52341dd64fa6483579e367b980bf0",
+          "bytes": 9019
+        },
+        {
+          "path": "fampnn/scoring_utils.py",
+          "sha256": "8bbe87c7730151eb5ab42a39ec490e5926f2700a0fdcfd378829ed54621690be",
+          "bytes": 12732
+        },
+        {
+          "path": "fampnn/data/data.py",
+          "sha256": "830a51971c30d65e17d44fc85abbb5a9896eb63d7e455a3c1a55c334bb733f29",
+          "bytes": 23513
+        },
+        {
+          "path": "fampnn/data/life.py",
+          "sha256": "6bbf1d9aa695429702cdffa6754306f1a2e3b4ab748f03e9e0f4a0f44518cf2d",
+          "bytes": 17817
+        },
+        {
+          "path": "fampnn/data/pdb_utils.py",
+          "sha256": "f57019158d469b6905ee887fbf2e36bd8e73194ba6709f92685f665ec72979eb",
+          "bytes": 4697
+        },
+        {
+          "path": "fampnn/data/protein.py",
+          "sha256": "67059e09dbb90f12e04a60018b67e272e5a45e1bc286b01881e36dca10a7bc93",
+          "bytes": 15359
+        },
+        {
+          "path": "fampnn/data/residue_constants.py",
+          "sha256": "0e2363f9242dbdffa6f5f6071d5ba2f04e9b31938ed029ea32ba25555e5f296f",
+          "bytes": 43856
+        },
+        {
+          "path": "fampnn/inference/pack.py",
+          "sha256": "1caf76e329059089af8182be5b92be1e80826bf4c2148237c8b89ab742f894da",
+          "bytes": 6146
+        },
+        {
+          "path": "fampnn/inference/score_all_muts.py",
+          "sha256": "63deabd5e34f8a72f00c95a0352fa14c02fc88558365271d3bd4bc30ab4e15cb",
+          "bytes": 3936
+        },
+        {
+          "path": "fampnn/inference/score_multi.py",
+          "sha256": "7d548d1ef55e0a497896d6792178b9262174e0a59971e1493a96522e2a28c4a4",
+          "bytes": 4109
+        },
+        {
+          "path": "fampnn/inference/seq_design.py",
+          "sha256": "f024c6075a291655683b227ae28c7349fa91ee3dc57a3b9a9f0b672d492f3f57",
+          "bytes": 9112
+        },
+        {
+          "path": "fampnn/interpolants/edm_interpolant.py",
+          "sha256": "0a0b8e9ec2cb963638e55a4953f5672f3e8e64029b99c1f6ad87deb09745b6cf",
+          "bytes": 10879
+        },
+        {
+          "path": "fampnn/interpolants/mar_interpolant.py",
+          "sha256": "16ee3782bd162ce71e2811420fa113d7d6de35c0df731cc5335581220bc71712",
+          "bytes": 6875
+        },
+        {
+          "path": "fampnn/model/fampnn.py",
+          "sha256": "ed849df0914cbe98fd6810c04de8f309ba2d88bf3ab51c08a3ae89cf8125fc82",
+          "bytes": 20892
+        },
+        {
+          "path": "fampnn/model/fampnn_denoiser.py",
+          "sha256": "a72c469489e155fba353dc41307942b7a84937bbd775b89221eb3195d5a593e7",
+          "bytes": 5743
+        },
+        {
+          "path": "fampnn/model/sd_model.py",
+          "sha256": "d403c2bf3fbb8c10803b02d5f597e9bc6e380757139cb4e9a40b81aba4d95d7a",
+          "bytes": 15676
+        },
+        {
+          "path": "fampnn/model/gvp/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "fampnn/model/gvp/gvp_modules.py",
+          "sha256": "c622efe05b1d50cde62b511ff94f56168efdad1e30599673bb5da18de4adf568",
+          "bytes": 24750
+        },
+        {
+          "path": "fampnn/model/gvp/gvp_utils.py",
+          "sha256": "a271d3cf37160c10fd40e021578962544ef2467434804a5b36f92fb17581087a",
+          "bytes": 11190
+        },
+        {
+          "path": "fampnn/model/sidechain_diffusion/dit_utils.py",
+          "sha256": "d58d67064b1f1103277bcd2bde2c65b3e5cd3a6d68e022e60fe770c5276e37b6",
+          "bytes": 11109
+        },
+        {
+          "path": "fampnn/model/sidechain_diffusion/rotary_embedding_torch.py",
+          "sha256": "96b5b49b67ffb9c469c72276f3f13ecf88094b14c9fd5d7d85a541e20c683428",
+          "bytes": 10918
+        },
+        {
+          "path": "fampnn/model/sidechain_diffusion/scn_diffusion_mlp.py",
+          "sha256": "0b53a1cb4870f65e1e9709efece42af44af8f0bf430a95ee4da73912311a54c3",
+          "bytes": 10556
+        },
+        {
+          "path": "fampnn/model/sidechain_diffusion/sidechain_confidence.py",
+          "sha256": "4b92e8267b7050fcf0afa7862079d9c20cd484c9bb8dcec6513f1fd254cc6a91",
+          "bytes": 4811
+        },
+        {
+          "path": "openfold/data/data_transforms.py",
+          "sha256": "ce71214c1b86d544ccd055f760acc9730c341e375018ba4930d79d007021b4fd",
+          "bytes": 40567
+        },
+        {
+          "path": "openfold/model/dropout.py",
+          "sha256": "1b36a9537e4b482f0083e5d4ed4e49e9386168d133d771aaf3c5adb0b3a5aa8c",
+          "bytes": 2222
+        },
+        {
+          "path": "openfold/model/embedders.py",
+          "sha256": "92dc0d72599729117e7ebeb0f1a23a701aa8bc32dfa3b5a4d208f2205100b819",
+          "bytes": 28978
+        },
+        {
+          "path": "openfold/model/heads.py",
+          "sha256": "06e03609a2fedae00b94d64b284fa981f8a11909eb74c59a28976e9b895124f1",
+          "bytes": 7323
+        },
+        {
+          "path": "openfold/model/outer_product_mean.py",
+          "sha256": "68eab1e676a673798de08a89ede8034bbaa12e44d646178fd011a65b964c9b65",
+          "bytes": 4691
+        },
+        {
+          "path": "openfold/model/pair_transition.py",
+          "sha256": "69fa5ebe5348e2d961a127391e0a11132b19e7c208de0d7d1b7d05caea5e2035",
+          "bytes": 2798
+        },
+        {
+          "path": "openfold/model/primitives.py",
+          "sha256": "42b60815901d87becd19da9a56ce9c6f1d8add085598a59091ff9ba98c63f409",
+          "bytes": 25199
+        },
+        {
+          "path": "openfold/model/structure_module.py",
+          "sha256": "f39078af2257c798c5990deda3b67bb2e5fb689314315143fb33ffe5c89380bf",
+          "bytes": 38029
+        },
+        {
+          "path": "openfold/model/template.py",
+          "sha256": "d336f0a863f2644cb6e03703d4cb80b670dd0faf73eadcf813b29b3916e0f913",
+          "bytes": 22419
+        },
+        {
+          "path": "openfold/model/triangular_attention.py",
+          "sha256": "6d516511067202176af53f973cffc7db82380887641097cbe3a52a9ab79573b2",
+          "bytes": 5399
+        },
+        {
+          "path": "openfold/model/triangular_multiplicative_update.py",
+          "sha256": "7cd507d97e13bf3c21179192ce67e96b10c87c77243989c7db8e10fa79168625",
+          "bytes": 22973
+        },
+        {
+          "path": "openfold/utils/checkpointing.py",
+          "sha256": "26bfdbd27a2a228c447aa22807764c93a8d481f2b51751989b9dfe06ea094cbb",
+          "bytes": 2822
+        },
+        {
+          "path": "openfold/utils/chunk_utils.py",
+          "sha256": "0c41e5ca97b03ec90a4f623e40c3ad9355ca2b779847a3ec51884e5a79606f1c",
+          "bytes": 14322
+        },
+        {
+          "path": "openfold/utils/feats.py",
+          "sha256": "9ac80cd3c5d115d93ab3c810e5c25091c2eab2d295f75b4591e6a45bac71f434",
+          "bytes": 8476
+        },
+        {
+          "path": "openfold/utils/loss.py",
+          "sha256": "3a5e8a8b3a3ec34113942529b0ceb869104833c5c1a1827082adaa8c570ee441",
+          "bytes": 60859
+        },
+        {
+          "path": "openfold/utils/precision_utils.py",
+          "sha256": "5b5e5c6f192c816baded535fd72af81f493d49f84a9a1aae2af13d8a4e93288b",
+          "bytes": 818
+        },
+        {
+          "path": "openfold/utils/rigid_utils.py",
+          "sha256": "11734a1ef2cefda27b0cd78afe4b795de38d260e00ec25d466cd15da3f56818c",
+          "bytes": 44099
+        },
+        {
+          "path": "openfold/utils/tensor_utils.py",
+          "sha256": "abdd07f63c214794c99b8480071162b72f6efde49c4531efce4232b849027ee1",
+          "bytes": 3677
+        },
+        {
+          "path": "openfold/utils/geometry/__init__.py",
+          "sha256": "c7503d07dff2471e6f089c4146459c08b448512ec66f2ef3adf9bf28e290d0f6",
+          "bytes": 1069
+        },
+        {
+          "path": "openfold/utils/geometry/quat_rigid.py",
+          "sha256": "e4fef7dbc7c9d1c4914592131064ca2ea7bff8042396933e07a51fc1f78f1488",
+          "bytes": 1275
+        },
+        {
+          "path": "openfold/utils/geometry/rigid_matrix_vector.py",
+          "sha256": "ad91d530cb11280754706f7bf3524f1090e39224123c371287d7de1035464239",
+          "bytes": 6321
+        },
+        {
+          "path": "openfold/utils/geometry/rotation_matrix.py",
+          "sha256": "09afe352d0057b34c1fa53d25e46b2412b25541ef66f3d1064341801ce3cf354",
+          "bytes": 7054
+        },
+        {
+          "path": "openfold/utils/geometry/test_utils.py",
+          "sha256": "4103964a013b72b01b3207142ec107384c29fee894f1911ea39680d39adc2039",
+          "bytes": 4020
+        },
+        {
+          "path": "openfold/utils/geometry/utils.py",
+          "sha256": "585a8f94036e7c9f4f43bc9026997a2d7e8dda679feb1ae6fbfd9b4d08465600",
+          "bytes": 779
+        },
+        {
+          "path": "openfold/utils/geometry/vector.py",
+          "sha256": "b75a322b83107be67f4ab845f136ed1c9e13315c2c39befe483c4297d58093b3",
+          "bytes": 7792
+        },
+        {
+          "path": "openfold/utils/kernel/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "openfold/utils/kernel/attention_core.py",
+          "sha256": "e87146893861771640353ae8f3d3f6d149a79ef909f558f32c78c27f22221bbd",
+          "bytes": 3363
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": null,
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "FAMPNN",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/special/run.py",
+        "documentation": "reproduction/baselines/adapters/special/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "FoldX",
+      "display_names": [
+        "FoldX"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://foldxsuite.crg.eu/command/BuildModel",
+      "checkpoint_identifier": "Licensed FoldX binary + matching rotabase",
+      "weight_asset_pins": [],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Original licensed binary and rotabase identities; RepairPDB → complete multi-substitution BuildModel; five paired runs at 298.15 K, pH 7, ionic strength 0.05 M. Score favorable effects as negative MUT-minus-WT ΔΔG. PPI additionally evaluates WT/MUT binding energy with frozen partner groups. Preserve actual command/receipt details and unsupported-input reasons.",
+      "wrapper_sources": [
+        "archive/ppi_node2_foldx_worker.py.txt",
+        "archive/foldx_worker_20261018.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods FoldX --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "FoldX",
+          "upstream_source_exports": {
+            "figure2_foldx_refresh_20261022_v1/FoldX_genotype_scores.csv.gz": {
+              "bytes": 15964787,
+              "sha256": "8990d36acc321d12dbf74a196343e170ab0cb5b5c9e2399ed3828351d78ed6fe"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "FoldX",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/special/run.py",
+        "documentation": "reproduction/baselines/adapters/special/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "MIF",
+      "display_names": [
+        "MIF"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/microsoft/protein-sequence-models",
+      "checkpoint_identifier": "original MIF-4 model; exact weight SHA unresolved in these bundled records",
+      "weight_asset_pins": [],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "Original MIF-4, not MIF-ST. Current folding column is traced through its pinned 20261021 aggregation to WT single-mask additive source branches; binding uses physical-chain WT single-mask additive log odds. This is not a joint high-order model or a binding cycle. Earlier Stability PLL discussions are not the current folding export.",
+      "wrapper_sources": [
+        "archive/mif_ppi.py.txt",
+        "archive/worker_mif_stability_v2.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods MIF --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "MIF",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/MIF_genotype_scores.csv.gz": {
+              "bytes": 18881832,
+              "sha256": "e3397d292037007d327804cc6addad28ba8667d8330fe0005493ae5a97e4ecb3"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "MIF",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      },
+      "new_recovered_weight_identity": {
+        "file": "mif.pt",
+        "sha256": "9e9bf274e792cf4a13b7288df69e509f193a835ddbeecb3a86aa12604f80dec8",
+        "source": "adapters/sequence/reference/mif_asset_metadata.json",
+        "MIF_ST_substituted": false
+      }
+    },
+    {
+      "method": "PottsMPNN",
+      "display_names": [
+        "PottsMPNN"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/KeatingLab/PottsMPNN",
+      "checkpoint_identifier": "vanilla_model_weights/pottsmpnn_msa_20.pt",
+      "weight_asset_pins": [
+        {
+          "name": "pottsmpnn_msa_20.pt",
+          "bytes": 20690389,
+          "sha256": "91724231680a066384847a537fe2b1c9b40b06bbd272f3d8e0600b434cb45b93",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/vanilla_model_weights/pottsmpnn_msa_20.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/PottsMPNN/vanilla_model_weights/pottsmpnn_msa_20.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "archived_asset_restoration_commit": "1716f99605ac6c2b916a64f40abfe66ee2468fe3"
+      },
+      "archived_protocol_summary": "`pottsmpnn_msa_20.pt`; native directed Potts Hamiltonian with all substitutions applied simultaneously. Preserve its native h/J counting and PPI complex-minus-partners cycle. The later native-scoring audit supersedes interpretations based on a fabricated token-likelihood readout.",
+      "wrapper_sources": [
+        "archive/ppi_node2_mpnn_worker.py.txt",
+        "archive/external_potts.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods PottsMPNN --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "data_utils.py",
+          "sha256": "c8964a27b76a6a692da62e54c07220838c8f78c2bf1cbb057e5a3f8b9a037139",
+          "bytes": 35053
+        },
+        {
+          "path": "energy_prediction.py",
+          "sha256": "68daa926a1b06133ec4035a9fd4aed57011fa8792ee33000f65413044cdd3083",
+          "bytes": 6147
+        },
+        {
+          "path": "env.yaml",
+          "sha256": "d43d1b70a73c16fcf6a0c8c34ff0673abd0a60e8249f01aef6ad88da7c8088f4",
+          "bytes": 370
+        },
+        {
+          "path": "etab_utils.py",
+          "sha256": "c393b64127867555296987c7ad941591707fbee3898c4c7049074afd29fc2d24",
+          "bytes": 15300
+        },
+        {
+          "path": "potts_mpnn_utils.py",
+          "sha256": "5723b394610f04d66bd324d1db041167246539e125afc26780692f2b40f0c91d",
+          "bytes": 66648
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "40079f62d5138ad045eff605a11a34748c725d05c86dc4761b1f380f8596a9ed",
+          "bytes": 94
+        },
+        {
+          "path": "run_utils.py",
+          "sha256": "9b21494bdcdda2a5db338922bba995265d9ffa77d3b8512638a53df29c9a3476",
+          "bytes": 62703
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "PottsMPNN",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/PottsMPNN_genotype_scores.csv.gz": {
+              "bytes": 16974061,
+              "sha256": "f4de71b9fa354c44bc27fd714eccdbfd14b7f3071116497028fecb76e16ee337"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "PottsMPNN",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/structural/run.py",
+        "documentation": "reproduction/baselines/adapters/structural/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "ProSST-4096",
+      "display_names": [
+        "ProSST-4096"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://huggingface.co/AI4Protein/ProSST-4096",
+      "checkpoint_identifier": "model.safetensors",
+      "weight_asset_pins": [
+        {
+          "name": "model.safetensors",
+          "bytes": 474912136,
+          "sha256": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model/model.safetensors",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ProSST-4096/model/model.safetensors",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "archived_HF_revision": "63b0181e1540d45922e2e405281a6da7125c8e2e",
+        "archived_source_revision": "13bd56495641a84cd5475eaef7aa98b14fdc6ed5"
+      },
+      "archived_protocol_summary": "Fixed 4,096-token structure vocabulary, exact AA/structure-token alignment and original mutation readout. Freeze the quantizer and model separately; a model name alone does not identify both.",
+      "wrapper_sources": [
+        "archive/ppi_node2_sst_worker.py.txt",
+        "archive/proteinpotts_prosst4096_worker_20261012.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods ProSST-4096 --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "auxiliary_assets": [
+        {
+          "name": "source/prosst/structure/static/4096.joblib",
+          "sha256": "391ad839ef5019058486661547e34cea6e94234e3d52526659ee43bd1460d97c",
+          "bytes": 27332076
+        },
+        {
+          "name": "source/prosst/structure/static/AE.pt",
+          "sha256": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3",
+          "bytes": 23669861
+        }
+      ],
+      "upstream_code_asset_pins": [
+        {
+          "path": "model/configuration_prosst.py",
+          "sha256": "c2ef4d754543e7bafb49c6e0db71ef57b574c57b3d67c40b78d9d6bce371e32b",
+          "bytes": 2553
+        },
+        {
+          "path": "model/modeling_prosst.py",
+          "sha256": "6cf93c4a069173483359789f9d27b980d6efd47f91a9a678481b98b158f5147c",
+          "bytes": 53274
+        },
+        {
+          "path": "source/requirements.txt",
+          "sha256": "dfc082d63ab81bc51b93eb51a9d67f077ae71f752514a44f256872972f97e49a",
+          "bytes": 3683
+        },
+        {
+          "path": "source/prosst/structure/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "source/prosst/structure/build_graph.py",
+          "sha256": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70",
+          "bytes": 4604
+        },
+        {
+          "path": "source/prosst/structure/build_subgraph.py",
+          "sha256": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2",
+          "bytes": 3622
+        },
+        {
+          "path": "source/prosst/structure/get_sst_seq.py",
+          "sha256": "5f5f83bf4ed00ce39afa0bbe985830bd7d2749517259f58f7eb84d1ef9500ed6",
+          "bytes": 18064
+        },
+        {
+          "path": "source/prosst/structure/encoder/__init__.py",
+          "sha256": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142",
+          "bytes": 33
+        },
+        {
+          "path": "source/prosst/structure/encoder/gvp.py",
+          "sha256": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f",
+          "bytes": 6284
+        },
+        {
+          "path": "source/prosst/structure/encoder/layer.py",
+          "sha256": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec",
+          "bytes": 14758
+        },
+        {
+          "path": "source/prosst/structure/utils/data_utils.py",
+          "sha256": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576",
+          "bytes": 6521
+        },
+        {
+          "path": "source/zero_shot/proteingym_benchmark.py",
+          "sha256": "524ed3b4e0f9732e34580856ae347ade89d3f2db2cb4603db8f204ac864db5dc",
+          "bytes": 4083
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "ProSST-4096",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/ProSST-4096_genotype_scores.csv.gz": {
+              "bytes": 18844338,
+              "sha256": "13d945ab06de2b443b578f266fd3b5ca14e05e9fd7c36a0bb7642a17b4cd5cde"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "ProSST-4096",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "ProteinMPNN",
+      "display_names": [
+        "ProteinMPNN"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://github.com/dauparas/ProteinMPNN",
+      "checkpoint_identifier": "vanilla_model_weights/v_48_020.pt",
+      "weight_asset_pins": [
+        {
+          "name": "v_48_020.pt",
+          "bytes": 6681301,
+          "sha256": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+          "archived_source": "/vdb/projects/hst/workspace/Hst/ProteinPotts/.local/external/ProteinMPNN-8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/vanilla_model_weights/v_48_020.pt",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/ProteinMPNN/vanilla_model_weights/v_48_020.pt",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "v_48_020, k48, zero coordinate noise. Executable folding uses recovered one-order payload-seed-v3 sum LL and binding uses deterministic whole-complex mean LL MUT-WT. Four-order and MegaScale seed branches remain historical source-specific variants; do not interchange them silently. Two RF14 folding references match exactly.",
+      "wrapper_sources": [
+        "archive/ppi_node2_mpnn_worker.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods ProteinMPNN --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "protein_mpnn_run.py",
+          "sha256": "61f2c519a7f73fa12da9eb90da97b97ec2f8d5f31d42605639c7600cbd321cbe",
+          "bytes": 29312
+        },
+        {
+          "path": "protein_mpnn_utils.py",
+          "sha256": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b",
+          "bytes": 63491
+        },
+        {
+          "path": "helper_scripts/assign_fixed_chains.py",
+          "sha256": "3402950dae8e65fa1800f1211ead9db9ede56aa0d599c186994262a30fc1ba81",
+          "bytes": 1539
+        },
+        {
+          "path": "helper_scripts/make_bias_AA.py",
+          "sha256": "c74b570c104b9e58722361cdd681e96408d9af0d1ea05a78b73672a71cb25754",
+          "bytes": 823
+        },
+        {
+          "path": "helper_scripts/make_bias_per_res_dict.py",
+          "sha256": "7af21ab1a59c0a2f1dc044a1f9b609a57bdddb06714a00640b1dd0c527e748a5",
+          "bytes": 1929
+        },
+        {
+          "path": "helper_scripts/make_fixed_positions_dict.py",
+          "sha256": "31b7cea547cda162ed1ddb0e341906b6e84e0ca4061dae5c6dddeca3eb6053ef",
+          "bytes": 2782
+        },
+        {
+          "path": "helper_scripts/make_pos_neg_tied_positions_dict.py",
+          "sha256": "97736a00601ae54433fc074950b79ee661901c2fd8dc3d542ce2f5023811370c",
+          "bytes": 6077
+        },
+        {
+          "path": "helper_scripts/make_pssm_input_dict.py",
+          "sha256": "dd8f8785f6360e23b0358fe781274d5a2a96d68b4b51ac0f15a906672df9f32f",
+          "bytes": 1721
+        },
+        {
+          "path": "helper_scripts/make_tied_positions_dict.py",
+          "sha256": "3d9b3cece5d61faf7cdacac49d33fc8a16cc5e54f103b76218c8ce5b1b6b4e0f",
+          "bytes": 4876
+        },
+        {
+          "path": "helper_scripts/parse_multiple_chains.py",
+          "sha256": "3d68c7fcc37c0763c42bfaf6099b4b2f5dd30710f9870b6b38d7a9e1ac18b790",
+          "bytes": 6077
+        },
+        {
+          "path": "helper_scripts/other_tools/make_omit_AA.py",
+          "sha256": "a84eb412c6d916befb0aa7190915408ea43185ad0c822aff3123ad48c35a2616",
+          "bytes": 2241
+        },
+        {
+          "path": "helper_scripts/other_tools/make_pssm_dict.py",
+          "sha256": "3e1cd315602c0221f303ea95a12b44527a2b5de181ce085ec66397c92ebc2ae5",
+          "bytes": 2260
+        },
+        {
+          "path": "training/model_utils.py",
+          "sha256": "20d941bd3e1b94c150a267609c237ee0c920df5dadaa2ce682c5ddb20482bbbe",
+          "bytes": 22292
+        },
+        {
+          "path": "training/parse_cif_noX.py",
+          "sha256": "b5a0d6372919a13556a2aea545073c7c10c9d77bade34ab57e0e9a69a2de8fee",
+          "bytes": 16521
+        },
+        {
+          "path": "training/training.py",
+          "sha256": "3b3d6dd3199b49f7028f6132c058c2d42d3f83807cc9c6f6b93d11e8035f3770",
+          "bytes": 13106
+        },
+        {
+          "path": "training/utils.py",
+          "sha256": "8d697fc89c42ddf0527e925a8802305e1923bf5ee4c040fc7f6736903c301c77",
+          "bytes": 12363
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "ProteinMPNN",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/ProteinMPNN_genotype_scores.csv.gz": {
+              "bytes": 18113440,
+              "sha256": "30232e0a2d114544d21bfac322d352d1c77f3e3eb2e9bf2f373db91f1d84f245"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "ProteinMPNN",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/structural/run.py",
+        "documentation": "reproduction/baselines/adapters/structural/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "Pythia",
+      "display_names": [
+        "Pythia"
+      ],
+      "main_tasks": [
+        "folding"
+      ],
+      "official_entry": "https://github.com/Wublab/Pythia",
+      "checkpoint_identifier": "pythia-c.pt + pythia-p.pt",
+      "weight_asset_pins": [
+        {
+          "name": "pythia-c.pt",
+          "sha256": "3cbfbfcc449ff810e662b3ae5e1ecc0f8636a62b92d10722b00a1931147f93af",
+          "bytes": 5223871,
+          "evidence": "records/Pythia_backend_contract.json"
+        },
+        {
+          "name": "pythia-p.pt",
+          "sha256": "17523c65b0b8a36ec16dfa15d1e56154ead3394f907a189bc48d0bc9f7168b81",
+          "bytes": 5223871,
+          "evidence": "records/Pythia_backend_contract.json"
+        }
+      ],
+      "revisions": {
+        "reviewed_backend_commit": "9b35d1c8de17d1b13fc2aecef801ee5fb68bfada"
+      },
+      "archived_protocol_summary": "Native single-site MUT/WT log ratio; multiple substitutions use explicitly additive WT-context single-site scores. Do not describe this extension as a native jointly modeled high-order energy.",
+      "wrapper_sources": [
+        "archive/worker_pythia_stability.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods Pythia --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "download_url_template": "https://raw.githubusercontent.com/Wublab/Pythia/9b35d1c8de17d1b13fc2aecef801ee5fb68bfada/{pythia-c.pt|pythia-p.pt}",
+      "upstream_code_asset_pins": [],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "Pythia",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/Pythia_genotype_scores.csv.gz": {
+              "bytes": 18966994,
+              "sha256": "94e0d98327e8f8e2569a0517dc9a01aac392cf2169cbc4482b4677d1ded4a6c7"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "Pythia",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "SaProt",
+      "display_names": [
+        "SaProt"
+      ],
+      "main_tasks": [
+        "folding",
+        "binding"
+      ],
+      "official_entry": "https://huggingface.co/westlake-repl/SaProt_650M_PDB",
+      "checkpoint_identifier": "pytorch_model.bin",
+      "weight_asset_pins": [
+        {
+          "name": "pytorch_model.bin",
+          "bytes": 2606517773,
+          "sha256": "f37c51299a3ee31ead2823b835300e5d12f60453a2f69d2b977aa2a36b99641a",
+          "archived_source": "/vdb/projects/hst/models/ProteinPotts/SaProt_650M_PDB/pytorch_model.bin",
+          "archived_target": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/vendor/SaProt/pytorch_model.bin",
+          "evidence": "records/baseline_asset_transfer_plan.filtered.json"
+        }
+      ],
+      "revisions": {
+        "exact_inference_commit": null
+      },
+      "archived_protocol_summary": "`SaProt-650M-PDB`; freeze WT Foldseek 3Di tokens, mask amino acids at the joint target set, marginalize AA probabilities over structure states, and sum log-odds with float64 accumulation. Foldseek, token mapping, model and scoring-subgraph SHAs are separate assets.",
+      "wrapper_sources": [
+        "archive/ppi_node2_saprot_worker.py.txt",
+        "archive/worker_saprot_seven_source_v1.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods SaProt --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "protocol_source_e91e4858b559/requirements.txt",
+          "sha256": "34cb45a9d82d45734ec2b3424fb7614e2295d940836aa3377bd31a1261d700b6",
+          "bytes": 267
+        },
+        {
+          "path": "protocol_source_e91e4858b559/model/model_interface.py",
+          "sha256": "32c5ac99a30a28d68cb48367efa5e92681bc39f5c399a58b44ac87f6646241d5",
+          "bytes": 2936
+        },
+        {
+          "path": "protocol_source_e91e4858b559/model/saprot/base.py",
+          "sha256": "59d3d726e1776a8ebe2d7b0a45468010ee77c4e8aea78616116a50c04262bbef",
+          "bytes": 7837
+        },
+        {
+          "path": "protocol_source_e91e4858b559/model/saprot/saprot_foldseek_mutation_model.py",
+          "sha256": "869e9705e63d0db1b62e3ba933d0b536ee2df12cea0898e557c2ed02058f7fcd",
+          "bytes": 16371
+        },
+        {
+          "path": "protocol_source_e91e4858b559/utils/constants.py",
+          "sha256": "65d4a355772626bb81ddd6f5213296a3dab7a166edef0cb903af5427d6284a5d",
+          "bytes": 825
+        },
+        {
+          "path": "protocol_source_e91e4858b559/utils/foldseek_util.py",
+          "sha256": "5905f0c29db41a0c89677412635c8e3a1886906a3ea7e963124d7218d4b45449",
+          "bytes": 5847
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "SaProt",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/SaProt_genotype_scores.csv.gz": {
+              "bytes": 18966570,
+              "sha256": "3db547301bb198d91d061e9d560eb4a26fde2a8687e635ad501e15e1920b1b29"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "SaProt",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/sequence/run.py",
+        "documentation": "reproduction/baselines/adapters/sequence/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "StructureDCA",
+      "display_names": [
+        "StructureDCA",
+        "StructureDCA [RSA]"
+      ],
+      "main_tasks": [
+        "folding"
+      ],
+      "official_entry": "https://github.com/3BioCompBio/StructureDCA",
+      "checkpoint_identifier": "Per-protein fitted h/J; no universal checkpoint",
+      "weight_asset_pins": [],
+      "revisions": {
+        "archived_asset_restoration_commit": "95f70b5c9eb70e0c28b8bd76725129bce4909a72"
+      },
+      "archived_protocol_summary": "Per-protein MSA Potts fit, not a fixed global neural checkpoint. Archived settings: 8 Å contacts, λh = λJ = 1, asymmetric regularizer 0.001, minimum identity 0.25, sequence weighting threshold 0.8, at most 2,000 PLM iterations. Retain RSA branch and MSA provenance separately.",
+      "wrapper_sources": [
+        "archive/ppi_node2_sdca_worker.py.txt",
+        "archive/msa_dca_coupling_ensemble.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods StructureDCA --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "setup.py",
+          "sha256": "6a59bc73f5a3af47e11b96a9a4422501cdd6bb0fc0276b1d20df5d401ec3539d",
+          "bytes": 1402
+        },
+        {
+          "path": "structuredca/__init__.py",
+          "sha256": "f420d60abd698e5c0272bacfb69116cb38611b163d00059f94f3f9748a6b91a9",
+          "bytes": 710
+        },
+        {
+          "path": "structuredca/cli.py",
+          "sha256": "53ee5c0048fb07c30668fee3cbf4a1d26afba6b364656fb55fa90e4877ff3234",
+          "bytes": 8334
+        },
+        {
+          "path": "structuredca/structuredca.py",
+          "sha256": "4878985867b02d240794625f3da36515b335bd16ac55120eb6b3896f58db4e27",
+          "bytes": 35718
+        },
+        {
+          "path": "structuredca/aligner/__init__.py",
+          "sha256": "064f6bdc88dbd5dcd5b8f7c5788cfa96f7159ea4e0b3fd292399f97fe1bf05b9",
+          "bytes": 162
+        },
+        {
+          "path": "structuredca/aligner/linear_extrapolation.py",
+          "sha256": "f2dd1fd8e1e167c3efb075a58437b9522ab148021de065996adae40220041ba3",
+          "bytes": 3779
+        },
+        {
+          "path": "structuredca/aligner/structure_sequence_alignment.py",
+          "sha256": "9af11e76bc768b4340556477129939e89d6e38bacbc75f2c67c4118229f333a5",
+          "bytes": 18125
+        },
+        {
+          "path": "structuredca/dca_model/__init__.py",
+          "sha256": "aec0bdb3e9d64a129978ace29fc5af6d5d0b337afd36566d675036da301e48dc",
+          "bytes": 101
+        },
+        {
+          "path": "structuredca/dca_model/dca_model.py",
+          "sha256": "9b4d152455c103ef2b75b9ad20333378a719b454e67333b65815fbaba89935bd",
+          "bytes": 35828
+        },
+        {
+          "path": "structuredca/dca_model/gauge.py",
+          "sha256": "adbc638ec2bef26a86899a28a874c89bdb885c871e954f4187780fda8510f6dc",
+          "bytes": 6969
+        },
+        {
+          "path": "structuredca/dca_model/data_structures/__init__.py",
+          "sha256": "3a4d2f756ec91869390d3bd852e725e0201e7ba809336832edfbb490000696b6",
+          "bytes": 341
+        },
+        {
+          "path": "structuredca/dca_model/data_structures/sparse_J.py",
+          "sha256": "06fd2fbfe1f8e71902acb3789acad78327cb537be685aa34b7eef71eebdc9fa4",
+          "bytes": 11220
+        },
+        {
+          "path": "structuredca/dca_model/data_structures/sparse_matrix.py",
+          "sha256": "7e91638ff9718b75f8bd33b6ef0a6475b274d4699ad19f7c20481962f54ec1e3",
+          "bytes": 3509
+        },
+        {
+          "path": "structuredca/dca_model/dca_solvers/__init__.py",
+          "sha256": "23cf14779919651506762438110a601fa2cfc7e5499cf32bf1f8675a3fbe29cc",
+          "bytes": 280
+        },
+        {
+          "path": "structuredca/dca_model/dca_solvers/dca_solver.py",
+          "sha256": "c07fa4171a114c837b5ddb9cc0bef8132f95ec58899b930c62cb1cfc9e7111b3",
+          "bytes": 4096
+        },
+        {
+          "path": "structuredca/dca_model/dca_solvers/plmdca/__init__.py",
+          "sha256": "c5a893b155adf43babaece93b43a1a3d63d32161a2ee0554bcb86990cdc60e41",
+          "bytes": 67
+        },
+        {
+          "path": "structuredca/dca_model/dca_solvers/plmdca/plmdca.py",
+          "sha256": "76c405631c2de0490ecfa8222da06cf4eec32bf1d406fcc752496d790b0e586e",
+          "bytes": 9225
+        },
+        {
+          "path": "structuredca/sequence/__init__.py",
+          "sha256": "79dd8e94d5cb327fb9b176187aeba015000907ae1c568ad444191b3a7d127ea4",
+          "bytes": 365
+        },
+        {
+          "path": "structuredca/sequence/amino_acid.py",
+          "sha256": "121588f912155ce233692bf4d4136671b7d46e74d554e7a4b9f77c14f8cbaaed",
+          "bytes": 17143
+        },
+        {
+          "path": "structuredca/sequence/fasta_reader.py",
+          "sha256": "a0b63147ec0367ecec3bfbc5971f4c4cac0cff54eedf62e15d1c7f1ecf4564b0",
+          "bytes": 6400
+        },
+        {
+          "path": "structuredca/sequence/msa.py",
+          "sha256": "9986d8d6f96f656ee7bb5e17442840cd9b2bc1d45f6a5f39c3820cf30785ebbf",
+          "bytes": 6713
+        },
+        {
+          "path": "structuredca/sequence/mutation.py",
+          "sha256": "6a0a7993efb5b8f8cf3a49b22d1d7d896ef90f49c0404b7835deec66fdf7749c",
+          "bytes": 4552
+        },
+        {
+          "path": "structuredca/sequence/pairwise_alignment.py",
+          "sha256": "e61b2cda707304dafafcfbb769f3d0d5b93c94f3dcde3a98b0fe73aa0335bb74",
+          "bytes": 13839
+        },
+        {
+          "path": "structuredca/sequence/sequence.py",
+          "sha256": "ee55253225c46b1a71604b8940dbea17213b48f999b2876af47b470d87709b82",
+          "bytes": 7309
+        },
+        {
+          "path": "structuredca/structure/__init__.py",
+          "sha256": "7745c66564d8d230c21eaac4d5f8c437688ee35c7bfb7714bbba4b48f8492f54",
+          "bytes": 244
+        },
+        {
+          "path": "structuredca/structure/residue.py",
+          "sha256": "9ae2f8e43a49086aa421a5ba442ba65bd98c7717281514f4a43d20900039c518",
+          "bytes": 6283
+        },
+        {
+          "path": "structuredca/structure/rsa_io.py",
+          "sha256": "30126322e3788033a64a9cbd8e0113dab7613a2489ce923aecf6b17b4eb49d11",
+          "bytes": 1498
+        },
+        {
+          "path": "structuredca/structure/structure.py",
+          "sha256": "72993392ee8d54d6c53b3c9a193cb5960396a12af8ba1eea6f9f211143842a06",
+          "bytes": 28535
+        },
+        {
+          "path": "structuredca/structure/structure_reader.py",
+          "sha256": "fba5c2f3c351e94a238a65bf5348677cc4acd94f49a238b4d8ffe77da85ab4d9",
+          "bytes": 2680
+        },
+        {
+          "path": "structuredca/utils/__init__.py",
+          "sha256": "a34d2a86da85b50a34025d11704548e6edd5207f8011794c26969ab2d319ee6b",
+          "bytes": 152
+        },
+        {
+          "path": "structuredca/utils/logger.py",
+          "sha256": "0ae72ff95be5fd0500b6b1dc4c65d93f1b5deaf73edc1e1e878f01534de0f87a",
+          "bytes": 2592
+        },
+        {
+          "path": "structuredca/utils/utils.py",
+          "sha256": "276e1fb5883d2a574ae6edb0afac600405ab8c1d074974ddf7966759e5daae88",
+          "bytes": 2632
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "StructureDCA",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/StructureDCA_genotype_scores.csv.gz": {
+              "bytes": 18456519,
+              "sha256": "aeb1e44156a968ea7345b8c90e11430dadec8743768c6644b80a742c6ac8f0db"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "StructureDCA [RSA]",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/special/run.py",
+        "documentation": "reproduction/baselines/adapters/special/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    },
+    {
+      "method": "VenusREM",
+      "display_names": [
+        "VenusREM"
+      ],
+      "main_tasks": [
+        "folding"
+      ],
+      "official_entry": "https://github.com/ai4protein/VenusREM",
+      "checkpoint_identifier": "ProSST-2048 + original retrieval/MSA inputs",
+      "weight_asset_pins": [],
+      "revisions": {
+        "archived_asset_restoration_commit": "56a5d61abdf574b41f57a8ac1f58cab3cabe7179"
+      },
+      "archived_protocol_summary": "Original ProSST-2048 retrieval-augmented readout with real MSA and historical α = 0.8. Preserve retrieval database version, query sequences, filtering, MSA files and hashes; no label-fitted replacement mixing weight.",
+      "wrapper_sources": [
+        "archive/ppi_node2_sst_worker.py.txt",
+        "archive/proteinpotts_six_venus_core_worker_20261012.py.txt",
+        "archive/proteinpotts_six_venus_retrieval_20261012.py.txt"
+      ],
+      "portable_reinference_entry": "reproduction/baselines/pipeline.py run --methods VenusREM --input INPUT.csv --config CONFIG.json --output NEW_RUN",
+      "wrapper_portability": "source_reference_only",
+      "upstream_code_asset_pins": [
+        {
+          "path": "compute_fitness.py",
+          "sha256": "97fef594eca83e693d4e5f12589656178f0d185f3255b310106627dcb21aba84",
+          "bytes": 19336
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "1ebd708ee79b6919fe3c6a9f949d5015285a984fa71f5cda627248bdb1e0c452",
+          "bytes": 4294
+        },
+        {
+          "path": "src/plddt.py",
+          "sha256": "c71f1b68e1b412a6e000b6a57fccbbd034596d23122929816718e1573ce6f096",
+          "bytes": 2030
+        },
+        {
+          "path": "src/data/data_format_convert.py",
+          "sha256": "f10f82a416c95b3d872b9c3805be6b107ffc90f2884218bffdbb7273b7833026",
+          "bytes": 2307
+        },
+        {
+          "path": "src/data/get_msa.py",
+          "sha256": "eb4d8a9af88c09e64f1f376b0f063c9982947f3ffaab5abf164d4772d27cc873",
+          "bytes": 3381
+        },
+        {
+          "path": "src/data/get_sav.py",
+          "sha256": "707961d2bfa920fe4fbd51809488d309b68a3648216702338018ac65a6eb8eae",
+          "bytes": 1256
+        },
+        {
+          "path": "src/data/get_struc_aln.py",
+          "sha256": "a16451d2fabc677ea00d3ff8e0f5e7d57a5e48c7fae4e9951e38d515027aae6f",
+          "bytes": 4803
+        },
+        {
+          "path": "src/data/get_struc_seq.py",
+          "sha256": "1207802c5468ac8cf1bf497a13a0e95698d0c8ef9afc0c1103ac89a2dfd85b93",
+          "bytes": 1726
+        },
+        {
+          "path": "src/data/get_substitutions.py",
+          "sha256": "a771fb7e7fc9484f7c315f2d9a6dc8fe5a968f0137738661580c074335291271",
+          "bytes": 2266
+        },
+        {
+          "path": "src/data/plot_attention_map.py",
+          "sha256": "3505fd12d4a2dc20a0648b13566a1d1e8e63579a51823c388afe263b8042af18",
+          "bytes": 1380
+        },
+        {
+          "path": "src/data/select_msa.py",
+          "sha256": "17ffc169241cf3792589bb2ea644762f32539cc5473d63741534ae91460301cf",
+          "bytes": 2738
+        },
+        {
+          "path": "src/data/utils.py",
+          "sha256": "c8813e450aaab3f9266dfdcea5ddde1bc14df8435a17e25bcc20884522956cee",
+          "bytes": 6746
+        },
+        {
+          "path": "src/structure/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "src/structure/build_graph.py",
+          "sha256": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70",
+          "bytes": 4604
+        },
+        {
+          "path": "src/structure/build_subgraph.py",
+          "sha256": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2",
+          "bytes": 3622
+        },
+        {
+          "path": "src/structure/get_sst_seq.py",
+          "sha256": "a0e1e21d0d2ffe3aa8e8b52a0db8daa4ea66a3f12e8a71ce5d5c42b1dcf3bb9c",
+          "bytes": 18000
+        },
+        {
+          "path": "src/structure/encoder/__init__.py",
+          "sha256": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142",
+          "bytes": 33
+        },
+        {
+          "path": "src/structure/encoder/gvp.py",
+          "sha256": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f",
+          "bytes": 6284
+        },
+        {
+          "path": "src/structure/encoder/layer.py",
+          "sha256": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec",
+          "bytes": 14758
+        },
+        {
+          "path": "src/structure/utils/data_utils.py",
+          "sha256": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576",
+          "bytes": 6521
+        }
+      ],
+      "frozen_prediction_link": {
+        "folding": {
+          "file": "data/paper/result_02/folding/raw_units_scores.csv.gz",
+          "column": "VenusREM",
+          "upstream_source_exports": {
+            "figure2_all_stability_20261021_v1/VenusREM_genotype_scores.csv.gz": {
+              "bytes": 18827345,
+              "sha256": "9b207c4e1cfd5a7c81fdd03e4150d1b0caab5ce3ba1a16ced638771eebcde191"
+            }
+          }
+        },
+        "binding": {
+          "file": "data/paper/result_02/binding/baseline_scores.csv.gz",
+          "method": "VenusREM",
+          "join": "prediction_id"
+        }
+      },
+      "executable_adapter": {
+        "entry": "reproduction/baselines/adapters/special/run.py",
+        "documentation": "reproduction/baselines/adapters/special/README.md",
+        "coverage": "reproduction/baselines/validation/unified_inference_20261201.json",
+        "full_benchmark_rerun": false
+      }
+    }
+  ],
+  "scope": "Current Result 2 comparator sources, assets and scoring protocols."
+}

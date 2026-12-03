@@ -1,0 +1,24 @@
+"""Exact current confirmation + actual first-case gate, then original native worker."""
+import argparse
+import runpy
+import sys
+import nonMSA_common as c
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--job', required=True)
+    p.add_argument('--sha', required=True)
+    a = p.parse_args()
+    jr = dict(path=a.job, sha256=a.sha)
+    job = c.load(jr)
+    c.need(job['method'] in ('Caliby', 'CarbonDesign', 'ProtonPottsMPNN'), 'non-MSA methods only')
+    c.worker_gate(jr, job, job['confirmation'], cpu=job['method'] == 'ProtonPottsMPNN')
+    c.firstgate(job['first_case_gate'], job['method'])
+    c.need(c.sha(job['original_worker']['path']) == job['original_worker']['sha256'], 'unchanged bound scientific worker')
+    sys.argv = [job['original_worker']['path'], '--job', a.job, '--sha', a.sha]
+    runpy.run_path(job['original_worker']['path'], run_name='__main__')
+
+
+if __name__ == '__main__':
+    main()

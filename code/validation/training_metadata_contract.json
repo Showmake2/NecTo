@@ -1,0 +1,12 @@
+{
+  "all_five_original_metadata_hashes_match_frozen_config": true,
+  "original_metadata_sha256": {
+    "D0_manifest.sqlite": "b135e355fe85280c24d02c62eb435a63ab3612857728a51a1f88328674d1c2d0",
+    "pool.sqlite": "9ddfdc195858a3a3c52fe3a1ac1644437dcdf644edcace79f9887eae6ef50871",
+    "draw_index.sqlite": "92cfadb25f9d714fe63ee6f8e4ff5b8a424f18c0db888550402742943d08a7ef",
+    "draws_A1.npy": "4c18244780ac0c60421bf76a14ccc33fd5205616ac18384d7842a7fba0ff13bb",
+    "schedule.npy": "fd1accbbc86cdc089504403d76a37d72c93ce6f625e1f9bc213aebd33acf8c14"
+  },
+  "archives": 32,
+  "archive_bytes": 86202593280
+}

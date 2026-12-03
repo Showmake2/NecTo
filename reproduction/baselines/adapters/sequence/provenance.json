@@ -1,0 +1,166 @@
+{
+  "schema": "NecTo-sequence-recovered-kernels-provenance-v1",
+  "date": "2026-12-01",
+  "mode": "fresh model inference; no archived prediction lookup",
+  "kernel_protocol_sources": [
+    {
+      "archive_path": "../../archive/ppi_node2_sequence_worker.py.txt",
+      "sha256": "a47a1361bf3b406e017059cca3f8872f8357e76b6ac6357328923338914d590d"
+    },
+    {
+      "archive_path": "../../archive/ppi_node2_esmif1_worker.py.txt",
+      "sha256": "6744068c4f4d091919e5d0c0e30f34cd672876964d3c883125dda11fd97962f9"
+    },
+    {
+      "archive_path": "../../archive/ppi_node2_saprot_worker.py.txt",
+      "sha256": "22fcb976c1f5d56e316d473c31e0d65787b7af5a9a7d5f35c28f3508e078ee96"
+    },
+    {
+      "archive_path": "../../archive/ppi_node2_sst_worker.py.txt",
+      "sha256": "98a9e749377f6a6dc62ba60e121f02ebe600d4eee16a6a48c4af05e4115ef901"
+    },
+    {
+      "archive_path": "../../archive/mif_ppi.py.txt",
+      "sha256": "d7daa31db4aecbbb7161585ec7cd5394d402944290fc507e8509ae52bb441afd"
+    },
+    {
+      "archive_path": "../../archive/worker_mif_stability_v2.py.txt",
+      "sha256": "f06d41239d6a0a8a58a14e1396a50bb4d8e7ac7364466784db6da52a236950f1"
+    },
+    {
+      "archive_path": "../../archive/worker_pythia_stability.py.txt",
+      "sha256": "c9c4556508599c786b88eefee38b94ef3afe66e2131a76bb18d2c9202e0dd0ee"
+    },
+    {
+      "archive_path": "../../archive/infer_ESM1v_20261017.py.txt",
+      "sha256": "b29c8144c312bad55de70055fa8973a00de3f372dd9f5404de2b624fd4ef7a9a"
+    },
+    {
+      "archive_path": "../../archive/worker_saprot_seven_source_v1.py.txt",
+      "sha256": "b476f1da855d40564846c6d914d12a6db1074c8316f17063cbf3ba2027d6b95e"
+    }
+  ],
+  "additional_source_references": [
+    {
+      "path": "reference/folding_score_aggregation.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/recompute_figure2_all_stability_20261021.py",
+      "sha256": "e6d8550cfc25848b6fecc88535d255e5c62c38d4ee01ba32aaaa64b6b3820610",
+      "use": "read-only source reference; historical controllers are not executed"
+    },
+    {
+      "path": "reference/megascale_mif_runtime_v2.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/pottsmpnn_comparison/megascale_extension/megascale_mif_runtime_v2.py",
+      "sha256": "55cf9dbdf5c7861b2f4ec5acf3b94e63cc755d98d04e61a3339d7e1af6d961a7",
+      "use": "read-only source reference; historical controllers are not executed"
+    },
+    {
+      "path": "reference/materialize_two_new_sources.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/stability_remaining_batch_v1/materialize_two_new_sources.py",
+      "sha256": "dece5e4bdc4e6215b189c358a1b66adc8c76abe41cb9efcd7859b999ff99d2bc",
+      "use": "read-only source reference; historical controllers are not executed"
+    },
+    {
+      "path": "reference/folding_inference_backends.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/stability_remaining_batch_v1/inference_backends.py",
+      "sha256": "1a12a5159f9b48c63cf23f0a937e47b2e7b6cba8c6c6dac4043eb10b59065307",
+      "use": "read-only source reference; historical controllers are not executed"
+    },
+    {
+      "path": "reference/folding_infer_dataset.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/stability_remaining_batch_v1/infer_dataset.py",
+      "sha256": "6e66a767a3b6c0bc8b6532592219400ba1924026b986bc23a550814a6bd8c01c",
+      "use": "read-only source reference; historical controllers are not executed"
+    },
+    {
+      "path": "reference/folding_worker_ESM_IF1_native.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/stability_remaining_batch_v1/worker_ESM_IF1_native.py",
+      "sha256": "1b4e3a3621ce42d22b66790c8daeeab26ee2a53551a2ff82de0d9d1c7eaa9481",
+      "use": "read-only source reference; historical controllers are not executed"
+    }
+  ],
+  "MIF_current_folding_lineage": {
+    "frozen_export": "data/paper/result_02/folding/raw_export_manifest.json; figure2_all_stability_20261021_v1/MIF_genotype_scores.csv.gz sha e3397d292037007d327804cc6addad28ba8667d8330fe0005493ae5a97e4ecb3",
+    "aggregation_reference": "reference/folding_score_aggregation.py.txt lines 174-187,213-234,264-280",
+    "standard_small": "O/mif_stability/job_index.json and matching completion/shards; worker_mif_stability_v2.py requires WT_single_mask_additive and invokes original MIF score_centers/score_record.",
+    "MegaScale": "N/MIF/scores; megascale_mif_runtime_v2.py line165 declares frozen_WT_single_mask_additive, not full-sequence PLL.",
+    "two_new_case_sources": "prepared/nine_tables_dl_20261016/nonMSA_stability_metrics_v1; materialize_two_new_sources.py lines107-117 pins original MIF adapter and readout WT_single_mask_additive; inference_backends.py MIF class protocol WT_single_mask_additive, score_centers/score_record.",
+    "conclusion": "The current frozen folding column aggregates WT single-mask additive MIF scores. The earlier full-sequence-PLL literature/legacy discussion is not the scoring branch selected by this aggregation.",
+    "boundary": "Lineage source audit identifies the used scoring functions; it is not a new full-column baseline recalculation.",
+    "current_export_binding_audit": {
+      "host": "pro6000-2",
+      "source_csv": "/vdc/projects/hst/outputs/ProteinPotts/figure2_all_stability_20261021_v1/MIF_genotype_scores.csv.gz",
+      "source_csv_sha256": "e3397d292037007d327804cc6addad28ba8667d8330fe0005493ae5a97e4ecb3",
+      "actual_aggregation_code": "/vdc/projects/hst/outputs/ProteinPotts/figure2_all_stability_20261021_v1/code/recompute_all_stability_v2.py",
+      "actual_aggregation_sha256": "e6d8550cfc25848b6fecc88535d255e5c62c38d4ee01ba32aaaa64b6b3820610",
+      "local_reference_byte_identical": true
+    }
+  },
+  "primary_compatibility_sources": [
+    "https://github.com/biotite-dev/biotite/releases/tag/v1.0.0",
+    "https://www.biotite-python.org/latest/apidoc/biotite.structure.filter_peptide_backbone.html"
+  ],
+  "historical_reference_files": [
+    {
+      "path": "reference/actual_folding_score_aggregation_v1.py.txt",
+      "sha256": "e35a795e11724854600032a26218b913fd968005d31fac266c3c8debe2651e2c"
+    },
+    {
+      "path": "reference/actual_folding_score_aggregation_v2.py.txt",
+      "sha256": "e6d8550cfc25848b6fecc88535d255e5c62c38d4ee01ba32aaaa64b6b3820610"
+    },
+    {
+      "path": "reference/folding_inference_backends.py.txt",
+      "sha256": "1a12a5159f9b48c63cf23f0a937e47b2e7b6cba8c6c6dac4043eb10b59065307"
+    },
+    {
+      "path": "reference/folding_infer_dataset.py.txt",
+      "sha256": "6e66a767a3b6c0bc8b6532592219400ba1924026b986bc23a550814a6bd8c01c"
+    },
+    {
+      "path": "reference/folding_score_aggregation.py.txt",
+      "sha256": "e6d8550cfc25848b6fecc88535d255e5c62c38d4ee01ba32aaaa64b6b3820610"
+    },
+    {
+      "path": "reference/folding_worker_ESM_IF1_native.py.txt",
+      "sha256": "1b4e3a3621ce42d22b66790c8daeeab26ee2a53551a2ff82de0d9d1c7eaa9481"
+    },
+    {
+      "path": "reference/legacy_bridge.py.txt",
+      "sha256": "00700be8a2d65c63971fbc45872a74f46125e0d12be71c953230fa3764c9097c"
+    },
+    {
+      "path": "reference/materialize_two_new_sources.py.txt",
+      "sha256": "dece5e4bdc4e6215b189c358a1b66adc8c76abe41cb9efcd7859b999ff99d2bc"
+    },
+    {
+      "path": "reference/megascale_mif_runtime_v2.py.txt",
+      "sha256": "55cf9dbdf5c7861b2f4ec5acf3b94e63cc755d98d04e61a3339d7e1af6d961a7"
+    },
+    {
+      "path": "reference/mif_asset_metadata.json",
+      "sha256": "de92f7db52b4a568dff17ec0cadf24b03ffe23397d86c91c1bab1b67344a1b84"
+    },
+    {
+      "path": "reference/mif_native_adapter_v2.py.txt",
+      "sha256": "11a4e6496964a7b5b46d066ecdbb9579a20d2d5ad98d83455b1fca96100d33d3"
+    },
+    {
+      "path": "reference/mif_protocol.json",
+      "sha256": "0b2c33ec85b30d1607059f731cc10d1df15238eac4b45a97146ae72b4cd93c3c"
+    },
+    {
+      "path": "reference/original_ppi.py.txt",
+      "sha256": "7f99fa41af5136bc78b0954dd88624d2b9ce38948ecfe84432531551d984bd3c"
+    },
+    {
+      "path": "reference/pythia_subset_helper.py.txt",
+      "sha256": "99da4c34d500de7caec1a0d3d528e7728786082c92c86237baf592a883db38c1"
+    }
+  ],
+  "final_runtime_files": {
+    "run.py": "ce11d8824fd0ddca82d408588668cc14270748b1bd07f82b9905fc793834532c",
+    "kernels.py": "b37aa6a586502b2abf99b680dfa179c209826a0b45d5d55d8625b9141ced2c4a",
+    "common.py": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e",
+    "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "NecTo-sequence-asset-pin-validation-v1",
+  "checks": {
+    "matching_pin_accepted": true,
+    "actual_mismatch_rejected": true,
+    "declared_override_rejected": true
+  },
+  "common_sha256": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e"
+}

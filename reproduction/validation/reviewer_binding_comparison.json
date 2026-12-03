@@ -1,0 +1,43 @@
+{
+  "execution": "fresh_prediction_reference_comparison",
+  "tolerance": 0.0001,
+  "tasks": {
+    "binding": {
+      "prediction_ids": 1,
+      "expected_prediction_ids": 4697,
+      "full_cohort": false,
+      "coverage": {
+        "provided_prediction_ids": 1,
+        "expected_prediction_ids": 4697,
+        "missing_prediction_ids": 4696,
+        "missing_id_examples": [
+          "pred:000323924328ca81c7c8c3e42dbb4a35ecd19e76a6b367e48857948051918f79",
+          "pred:0004288e0d3f2f88480a134489ae2707b7520cead2ed752b2b7d97daaffe9a11",
+          "pred:0010f79f658c25671faf5a517efb91c8f8c4123ffd34ecac1a52f0e085aafb1d",
+          "pred:0021aafd6da906b439533ecc632c271294be1288466e26e3128286583ca1062b",
+          "pred:0026840ab1675a36ac43709eae39f511bf201c4e5fe6002467052e41902aa20a",
+          "pred:0031d2020d1cdeef0e149bb62a5a9612a11456e84d783662ae4433fd39403d05",
+          "pred:0035ba4bd1c0914e739baa6a141bed0038480010a29b80bfd226010cc03b218d",
+          "pred:0035decae521a75751ee900f135069d2df070968f6e5a60638f027db4b027efc",
+          "pred:00484a3171c7b4749c244820f44dc674b384d1a81f388008c04269e4a7098f93",
+          "pred:005b274334886a8468d5d4babbf7d5d21ac8c368fddb76e520fffcf01f74a214",
+          "pred:005d5fb375f7c445e049e34a85c053e809f408edaeca24fc47f5bb597495a4c2",
+          "pred:007089e8bc51444ad194213a8941ee6dca67122becbddee47c5c41e0bc7ce9a0",
+          "pred:0091637c9e6f1b1b0a99b2d358ae195b3acfb31b7946315af80759a1eebcd37d",
+          "pred:00bbcfec17e424aa6b7913005fdfd332f628ce30f34955afbbad3a8600061fcb",
+          "pred:00d09277d9bdbd624c505a60edde468308ac4fd5ac223f27afcf1d67730851b4",
+          "pred:00dc6cc64f7a751604cdee96dfcb765e919ddc8a829d0c6b999d527ec74e468f",
+          "pred:00eaa5245dc6224193145a68a5758ad6d4e7e5fd49eadfe074159da6efeb45a3",
+          "pred:00f2feee5f09247a52479e5299a3f5d3769002394cc2adff44ee6b9d6436bd13",
+          "pred:0117904291a7b3a62b7cc26bbea02e2ae64ffe66cf17f5d8a8d6f7f56852dd4d",
+          "pred:011914da9557810b58b03b05b6bae4969686237fea8acea2c32ece2601c91442"
+        ],
+        "unexpected_prediction_ids": 0,
+        "unsupported_prediction_ids": 0
+      },
+      "maximum_absolute_error": 2.3587926945012327e-07,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

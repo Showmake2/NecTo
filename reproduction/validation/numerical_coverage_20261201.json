@@ -1,0 +1,194 @@
+{
+  "schema": "NecTo-current-manuscript-numerical-coverage-v1",
+  "date": "2026-12-01",
+  "scope": [
+    "Figures 2-5 numerical readouts",
+    "Extended Data 1-8 statistical panels",
+    "Supplementary Table 1 direct signed-charge pairs"
+  ],
+  "current_statistical_numerical_panels_covered": true,
+  "new_training": false,
+  "new_model_forward": false,
+  "new_timing": false,
+  "checks": {
+    "result_02": {
+      "receipt": "reproduction/validation/final_supplementary_20261201/receipt.json",
+      "receipt_sha256": "d73cadc218756da77b4bdbd5efa4a507a29b0e31bec61d8c7ecb9f4fcda1f748",
+      "payload": {
+        "result": 2,
+        "execution": "frozen_prediction_reanalysis",
+        "model_forward": 0,
+        "folding": {
+          "observations": 366334,
+          "PCC_z": 0.6643924667252452,
+          "RMSE_z": 0.8192771610081131,
+          "backgrounds": 664,
+          "weighted_SPCC": 0.6667397800386716,
+          "score_source": "raw frozen Full_interaction scores joined by unit_id",
+          "supplementary": {
+            "numerical_panels": [
+              "ED1",
+              "ED3b/e folding"
+            ],
+            "source_weighting_rows": 16,
+            "homology_bins": 4,
+            "maximum_reference_error": 4.440892098500626e-16
+          }
+        },
+        "homology_filtered_folding": {
+          "replicates": 5000,
+          "blocks": 295,
+          "seed": 20261029,
+          "paired_difference": -0.008994661535018293
+        },
+        "binding": {
+          "observations": 5089,
+          "PCC_z": 0.4444402065703324,
+          "RMSE_z": 1.0540965737821821,
+          "backgrounds": 255,
+          "weighted_SPCC": 0.4306204625639219,
+          "supplementary": {
+            "numerical_panels": [
+              "ED2 binding endpoint",
+              "ED3 binding identity bins"
+            ],
+            "maximum_reference_error": 1.1102230246251565e-16
+          }
+        },
+        "self_energy_ablations": {
+          "curve_points": 90,
+          "paired_endpoint_contrasts": 6,
+          "source": "per-background correlations, not saved final curve means"
+        },
+        "training_trace": {
+          "execution": "unaggregated_training_telemetry_reanalysis",
+          "model_forward": 0,
+          "training_updates_executed": 0,
+          "window_updates": 10000,
+          "windows_per_arm": 15,
+          "selected_figure_field": "loss",
+          "objective": "nll + 0.0001 * reg",
+          "pure_nll_reported_separately": true,
+          "reduction": "Equal weight per global optimization step after the original cross-rank structure-weighted merge; no second rank or target-count weighting.",
+          "source_column_subset": true,
+          "files": [
+            {
+              "arm": "original",
+              "rows": 150000,
+              "global_optimizer_steps": 150000,
+              "selected_figure_field": "loss",
+              "source_jsonl_sha256": "a7ccb4ae92c21de963baf40b3ef6d9225b0b44419ea5267b252fe655a572b254",
+              "source_prefix_sha256": "723e4745b4820167a7086774bdb360b8453a427fbeb5a2e6fea0323b1863efcf",
+              "export_sha256": "88960720f67d064bd955f9a010e91f89f5a89d4ca00da3b2175ba618c924b3d6",
+              "distributed_world_sizes": [
+                2
+              ],
+              "distributed_working_ranks": [
+                2
+              ],
+              "maximum_step_objective_reconstruction_error": 0.0,
+              "maximum_figure_window_error": 0.0
+            },
+            {
+              "arm": "filtered",
+              "rows": 150000,
+              "global_optimizer_steps": 150000,
+              "selected_figure_field": "loss",
+              "source_jsonl_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+              "source_prefix_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+              "export_sha256": "62b4334790549f627a65d34340560facc124274f997d27263c6318b4db730c48",
+              "distributed_world_sizes": [
+                2
+              ],
+              "distributed_working_ranks": [
+                2
+              ],
+              "maximum_step_objective_reconstruction_error": 0.0,
+              "maximum_figure_window_error": 0.0
+            }
+          ]
+        },
+        "all_main_figure_numeric_panels_reproduced": true,
+        "all_paper_panels_reproduced": false,
+        "remaining": "Numerical reanalysis covers current ED1 source/readout/weighting sensitivities, ED2 original-filtered curves and paired endpoints, ED3 identity bins and ED4 binding source/order statistics. Training trace means are rebuilt from raw steps. External baseline model reruns, redoing sequence-alignment searches and Office artwork rendering are distinct execution stages; none is required to regenerate these numerical panels from the bundled frozen inputs."
+      }
+    },
+    "result_03": {
+      "receipt": "reproduction/validation/final_ED5_20261201/receipt.json",
+      "receipt_sha256": "78c570bcfd75df74176cbea08c45c19104d3a3784f17db0bde5160445310e15b",
+      "payload": {
+        "result": 3,
+        "execution": "per_structure_and_atom_source_reanalysis",
+        "model_forward": 0,
+        "matched_structures": 756,
+        "atom_rows": 7777,
+        "max_20_channel_sum_abs": 3.939494490623474e-07,
+        "matched_contact_summary_rows": 30,
+        "matched_contact_max_error": 0.0,
+        "allocation_max_error": 3.3306690738754696e-16,
+        "allocation_cohorts": {
+          "designed": {
+            "structures": 19,
+            "complete_pairs": 232
+          },
+          "native_": {
+            "structures": 22,
+            "complete_pairs": 1030
+          }
+        },
+        "self_raw_site_analysis": {
+          "raw_sites": 246095,
+          "rsa_records": 246158,
+          "bootstrap": 2000,
+          "max_error_against_frozen": 4.440892098500626e-16,
+          "fresh_source": false,
+          "ED5": {
+            "structures": 756,
+            "sequence_blocks": 557,
+            "structures_buried_gap_above_surface": 756,
+            "mean_surface_minus_buried": -0.8063239128711959,
+            "ci_low": -0.828180234886371,
+            "ci_high": -0.7841540345983882,
+            "candidate_pairs": 190,
+            "maximum_reference_error": 8.881784197001252e-16
+          }
+        },
+        "six_contact_candidate_rows": 18,
+        "all_main_figure_numeric_panels_reproduced": true,
+        "all_paper_panels_reproduced": false,
+        "remaining": "Fresh model inference is available as the separate infer_result03.py entry. Six illustrative candidate scores are read from frozen reference channels; original artwork rendering is separate."
+      }
+    }
+  },
+  "specific_additions": {
+    "ED1": "source/readout/weighting paired intervals and cross-source genotype exclusion",
+    "ED2": "both original-filtered endpoints, curves and raw-step objective means",
+    "ED3": "identity-stratum statistics, full benchmark composition and paired background scatter coordinates",
+    "ED4": "binding source/order strata and intervals",
+    "ED5": "756 raw-site separation points, 190 candidate contrasts, volume means and Leu/Ile inset",
+    "ED6": "pooled198, original66 and additional132 cohorts, both distance tolerances",
+    "ED7": "20-candidate atom/partner scatter plus both-cohort allocation fits",
+    "ED8": "90 curve points and six endpoint paired intervals from background records",
+    "Supplementary Table 1": "4 direct signed-charge pairs and original 20000 bootstrap"
+  },
+  "separate_stages": [
+    "fresh model inference (independent inference entry and validation)",
+    "rerun MMseqs sequence searches and HBPLUS/PROBE/RING geometric annotation",
+    "new from-scratch training",
+    "external comparator-model executions",
+    "experimental assays",
+    "identical Office artwork rendering"
+  ],
+  "timing_parameter_panel_scope": "The eight current ED PPTX files were inspected. ED8 contains only the folding/binding three-model learning curves; no efficiency, timing or parameter-count panel occurs.",
+  "source_manifest_sha256": "2e7549bbb634c25a041fac4c2ad040cd4f6c33b23659054c19a9a29f440fabb6",
+  "current_extended_data_source_pptx_sha256": {
+    "extended_data_figure_1.pptx": "e3de55d02139157fc5c0d56993fffb8288a9ff7e67c7ad1e64f3f854619aec1e",
+    "extended_data_figure_2.pptx": "33768b9d6fb81e365c63d7cc3347872160d2b60e661e1e4fdc9d07062526ddb9",
+    "extended_data_figure_3.pptx": "4aa618805af5ca339a756cf13684515c81ac2cbf963c15ca98da52b66cb26019",
+    "extended_data_figure_4.pptx": "75efb7c4c998d5d7501c93eaa4c34ed376868def6203cd5269442204afa77108",
+    "extended_data_figure_5.pptx": "731862283298b8d478f3f914fc60f01f881759573b85bd03eb45b5b43855499b",
+    "extended_data_figure_6.pptx": "b9d1680c8b006c0b6137b39599b530856117f9208a7429c5de3672be35da5198",
+    "extended_data_figure_7.pptx": "e642522f36f54e94e602d8eeb429e4f21d52356d9d6442bc09de0617734bb9dc",
+    "extended_data_figure_8.pptx": "93215bf6c733bffa8db71cd84e8cc3239a3329fd303ea8cd6ac629c5ad4c6c58"
+  }
+}

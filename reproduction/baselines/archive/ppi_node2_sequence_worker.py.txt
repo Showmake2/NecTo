@@ -1,0 +1,91 @@
+"""Per-chain WT masked marginals, full ESM-1v ensemble; durable native profiles."""
+from pathlib import Path
+import os,sys,json,time,hashlib,sqlite3,argparse,math,gc,random
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2',CUBLAS_WORKSPACE_CONFIG=':4096:8',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+R=Path('/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1');AA='ACDEFGHIKLMNPQRSTVWY'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def atom(p,z):
+ p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix(p.suffix+'.partial');t.write_text(json.dumps(z,indent=2,allow_nan=False));t.replace(p)
+def window(sequence,pos):
+ if len(sequence)<=1022:return sequence,pos+1,0
+ begin=max(0,min(pos-511,len(sequence)-1022));return sequence[begin:begin+1022],pos-begin+1,begin
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--method',required=True,choices=['ESM-2','ESM-1v']);a.add_argument('--smoke',action='store_true');a=a.parse_args();method=a.method
+ import torch,numpy as np,esm
+ torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);np.random.seed(0);random.seed(0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_per_process_memory_fraction(.26)
+ out=R/('smoke' if a.smoke else 'predictions')/method;out.mkdir(parents=True,exist_ok=True)
+ import fcntl
+ lock=(out/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ weights=sorted((R/'vendor'/method).rglob('*.pt'));weights=[w for w in weights if 'contact-regression' not in w.name]
+ if method=='ESM-1v':weights=[w for w in weights if w.name.startswith('esm1v_t33_650M_UR90S_')];assert len(weights)==5
+ else:assert len(weights)==1
+ plan=json.loads((R/'asset_transfer_plan.json').read_text());pins={e['target']:e['sha256'] for e in plan['entries']}
+ for w in weights:assert sha(w)==pins[str(w)]
+ ident=dict(method=method,weights=[dict(path=str(w),sha256=pins[str(w)]) for w in weights],code_sha256=sha(__file__),manifest_sha256=sha(R/'benchmark/release/v2/manifest.json'),readout='WT_single_mask_additive_physical_chain_logodds_mean_all_members',window=1022,labels_read=False)
+ if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==ident
+ else:atom(out/'identity.json',ident)
+ db=sqlite3.connect(out/'predictions.sqlite3');db.execute('PRAGMA journal_mode=WAL');db.execute('CREATE TABLE IF NOT EXISTS profiles(member INTEGER,sequence_sha TEXT,position INTEGER,values_json TEXT,PRIMARY KEY(member,sequence_sha,position))');db.execute('CREATE TABLE IF NOT EXISTS members(prediction_id TEXT,member INTEGER,value REAL,PRIMARY KEY(prediction_id,member))');db.execute('CREATE TABLE IF NOT EXISTS predictions(prediction_id TEXT PRIMARY KEY,context TEXT,panel TEXT,pair_type TEXT,score REAL,status TEXT,reason TEXT,raw_json TEXT,created REAL)')
+ jobs=[];seqs={};selected=0
+ for ref in json.loads((R/'prepared/job_index.json').read_text()):
+  assert sha(ref['path'])==ref['sha256'];job=json.loads(Path(ref['path']).read_text());rows=job['rows']
+  if a.smoke:
+   rows=[next((r for r in rows if r['mutation_class']==cl and not r['input_issue']),None) for cl in ['single','double','higher']];rows=[r for r in rows if r]
+   if not rows:continue
+  keys={};lookup={};chains={}
+  for i,k in enumerate(job['residue_keys']):
+   ch=k[0];p=len(chains.setdefault(ch,[]));chains[ch].append(job['sequence'][i]);lookup[tuple(k)]=(ch,p)
+  chain_info={}
+  for ch,aa in chains.items():
+   seq=''.join(aa);sh=hashlib.sha256(seq.encode()).hexdigest();seqs.setdefault(sh,dict(seq=seq,positions=set()));chain_info[ch]=sh
+  usable=[]
+  for row in rows:
+   why=row['input_issue'];events=[]
+   for e in row['events']:
+    cp=lookup.get((e['chain'],e['num'],e['icode']))
+    if cp is None:why=why or 'native_chain_target_absent'
+    else:
+     ch,pos=cp;sh=chain_info[ch]
+     if seqs[sh]['seq'][pos]!=e['wt']:why=why or 'native_chain_target_WT_mismatch'
+     events.append((sh,pos,e['mut'],e['wt']))
+   if why:
+    with db:db.execute('INSERT OR IGNORE INTO predictions VALUES(?,?,?,?,?,?,?,?,?)',(row['prediction_id'],job['reference_context_id'],job['panel'],job['pair_type'],None,'NA_input_unsupported',why,'{}',time.time()))
+   else:
+    for sh,pos,mut,wt in events:seqs[sh]['positions'].add(pos)
+    usable.append((row['prediction_id'],events))
+  jobs.append((job['reference_context_id'],job['panel'],job['pair_type'],usable));selected+=1
+  if a.smoke and selected>=2:break
+ started=time.time();forwards=0
+ torch.hub.download_url_to_file=lambda *a,**k:(_ for _ in ()).throw(RuntimeError('Offline assets required'))
+ for mi,w in enumerate(weights,1):
+  model=None;alphabet=None
+  for sh,c in seqs.items():
+   need=[p for p in sorted(c['positions']) if not db.execute('SELECT 1 FROM profiles WHERE member=? AND sequence_sha=? AND position=?',(mi,sh,p)).fetchone()]
+   if not need:continue
+   if model is None:
+    with torch.serialization.safe_globals([argparse.Namespace]):model,alphabet=esm.pretrained.load_model_and_alphabet_local(str(w))
+    model.eval().float().to('cuda:0');convert=alphabet.get_batch_converter();aa_ids=[alphabet.get_idx(aa) for aa in AA]
+   for pos in need:
+    text,center,begin=window(c['seq'],pos);_,_,tokens=convert([('WT_chain',text)]);tokens[0,center]=alphabet.mask_idx
+    with torch.inference_mode():lp=model(tokens.to('cuda:0'),repr_layers=[],return_contacts=False)['logits'][0,center].float().log_softmax(-1).cpu()
+    odds=(lp[aa_ids]-lp[alphabet.get_idx(c['seq'][pos])]).tolist();assert all(math.isfinite(x) for x in odds);assert odds[AA.index(c['seq'][pos])]==0
+    if a.smoke:
+     with torch.inference_mode():again=model(tokens.to('cuda:0'),repr_layers=[],return_contacts=False)['logits'][0,center].float().log_softmax(-1).cpu()
+     assert torch.equal(lp,again)
+    with db:db.execute('INSERT INTO profiles VALUES(?,?,?,?)',(mi,sh,pos,json.dumps(odds)))
+    forwards+=1
+    if forwards%20==0:atom(out/'state.json',dict(status='native_masked_profiles',method=method,member=mi,members=len(weights),forward_calls=forwards,seconds=time.time()-started,pid=os.getpid(),time=time.time()))
+  profiles={(sh,p):json.loads(v) for sh,p,v in db.execute('SELECT sequence_sha,position,values_json FROM profiles WHERE member=?',(mi,))}
+  with db:
+   for cid,panel,pair,rows in jobs:
+    for rid,events in rows:
+     value=sum(float(profiles[(sh,p)][AA.index(aa)]) for sh,p,aa,wt in events);db.execute('INSERT OR IGNORE INTO members VALUES(?,?,?)',(rid,mi,value))
+  if model is not None:model.to('cpu');del model;gc.collect();torch.cuda.empty_cache()
+  for cid,panel,pair,rows in jobs:
+   with db:
+    for rid,events in rows:
+     values=[v[0] for v in db.execute('SELECT value FROM members WHERE prediction_id=? ORDER BY member',(rid,))]
+     if len(values)==len(weights):db.execute('INSERT OR IGNORE INTO predictions VALUES(?,?,?,?,?,?,?,?,?)',(rid,cid,panel,pair,sum(values)/len(values),'ok',None,json.dumps(dict(member_scores=values)),time.time()))
+  n,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone();atom(out/'state.json',dict(status='member_complete',method=method,member=mi,rows=n,finite=finite,forward_calls=forwards,seconds=time.time()-started,pid=os.getpid(),time=time.time()))
+ n,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone();assert finite and finite>0
+ result=dict(status='smoke_passed' if a.smoke else 'complete',method=method,rows=n,finite=finite,NA=n-finite,ensemble_members=len(weights),forwards=forwards,seconds=time.time()-started,pid=os.getpid());atom(out/'completion.json',result);print(json.dumps(result))
+if __name__=='__main__':main()

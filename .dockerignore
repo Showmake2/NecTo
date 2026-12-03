@@ -1,0 +1,11 @@
+.git
+.venv
+.analysis-venv
+.runtime
+.NecTo-runtime
+**/__pycache__
+**/*.pyc
+**/output
+**/outputs
+dist
+data

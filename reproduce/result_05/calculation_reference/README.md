@@ -1,9 +1,0 @@
-# Original ablation evaluation aggregation
-
-`metrics_5099.py`, `ablation_table.py` and `physics_metrics_5099.py` preserve the original fixed-cohort per-checkpoint/per-background calculation logic. The historical output root is explicitly supplied by `NECTO_HISTORICAL_OUTPUT_ROOT`; no server is configured in the files. These entries expect the original checkpoint score directories and manifests and are reference adapters, not the default local route. Their original/adapted SHA256 values are recorded in `reproduce/calculation_source_manifest.json`.
-
-For the self-contained calculation from released background data, use `python reproduce/run.py --result 5`. It checks the matched IDs/effective counts, recomputes all main weighted means and deltas, and rebuilds the NLL differences. `figures.py --figure 5 --with-supplements --legacy-generators` rebuilds historical layouts and recomputes the original 300 same-step task/checkpoint records, 24 endpoint comparisons and trajectory-direction counts before plotting.
-
-Code/configuration for model training is provided by the release's `training/` and `src/` entries. Recreating every ablation prediction additionally needs the corresponding distinct ablation checkpoints and evaluation structures, rather than substituting the one released A1 checkpoint into all rows. Those weights/structures and all NLL forward passes are outside this local CSV reproduction. This package did not train, resume, resubmit or evaluate any new model.
-
-The current 150k NLL check is in `reproduce/current_manuscript.py`, using saved item-level records under `data/results/current_20261106/nll_150k/`. It independently reaggregates 15,260 records with 763 frozen structures, of which 762 contribute to the three-source figure mean. Current Fig. 5c uses both-end NDCG comparisons. See [the current guide](../README.md); old 50k files are not the current panel.

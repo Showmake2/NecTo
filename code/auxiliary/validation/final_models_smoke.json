@@ -1,0 +1,79 @@
+{
+  "filtered": {
+    "identity": {
+      "model_id": "NecTo_filtered_seed42_step150000",
+      "checkpoint_sha256": "c17a3c4ddc9c91c400ec8bf130b5dee3d5564d00f52be87ba65334fa6a233e85",
+      "inference_checkpoint_sha256": "c17a3c4ddc9c91c400ec8bf130b5dee3d5564d00f52be87ba65334fa6a233e85",
+      "parameters": 8123469,
+      "step": 150000,
+      "seed": 42,
+      "device": "cpu",
+      "checkpoint": "/cluster/data/hushantong/NecTo-main/data/model/auxiliary/filtered/step150000.pt",
+      "variant": "H30_atom_bb_allKreg",
+      "auxiliary_model": "filtered",
+      "training_config_sha256": "4ca893d0ec13e087d134d9404cd3dd68160186f7180429c65d5a807948605eb3"
+    },
+    "stability_score": -1.5785810031884466,
+    "binding_I_score": -7.7374634701163245,
+    "self_net_present": true,
+    "node_head_present": false
+  },
+  "node": {
+    "identity": {
+      "model_id": "NecTo_node_seed42_step150000",
+      "checkpoint_sha256": "0d8f2c7cf5ca3dc55589aa073a18449beb2edfba07e5269e77d4fd09137c416a",
+      "inference_checkpoint_sha256": "0d8f2c7cf5ca3dc55589aa073a18449beb2edfba07e5269e77d4fd09137c416a",
+      "parameters": 8048716,
+      "step": 150000,
+      "seed": 42,
+      "device": "cpu",
+      "checkpoint": "/cluster/data/hushantong/NecTo-main/data/model/auxiliary/node/step150000.pt",
+      "variant": "H30BB150k_NodeSiteEnergy",
+      "auxiliary_model": "node",
+      "training_config_sha256": "0dc8252525aa0c4df138a63ea5a2449705e31180a7aafdf67cc8eb943d0a9fa6"
+    },
+    "stability_score": 0.10683792151758098,
+    "binding_I_score": -0.6139766230278454,
+    "self_net_present": false,
+    "node_head_present": true,
+    "original_factory_export_forward_fields_byte_equal": [
+      "self_energy",
+      "atom_energy",
+      "edge_keep",
+      "K_energy",
+      "atom_target",
+      "atom_residue",
+      "atom_slot"
+    ],
+    "original_factory_max_error": 0.0
+  },
+  "none": {
+    "identity": {
+      "model_id": "NecTo_none_seed42_step150000",
+      "checkpoint_sha256": "b01c0d50fab3bedae3d5765a030511ed8abbb70df449b200fe1adc1c4f492f92",
+      "inference_checkpoint_sha256": "b01c0d50fab3bedae3d5765a030511ed8abbb70df449b200fe1adc1c4f492f92",
+      "parameters": 8042296,
+      "step": 150000,
+      "seed": 42,
+      "device": "cpu",
+      "checkpoint": "/cluster/data/hushantong/NecTo-main/data/model/auxiliary/none/step150000.pt",
+      "variant": "H30BB150k_NoSiteEnergy",
+      "auxiliary_model": "none",
+      "training_config_sha256": "9e6ca0bf1a9967a880f162f735936f96522d9537ad3ee62b8375269e57cb4c3a"
+    },
+    "stability_score": -2.2151540603881585,
+    "binding_I_score": -6.311006032079888,
+    "self_net_present": false,
+    "node_head_present": false,
+    "original_factory_export_forward_fields_byte_equal": [
+      "self_energy",
+      "atom_energy",
+      "edge_keep",
+      "K_energy",
+      "atom_target",
+      "atom_residue",
+      "atom_slot"
+    ],
+    "original_factory_max_error": 0.0
+  }
+}

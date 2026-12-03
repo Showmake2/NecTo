@@ -1,0 +1,191 @@
+{
+  "schema": "NecTo_Figure4b_related_block_bootstrap_quantiles_v1",
+  "b": {
+    "stab": [
+      {
+        "bin": "No hit",
+        "backgrounds": 58,
+        "proteins": 53,
+        "observations": 66947,
+        "blocks": 42,
+        "value": 0.6560697368630222,
+        "lo": 0.5964055410223366,
+        "q1": 0.6388663553120358,
+        "median": 0.6586276170250729,
+        "q3": 0.6760510405551375,
+        "hi": 0.7029992571687721,
+        "replicates": 5000,
+        "reason": null
+      },
+      {
+        "bin": "30–<70%",
+        "backgrounds": 84,
+        "proteins": 55,
+        "observations": 67354,
+        "blocks": 43,
+        "value": 0.6317657209858583,
+        "lo": 0.5776262245905078,
+        "q1": 0.6139432836980618,
+        "median": 0.6323318494638224,
+        "q3": 0.6497241711417057,
+        "hi": 0.6794315117616163,
+        "replicates": 5000,
+        "reason": null
+      },
+      {
+        "bin": "70–<100%",
+        "backgrounds": 135,
+        "proteins": 104,
+        "observations": 87437,
+        "blocks": 65,
+        "value": 0.6171146007923337,
+        "lo": 0.5558640858067018,
+        "q1": 0.5980014717210113,
+        "median": 0.6178248270595448,
+        "q3": 0.6374603303588968,
+        "hi": 0.6701963961576798,
+        "replicates": 5000,
+        "reason": null
+      },
+      {
+        "bin": "100%",
+        "backgrounds": 528,
+        "proteins": 253,
+        "observations": 146537,
+        "blocks": 193,
+        "value": 0.6559760717779028,
+        "lo": 0.6220518337353662,
+        "q1": 0.6441752992883791,
+        "median": 0.6556231148247513,
+        "q3": 0.667535444233299,
+        "hi": 0.688814056402803,
+        "replicates": 5000,
+        "reason": null
+      }
+    ],
+    "ppi": [
+      {
+        "bin": "No hit",
+        "lo": null,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "hi": null,
+        "value": 0.4907626647419073,
+        "blocks": 6,
+        "backgrounds": 42,
+        "observations": 852,
+        "replicates": 0,
+        "contexts": 26,
+        "reason": "fewer than 10 related blocks"
+      },
+      {
+        "bin": "30–<70%",
+        "lo": null,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "hi": null,
+        "value": 0.3580446563913724,
+        "blocks": 5,
+        "backgrounds": 29,
+        "observations": 468,
+        "replicates": 0,
+        "contexts": 17,
+        "reason": "fewer than 10 related blocks"
+      },
+      {
+        "bin": "70–<100%",
+        "lo": 0.32389975205764243,
+        "q1": 0.35995531750543086,
+        "median": 0.38391129284419856,
+        "q3": 0.41880944690656746,
+        "hi": 0.5434471284817302,
+        "value": 0.3834425491123319,
+        "blocks": 23,
+        "backgrounds": 71,
+        "observations": 1159,
+        "replicates": 10000,
+        "contexts": 43,
+        "reason": null
+      },
+      {
+        "bin": "100%",
+        "lo": 0.31819169873156156,
+        "q1": 0.39288026272437904,
+        "median": 0.4420328153277917,
+        "q3": 0.4811942381319487,
+        "hi": 0.5351547055355843,
+        "value": 0.4449513141821222,
+        "blocks": 43,
+        "backgrounds": 113,
+        "observations": 2610,
+        "replicates": 10000,
+        "contexts": 77,
+        "reason": null
+      }
+    ]
+  },
+  "method": {
+    "metric": "Observation-weighted mean of per-experimental-background Spearman correlations",
+    "replicate_def": "Resample related structure blocks with replacement within each identity stratum, with the same number of blocks as observed. Recompute weighted mean over all observations in selected blocks.",
+    "quantiles": [
+      0.025,
+      0.25,
+      0.5,
+      0.75,
+      0.975
+    ],
+    "quantile_interpolation": "numpy.quantile linear",
+    "box_semantics": "Bootstrap distribution of the weighted SPCC. Box = 25th–75th percentiles; line = median; whiskers = 2.5th and 97.5th percentiles; dot = point estimate on original stratum.",
+    "validation": "All seven frozen PPI and Stab inputs SHA-256 pinned or verified. Every eligible whisker recovers the original plotted interval. Sparse PPI strata have 6 and 5 blocks and retain point estimates only."
+  },
+  "provenance": {
+    "stab": {
+      "source": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/result2/exposure_v1/BB_per_background_with_strata.csv",
+      "sha256": "ee20b0626dd0b31122557376020c79eba180831eabeba83db2a12a57a07bb3a8",
+      "previous_panel": "stab/stability_identity_bins_fig2.csv",
+      "verification_receipt": "stab/stability_a_b_verification.json",
+      "seed_reinitialized_each_stratum": 20261028,
+      "eligible_backgrounds": 805,
+      "eligible_observations": 368275
+    },
+    "ppi": {
+      "analysis": {
+        "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/NecTo_Figure4_ExactI_20261125_v1/code/NecTo_Fig4_ExactI_Analysis.py",
+        "sha256": "804199293cc96dbe369ca6ebe9b16b579125c5bfc7e08c46d05cf0f1938b882f"
+      },
+      "input": {
+        "labels": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_labels.csv",
+          "sha256": "87dab1b6bf699c028d2acbeab05ce3c047491be100ab5184744c053c11fb31fc"
+        },
+        "baselines": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_baseline_scores.csv.gz",
+          "sha256": "42975e157d77684b3859f03ee4b7f108f3f331e5316f78485482ba2a148e4553"
+        },
+        "components": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/result3/components/component.csv",
+          "sha256": "c7189076021ac581085b2691dfd4af63e8e33b57e715e17f80e51fa80458fb02"
+        },
+        "exposure": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/exposure/two_query_delta_v1/complex_homology_delta.csv",
+          "sha256": "adb39670d945f33713ce2703f0399a0c29044709e37b0480d40f958ed5ac5356"
+        },
+        "blocks": {
+          "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_related_blocks.csv",
+          "sha256": "34bc837572295377deb93b534129ab5795d75743585ca81b6e4b880982a1e686"
+        }
+      },
+      "previous_panel": {
+        "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/NecTo_Figure4_ExactI_20261125_v1/analysis/ppi_identity_bins_fig2_I.csv",
+        "sha256": "976626342ee9672b3e5691bda13a7cb90dbaba883bd33cc8f9e9d73483da2323"
+      },
+      "source_label": "Figure 2e I_atom complete-comparator cohort",
+      "eligible_observations": 5089,
+      "eligible_backgrounds": 255,
+      "observation_id_hash": "8067520cffd53938912e6ad2ed6265430be3fc9187e8cb17529618fd80731560",
+      "seed": 20261104
+    }
+  }
+}

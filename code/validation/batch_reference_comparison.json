@@ -1,0 +1,17 @@
+{
+  "stability": {
+    "source_rows_inferred": 1215,
+    "complete_units_compared": 1215,
+    "maximum_absolute_error": 2.0062077965121716e-05,
+    "tolerance": 0.0001,
+    "passed": true
+  },
+  "binding": {
+    "prediction_ids_compared": 1,
+    "score_I_absolute_error": 2.3587926989421248e-07,
+    "score_full_absolute_error": 1.0599487723084167e-06,
+    "tolerance": 0.0001,
+    "passed": true
+  },
+  "scope": "CPU smoke using exact frozen input and original CUDA binding graph; not complete cohort inference"
+}

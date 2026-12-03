@@ -1,0 +1,83 @@
+"""Actual ESM-1v/MIF-ST inference for any prepared frozen stability dataset."""
+from pathlib import Path
+import argparse,hashlib,json,os,time
+import stable_io_v1 as io
+from inference_backends import ESM1v,MIFST,ESM2,MIF
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--job',required=True);ap.add_argument('--sha',required=True);a=ap.parse_args()
+ job=io.ref({'path':a.job,'sha256':a.sha});cfg=io.ref(job['runtime']);io.authorize(cfg,a.job,a.sha)
+ if not cfg.get('approved') or not cfg.get('production_forward_allowed'):raise RuntimeError('Prospectively frozen run contract required')
+ if cfg['worker_sha256']!=io.sha(__file__):raise RuntimeError('Worker identity changed')
+ device=cfg['device']
+ if device=='cuda:0':io.gate(job,a.sha)
+ elif device!='cpu' or os.environ.get('CUDA_VISIBLE_DEVICES')!='':raise RuntimeError('Explicit admitted GPU or CPU-only namespace required')
+ manifest=io.ref(job['input_manifest'])
+ if manifest['dataset']!=job['dataset'] or manifest['labels_read']:raise RuntimeError('Wrong label-free dataset input')
+ groups=manifest['groups'][job['group_range'][0]:job['group_range'][1]]
+ if not groups:raise RuntimeError('Empty original source range')
+ out=io.ROOT/job['method']/job['dataset'];out.mkdir(parents=True,exist_ok=True);done=out/(job['id']+'.completion.json')
+ if done.exists():
+  v=json.loads(done.read_bytes())
+  if v['job_sha256']!=a.sha:raise RuntimeError('Existing completion belongs to another job')
+  for ref in v['units']:io.ref(ref)
+  print(json.dumps({'status':'reused_completed_no_forward','rows':v['rows']}));return
+ pending=[];units=[]
+ for g in groups:
+  p=out/(g['key']+'.json')
+  if p.exists():
+   v=json.loads(p.read_bytes())
+   if v['job_sha256']!=a.sha or v['source']!=g['source'] or [r['id']for r in v['predictions']]!=[r['id']for r in g['rows']]:raise RuntimeError('Retained unit identity mismatch')
+   units.append({'path':str(p),'sha256':io.sha(p)})
+  else:pending.append((g,p))
+ if pending:
+  structural=job['method']in ('MIF-ST','MIF')
+  if structural:
+   import sys
+   sys.path.insert(0,str(Path(cfg['MIF_adapter']['path']).parent))
+   adapter=io.mod(cfg['MIF_adapter'],'frozen_MIF_geometry_only');model=(MIFST if job['method']=='MIF-ST'else MIF)(cfg['backend'],device,adapter)
+  elif job['method']in ('ESM-1v','ESM-2'):adapter=None;model=(ESM1v if job['method']=='ESM-1v'else ESM2)(cfg['backend'],device)
+  elif job['method']in ('PottsMPNN','ProteinMPNN'):
+   from coupled_backends import PottsMPNN,ProteinMPNN
+   adapter=None;model=(PottsMPNN if job['method']=='PottsMPNN'else ProteinMPNN)(cfg['backend'],device)
+  elif job['method']in ('NecTo','COORDinator','ProSST-4096','SaProt'):
+   from canonical_new_backends import NecTo,COORDinator,ProSST,SaProt
+   adapter=None;model={'NecTo':NecTo,'COORDinator':COORDinator,'ProSST-4096':ProSST,'SaProt':SaProt}[job['method']](cfg['backend'],device)
+  else:raise RuntimeError('No implemented backend for this method')
+  import torch
+  backend=getattr(model,'backend',None);mega_context=None;started=time.monotonic()
+  for g,p in pending:
+   if time.monotonic()-started>job['max_seconds']:raise TimeoutError('Finite inference range expired; preserve completed units')
+   rows=g['rows'];coordinates=None;valid=None
+   if g['kind']=='canonical':
+    if io.sha(g['payload']['path'])!=g['payload']['sha256']:raise RuntimeError('Canonical payload changed')
+    if structural:
+     sequence,coordinates,valid,identity=adapter.canonical_input(g['payload']['path'],g['payload']['sha256'],backend,cfg['MIF_mapping'])
+     rows=[adapter.remap_record(r,sequence,valid,identity)for r in rows]
+    else:sequence=torch.load(g['payload']['path'],map_location='cpu',weights_only=False)['seq']
+   elif g['kind']=='mega':
+    sequence=g['sequence']
+    if structural:
+     if mega_context is None:
+      c=io.mod(cfg['MIF_mega_input'],'accepted_MegaScale_RAM_input');ns,refs,records=c.inputs(str(io.P),backend);mega_context=(c,ns,records)
+     c,ns,records=mega_context;sequence,coordinates,valid,native_rows,_=c.load_background(g['source'],g['shard'],records,ns,backend)
+     if [r['id']for r in native_rows]!=[r['id']for r in rows] or any(x['changes']!=y['changes']for x,y in zip(native_rows,rows)):raise RuntimeError('Original MegaScale IDs or genotypes changed')
+   else:raise RuntimeError('No accepted input representation')
+   # Bind every genotype to the exact reference sequence before any forward.
+   # This also protects sequence-only backends, which do not use native mapping.
+   seqsha=hashlib.sha256(sequence.encode()).hexdigest()
+   for r in rows:
+    if not structural and 'reference_sequence_sha256'in r and r['reference_sequence_sha256']!=seqsha:raise RuntimeError('Original reference sequence changed')
+    if type(r['order'])is not int or r['order']<0 or len(r['changes'])!=r['order'] or len({pos for pos,aa in r['changes']})!=r['order']:raise RuntimeError('Original mutation order mismatch')
+    if any(type(pos)is not int or not 0<=pos<len(sequence) or sequence[pos]not in io.AA or aa not in io.AA or sequence[pos]==aa for pos,aa in r['changes']):raise RuntimeError('Original mutation target mismatch')
+   if hasattr(model,'score_payload'):
+    if g['kind']!='canonical':raise RuntimeError('This canonical backend requires its own native MegaScale adapter; reuse existing accepted outputs')
+    values,proof=model.score_payload(g['payload']['path'],g['payload']['sha256'],rows)
+   else:values,proof=model.score(sequence,rows,coordinates,valid)
+   if len(values)!=len(rows):raise RuntimeError('Missing predictions')
+   vector=io.pack(values);io.unpack(vector)
+   value={'schema':'remaining_stability_prediction_unit_v1','job_sha256':a.sha,'method':job['method'],'dataset':job['dataset'],'source':g['source'],
+       'predictions':[{'id':r['id'],'prediction':v,'order':r['order']}for r,v in zip(rows,values)],'vector':vector,'native_proof':proof,'labels_read':False}
+   io.write(p,value);units.append({'path':str(p),'sha256':io.sha(p)})
+ result={'status':'complete_dataset_range_no_metrics','job_sha256':a.sha,'method':job['method'],'dataset':job['dataset'],'rows':sum(len(g['rows'])for g in groups),'units':units,'labels_read':False,'public_snapshot_modified':False}
+ io.write(done,result);print(json.dumps({k:v for k,v in result.items()if k!='units'}))
+if __name__=='__main__':main()

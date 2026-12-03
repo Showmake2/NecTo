@@ -1,0 +1,5 @@
+# Run from NecTo-main: python -m pip install -r web/requirements.txt
+# The website itself uses Python's standard library and the separately packaged core.
+-r ../code/requirements.txt
+-e ./code
+-e ./web

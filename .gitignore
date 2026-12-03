@@ -1,16 +1,15 @@
-__pycache__/
-*.py[cod]
 .venv/
-node_modules/
+.analysis-venv/
+__pycache__/
+*.pyc
 *.egg-info/
-build/
 dist/
 outputs/
-reproduce/output/
-reproduce/figure_output/
-.DS_Store
-# Publish large assets as versioned release/data deposits, not ordinary Git blobs.
-weights/*.pt
-data/training/*.csv.gz
-data/training/*.npy.gz
-data/results/**/*.csv.gz
+output/
+node_modules/
+build/
+.runtime/
+.NecTo-runtime/
+# Selected small inputs are tracked; larger groups are release assets.
+/data/model/
+/data/paper/

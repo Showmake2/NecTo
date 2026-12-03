@@ -1,0 +1,31 @@
+{
+  "schema": "NecTo-downloads-v1",
+  "repository": "https://github.com/Showmake2/NecTo",
+  "tag": "manuscript-2026-12-03",
+  "archives": [
+    {
+      "file": "NecTo-main-paper-data.zip",
+      "bytes": 548556175,
+      "sha256": "2671be1fce5f06ff08443d9a775e03434367fd1320a341aa9534761527c4c13f",
+      "files": 2061,
+      "url": "https://github.com/Showmake2/NecTo/releases/download/manuscript-2026-12-03/NecTo-main-paper-data.zip",
+      "group": "paper-data"
+    },
+    {
+      "file": "NecTo-main-trajectory-models.zip",
+      "bytes": 482833730,
+      "sha256": "3f433c65888b52555cd75e84de5fd37653851082f434d11ea8f1d7424647e3d4",
+      "files": 17,
+      "url": "https://github.com/Showmake2/NecTo/releases/download/manuscript-2026-12-03/NecTo-main-trajectory-models.zip",
+      "group": "trajectory-models"
+    },
+    {
+      "file": "NecTo-main-auxiliary-models.zip",
+      "bytes": 1437213076,
+      "sha256": "4f5308bee10e9709f7de1e403568f4237a06233cd3b4d7b83b61c2a8a5ae75f3",
+      "files": 49,
+      "url": "https://github.com/Showmake2/NecTo/releases/download/manuscript-2026-12-03/NecTo-main-auxiliary-models.zip",
+      "group": "auxiliary-models"
+    }
+  ]
+}

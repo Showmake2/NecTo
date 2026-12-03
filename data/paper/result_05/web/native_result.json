@@ -1,0 +1,914 @@
+{
+  "id": "b75997e88894973b61dcb060",
+  "selected": "A:HIS44 O",
+  "report": {
+    "model": "BB150k",
+    "model_id": "NecTo_BB150k_seed42_20261115_v1",
+    "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "readout": "I",
+    "target": {
+      "chain": "B",
+      "number": 146,
+      "insertion": "",
+      "wt": "S",
+      "mutant": "R"
+    },
+    "score": 0.9228486981863853,
+    "atom_sum": 0.9228486981863853,
+    "pair_sum": 0,
+    "rows": [
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "O",
+        "wt": -0.007732647005468607,
+        "mutant": -0.08511630445718765,
+        "delta": 0.07738365745171905,
+        "serial": 328
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "O",
+        "wt": 0.0011292512062937021,
+        "mutant": -0.07421902567148209,
+        "delta": 0.07534827687777579,
+        "serial": 322
+      },
+      {
+        "chain": "A",
+        "number": 252,
+        "insertion": "",
+        "residue": "ALA",
+        "atom_name": "O",
+        "wt": -0.005045946221798658,
+        "mutant": -0.05276063084602356,
+        "delta": 0.0477146846242249,
+        "serial": 1852
+      },
+      {
+        "chain": "A",
+        "number": 40,
+        "insertion": "",
+        "residue": "MET",
+        "atom_name": "CE",
+        "wt": 0.01670801267027855,
+        "mutant": -0.028293395414948463,
+        "delta": 0.04500140808522701,
+        "serial": 304
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "O",
+        "wt": -0.004853833466768265,
+        "mutant": -0.04508970305323601,
+        "delta": 0.04023586958646774,
+        "serial": 345
+      },
+      {
+        "chain": "A",
+        "number": 42,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "O",
+        "wt": -0.004735148977488279,
+        "mutant": -0.044331617653369904,
+        "delta": 0.039596468675881624,
+        "serial": 316
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "O",
+        "wt": 0.0007732603116892278,
+        "mutant": -0.035173382610082626,
+        "delta": 0.035946642921771854,
+        "serial": 308
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "CG2",
+        "wt": 0.007091698236763477,
+        "mutant": -0.02665219083428383,
+        "delta": 0.033743889071047306,
+        "serial": 341
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "O",
+        "wt": -0.0021582713816314936,
+        "mutant": -0.035643212497234344,
+        "delta": 0.03348494111560285,
+        "serial": 338
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "O",
+        "wt": -0.010890347883105278,
+        "mutant": -0.04268375411629677,
+        "delta": 0.03179340623319149,
+        "serial": 1857
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "OD2",
+        "wt": -0.002078257966786623,
+        "mutant": -0.03263778239488602,
+        "delta": 0.030559524428099394,
+        "serial": 312
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "C",
+        "wt": 0.008784287609159946,
+        "mutant": -0.017869308590888977,
+        "delta": 0.026653596200048923,
+        "serial": 327
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "CB",
+        "wt": 0.00479548005387187,
+        "mutant": -0.021334603428840637,
+        "delta": 0.026130083482712507,
+        "serial": 339
+      },
+      {
+        "chain": "A",
+        "number": 40,
+        "insertion": "",
+        "residue": "MET",
+        "atom_name": "SD",
+        "wt": 0.01194929238408804,
+        "mutant": -0.013481948524713516,
+        "delta": 0.025431240908801556,
+        "serial": 303
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "ND1",
+        "wt": 0.01662771962583065,
+        "mutant": -0.00799390859901905,
+        "delta": 0.0246216282248497,
+        "serial": 331
+      },
+      {
+        "chain": "A",
+        "number": 252,
+        "insertion": "",
+        "residue": "ALA",
+        "atom_name": "CB",
+        "wt": 0.012654085643589497,
+        "mutant": -0.011270820163190365,
+        "delta": 0.02392490580677986,
+        "serial": 1853
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "CG1",
+        "wt": 0.0007712900405749679,
+        "mutant": -0.022684980183839798,
+        "delta": 0.023456270224414766,
+        "serial": 340
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "NE2",
+        "wt": 0.006097577046602964,
+        "mutant": -0.01613314263522625,
+        "delta": 0.022230719681829214,
+        "serial": 334
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "N",
+        "wt": -0.0035390667617321014,
+        "mutant": 0.01673172228038311,
+        "delta": -0.02027078904211521,
+        "serial": 1854
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "C",
+        "wt": -0.00047567073488608,
+        "mutant": -0.020744405686855316,
+        "delta": 0.020268734951969236,
+        "serial": 337
+      },
+      {
+        "chain": "A",
+        "number": 40,
+        "insertion": "",
+        "residue": "MET",
+        "atom_name": "CB",
+        "wt": 0.007646084297448397,
+        "mutant": -0.012461851350963116,
+        "delta": 0.020107935648411512,
+        "serial": 301
+      },
+      {
+        "chain": "A",
+        "number": 211,
+        "insertion": "",
+        "residue": "TYR",
+        "atom_name": "OH",
+        "wt": -0.0005204803310334682,
+        "mutant": -0.020570186898112297,
+        "delta": 0.02004970656707883,
+        "serial": 1540
+      },
+      {
+        "chain": "A",
+        "number": 40,
+        "insertion": "",
+        "residue": "MET",
+        "atom_name": "CG",
+        "wt": 0.008199251256883144,
+        "mutant": -0.009799295105040073,
+        "delta": 0.017998546361923218,
+        "serial": 302
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "CG",
+        "wt": 0.009747407399117947,
+        "mutant": -0.006754988804459572,
+        "delta": 0.01650239620357752,
+        "serial": 330
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "CB",
+        "wt": 0.002230905694887042,
+        "mutant": -0.010994859971106052,
+        "delta": 0.013225765665993094,
+        "serial": 323
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "C",
+        "wt": 0.004040072672069073,
+        "mutant": -0.009164524264633656,
+        "delta": 0.013204596936702728,
+        "serial": 321
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "CB",
+        "wt": 0.013388353399932384,
+        "mutant": 0.0004875176528003067,
+        "delta": 0.012900835747132078,
+        "serial": 329
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "CA",
+        "wt": 0.0025602872483432293,
+        "mutant": -0.010318021290004253,
+        "delta": 0.012878308538347483,
+        "serial": 336
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "OG",
+        "wt": -0.006254601292312145,
+        "mutant": 0.005253059323877096,
+        "delta": -0.011507660616189241,
+        "serial": 324
+      },
+      {
+        "chain": "A",
+        "number": 126,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CD1",
+        "wt": 0.0030906544998288155,
+        "mutant": -0.0080688102170825,
+        "delta": 0.011159464716911316,
+        "serial": 941
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "CD2",
+        "wt": 0.0098491832613945,
+        "mutant": -0.0012958325678482652,
+        "delta": 0.011145015829242766,
+        "serial": 332
+      },
+      {
+        "chain": "A",
+        "number": 126,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CG",
+        "wt": 0.003560925368219614,
+        "mutant": -0.007556757889688015,
+        "delta": 0.011117683257907629,
+        "serial": 940
+      },
+      {
+        "chain": "A",
+        "number": 47,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "N",
+        "wt": -0.010558686219155788,
+        "mutant": -0.00044792756671085954,
+        "delta": -0.010110758652444929,
+        "serial": 348
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "CA",
+        "wt": 0.008471444249153137,
+        "mutant": -0.0015649563865736127,
+        "delta": 0.01003640063572675,
+        "serial": 326
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "N",
+        "wt": 0.004046248737722635,
+        "mutant": 0.013982360251247883,
+        "delta": -0.009936111513525248,
+        "serial": 319
+      },
+      {
+        "chain": "A",
+        "number": 252,
+        "insertion": "",
+        "residue": "ALA",
+        "atom_name": "C",
+        "wt": 0.00040997163159772754,
+        "mutant": -0.009109051898121834,
+        "delta": 0.009519023529719561,
+        "serial": 1851
+      },
+      {
+        "chain": "A",
+        "number": 126,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CD2",
+        "wt": 0.0013197066728025675,
+        "mutant": -0.006739610806107521,
+        "delta": 0.008059317478910089,
+        "serial": 942
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "C",
+        "wt": 0.0018684734823182225,
+        "mutant": -0.0061875320971012115,
+        "delta": 0.008056005579419434,
+        "serial": 344
+      },
+      {
+        "chain": "A",
+        "number": 252,
+        "insertion": "",
+        "residue": "ALA",
+        "atom_name": "CA",
+        "wt": 0.0029241330921649933,
+        "mutant": -0.005055615212768316,
+        "delta": 0.00797974830493331,
+        "serial": 1850
+      },
+      {
+        "chain": "A",
+        "number": 124,
+        "insertion": "",
+        "residue": "GLU",
+        "atom_name": "OE1",
+        "wt": 0.0007810364477336407,
+        "mutant": -0.006888870615512133,
+        "delta": 0.007669907063245773,
+        "serial": 924
+      },
+      {
+        "chain": "A",
+        "number": 124,
+        "insertion": "",
+        "residue": "GLU",
+        "atom_name": "OE2",
+        "wt": 0.0010755150578916073,
+        "mutant": -0.006433437112718821,
+        "delta": 0.007508952170610428,
+        "serial": 925
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "N",
+        "wt": 0.007076729089021683,
+        "mutant": -0.00012926841736771166,
+        "delta": 0.007205997506389394,
+        "serial": 325
+      },
+      {
+        "chain": "A",
+        "number": 43,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "CA",
+        "wt": 0.0016109405551105738,
+        "mutant": -0.005251402035355568,
+        "delta": 0.006862342590466142,
+        "serial": 320
+      },
+      {
+        "chain": "A",
+        "number": 234,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CG",
+        "wt": 0.0019618701189756393,
+        "mutant": -0.0041025071404874325,
+        "delta": 0.006064377259463072,
+        "serial": 1703
+      },
+      {
+        "chain": "A",
+        "number": 251,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "C",
+        "wt": -0.0006499721202999353,
+        "mutant": -0.006506737321615219,
+        "delta": 0.005856765201315284,
+        "serial": 1843
+      },
+      {
+        "chain": "A",
+        "number": 211,
+        "insertion": "",
+        "residue": "TYR",
+        "atom_name": "CZ",
+        "wt": 0.0022225736174732447,
+        "mutant": -0.003402631264179945,
+        "delta": 0.00562520488165319,
+        "serial": 1539
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CD",
+        "wt": -0.000738506147172302,
+        "mutant": -0.006009433418512344,
+        "delta": 0.005270927271340042,
+        "serial": 1860
+      },
+      {
+        "chain": "A",
+        "number": 250,
+        "insertion": "",
+        "residue": "TYR",
+        "atom_name": "O",
+        "wt": -0.0005777991027571261,
+        "mutant": -0.005341390147805214,
+        "delta": 0.004763591045048088,
+        "serial": 1832
+      },
+      {
+        "chain": "A",
+        "number": 234,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CB",
+        "wt": 0.00014584511518478394,
+        "mutant": -0.004548471421003342,
+        "delta": 0.004694316536188126,
+        "serial": 1702
+      },
+      {
+        "chain": "A",
+        "number": 252,
+        "insertion": "",
+        "residue": "ALA",
+        "atom_name": "N",
+        "wt": 0.006677136290818453,
+        "mutant": 0.0025457285810261965,
+        "delta": 0.004131407709792256,
+        "serial": 1849
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "N",
+        "wt": 0.005052738822996616,
+        "mutant": 0.008869831450283527,
+        "delta": -0.003817092627286911,
+        "serial": 342
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "OD1",
+        "wt": 0.001823092927224934,
+        "mutant": -0.00198805658146739,
+        "delta": 0.003811149508692324,
+        "serial": 311
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "CA",
+        "wt": 0.0015746920835226774,
+        "mutant": -0.0021661443170160055,
+        "delta": 0.003740836400538683,
+        "serial": 343
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "CG",
+        "wt": 0.0028171248268336058,
+        "mutant": 0.006534821819514036,
+        "delta": -0.0037176969926804304,
+        "serial": 310
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "CB",
+        "wt": 0.0005286387749947608,
+        "mutant": -0.0028463653288781643,
+        "delta": 0.003375004103872925,
+        "serial": 346
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "C",
+        "wt": -0.0006542768096551299,
+        "mutant": -0.0036711525171995163,
+        "delta": 0.0030168757075443864,
+        "serial": 1856
+      },
+      {
+        "chain": "A",
+        "number": 45,
+        "insertion": "",
+        "residue": "VAL",
+        "atom_name": "N",
+        "wt": -0.013180806301534176,
+        "mutant": -0.016080299392342567,
+        "delta": 0.0028994930908083916,
+        "serial": 335
+      },
+      {
+        "chain": "A",
+        "number": 211,
+        "insertion": "",
+        "residue": "TYR",
+        "atom_name": "CE2",
+        "wt": 0.0012078681029379368,
+        "mutant": -0.0014190895017236471,
+        "delta": 0.002626957604661584,
+        "serial": 1538
+      },
+      {
+        "chain": "A",
+        "number": 44,
+        "insertion": "",
+        "residue": "HIS",
+        "atom_name": "CE1",
+        "wt": 0.009360585361719131,
+        "mutant": 0.006891919765621424,
+        "delta": 0.0024686655960977077,
+        "serial": 333
+      },
+      {
+        "chain": "A",
+        "number": 251,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "O",
+        "wt": -0.0002480472612660378,
+        "mutant": -0.002312807831913233,
+        "delta": 0.002064760570647195,
+        "serial": 1844
+      },
+      {
+        "chain": "A",
+        "number": 251,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CA",
+        "wt": 0.0003280447272118181,
+        "mutant": -0.0011553192744031549,
+        "delta": 0.001483364001614973,
+        "serial": 1842
+      },
+      {
+        "chain": "A",
+        "number": 211,
+        "insertion": "",
+        "residue": "TYR",
+        "atom_name": "CE1",
+        "wt": 0.0007920687203295529,
+        "mutant": -0.0006811029743403196,
+        "delta": 0.0014731716946698725,
+        "serial": 1537
+      },
+      {
+        "chain": "A",
+        "number": 251,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CD1",
+        "wt": 0.00006789077451685444,
+        "mutant": -0.0011164838215336204,
+        "delta": 0.0011843745960504748,
+        "serial": 1847
+      },
+      {
+        "chain": "A",
+        "number": 46,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "OG",
+        "wt": -0.0003506334905978292,
+        "mutant": 0.0008335873717442155,
+        "delta": -0.0011842208623420447,
+        "serial": 347
+      },
+      {
+        "chain": "A",
+        "number": 234,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CD",
+        "wt": 0.00012410378258209676,
+        "mutant": -0.000693654001224786,
+        "delta": 0.0008177577838068828,
+        "serial": 1704
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "N",
+        "wt": -0.00006841064896434546,
+        "mutant": 0.0006707005086354911,
+        "delta": -0.0007391111575998366,
+        "serial": 305
+      },
+      {
+        "chain": "A",
+        "number": 47,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CB",
+        "wt": -0.00007109045691322535,
+        "mutant": -0.0007174244383350015,
+        "delta": 0.0006463339814217761,
+        "serial": 352
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CA",
+        "wt": -0.0001351352548226714,
+        "mutant": -0.0006724028498865664,
+        "delta": 0.000537267595063895,
+        "serial": 1855
+      },
+      {
+        "chain": "A",
+        "number": 42,
+        "insertion": "",
+        "residue": "SER",
+        "atom_name": "C",
+        "wt": -0.0010961053194478154,
+        "mutant": -0.0015583294443786144,
+        "delta": 0.000462224124930799,
+        "serial": 315
+      },
+      {
+        "chain": "A",
+        "number": 41,
+        "insertion": "",
+        "residue": "ASP",
+        "atom_name": "C",
+        "wt": 0.00023429615248460323,
+        "mutant": 0.00007561378151876852,
+        "delta": 0.0001586823709658347,
+        "serial": 307
+      },
+      {
+        "chain": "A",
+        "number": 253,
+        "insertion": "",
+        "residue": "PRO",
+        "atom_name": "CG",
+        "wt": 0.000004022856955998577,
+        "mutant": -0.00012476353731472045,
+        "delta": 0.00012878639427071903,
+        "serial": 1859
+      },
+      {
+        "chain": "A",
+        "number": 40,
+        "insertion": "",
+        "residue": "MET",
+        "atom_name": "CA",
+        "wt": 0.00003699914668686688,
+        "mutant": -0.0000304449386021588,
+        "delta": 0.00006744408528902568,
+        "serial": 298
+      },
+      {
+        "chain": "A",
+        "number": 47,
+        "insertion": "",
+        "residue": "LEU",
+        "atom_name": "CA",
+        "wt": 0.000011335599992889911,
+        "mutant": -0.000036371911846799776,
+        "delta": 0.00004770751183968969,
+        "serial": 349
+      },
+      {
+        "chain": "A",
+        "number": 124,
+        "insertion": "",
+        "residue": "GLU",
+        "atom_name": "CD",
+        "wt": 0.000002329365543118911,
+        "mutant": 0.0000015352276250268915,
+        "delta": 7.941379180920194e-7,
+        "serial": 923
+      }
+    ],
+    "alternatives": [
+      {
+        "mutant": "T",
+        "score": 1.240676456119445
+      },
+      {
+        "mutant": "L",
+        "score": 1.2277863929402884
+      },
+      {
+        "mutant": "R",
+        "score": 0.9228486981863853
+      },
+      {
+        "mutant": "K",
+        "score": 0.8715133124171075
+      },
+      {
+        "mutant": "Y",
+        "score": 0.8503639172645308
+      },
+      {
+        "mutant": "H",
+        "score": 0.7918767973774266
+      },
+      {
+        "mutant": "F",
+        "score": 0.7085119086377745
+      },
+      {
+        "mutant": "V",
+        "score": 0.6371210614840948
+      },
+      {
+        "mutant": "Q",
+        "score": 0.6198058195416252
+      },
+      {
+        "mutant": "M",
+        "score": 0.5201717136121715
+      },
+      {
+        "mutant": "I",
+        "score": 0.05082158161758343
+      },
+      {
+        "mutant": "N",
+        "score": 0.04482960699743899
+      },
+      {
+        "mutant": "E",
+        "score": -0.005031202256844836
+      },
+      {
+        "mutant": "W",
+        "score": -0.21834267969130394
+      },
+      {
+        "mutant": "C",
+        "score": -0.2625520551580536
+      },
+      {
+        "mutant": "A",
+        "score": -0.46918973055380775
+      },
+      {
+        "mutant": "D",
+        "score": -0.8003054450488634
+      },
+      {
+        "mutant": "G",
+        "score": -1.4970231652664552
+      },
+      {
+        "mutant": "P",
+        "score": -2.441107281271343
+      }
+    ]
+  }
+}

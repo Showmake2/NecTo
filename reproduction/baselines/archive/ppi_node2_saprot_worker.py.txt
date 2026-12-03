@@ -1,0 +1,70 @@
+"""SaProt native joint target mask, 21-state structural marginal log-odds."""
+import native_worker_v3 as base
+from pathlib import Path
+import os,sys,json,hashlib,tempfile,subprocess,collections
+R=base.R;AA=base.AA;SS='pynwrqhgdlvtmfsaeikc#'
+sys.path.insert(0,str(R/'runtime_aux'))
+class SaProt:
+ def __init__(self,method,smoke):
+  import torch,numpy as np,transformers
+  from transformers import EsmTokenizer,EsmConfig,EsmForMaskedLM
+  self.torch=torch;self.np=np;self.m=method;self.smoke=smoke;self.parser=base.native_source();self.root=R/'vendor/SaProt'
+  torch.set_num_threads(1);torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_per_process_memory_fraction(.26)
+  w=self.root/'pytorch_model.bin';assert base.sha(w)=='f37c51299a3ee31ead2823b835300e5d12f60453a2f69d2b977aa2a36b99641a';raw=json.loads((self.root/'config.json').read_text());assert raw['position_embedding_type']=='rotary' and raw['vocab_size']==446
+  state=torch.load(w,map_location='cpu',weights_only=True);model=EsmForMaskedLM(EsmConfig(**raw));missing={'esm.contact_head.regression.bias','esm.contact_head.regression.weight','esm.embeddings.position_embeddings.weight'};assert set(model.state_dict())-set(state)==missing and set(state)-set(model.state_dict())=={'esm.embeddings.position_ids'}
+  model.esm.contact_head=None;model.esm.embeddings.position_embeddings=None;model.esm.embeddings.register_buffer('position_ids',state['esm.embeddings.position_ids'],persistent=True);model.load_state_dict(state,strict=True);assert sum(p.numel() for p in model.parameters())==651571646;del state
+  self.model=model.eval().float().to('cuda:0');self.tokenizer=EsmTokenizer.from_pretrained(str(self.root),local_files_only=True);self.vocab=self.tokenizer.get_vocab();assert len(self.vocab)==446
+  self.cache=R/'native_profiles/SaProt';self.cache.mkdir(parents=True,exist_ok=True);self.bad={}
+ def native_chain(self,job,s,chain):
+  ids=[i for i,k in enumerate(s.residue_ids) if k[0]==chain];expected=''.join(s.sequence[i] for i in ids)
+  key=hashlib.sha256((job['native_pdb_sha256']+chain).encode()).hexdigest();receipt=self.cache/(key+'.tokens.json')
+  if receipt.exists():meta=json.loads(receipt.read_text())
+  else:
+   with tempfile.TemporaryDirectory(dir=R/'tmp') as d:
+    p=Path(d)/'chain.pdb';p.write_text('\n'.join(l for l in Path(job['native_pdb']).read_text().splitlines() if l.startswith(('ATOM  ','HETATM')) and l[21]==chain)+'\nTER\nEND\n');out=Path(d)/'tokens.tsv'
+    command=[str(R/'tools/foldseek'),'structureto3didescriptor','-v','0','--threads','1','--chain-name-mode','1',str(p),str(out)];result=subprocess.run(command,capture_output=True,timeout=300,text=True)
+    if result.returncode!=0:raise ValueError('native_foldseek_failed:'+result.stderr[-300:])
+    emitted=[l.split('\t') for l in out.read_text().splitlines()];assert emitted;seq,ss=emitted[0][1:3];ss=ss.lower();assert len(seq)==len(ss) and set(ss)<=set(SS)
+   starts=[i for i in range(len(expected)-len(seq)+1) if expected[i:i+len(seq)]==seq]
+   if len(starts)!=1:raise ValueError('native_fragment_mapping_ambiguous_or_mismatched')
+   begin=starts[0];meta=dict(source_PDB_sha256=job['native_pdb_sha256'],chain=chain,aa_sequence=seq,structure_sequence=ss,canonical_start=begin,retained_residue_keys=[s.residue_ids[i] for i in ids[begin:begin+len(seq)]],native_first_fragment=True);base.atom(receipt,meta)
+  seq=meta['aa_sequence'];ss=meta['structure_sequence'];begin=meta['canonical_start'];assert 3<len(seq)<=2048
+  tokens=[(a if a in AA else '#')+b for a,b in zip(seq,ss)];lookup={i:j for j,i in enumerate(ids[begin:begin+len(seq)])};return tokens,lookup,key,meta
+ def profile(self,tokens,positions,key):
+  torch,np=self.torch,self.np;digest=hashlib.sha256((key+json.dumps(positions)).encode()).hexdigest();p=self.cache/(digest+'.npz')
+  if p.exists():return np.load(p)['profile']
+  if digest in self.bad:raise ValueError(self.bad[digest])
+  masked=tokens.copy()
+  for j in positions:masked[j]='#'+masked[j][1]
+  try:
+   encoded=self.tokenizer([' '.join(masked)],return_tensors='pt');assert encoded['input_ids'].shape[1]==len(tokens)+2
+   with torch.inference_mode():logits=self.model(**{k:v.to('cuda:0') for k,v in encoded.items()}).logits[0]
+   if self.smoke:
+    with torch.inference_mode():again=self.model(**{k:v.to('cuda:0') for k,v in encoded.items()}).logits[0]
+    assert torch.equal(logits,again)
+   values=[]
+   for j in positions:
+    lp=logits[j+1].double();marginal=torch.stack([torch.logsumexp(lp[self.vocab[a+SS[0]]:self.vocab[a+SS[0]]+21],dim=-1) for a in AA]);wt=AA.index(tokens[j][0]);values.append((marginal-marginal[wt]).cpu().numpy())
+   profile=np.stack(values);assert np.isfinite(profile).all();part=p.with_suffix('.partial.npz');np.savez_compressed(part,profile=profile);part.replace(p);return profile
+  except Exception as e:self.bad[digest]=repr(e);raise
+ def predict(self,job,rows):
+  s,good,src,bad=base.input_case(job,rows,self.parser);yield from bad
+  if not good:return
+  original={r['prediction_id']:r for r in rows};chains={};errors={}
+  for chain in dict.fromkeys(s.residue_ids[i][0] for r in good for i,a in r['genotype']):
+   try:chains[chain]=self.native_chain(job,s,chain)
+   except Exception as e:errors[chain]=repr(e)
+  for row in good:
+   raw={};total=0.;why=None
+   try:
+    for chain in dict.fromkeys(s.residue_ids[i][0] for i,a in row['genotype']):
+     changes=[(i,a) for i,a in row['genotype'] if s.residue_ids[i][0]==chain and AA[a]!=s.sequence[i]]
+     if not changes:continue
+     if chain in errors:why=errors[chain];break
+     tokens,lookup,key,meta=chains[chain]
+     if any(i not in lookup for i,a in changes):why='target_outside_native_emitted_fragment';break
+     changes=[(lookup[i],a) for i,a in changes];positions=sorted({j for j,a in changes});profile=self.profile(tokens,positions,key);value=sum(float(profile[positions.index(j),a]) for j,a in changes);total+=value;raw[chain]=dict(score=value,joint_mask_sites=positions,token_cache=key,fragment=meta)
+    yield original[row['input_id']],None if why else total,'NA_input_unsupported' if why else 'ok',why,dict(chain_scores=raw,readout='native_joint_mask_structural_marginal_logodds',full_native_class_strict_load_passed=False,scoring_subgraph_strict_load=True)
+   except Exception as e:yield original[row['input_id']],None,'prediction_failure',repr(e),dict(chain_scores=raw)
+base.Native=SaProt
+if __name__=='__main__':base.main()

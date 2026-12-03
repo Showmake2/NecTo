@@ -1,0 +1,178 @@
+{
+  "query_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "consumers": [
+    {
+      "key": "ppi_2XBB",
+      "task": "ppi",
+      "chain": "C",
+      "mutable_native_indices": [
+        382,
+        384,
+        421,
+        422,
+        443,
+        446,
+        447,
+        448,
+        449,
+        450
+      ],
+      "input_sha256": "8cc5e3329876be1dd33a95a04821b7e59772f54ad457818f90f550b5e258a910"
+    },
+    {
+      "key": "stability_1UBQ",
+      "task": "stability",
+      "chain": "A",
+      "mutable_native_indices": [
+        11,
+        12,
+        15,
+        16,
+        19,
+        21,
+        24,
+        27,
+        29,
+        33,
+        35,
+        38,
+        39,
+        40,
+        46,
+        50,
+        54,
+        56,
+        63,
+        72
+      ],
+      "input_sha256": "540301987a2cc909d2faed68ff45e570499e7dc68dfc9d6c621181107a6d23ce"
+    }
+  ],
+  "status": "ready_new",
+  "post_count": 1,
+  "historical_existing_MSA_retrieval_seconds": null,
+  "actual_total_active_seconds": 26.596539210993797,
+  "elapsed_submission_to_available_seconds": 26.596526622772217,
+  "alignment": {
+    "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/alignments/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.a2m",
+    "sha256": "fb6d3df0345ab724435717e07f6d554a4c5d641938cb42f9057760704a6b1545",
+    "records": 21576,
+    "query_exact": true,
+    "ticket": "teaD7s9Zgrc4P3Yj_z16v1V0UDxavt14ZtNuSw",
+    "tar_sha256": "0a0db3156c06be298f93b19d1557b706c978014ee4f1bba07258d47c24564608",
+    "retrieval_receipt": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/ledger/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.json",
+    "source": "real_ColabFold_env_single_query_native_conversion",
+    "retrieval_actual_active_seconds": 26.596539210993797,
+    "retrieval_elapsed_submission_to_available_seconds": 26.596526622772217
+  },
+  "public_PDB_query": true,
+  "updated_unix": 1792121710.6783025,
+  "active_segments": [
+    {
+      "started_unix": 1792121684.0817528,
+      "finished_unix": 1792121710.6782904,
+      "seconds": 26.596539210993797
+    }
+  ],
+  "first_submission_intent_unix": 1792121684.0817547,
+  "request": {
+    "host": "https://api.colabfold.com",
+    "route": "/ticket/msa",
+    "mode": "env",
+    "query_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+    "user_agent": "ProteinPotts-public-zero-shot-benchmark/1.0"
+  },
+  "ticket_id": "teaD7s9Zgrc4P3Yj_z16v1V0UDxavt14ZtNuSw",
+  "remote_status": "COMPLETE",
+  "submission_seconds": 1.060597957111895,
+  "http_events": [
+    {
+      "method": "GET",
+      "route": "/result/download/teaD7s9Zgrc4P3Yj_z16v1V0UDxavt14ZtNuSw",
+      "attempt": 1,
+      "bytes": 1218175,
+      "seconds": 24.923582183895633,
+      "success": true
+    }
+  ],
+  "download_seconds": 24.936156139010563,
+  "raw_tar": {
+    "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/raw/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa/response.tar.gz",
+    "bytes": 1218175,
+    "sha256": "0a0db3156c06be298f93b19d1557b706c978014ee4f1bba07258d47c24564608"
+  },
+  "conversion": {
+    "native_raw_members": [
+      {
+        "filename": "uniref.a3m",
+        "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/raw/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa/uniref.a3m",
+        "sha256": "b917a1a292d85e1aa46d462cb2b96469c2dcc0beaacf5c5e0b8c54315f4eba07"
+      },
+      {
+        "filename": "bfd.mgnify30.metaeuk30.smag30.a3m",
+        "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/raw/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa/bfd.mgnify30.metaeuk30.smag30.a3m",
+        "sha256": "fca15639415a58e2d77345b158e6538f54957734935bb527dcdffc1a6778b266"
+      }
+    ],
+    "merged_A3M_path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/raw/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.a3m",
+    "merged_A3M_sha256": "ae41dff7b31529d839eb93929f93a867003558fd14d30f5ac8645b601d6e2d26",
+    "records": 21576,
+    "query_exact": true,
+    "query_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+    "conversion": "native_two_file_NUL_query_blocks; remove_[a-z.]; first_duplicate_header_kept; remove_repeated_WT; canonical_WT_header",
+    "client_path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/code/retrieval_client.py",
+    "client_sha256": "494e2447cdeb473f93f3b730a816104cee4e895cb38f4d9c763ab769a90db951",
+    "conversion_function": "native_convert_archive",
+    "conversion_source_sha256": "d783edaaa6dbebe13a7a15211491eaa970a970654266ec8debfc30b980555736",
+    "native_reference_path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/code/venus_retrieval_native_reference.py",
+    "native_reference_sha256": "b84b3445caa423bcc31ef4f7e6990dfb8335cad524f6d3fab6000547bbbd61ef"
+  },
+  "native_tokenizer_validation": {
+    "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/alignments/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.a2m.candidate",
+    "expected_sha256": null,
+    "bytes": 2974758,
+    "sha256": "fb6d3df0345ab724435717e07f6d554a4c5d641938cb42f9057760704a6b1545",
+    "status": "ok",
+    "exceptional_rows_verified_with_native_tokenizer": 68,
+    "tokenizer_vocabulary_size": 25,
+    "tokenizer_validation_no_model_weights": true,
+    "tokenizer_metadata": [
+      {
+        "path": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025/vocab.txt",
+        "expected_sha256": null,
+        "bytes": 70,
+        "sha256": "89b5c54e41dff9efbc23323f0750ab329585cb01ccb77144dd8838adddaf358c",
+        "status": "ok"
+      },
+      {
+        "path": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025/tokenizer_config.json",
+        "expected_sha256": null,
+        "bytes": 1100,
+        "sha256": "4936dbd615e4bf865502171fcf6e281f9e77d31061439ee7fa1e1396cb6bf182",
+        "status": "ok"
+      },
+      {
+        "path": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025/special_tokens_map.json",
+        "expected_sha256": null,
+        "bytes": 125,
+        "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+        "status": "ok"
+      }
+    ],
+    "records": 21576,
+    "non_WT_records": 21575,
+    "query_exact": true,
+    "query_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+    "native_preprocessing": "complete_header_dict; nonfinal_upper_gap_dot_to_pad; final_raw; native_tokenizer_for_exceptional",
+    "native_readable_X_count": 111,
+    "alignment_bytes_modified": false
+  },
+  "available_unix": 1792121710.6782813,
+  "processing_and_validation_seconds": 0.5649289998691529,
+  "known_active_segment_seconds": 26.596539210993797,
+  "interrupted_segments_without_duration": 0,
+  "active_time_limit_seconds": 1800.0,
+  "time_limit_scope": "this explicit active segment; no automatic repeat/resume",
+  "active_time_limit_exceeded": false
+}

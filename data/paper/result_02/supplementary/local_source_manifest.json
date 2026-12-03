@@ -1,0 +1,107 @@
+[
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/NecTo_folding_supplement.py",
+    "destination": "data/paper/result_02/supplementary/original_folding_supplement.py",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 10871,
+    "sha256": "47db8531a8eb2e1365468314fe90cdc1b334536beec0aaf36b2e036bb2c13842",
+    "original_sha256": "6224d09c8f8f9a5f549cf1451806201312d6d7be124c10a3ad9be3d7cfeab7c8"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/strata_paired.csv",
+    "destination": "data/paper/result_02/supplementary/fold_expected_strata.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 3700,
+    "sha256": "fead4cd8cf3eca07baf3f6d411e653aed311fa4c0d028ab9d05246bac8c2b2f5"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/archived_common_readouts.csv",
+    "destination": "data/paper/result_02/supplementary/fold_readouts.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 579063,
+    "sha256": "8205c470ec8cc6738b9250389240f6ecee493d267f8e93efec0b729ebd437f77"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/readouts.csv",
+    "destination": "data/paper/result_02/supplementary/fold_expected_readouts.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 324,
+    "sha256": "090feb19cf8d163c8cd4b5589d372cd8b39bdc688a0749739373f218c354ba97"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/readouts_paired.csv",
+    "destination": "data/paper/result_02/supplementary/fold_expected_readout_pairs.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 387,
+    "sha256": "98638b064388d6bcd581c7c3f18cdcd5a5f00acf4ae3ff088355d4290f9bfbff"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-27_Figure2%E8%A1%A5%E5%9B%BE/stability/cross_source_sensitivity.csv",
+    "destination": "data/paper/result_02/supplementary/fold_expected_cross_source.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 642,
+    "sha256": "95c27903fed79c1a3e6f7c3527e79c63bd7ec39095ec5ad7dbd69301db7d09f1"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-28_Figure4%E6%8A%98%E5%8F%A0%E7%BB%9F%E4%B8%80/%E5%8E%9F%E5%A7%8B%E7%BB%84/figure4c_folding.csv",
+    "destination": "data/paper/result_02/supplementary/fold_homology_expected.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 698,
+    "sha256": "f1db251cf26612f1291819fed3a690e98c0c0fdcc3e04a8a7b9a301b241deec5"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/revision_b_bootstrap.json",
+    "destination": "data/paper/result_02/supplementary/fold_bootstrap_contract.json",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 7012,
+    "sha256": "87ff30c9113ff65ec50f621e5eeb4e320532c948e1de8c0827ddde0ed529c52b"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/NecTo_Fig4_ExactI_Analysis.py",
+    "destination": "data/paper/result_02/supplementary/original_binding_analysis.py",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 13312,
+    "sha256": "804199293cc96dbe369ca6ebe9b16b579125c5bfc7e08c46d05cf0f1938b882f"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/ppi_identity_bins_fig2_I.csv",
+    "destination": "data/paper/result_02/supplementary/binding_homology_expected.csv",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 533,
+    "sha256": "976626342ee9672b3e5691bda13a7cb90dbaba883bd33cc8f9e9d73483da2323"
+  },
+  {
+    "source": "evidence://ProteinPotts/results/2026-11-25_Figure4a_%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF/ppi/ppi_excluded_paired_fig2_I.json",
+    "destination": "data/paper/result_02/supplementary/binding_filtered_expected.json",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 2737,
+    "sha256": "9c8a0fcbca51879406f069c273333a8b650c5729e8e66c0701a41ce1d890c190"
+  },
+  {
+    "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/raw_source_membership.csv.gz",
+    "destination": "data/paper/result_02/supplementary/raw_source_membership.csv.gz",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 14365154,
+    "sha256": "1a05c72e032b0f5ac71af268cd5a3d4cb4edc9dff3468819a481ec0f18b36b24"
+  },
+  {
+    "source": "evidence://ProteinPotts/work/reproduction_sync_20261106/NecTo/data/results/result_02/unit_genotype_mapping.csv.gz",
+    "destination": "data/paper/result_02/supplementary/unit_genotype_mapping.csv.gz",
+    "role": "current supplementary source/weight/readout/identity analysis input",
+    "status": "exported",
+    "bytes": 27732959,
+    "sha256": "b22744cdc7f59a9cde2c11628de751b1abc7ca8fe568e27167921c67ca5b4939"
+  }
+]

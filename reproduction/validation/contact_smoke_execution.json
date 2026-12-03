@@ -1,0 +1,35 @@
+{
+  "schema": "NecTo-contact-forward-v1",
+  "model_forward": true,
+  "process": {
+    "pid": 3274097,
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/infer_contacts.py",
+      "--steps",
+      "150000",
+      "--device",
+      "cpu",
+      "--batch-size",
+      "2",
+      "--max-structures",
+      "1",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/contact-smoke-v2"
+    ],
+    "host": "pro6000-2",
+    "start_ticks": "521017822",
+    "comm": "NecToReproduce"
+  },
+  "steps": [
+    {
+      "step": 150000,
+      "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+      "structures": 1,
+      "queries": 258,
+      "reference_comparison": {}
+    }
+  ],
+  "full_cohort": false,
+  "all_checkpoints": false,
+  "device": "cpu"
+}

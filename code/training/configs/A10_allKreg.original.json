@@ -1,0 +1,50 @@
+{
+  "schema": "NecTo_formal_atom_training_config_v1",
+  "authorization": "user_direct_formal_training_20261108",
+  "variant": "A10_allKreg",
+  "seed": 42,
+  "max_steps": 100000,
+  "checkpoint_interval": 10000,
+  "evaluation_async": true,
+  "initial_checkpoint_step0": true,
+  "evaluate_initial_step0": false,
+  "recovery_interval_seconds": 1800,
+  "recovery_rolling_slots": 2,
+  "permanent_full_recovery_every": 10000,
+  "owner_code_root": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/releases/R1_v3_20261108_rc3/code",
+  "model_directory": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/future/R2_atom_model_v3/candidates/r2_atom_model_v1",
+  "model_source_sha256": {
+    "model.py": "a13e6bbafc143fd89e5695717477bc56e070c7078b5bededb0d16d76d517dd9b",
+    "atom_head.py": "e892a84d6ebbf4fe731c6dd72fd8f31ff2476229b89544c6a5b78793075719fb",
+    "__init__.py": "65750ee72580d3877352638082a724ee5b5cb10957e14339e0bb875c48194ae9"
+  },
+  "source_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/longest_config_rc3.json",
+    "sha256": "3567b0eb7b76cb9b803d6eefe643449026f3c4708648c63b671a0c3db30d0040"
+  },
+  "native_worker": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/future/R2_atom_model_v3/candidates/r2_atom_model_v1/NecTo_R2_whole16_replay_QA.py",
+    "sha256": "37df2a349db64557907462f4e8c2e919b9a3f8e8becff49545da373f9aac1efa"
+  },
+  "runtime_imports": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/future/R2_prepared_closure_source_v3/candidates/r2_prepared_runtime_v3/runtime_imports.py",
+    "sha256": "1a4262c3d6f9568ee3e65d42ad6e9111f995382695d1a4850809698738581cdd"
+  },
+  "formal_source_sha256": {
+    "NecTo_make_formal_atom_config.py": "d9de6110aae2a92920a2f78b7219b460858c3939ea1da8c72707736197d57a10",
+    "NecTo_train_formal_atom.py": "ca15238e17cfa7627fb6b3a92d15ebb127192306e3de80ded284d74f94611d9d",
+    "factory.py": "c58ccb0157d647d88e86815fb3451382b9ec06b5c4acd7a8b869160ed189ea88"
+  },
+  "run_dir": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_atom_20261108/runs/A10_allKreg_seed42",
+  "minimum_free_mib": 16384,
+  "regularizer": {
+    "scope": "all_generated_K",
+    "coefficient": 0.0001,
+    "whole_batch_denominator": true,
+    "zero_denominator": "exact_zero"
+  },
+  "data_and_objective": "Original D0, eligible native20, mixedsitePLL structure mean then whole16, original shared draws/schedule/noise/dropout/AdamW/LR",
+  "initialization": "Fresh H20 seed42 shared modules copied exactly; independent atom head seed72043; never private engineering step1",
+  "evaluation_protocol": "NecTo_R2_formal_atom_PPI_v1",
+  "ranking_eligible": true
+}

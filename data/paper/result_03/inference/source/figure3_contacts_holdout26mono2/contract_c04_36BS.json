@@ -1,0 +1,1805 @@
+{
+  "pdb_id": "36BS",
+  "chains": [
+    "A"
+  ],
+  "partner_chain_groups": [
+    "A",
+    ""
+  ],
+  "structure_sha256": "110e0eb9a341ff84031e6b94a1e5f25b11020d686c4f7aeb23f9751cd0df1f8e",
+  "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "contrasts": [
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        134,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        139,
+        "A"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 2.7541739233389015,
+        "idealized_DHO_deg": 170.14590090869143,
+        "D_O_C_deg": 136.96523416571802,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "S"
+      ],
+      "case": "n039_36BS_sidechain_backbone_A134_A139",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        2.7541739233389015
+      ]
+    },
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        134,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        139,
+        "A"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 2.7541739233389015,
+        "idealized_DHO_deg": 170.14590090869143,
+        "D_O_C_deg": 136.96523416571802,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "S"
+      ],
+      "case": "n040_36BS_sidechain_backbone_A134_A139",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        2.7541739233389015
+      ]
+    },
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        48,
+        "K",
+        "NZ"
+      ],
+      "partner": [
+        "A",
+        53,
+        "L"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 2.861123031258879,
+        "idealized_DHO_deg": 136.2247476006142,
+        "D_O_C_deg": 126.93159882731359,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 8,
+        "same_chain": true
+      },
+      "alternatives": [
+        "M",
+        "R"
+      ],
+      "case": "n041_36BS_sidechain_backbone_A48_A53",
+      "n_partner_observed": 8,
+      "author_native_distance_A": [
+        2.861123031258879
+      ]
+    },
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        48,
+        "K",
+        "NZ"
+      ],
+      "partner": [
+        "A",
+        53,
+        "L"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 2.861123031258879,
+        "idealized_DHO_deg": 136.2247476006142,
+        "D_O_C_deg": 126.93159882731359,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 8,
+        "same_chain": true
+      },
+      "alternatives": [
+        "L",
+        "R"
+      ],
+      "case": "n042_36BS_sidechain_backbone_A48_A53",
+      "n_partner_observed": 8,
+      "author_native_distance_A": [
+        2.861123031258879
+      ]
+    },
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        17,
+        "R",
+        "NH2"
+      ],
+      "partner": [
+        "A",
+        185,
+        "E"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 3.047095994549565,
+        "idealized_DHO_deg": 147.9769866304834,
+        "D_O_C_deg": 138.20451083217176,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 9,
+        "same_chain": true
+      },
+      "alternatives": [
+        "M",
+        "K"
+      ],
+      "case": "n043_36BS_sidechain_backbone_A17_A185",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        3.047095994549565
+      ]
+    },
+    {
+      "category": "sidechain_backbone",
+      "target": [
+        "A",
+        17,
+        "R",
+        "NH2"
+      ],
+      "partner": [
+        "A",
+        185,
+        "E"
+      ],
+      "partner_atoms": [
+        "O"
+      ],
+      "geometry_anchor": "O",
+      "geometry": {
+        "distance_A": 3.047095994549565,
+        "idealized_DHO_deg": 147.9769866304834,
+        "D_O_C_deg": 138.20451083217176,
+        "donor_role": "target_sidechain",
+        "partner_expected_heavy_atoms": 9,
+        "same_chain": true
+      },
+      "alternatives": [
+        "L",
+        "K"
+      ],
+      "case": "n044_36BS_sidechain_backbone_A17_A185",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        3.047095994549565
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        7,
+        "F",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        18,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.627569020707945,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "Y"
+      ],
+      "case": "n213_36BS_alkyl_packing_A7_A18",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.627569020707945
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        7,
+        "F",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        18,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.627569020707945,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "W"
+      ],
+      "case": "n214_36BS_alkyl_packing_A7_A18",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.627569020707945
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        7,
+        "F",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        18,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.627569020707945,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "Y"
+      ],
+      "case": "n215_36BS_alkyl_packing_A7_A18",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.627569020707945
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        7,
+        "F",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        18,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.627569020707945,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "W"
+      ],
+      "case": "n216_36BS_alkyl_packing_A7_A18",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.627569020707945
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        111,
+        "L",
+        "CD2"
+      ],
+      "partner": [
+        "A",
+        147,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.719624981096884,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "I"
+      ],
+      "case": "n217_36BS_alkyl_packing_A111_A147",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.719624981096884
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        111,
+        "L",
+        "CD2"
+      ],
+      "partner": [
+        "A",
+        147,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.719624981096884,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "V"
+      ],
+      "case": "n218_36BS_alkyl_packing_A111_A147",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.719624981096884
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        111,
+        "L",
+        "CD2"
+      ],
+      "partner": [
+        "A",
+        147,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.719624981096884,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "I"
+      ],
+      "case": "n219_36BS_alkyl_packing_A111_A147",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.719624981096884
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        111,
+        "L",
+        "CD2"
+      ],
+      "partner": [
+        "A",
+        147,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.719624981096884,
+        "C_C_pairs_within_4p15A": 3,
+        "pairs_to_selected_partner_atom": 3,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "V"
+      ],
+      "case": "n220_36BS_alkyl_packing_A111_A147",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.719624981096884
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        92,
+        "V",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        124,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6442803130385024,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "I"
+      ],
+      "case": "n221_36BS_alkyl_packing_A92_A124",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.644280313038503
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        92,
+        "V",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        124,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6442803130385024,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "L"
+      ],
+      "case": "n222_36BS_alkyl_packing_A92_A124",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.644280313038503
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        92,
+        "V",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        124,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6442803130385024,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "I"
+      ],
+      "case": "n223_36BS_alkyl_packing_A92_A124",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.644280313038503
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        92,
+        "V",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        124,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6442803130385024,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "L"
+      ],
+      "case": "n224_36BS_alkyl_packing_A92_A124",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.644280313038503
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        168,
+        "I",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        163,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6803984838601385,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "L"
+      ],
+      "case": "n225_36BS_alkyl_packing_A168_A163",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.6803984838601385
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        168,
+        "I",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        163,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6803984838601385,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "V"
+      ],
+      "case": "n226_36BS_alkyl_packing_A168_A163",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.6803984838601385
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        168,
+        "I",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        163,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6803984838601385,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "L"
+      ],
+      "case": "n227_36BS_alkyl_packing_A168_A163",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.6803984838601385
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        168,
+        "I",
+        "CG1"
+      ],
+      "partner": [
+        "A",
+        163,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.6803984838601385,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "V"
+      ],
+      "case": "n228_36BS_alkyl_packing_A168_A163",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.6803984838601385
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        91,
+        "L",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        66,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.613164402570135,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "I"
+      ],
+      "case": "n229_36BS_alkyl_packing_A91_A66",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.613164402570135
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        91,
+        "L",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        66,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.613164402570135,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "V"
+      ],
+      "case": "n230_36BS_alkyl_packing_A91_A66",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.613164402570135
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        91,
+        "L",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        66,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.613164402570135,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "I"
+      ],
+      "case": "n231_36BS_alkyl_packing_A91_A66",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.613164402570135
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        91,
+        "L",
+        "CD1"
+      ],
+      "partner": [
+        "A",
+        66,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.613164402570135,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "V"
+      ],
+      "case": "n232_36BS_alkyl_packing_A91_A66",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.613164402570135
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        129,
+        "F",
+        "CZ"
+      ],
+      "partner": [
+        "A",
+        99,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.992488196601212,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "Y"
+      ],
+      "case": "n233_36BS_alkyl_packing_A129_A99",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.992488196601212
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        129,
+        "F",
+        "CZ"
+      ],
+      "partner": [
+        "A",
+        99,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.992488196601212,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "W"
+      ],
+      "case": "n234_36BS_alkyl_packing_A129_A99",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.992488196601212
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        129,
+        "F",
+        "CZ"
+      ],
+      "partner": [
+        "A",
+        99,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.992488196601212,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "Y"
+      ],
+      "case": "n235_36BS_alkyl_packing_A129_A99",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.992488196601212
+      ]
+    },
+    {
+      "category": "alkyl_packing",
+      "target": [
+        "A",
+        129,
+        "F",
+        "CZ"
+      ],
+      "partner": [
+        "A",
+        99,
+        "A"
+      ],
+      "partner_atoms": [
+        "CB"
+      ],
+      "geometry_anchor": "CB",
+      "geometry": {
+        "distance_A": 3.992488196601212,
+        "C_C_pairs_within_4p15A": 2,
+        "pairs_to_selected_partner_atom": 2,
+        "partner_aliphatic": true,
+        "partner_expected_heavy_atoms": 5,
+        "scope_chemistry": "Ala methyl packing against an aromatic sidechain carbon",
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "W"
+      ],
+      "case": "n236_36BS_alkyl_packing_A129_A99",
+      "n_partner_observed": 5,
+      "author_native_distance_A": [
+        3.992488196601212
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        67,
+        "R",
+        "NE"
+      ],
+      "partner": [
+        "A",
+        94,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE2"
+      ],
+      "geometry_anchor": "OE2",
+      "geometry": {
+        "distance_A": 2.7838715846820237,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "M",
+        "K"
+      ],
+      "case": "n321_36BS_salt_bridge_A67_A94",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.7838715846820237
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        67,
+        "R",
+        "NE"
+      ],
+      "partner": [
+        "A",
+        94,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE2"
+      ],
+      "geometry_anchor": "OE2",
+      "geometry": {
+        "distance_A": 2.7838715846820237,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "N",
+        "K"
+      ],
+      "case": "n322_36BS_salt_bridge_A67_A94",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.7838715846820237
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        67,
+        "R",
+        "NE"
+      ],
+      "partner": [
+        "A",
+        94,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE2"
+      ],
+      "geometry_anchor": "OE2",
+      "geometry": {
+        "distance_A": 2.7838715846820237,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "Q",
+        "K"
+      ],
+      "case": "n323_36BS_salt_bridge_A67_A94",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.7838715846820237
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        94,
+        "E",
+        "OE2"
+      ],
+      "partner": [
+        "A",
+        67,
+        "R"
+      ],
+      "partner_atoms": [
+        "NE"
+      ],
+      "geometry_anchor": "NE",
+      "geometry": {
+        "distance_A": 2.7838715846820237,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "Q",
+        "D"
+      ],
+      "case": "n324_36BS_salt_bridge_A94_A67",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.7838715846820237
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        94,
+        "E",
+        "OE2"
+      ],
+      "partner": [
+        "A",
+        67,
+        "R"
+      ],
+      "partner_atoms": [
+        "NE"
+      ],
+      "geometry_anchor": "NE",
+      "geometry": {
+        "distance_A": 2.7838715846820237,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "T",
+        "D"
+      ],
+      "case": "n325_36BS_salt_bridge_A94_A67",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.7838715846820237
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        70,
+        "R",
+        "NH2"
+      ],
+      "partner": [
+        "A",
+        98,
+        "D"
+      ],
+      "partner_atoms": [
+        "OD1"
+      ],
+      "geometry_anchor": "OD1",
+      "geometry": {
+        "distance_A": 2.865173816716884,
+        "native_charged_partner_atoms": [
+          "OD1",
+          "OD2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "M",
+        "K"
+      ],
+      "case": "n326_36BS_salt_bridge_A70_A98",
+      "n_partner_observed": 8,
+      "author_native_distance_A": [
+        2.865173816716884
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        70,
+        "R",
+        "NH2"
+      ],
+      "partner": [
+        "A",
+        98,
+        "D"
+      ],
+      "partner_atoms": [
+        "OD1"
+      ],
+      "geometry_anchor": "OD1",
+      "geometry": {
+        "distance_A": 2.865173816716884,
+        "native_charged_partner_atoms": [
+          "OD1",
+          "OD2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "N",
+        "K"
+      ],
+      "case": "n327_36BS_salt_bridge_A70_A98",
+      "n_partner_observed": 8,
+      "author_native_distance_A": [
+        2.865173816716884
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        70,
+        "R",
+        "NH2"
+      ],
+      "partner": [
+        "A",
+        98,
+        "D"
+      ],
+      "partner_atoms": [
+        "OD1"
+      ],
+      "geometry_anchor": "OD1",
+      "geometry": {
+        "distance_A": 2.865173816716884,
+        "native_charged_partner_atoms": [
+          "OD1",
+          "OD2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "Q",
+        "K"
+      ],
+      "case": "n328_36BS_salt_bridge_A70_A98",
+      "n_partner_observed": 8,
+      "author_native_distance_A": [
+        2.865173816716884
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        98,
+        "D",
+        "OD1"
+      ],
+      "partner": [
+        "A",
+        70,
+        "R"
+      ],
+      "partner_atoms": [
+        "NH2"
+      ],
+      "geometry_anchor": "NH2",
+      "geometry": {
+        "distance_A": 2.865173816716884,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OD1",
+          "OD2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "N",
+        "E"
+      ],
+      "case": "n329_36BS_salt_bridge_A98_A70",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.865173816716884
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        98,
+        "D",
+        "OD1"
+      ],
+      "partner": [
+        "A",
+        70,
+        "R"
+      ],
+      "partner_atoms": [
+        "NH2"
+      ],
+      "geometry_anchor": "NH2",
+      "geometry": {
+        "distance_A": 2.865173816716884,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OD1",
+          "OD2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "S",
+        "E"
+      ],
+      "case": "n330_36BS_salt_bridge_A98_A70",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.865173816716884
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        77,
+        "E",
+        "OE1"
+      ],
+      "partner": [
+        "A",
+        127,
+        "R"
+      ],
+      "partner_atoms": [
+        "NH1"
+      ],
+      "geometry_anchor": "NH1",
+      "geometry": {
+        "distance_A": 2.8953205349321864,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "Q",
+        "D"
+      ],
+      "case": "n331_36BS_salt_bridge_A77_A127",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.8953205349321864
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        77,
+        "E",
+        "OE1"
+      ],
+      "partner": [
+        "A",
+        127,
+        "R"
+      ],
+      "partner_atoms": [
+        "NH1"
+      ],
+      "geometry_anchor": "NH1",
+      "geometry": {
+        "distance_A": 2.8953205349321864,
+        "native_charged_partner_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "native_charged_target_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "T",
+        "D"
+      ],
+      "case": "n332_36BS_salt_bridge_A77_A127",
+      "n_partner_observed": 11,
+      "author_native_distance_A": [
+        2.8953205349321864
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        127,
+        "R",
+        "NH1"
+      ],
+      "partner": [
+        "A",
+        77,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE1"
+      ],
+      "geometry_anchor": "OE1",
+      "geometry": {
+        "distance_A": 2.8953205349321864,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "M",
+        "K"
+      ],
+      "case": "n333_36BS_salt_bridge_A127_A77",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.8953205349321864
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        127,
+        "R",
+        "NH1"
+      ],
+      "partner": [
+        "A",
+        77,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE1"
+      ],
+      "geometry_anchor": "OE1",
+      "geometry": {
+        "distance_A": 2.8953205349321864,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "N",
+        "K"
+      ],
+      "case": "n334_36BS_salt_bridge_A127_A77",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.8953205349321864
+      ]
+    },
+    {
+      "category": "salt_bridge",
+      "target": [
+        "A",
+        127,
+        "R",
+        "NH1"
+      ],
+      "partner": [
+        "A",
+        77,
+        "E"
+      ],
+      "partner_atoms": [
+        "OE1"
+      ],
+      "geometry_anchor": "OE1",
+      "geometry": {
+        "distance_A": 2.8953205349321864,
+        "native_charged_partner_atoms": [
+          "OE1",
+          "OE2"
+        ],
+        "native_charged_target_atoms": [
+          "NH1",
+          "NH2",
+          "NE"
+        ],
+        "same_chain": true
+      },
+      "alternatives": [
+        "Q",
+        "K"
+      ],
+      "case": "n335_36BS_salt_bridge_A127_A77",
+      "n_partner_observed": 9,
+      "author_native_distance_A": [
+        2.8953205349321864
+      ]
+    },
+    {
+      "category": "sidechain_hbond",
+      "target": [
+        "A",
+        44,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        73,
+        "T"
+      ],
+      "partner_atoms": [
+        "OG1"
+      ],
+      "geometry_anchor": "OG1",
+      "geometry": {
+        "distance_A": 3.287966544841963,
+        "idealized_DHO_deg": 178.38644305979543,
+        "D_O_adjacent_deg": 157.7274374845818,
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "S"
+      ],
+      "case": "n372_36BS_sidechain_hbond_A44_A73",
+      "n_partner_observed": 7,
+      "author_native_distance_A": [
+        3.287966544841963
+      ]
+    },
+    {
+      "category": "sidechain_hbond",
+      "target": [
+        "A",
+        44,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        73,
+        "T"
+      ],
+      "partner_atoms": [
+        "OG1"
+      ],
+      "geometry_anchor": "OG1",
+      "geometry": {
+        "distance_A": 3.287966544841963,
+        "idealized_DHO_deg": 178.38644305979543,
+        "D_O_adjacent_deg": 157.7274374845818,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "S"
+      ],
+      "case": "n373_36BS_sidechain_hbond_A44_A73",
+      "n_partner_observed": 7,
+      "author_native_distance_A": [
+        3.287966544841963
+      ]
+    },
+    {
+      "category": "sidechain_hbond",
+      "target": [
+        "A",
+        73,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        44,
+        "T"
+      ],
+      "partner_atoms": [
+        "OG1"
+      ],
+      "geometry_anchor": "OG1",
+      "geometry": {
+        "distance_A": 3.287966544841963,
+        "idealized_DHO_deg": 115.64730512146501,
+        "D_O_adjacent_deg": 110.56892744031305,
+        "same_chain": true
+      },
+      "alternatives": [
+        "V",
+        "S"
+      ],
+      "case": "n374_36BS_sidechain_hbond_A73_A44",
+      "n_partner_observed": 7,
+      "author_native_distance_A": [
+        3.287966544841963
+      ]
+    },
+    {
+      "category": "sidechain_hbond",
+      "target": [
+        "A",
+        73,
+        "T",
+        "OG1"
+      ],
+      "partner": [
+        "A",
+        44,
+        "T"
+      ],
+      "partner_atoms": [
+        "OG1"
+      ],
+      "geometry_anchor": "OG1",
+      "geometry": {
+        "distance_A": 3.287966544841963,
+        "idealized_DHO_deg": 115.64730512146501,
+        "D_O_adjacent_deg": 110.56892744031305,
+        "same_chain": true
+      },
+      "alternatives": [
+        "A",
+        "S"
+      ],
+      "case": "n375_36BS_sidechain_hbond_A73_A44",
+      "n_partner_observed": 7,
+      "author_native_distance_A": [
+        3.287966544841963
+      ]
+    }
+  ],
+  "registration_source_sha256": "44a425d2bc878580450bae884d11c26540bace2cf2a247efce48e2e15dac78aa"
+}

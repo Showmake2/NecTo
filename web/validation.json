@@ -1,0 +1,61 @@
+{
+  "schema": "NecTo-web-validation-v1",
+  "local": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14",
+    "tests": "missing-checkpoint HTTP/static/PDB/token/Host checks passed; real test skipped because local bundled Python has no torch",
+    "javascript_syntax": "node --check passed"
+  },
+  "remote": {
+    "host": "pro6000-2",
+    "root": "/cluster/data/hushantong/NecTo-main",
+    "environment": "/cluster/data/hushantong/ProteinPotts/PMI_ENV",
+    "command": "NECTO_WEB_REAL_SMOKE=1 python -m unittest discover -s web/tests -v",
+    "tests": 2,
+    "passed": 2,
+    "skipped": 0,
+    "wall_seconds": 3.803,
+    "real_inference": "1UBQ chain A K27R stability interaction-only; frozen BB150k SHA checked; finite score, HTTP JSON/CSV checked",
+    "receipt_directory": "/cluster/data/hushantong/NecTo-main/web/output/real-smoke",
+    "log": "output/remote_real_smoke.log",
+    "clean_environment_test": {
+      "extra_PYTHONPATH": false,
+      "command": "env -u PYTHONPATH NECTO_WEB_REAL_SMOKE=1 python web/NecTo_test_web.py",
+      "passed": 2,
+      "skipped": 0,
+      "wall_seconds": 3.682
+    }
+  },
+  "docker": {
+    "status": "recipe supplied; Docker build and container execution not tested"
+  },
+  "browser_visual": {
+    "status": "passed",
+    "browser": "Microsoft Edge headless / bundled Playwright",
+    "desktop_viewport": [
+      1440,
+      1100
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "offline_3d_viewer": true,
+    "uncaught_exceptions": 0,
+    "external_asset_requests": 0,
+    "model_forward": false,
+    "evidence": "output/browser-smoke/receipt.json",
+    "note": "UI missing-model state tested locally; separate real model HTTP inference tested on Linux."
+  },
+  "limitations": [
+    "CPU inference route was tested; CUDA setup was not tested in this website smoke.",
+    "The independent UI replaces the hard-coded historical A1/remote-project interface; it is not an archived screenshot of the old live website."
+  ],
+  "windows_clean_environment": {
+    "passed": true,
+    "tests": 2,
+    "real_model_forward": true,
+    "evidence": "validation/windows_local.json"
+  },
+  "layout_status": "historical preceding interface; superseded by validation/ui_restoration_20261201.json"
+}

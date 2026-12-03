@@ -1,0 +1,112 @@
+{
+  "schema": "NecTo-unified-inference-config-v1",
+  "methods": {
+    "NecTo": {
+      "python": "/absolute/path/to/necto-env/bin/python"
+    },
+    "ProteinMPNN": {
+      "python": "/absolute/path/to/structural-env/bin/python",
+      "source_dir": "/path/to/pinned/ProteinMPNN",
+      "checkpoint": "/path/to/v_48_020.pt"
+    },
+    "PottsMPNN": {
+      "python": "/absolute/path/to/structural-env/bin/python",
+      "source_dir": "/path/to/pinned/PottsMPNN",
+      "checkpoint": "/path/to/pottsmpnn_msa_20.pt"
+    },
+    "COORDinator": {
+      "python": "/absolute/path/to/structural-env/bin/python",
+      "source_dir": "/path/to/pinned/terminator_public",
+      "checkpoint": "/path/to/multichain_coordinator/net_best.pt",
+      "model_hparams": "/path/to/multichain_coordinator/model_hparams.json",
+      "device": "cpu"
+    },
+    "Caliby": {
+      "python": "/absolute/path/to/structural-env/bin/python",
+      "source_dir": "/path/to/pinned/caliby",
+      "checkpoint": "/path/to/caliby.ckpt"
+    },
+    "ESM-2": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "weights": [
+        "/absolute/path/to/esm2_t33_650M_UR50D.pt"
+      ]
+    },
+    "ESM-1v": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "weights": [
+        "/absolute/path/to/esm1v_t33_650M_UR90S_1.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_2.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_3.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_4.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_5.pt"
+      ]
+    },
+    "ESM-IF1": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "weight": "/absolute/path/to/esm_if1_gvp4_t16_142M_UR50.pt"
+    },
+    "SaProt": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "model_dir": "/absolute/path/to/model_directory",
+      "foldseek": "/absolute/path/to/foldseek"
+    },
+    "ProSST-4096": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "model_dir": "/absolute/path/to/model_directory",
+      "source_dir": "/absolute/path/to/author_source"
+    },
+    "MIF": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "weight": "/absolute/path/to/mif.pt",
+      "source_dir": "/absolute/path/to/author_source"
+    },
+    "Pythia": {
+      "python": "/absolute/path/to/sequence-env/bin/python",
+      "source_dir": "/absolute/path/to/author_source",
+      "weights": [
+        "/absolute/path/to/pythia-c.pt",
+        "/absolute/path/to/pythia-p.pt"
+      ]
+    },
+    "FAMPNN": {
+      "python": "/absolute/path/to/special-env/bin/python",
+      "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn",
+      "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn/weights/fampnn_0_3_cath.pt",
+      "protocol": "native_complex_v5"
+    },
+    "CarbonDesign": {
+      "python": "/absolute/path/to/special-env/bin/python",
+      "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public",
+      "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public/params/carbondesign_default.ckpt",
+      "esm_checkpoint": "/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt",
+      "max_chain_length": 600
+    },
+    "FoldX": {
+      "python": "/absolute/path/to/special-env/bin/python",
+      "binary": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/foldx_20261231",
+      "rotabase": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/rotabase.txt",
+      "binary_sha256": "7020eb3fbe4934b1632ff1f07296f8f768dc5037d105a3e16f9851b1064e4afb",
+      "rotabase_sha256": "b87a0f5bd102f80ae8f7ac0e054af7cc427e4bef1f950f4fea2e6ed5a655e3e0",
+      "license_confirmed": false,
+      "timeout_seconds": 1200,
+      "device": "cpu"
+    },
+    "VenusREM": {
+      "python": "/absolute/path/to/special-env/bin/python",
+      "source_root": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5",
+      "model_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+      "quantizer_checkpoint": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/static/AE.pt",
+      "cluster_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+      "msas": {}
+    },
+    "StructureDCA": {
+      "python": "/absolute/path/to/special-env/bin/python",
+      "source_root": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/StructureDCA-95f70b5c9eb7",
+      "allow_fit": false,
+      "reweight_by_rsa": false,
+      "input_assets": {},
+      "device": "cpu"
+    }
+  }
+}

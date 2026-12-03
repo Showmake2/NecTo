@@ -1,0 +1,34 @@
+{
+  "FAMPNN": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn",
+    "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn/weights/fampnn_0_3_cath.pt",
+    "protocol": "native_complex_v5"
+  },
+  "CarbonDesign": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public",
+    "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public/params/carbondesign_default.ckpt",
+    "esm_checkpoint": "/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt",
+    "max_chain_length": 600
+  },
+  "FoldX": {
+    "binary": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/foldx_20261231",
+    "rotabase": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/rotabase.txt",
+    "binary_sha256": "7020eb3fbe4934b1632ff1f07296f8f768dc5037d105a3e16f9851b1064e4afb",
+    "rotabase_sha256": "b87a0f5bd102f80ae8f7ac0e054af7cc427e4bef1f950f4fea2e6ed5a655e3e0",
+    "license_confirmed": false,
+    "timeout_seconds": 1200
+  },
+  "VenusREM": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5",
+    "model_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+    "quantizer_checkpoint": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/static/AE.pt",
+    "cluster_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+    "msas": {}
+  },
+  "StructureDCA": {
+    "source_root": "/path/to/private/NecTo-sdca-runtime/dependencies",
+    "allow_fit": false,
+    "reweight_by_rsa": false,
+    "input_assets": {}
+  }
+}

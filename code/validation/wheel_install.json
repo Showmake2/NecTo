@@ -1,0 +1,79 @@
+{
+  "wheel": "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/wheels/necto_bb150k-2.0.0-py3-none-any.whl",
+  "resolved_module": "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/installed/necto/__init__.py",
+  "wheel_install": true,
+  "external_checkpoint": true,
+  "source_tree_on_pythonpath": false,
+  "required_package_data_present": true,
+  "records": [
+    {
+      "args": [
+        "-m",
+        "pip",
+        "wheel",
+        "/cluster/data/hushantong/NecTo-main/code",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/wheels"
+      ],
+      "returncode": 0,
+      "stdout": "Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple\nProcessing /cluster/data/hushantong/NecTo-main/code\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: necto-bb150k\n  Building wheel for necto-bb150k (pyproject.toml): started\n  Building wheel for necto-bb150k (pyproject.toml): finished with status 'done'\n  Created wheel for necto-bb150k: filename=necto_bb150k-2.0.0-py3-none-any.whl size=110545 sha256=4199136952c609172180e8442f524ef3c5ed6a1fb915bd24a67729f11e04bffa\n  Stored in directory: /tmp/pip-ephem-wheel-cache-46pjvi79/wheels/e0/d0/b3/6512faa901d63057f7f46f09eeea0bf6b3e997728664b4256f\nSuccessfully built necto-bb150k\n",
+      "stderr": "\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: /cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python -m pip install --upgrade pip\n"
+    },
+    {
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--no-index",
+        "--target",
+        "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/installed",
+        "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/wheels/necto_bb150k-2.0.0-py3-none-any.whl"
+      ],
+      "returncode": 0,
+      "stdout": "Processing /cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/wheels/necto_bb150k-2.0.0-py3-none-any.whl\nInstalling collected packages: necto-bb150k\nSuccessfully installed necto-bb150k-2.0.0\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-c",
+        "import necto;print(necto.__file__)"
+      ],
+      "returncode": 0,
+      "stdout": "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/installed/necto/__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "necto",
+        "inspect",
+        "--device",
+        "cpu"
+      ],
+      "returncode": 0,
+      "stdout": "{\"model_id\": \"NecTo_BB150k_seed42_20261115_v1\", \"checkpoint_sha256\": \"a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890\", \"inference_checkpoint_sha256\": \"a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890\", \"parameters\": 8123469, \"step\": 150000, \"seed\": 42, \"device\": \"cpu\", \"checkpoint\": \"/cluster/data/hushantong/NecTo-main/code/weights/necto_BB150k.pt\"}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "necto",
+        "predict",
+        "--pdb",
+        "/cluster/data/hushantong/NecTo-main/code/examples/1UBQ.pdb",
+        "--input",
+        "/cluster/data/hushantong/NecTo-main/code/examples/variants.csv",
+        "--output",
+        "/cluster/data/hushantong/NecTo-main/.runtime/wheel-test-3292897/predictions.csv",
+        "--device",
+        "cpu"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

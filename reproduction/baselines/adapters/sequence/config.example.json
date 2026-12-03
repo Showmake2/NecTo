@@ -1,0 +1,41 @@
+{
+  "schema": "NecTo-sequence-baseline-assets-v1",
+  "methods": {
+    "ESM-2": {
+      "weights": [
+        "/absolute/path/to/esm2_t33_650M_UR50D.pt"
+      ]
+    },
+    "ESM-1v": {
+      "weights": [
+        "/absolute/path/to/esm1v_t33_650M_UR90S_1.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_2.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_3.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_4.pt",
+        "/absolute/path/to/esm1v_t33_650M_UR90S_5.pt"
+      ]
+    },
+    "ESM-IF1": {
+      "weight": "/absolute/path/to/esm_if1_gvp4_t16_142M_UR50.pt"
+    },
+    "SaProt": {
+      "model_dir": "/absolute/path/to/model_directory",
+      "foldseek": "/absolute/path/to/foldseek"
+    },
+    "ProSST-4096": {
+      "model_dir": "/absolute/path/to/model_directory",
+      "source_dir": "/absolute/path/to/author_source"
+    },
+    "MIF": {
+      "weight": "/absolute/path/to/mif.pt",
+      "source_dir": "/absolute/path/to/author_source"
+    },
+    "Pythia": {
+      "source_dir": "/absolute/path/to/author_source",
+      "weights": [
+        "/absolute/path/to/pythia-c.pt",
+        "/absolute/path/to/pythia-p.pt"
+      ]
+    }
+  }
+}

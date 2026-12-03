@@ -1,0 +1,233 @@
+{
+  "schema": "NecTo-external-baseline-audit-v1",
+  "model_forward": false,
+  "downloads": false,
+  "main_figure_rosters": {
+    "folding": [
+      "PottsMPNN",
+      "VenusREM",
+      "ESM-IF1",
+      "Pythia",
+      "ProSST-4096",
+      "StructureDCA",
+      "ProteinMPNN",
+      "FoldX",
+      "MIF",
+      "COORDinator",
+      "SaProt",
+      "ESM-2",
+      "ESM-1v"
+    ],
+    "binding": [
+      "FoldX",
+      "PottsMPNN",
+      "FAMPNN",
+      "ProteinMPNN",
+      "ESM-IF1",
+      "COORDinator",
+      "Caliby",
+      "ESM-2",
+      "ESM-1v",
+      "SaProt",
+      "CarbonDesign",
+      "ProSST-4096",
+      "MIF"
+    ]
+  },
+  "main_union_methods": 16,
+  "folding": {
+    "units": 369093,
+    "raw_backgrounds": 1452,
+    "coverage": {
+      "PottsMPNN": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "VenusREM": {
+        "finite": 368342,
+        "missing": 751
+      },
+      "ESM-IF1": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "Pythia": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "ProSST-4096": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "StructureDCA": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "ProteinMPNN": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "FoldX": {
+        "finite": 369076,
+        "missing": 17
+      },
+      "MIF": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "COORDinator": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "SaProt": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "ESM-2": {
+        "finite": 369093,
+        "missing": 0
+      },
+      "ESM-1v": {
+        "finite": 369093,
+        "missing": 0
+      }
+    }
+  },
+  "binding": {
+    "COORDinator": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "Caliby": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "CarbonDesign": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "ESM-1v": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "ESM-2": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "ESM-IF1": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "FAMPNN": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "FoldX": {
+      "rows": 7389,
+      "finite": 7303,
+      "missing": 86,
+      "statuses": {
+        "ok": 7303,
+        "missing": 86
+      }
+    },
+    "MIF": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "NecTo": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "PottsMPNN": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "ProSST-4096": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "ProteinMPNN": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "SaProt": {
+      "rows": 7389,
+      "finite": 7389,
+      "missing": 0,
+      "statuses": {
+        "ok": 7389
+      }
+    },
+    "StructureDCA [RSA]": {
+      "rows": 7389,
+      "finite": 6794,
+      "missing": 595,
+      "statuses": {
+        "ok": 6794,
+        "NA_native_input_unavailable": 423,
+        "NA_native_input_unsupported": 172
+      }
+    },
+    "VenusREM": {
+      "rows": 7389,
+      "finite": 7169,
+      "missing": 220,
+      "statuses": {
+        "ok": 7169,
+        "NA_native_input_unavailable": 220
+      }
+    }
+  },
+  "archived_files_verified": 32,
+  "all_checks_passed": true,
+  "scope": "Roster/identity/CSV coverage and wrapper file integrity only; no external baseline inference or current-environment parity is claimed."
+}

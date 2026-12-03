@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "host": "pro6000-2",
+  "model_weights_downloaded": false,
+  "records": [
+    {
+      "source": "/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1/asset_transfer_plan.json",
+      "destination": "records/baseline_asset_transfer_plan.filtered.json",
+      "status": "unavailable",
+      "error": "FileNotFoundError"
+    },
+    {
+      "source": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/env.yaml",
+      "bytes": 370,
+      "sha256": "d43d1b70a73c16fcf6a0c8c34ff0673abd0a60e8249f01aef6ad88da7c8088f4",
+      "destination": "environments/PottsMPNN-env.yaml.txt",
+      "status": "retrieved_metadata_only"
+    },
+    {
+      "source": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/PottsMPNN-1716f99605ac/requirements.txt",
+      "bytes": 94,
+      "sha256": "40079f62d5138ad045eff605a11a34748c725d05c86dc4761b1f380f8596a9ed",
+      "destination": "environments/PottsMPNN-requirements.txt",
+      "status": "retrieved_metadata_only"
+    },
+    {
+      "source": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/requirements.txt",
+      "bytes": 4294,
+      "sha256": "1ebd708ee79b6919fe3c6a9f949d5015285a984fa71f5cda627248bdb1e0c452",
+      "destination": "environments/VenusREM-requirements.txt",
+      "status": "retrieved_metadata_only"
+    }
+  ]
+}

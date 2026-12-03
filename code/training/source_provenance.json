@@ -1,0 +1,310 @@
+{
+  "source_root": "ProteinPotts/ops/ppi_self_atom_v3; current frozen remote formal configuration is retained separately",
+  "files": [
+    {
+      "path": "source/population_export_runtime_v1.py",
+      "sha256": "e7bec4842ee914294f602b62d0b110cd3885fac346f3a55f4f05624a6fd1684e",
+      "bytes": 7754
+    },
+    {
+      "path": "source/formal_A10/eval_factory_v2.py",
+      "sha256": "0936df0b74ff398651858761e51bdce0f21df876f0bc9c255c2af168a674ca5d",
+      "bytes": 5102
+    },
+    {
+      "path": "source/formal_A10/factory.py",
+      "sha256": "c58ccb0157d647d88e86815fb3451382b9ec06b5c4acd7a8b869160ed189ea88",
+      "bytes": 7681
+    },
+    {
+      "path": "source/formal_A10/NecTo_train_formal_atom.py",
+      "sha256": "ca15238e17cfa7627fb6b3a92d15ebb127192306e3de80ded284d74f94611d9d",
+      "bytes": 14962
+    },
+    {
+      "path": "source/native/NecTo_entry.py",
+      "sha256": "8ada1b4639485b404685ff8e2a2034c853cd0672355876c80849cacdf950c24f",
+      "bytes": 3005
+    },
+    {
+      "path": "source/parent_H30/eval_factory.py",
+      "sha256": "dd3c26cad55ea86d2762905b734e6d4c790054a6e6479717720b7a5dc9d63f01",
+      "bytes": 2765
+    },
+    {
+      "path": "source/parent_H30/h30_atom_factory.py",
+      "sha256": "9c9ba63cb8dbf23ebd469cffceeb4394b988e9a46e71524b1e1334c29022e13b",
+      "bytes": 11227
+    },
+    {
+      "path": "source/parent_H30/NecTo_make_H30_atom_config.py",
+      "sha256": "5825662a1f6d93fb3a5d2a0820741a6e7affe6e64189f4fe26d13001f1f38dcb",
+      "bytes": 3317
+    },
+    {
+      "path": "source/parent_H30/NecTo_train_H30_atom.py",
+      "sha256": "dc94a30c24bd1215fe07bca10e1646c3b94eaff3d671aba806e56b50cbfbf09c",
+      "bytes": 12430
+    },
+    {
+      "path": "source/formal_BB/model/atom_head.py",
+      "sha256": "64cdc68c444ea168141ab92a3989343d0b0a0e0ff68f209f4bb65d9589fbf0eb",
+      "bytes": 1987
+    },
+    {
+      "path": "source/formal_BB/model/h30_parent.py",
+      "sha256": "0b77c87059adb9aa8e892b2d856380f35cf753217f55565cabc132d5de2fdf60",
+      "bytes": 9660
+    },
+    {
+      "path": "source/formal_BB/model/model.py",
+      "sha256": "422bfcf9845310d3b272701ef86d85c54550f5791c738564bdac64c3dfd83042",
+      "bytes": 11341
+    },
+    {
+      "path": "source/formal_BB/model/proxy_aabb_v3.py",
+      "sha256": "78d36a332bc039a2f6c4b813e3acee219054c42dd9796250183b641afde7a55e",
+      "bytes": 6605
+    },
+    {
+      "path": "source/formal_BB/model/proxy_bmm.py",
+      "sha256": "98d6bae2fc5310c8a4f9dbeff97488d0a48098ee2d9e14c6e8fe056848ff1447",
+      "bytes": 5380
+    },
+    {
+      "path": "source/formal_BB/model/__init__.py",
+      "sha256": "edbf9826604bc06b0a7d9e1596db08baf56a583cdd94e2785ad514ef3c63c177",
+      "bytes": 64
+    },
+    {
+      "path": "source/formal_BB/scoring/readout.py",
+      "sha256": "ff2600e92347ca3b1cf1dd266dc093c743198c27613ee557a2f3010df2a4de46",
+      "bytes": 4780
+    },
+    {
+      "path": "source/formal_BB/scoring/scoring.py",
+      "sha256": "f47c19424bd6d5f443b0fd9193b4c22a418831a2d0ac5b4c0d613977ac57ab79",
+      "bytes": 23603
+    },
+    {
+      "path": "source/formal_BB/scoring/selection.py",
+      "sha256": "8ac5b78b7a7160dadb05db5d0fe199234219d9e6c94cbf4ede23e5d0aa624d68",
+      "bytes": 3462
+    },
+    {
+      "path": "source/formal_BB/scoring/__init__.py",
+      "sha256": "96ec02239aa5eaef623dfd57310e7c6a5c390de96d745ddc7bffddc7dceb9d67",
+      "bytes": 77
+    },
+    {
+      "path": "source/formal_BB/train/ddp_update.py",
+      "sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f",
+      "bytes": 14305
+    },
+    {
+      "path": "source/formal_BB/train/eval_factory.py",
+      "sha256": "ff64f2ca786c2647e390b371ad9653e10a4133e9b6e8126898590831c03eb577",
+      "bytes": 2820
+    },
+    {
+      "path": "source/formal_BB/train/h30_atom_bb_factory.py",
+      "sha256": "9477f5b4661233b0d89b8d41aaaeb0de95df4a72c7f25d7aed6014aad8dda0c6",
+      "bytes": 14121
+    },
+    {
+      "path": "source/formal_BB/train/NecTo_H30_atom_bb_rank.py",
+      "sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee",
+      "bytes": 11070
+    },
+    {
+      "path": "source/formal_BB/train/NecTo_launch_H30_atom_bb.py",
+      "sha256": "948174c88ca3143bf014dad6cbecced021259704700bc8cdbbfece598d46e955",
+      "bytes": 8845
+    },
+    {
+      "path": "source/formal_BB/train/NecTo_make_H30_atom_bb_config.py",
+      "sha256": "7aa92a8e4c98d4130cd4524687cf0fbabe6a60c833b447bfaab854b5b59a555a",
+      "bytes": 2830
+    },
+    {
+      "path": "source/native/adapter/d0_adapter.py",
+      "sha256": "fbb9496be4cd716fb2b36b3eaa4c826cb66999d84f1ec49580c543fd41d62878",
+      "bytes": 12005
+    },
+    {
+      "path": "source/native/adapter/D0_README.md",
+      "sha256": "856878f7f98293f1b4231d90e3f100df95e7e827a5ffde1be219c03a60138f0e",
+      "bytes": 4251,
+      "original_sha256": "efddc4ba4d1370ec7d2d7aca7c7898080cf689114cca7675d0a041a3c7b8e892",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/D0_README_CN.md"
+    },
+    {
+      "path": "source/native/adapter/D1_parallel_v2_README.md",
+      "sha256": "403de3337f1babe4c55d7846eff7763baa8e2d59626dcac286f6dd8a0c8972ff",
+      "bytes": 3676,
+      "original_sha256": "6e4d3b19d96d4233c86dbd01cd5142016932fee8cf3092d8e5abab1e4a76ba50",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/D1_parallel_v2_README_CN.md"
+    },
+    {
+      "path": "source/native/adapter/D1_v2_CHANGELOG.md",
+      "sha256": "902cf12fa8a51cb67269d4f941b68325bfc71047cd5274899714447c60228911",
+      "bytes": 802,
+      "original_sha256": "8ae40b550d23d991442f97aea87a76a641b1d42deda5fa3ac81b36dddbf9e64a",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/D1_v2_CHANGELOG_CN.md"
+    },
+    {
+      "path": "source/native/adapter/legacy_pack.py",
+      "sha256": "cb0cc1676db2e5369aab016cf760ba53dac98642e65ba14c0330f7217cb32b34",
+      "bytes": 34968
+    },
+    {
+      "path": "source/native/adapter/NecTo_audit_PPI_exposure.py",
+      "sha256": "ad511ab863d5c5224929981f79b129532a999090c8d1e02de684df6e4b42e834",
+      "bytes": 27212,
+      "original_sha256": "09fb38d0e6c77bf61d3d790e6546068264051bb330272a955b416216012b8683",
+      "language_update": "English translation of documentation/report text"
+    },
+    {
+      "path": "source/native/adapter/NecTo_audit_PPI_exposure_v3.py",
+      "sha256": "ebd821001c610101a952bef7b1900c45d724a15b31627cf13a25ae41e0cec74b",
+      "bytes": 36742,
+      "original_sha256": "9e6143d38149a1a3e9eba5b2873e12a5007aa5736b05199d6ae13f9e714d0bfa",
+      "language_update": "English translation of documentation/report text"
+    },
+    {
+      "path": "source/native/adapter/NecTo_PPI_homolog_primitives_v2.py",
+      "sha256": "e2c344cf0540b66f0a99dc085c78986a2f943d2d49d6d010e9ad613b38f427b8",
+      "bytes": 15264
+    },
+    {
+      "path": "source/native/adapter/NecTo_PPI_homolog_search.py",
+      "sha256": "4c63fbdb7c03c5b401081321d645b2b785ee51f75a5141ea644212a87686a5a2",
+      "bytes": 8756
+    },
+    {
+      "path": "source/native/adapter/NecTo_project_D0.py",
+      "sha256": "b7c7b07f7186576895875693db6e91ab4074eac98c9ecee943be3e738065c5ff",
+      "bytes": 11926
+    },
+    {
+      "path": "source/native/adapter/NecTo_project_D1.py",
+      "sha256": "ea8af500f62d0c255d753220efbe12e57724445cbbd383ab7c922e8173f4fe9d",
+      "bytes": 11948
+    },
+    {
+      "path": "source/native/adapter/NecTo_project_D1_exposure_subset.py",
+      "sha256": "1f81365dcc623342ddde1550c06dc04a7fcb98ce5753507bdbc40909b6d83b44",
+      "bytes": 21384
+    },
+    {
+      "path": "source/native/adapter/NecTo_project_D1_parallel_v2.py",
+      "sha256": "ee71da05f6530538835ec9396439790aaa4af2e7f71c5f2bc37877f3291c954c",
+      "bytes": 17901
+    },
+    {
+      "path": "source/native/adapter/NecTo_project_D1_v2.py",
+      "sha256": "a7b7570e76acd31b580997d2b4f5606494cd67aa63ecd6fecaf061a462d4ba20",
+      "bytes": 12318
+    },
+    {
+      "path": "source/native/adapter/PPI_exposure_README.md",
+      "sha256": "09a7aaa1d995eff7b061d9583275c86f81b7320905cbda9f07e4d743ea921fde",
+      "bytes": 5665,
+      "original_sha256": "4c1ff0adfd2314c2574f1faea87b787df96efdc8453e5ff588caa2514a23c915",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/PPI_exposure_README_CN.md"
+    },
+    {
+      "path": "source/native/adapter/PPI_exposure_union_v3_README.md",
+      "sha256": "778b78293ca3a060ff35c71c818fd03335e52efc05f6d52bf3188c808f8bb847",
+      "bytes": 4423,
+      "original_sha256": "723fba4ab90e3378008b33e54d6bdb73b07bed4bc68b507c3774eee1d75fdacd",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/PPI_exposure_union_v3_README_CN.md"
+    },
+    {
+      "path": "source/native/adapter/PPI_homolog_primitives_v2_README.md",
+      "sha256": "c1cc37f6a9675030ec909f79da6bd7a64501dd5686db60be449758280baab1fd",
+      "bytes": 4774,
+      "original_sha256": "08b0c7a62fb4db6ce93d755cd300126dfe7757d660eb43f8626efbb9fae651c4",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/PPI_homolog_primitives_v2_README_CN.md"
+    },
+    {
+      "path": "source/native/adapter/protein_adapter_v1.py",
+      "sha256": "c6e52749325c5b6bb3d42c3c9b606916d3b45cde4c7fb41235109b4487ab5dfd",
+      "bytes": 12684
+    },
+    {
+      "path": "source/native/adapter/protein_adapter_v2.py",
+      "sha256": "afb735d6cdf06e220d20222feefc386ed75e3563f42837209b28a3442ac0f4f6",
+      "bytes": 12678
+    },
+    {
+      "path": "source/native/adapter/protein_model_context_v1.py",
+      "sha256": "f8a8797ae16742ac8b1c5ef4bf07aa9d2cc583dc22c48da15f2a1cd925776e7b",
+      "bytes": 7789
+    },
+    {
+      "path": "source/native/adapter/README.md",
+      "sha256": "599ad7d96f46071d6a2f6d3f070636ba2defecc692c45813fdee2f422206d62d",
+      "bytes": 3026,
+      "original_sha256": "69845ac2ca25bd506c17e1fdba801540945169eff10be34fdfa9dc902c4f992b",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/adapter/README_CN.md"
+    },
+    {
+      "path": "source/native/monomers/monomer_interface.py",
+      "sha256": "35a1b65cbf5383262dd32717521bddbacd52fd2e13cbe64ee54c64670781b098",
+      "bytes": 5264
+    },
+    {
+      "path": "source/native/monomers/NecTo_monomers.py",
+      "sha256": "c78f8c8e98b000cf4e17ef9d6ffa1d44f7690912b9cd38d3ab75894746362cdb",
+      "bytes": 15199
+    },
+    {
+      "path": "source/native/monomers/NecTo_verify_monomers.py",
+      "sha256": "bbd0c3b82eda61c9967b4ab1e4f562374e7e8744e5a603491bcb6ad0a353f4a7",
+      "bytes": 13618
+    },
+    {
+      "path": "source/native/training/factory.py",
+      "sha256": "d97af9b495112f58c8553da8ca411ec777ca00be5f3a517162a7cbc5cc101397",
+      "bytes": 5158
+    },
+    {
+      "path": "source/native/training/NecTo_train_R1.py",
+      "sha256": "dd10e81a6f02f59b71d9987ba7ac68881a94c5d0e44e3e83ca330410d13b9646",
+      "bytes": 35953
+    },
+    {
+      "path": "source/native/training/README.md",
+      "sha256": "4eecb17d02ff8646fb1a4465f99cf2744994d9c6fa4b283c023662d3e775a3f2",
+      "bytes": 4498,
+      "original_sha256": "9450ddb1e1e02b546057d1f4c31ffd2c443fed0f179efc9770797497eca03316",
+      "language_update": "English translation of documentation/report text",
+      "original_path": "source/native/training/README_CN.md"
+    },
+    {
+      "path": "source/native/training/__init__.py",
+      "sha256": "09d087d90307879d664995ff1da7b02000d1b08af8ecb7aa05d80cef4be74073",
+      "bytes": 180
+    },
+    {
+      "path": "source/native/validation/runtime.py",
+      "sha256": "0410d37370ff5db6cae6764f13e895633438e5a32c981740cc6b5023407bf23c",
+      "bytes": 4780
+    },
+    {
+      "path": "configs/config_R0_R1_v1.json",
+      "sha256": "1b9bc04668f93b2c8f07e7734a5c065077069ea864f7a3071862e36a347adbff",
+      "bytes": 5242,
+      "original_sha256": "eeab4b2a1b93cefbd3fe834ea10ebb586a6b88b39221566f82f0e3f6a6a74929",
+      "language_update": "English scientific-plan metadata label"
+    }
+  ]
+}

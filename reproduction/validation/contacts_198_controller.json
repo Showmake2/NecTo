@@ -1,0 +1,13 @@
+{
+  "host": "pro6000-2",
+  "pid": 3290301,
+  "start_ticks": "521067470",
+  "comm": "NecToContactCtl",
+  "argv": [
+    "/cluster/data/hushantong/ProteinPotts/PMI_ENV/bin/python",
+    "/cluster/data/hushantong/NecTo-main/reproduction/NecTo_contact_controller_v2.py"
+  ],
+  "session": "NecTo-Main-Contacts-v2",
+  "gpu": 6,
+  "started": 1796052491.9561753
+}

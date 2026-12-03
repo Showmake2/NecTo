@@ -1,0 +1,59 @@
+{
+  "FAMPNN": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn",
+    "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/fampnn/weights/fampnn_0_3_cath.pt",
+    "protocol": "native_complex_v5"
+  },
+  "CarbonDesign": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public",
+    "checkpoint": "/vdb/projects/hst/models/ProteinPotts/structural_baselines_20261012/carbonmatrix_public/params/carbondesign_default.ckpt",
+    "esm_checkpoint": "/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt",
+    "max_chain_length": 600
+  },
+  "FoldX": {
+    "binary": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/foldx_20261231",
+    "rotabase": "/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/rotabase.txt",
+    "binary_sha256": "7020eb3fbe4934b1632ff1f07296f8f768dc5037d105a3e16f9851b1064e4afb",
+    "rotabase_sha256": "b87a0f5bd102f80ae8f7ac0e054af7cc427e4bef1f950f4fea2e6ed5a655e3e0",
+    "license_confirmed": true,
+    "timeout_seconds": 1200
+  },
+  "VenusREM": {
+    "source_root": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5",
+    "model_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+    "quantizer_checkpoint": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/VenusREM-56a5d61abdf5/src/structure/static/AE.pt",
+    "cluster_root": "/vdb/projects/hst/models/PottsBinding/VenusREM_2025",
+    "msas": {
+      "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa": {
+        "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/alignments/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.a2m",
+        "sha256": "fb6d3df0345ab724435717e07f6d554a4c5d641938cb42f9057760704a6b1545",
+        "provenance": {
+          "source": "real_ColabFold_env_single_query_native_conversion",
+          "database": "ColabFold env (server snapshot version not stated)",
+          "receipt": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/ledger/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.json",
+          "records": 21576,
+          "synthetic": false
+        }
+      }
+    }
+  },
+  "StructureDCA": {
+    "source_root": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies",
+    "allow_fit": true,
+    "reweight_by_rsa": false,
+    "input_assets": {
+      "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161": {
+        "msa_path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/alignments/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.a2m",
+        "msa_sha256": "fb6d3df0345ab724435717e07f6d554a4c5d641938cb42f9057760704a6b1545",
+        "provenance": {
+          "source": "real_ColabFold_env_single_query_native_conversion",
+          "database": "ColabFold env (server snapshot version not stated)",
+          "receipt": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/result5_benchmark_v1/fig5_v2_20sites/venus_msa_retrieval/ledger/233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa.json",
+          "records": 21576,
+          "synthetic": false
+        },
+        "cache_dir": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca_fit_1UBQ"
+      }
+    }
+  }
+}

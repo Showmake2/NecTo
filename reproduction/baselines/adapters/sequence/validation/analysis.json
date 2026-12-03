@@ -1,0 +1,125 @@
+{
+  "schema": "NecTo-sequence-small-forward-analysis-v1",
+  "status": "seven_methods_scored_with_exact_session_repeat_noop_and_missing_input",
+  "checks": [
+    {
+      "method": "MIF",
+      "score": -3.7443199157714844,
+      "forward_calls": 1,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "ffbf92b07db2a25dc5c7083ec92df9ebfec42f2f0d6cda247943cfe0582bf500",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "Pythia",
+      "score": -7.432297706604004,
+      "forward_calls": 2,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "846815c7242832fe7e4f7147fcd57744624fcbfe232e8ff378650aef12fe3f1e",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "ESM-IF1",
+      "score": -9.801992416381836,
+      "forward_calls": 2,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "618f790c1fdddb1bccbba184c611fd7ed3d37b011a5cac3f943c5ea973b11567",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "ProSST-4096",
+      "score": -5.01409912109375,
+      "forward_calls": 1,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "80d67bbfd7662411bc38ee07d641e71dbed3284edf82425055b6912790afc2dc",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "SaProt",
+      "score": -8.098908045856769,
+      "forward_calls": 1,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "124459fae1230950e523d1b556dcfadcc5cc7959690221263b4266da86425c18",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "ESM-2",
+      "score": -5.931196212768555,
+      "forward_calls": 1,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "9625792a2ce7fb70a031bf3383394598a52582438197ce687829b67a062e0db4",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    },
+    {
+      "method": "ESM-1v",
+      "score": -8.004315280914307,
+      "forward_calls": 5,
+      "repeat_cache_exact": true,
+      "noop_explicit": true,
+      "missing_input_retained": true,
+      "request_output_sha256": "793f89fd02b56bae2ea6401bccdf1f17b8a83893dd1dd03d861815322886d4ce",
+      "tested_adapter_code": {
+        "run.py": "54b4bd515dbfe81b72db38aa8f2816b395a89c8ae5c1c105b56a6e3b3c18d7e2",
+        "kernels.py": "b3be3400354a9a7b6bab8b87f9ca13a13cce74a3cc8161c5ac580bd9e044d921",
+        "common.py": "99e472b1b8719aecc93a9ab543b35ec233a3b19c9558c410ce43668d409f4540",
+        "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+      }
+    }
+  ],
+  "current_adapter_code": {
+    "run.py": "ce11d8824fd0ddca82d408588668cc14270748b1bd07f82b9905fc793834532c",
+    "kernels.py": "b37aa6a586502b2abf99b680dfa179c209826a0b45d5d55d8625b9141ced2c4a",
+    "common.py": "1c580033ca4773e795191c824f5c32f8b2be4ef85b7a46c7fa889c3adb8f530e",
+    "asset_pins.json": "e12b78e7c629b26c8e39b48c06a7fe072aed9c9a900310eb1ddb1cb3c0aefef7"
+  },
+  "post_forward_changes": [
+    "Added output retention of actual nvidia PID/executable rows; verification itself was already passed before each forward.",
+    "Reject config dictionary attempts to override a frozen model SHA; separately tested in asset_pin_validation.json.",
+    "Preserve original source handling of reference gaps: ESM dash-to-X, IF1 explicit unsupported and MIF observed envelope over all14 atoms.",
+    "SaProt maps nonstandard context AA to # while retaining its real structure state, as in original wrapper.",
+    "These gap/nonstandard branches do not affect the standard 1UBQ smoke; parent CSV end-to-end validation records the final code version."
+  ],
+  "scope": "One 1UBQ K27R forward per method; no benchmark, no full-column saved-score equivalence claim."
+}

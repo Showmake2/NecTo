@@ -1,0 +1,100 @@
+{
+  "schema": "NecTo-unified-CSV-independent-QA-v1",
+  "date": "2026-12-01",
+  "status": "passed",
+  "model_execution": false,
+  "remote_jobs_started": false,
+  "findings_fixed": [
+    "Resume verifies the method receipt contract fingerprint and method, as well as prediction bytes.",
+    "Each runner invocation uses a new raw output path; a failed invocation cannot accept uncommitted old raw predictions.",
+    "Only the parent task roster may assign not_applicable; a method cannot conceal applicable coverage gaps.",
+    "Malformed runner objects, nonzero no-op effects, and invalid learned-table cache evidence are rejected.",
+    "Malformed CSV field counts, JSON chain groups, context objects and mixed declared input kinds fail explicitly.",
+    "Frozen NecTo prepared input sequence and unique residue map are checked before scoring.",
+    "Per-record provenance is validated and streamed intact to predictions.jsonl; the parent and resume keep only compact CSV/receipt fields, not repeated model/source metadata."
+  ],
+  "checks": {
+    "unit_tests": {
+      "passed": 13,
+      "exit_code": 0,
+      "command": "python -X utf8 -m unittest discover -s reproduction/baselines/tests -v"
+    },
+    "sample_exports": [
+      {
+        "task": "folding",
+        "coordinate_view": null,
+        "rows": 2,
+        "source_ids_preserved": true,
+        "WT_and_numbering_verified": true,
+        "labels_included": false
+      },
+      {
+        "task": "binding",
+        "coordinate_view": "native",
+        "rows": 1,
+        "source_ids_preserved": true,
+        "WT_and_numbering_verified": true,
+        "labels_included": false
+      },
+      {
+        "task": "binding",
+        "coordinate_view": "x0",
+        "rows": 1,
+        "source_ids_preserved": true,
+        "WT_and_numbering_verified": true,
+        "labels_included": false
+      },
+      {
+        "task": "binding",
+        "coordinate_view": "x1",
+        "rows": 1,
+        "source_ids_preserved": true,
+        "WT_and_numbering_verified": true,
+        "labels_included": false
+      }
+    ],
+    "stability_manifest_identity": {
+      "jobs": 795,
+      "unique_ids": 372882,
+      "source_manifest_sha256": "59d2041a5f338f04d8c7a4ddbbf98c371c18430db47d890c4a6f83d26de26f6a",
+      "labels_in_exported_context": false
+    },
+    "binding_manifest_identity": {
+      "jobs": 264,
+      "unique_ids": 4697,
+      "source_manifest_sha256": "ea7a75d2516be2263210a9dfcfa5e88ee28966bc9d526d99309fe3456ebca48c",
+      "labels_in_exported_context": false
+    },
+    "compact_index_memory": {
+      "rows": 64,
+      "metadata_bytes_per_row": 262144,
+      "input_jsonl_bytes": 16791212,
+      "full_validation_peak_traced_python_bytes": 17390274,
+      "compact_validation_peak_traced_python_bytes": 1086830,
+      "full_provenance_output_byte_identical": true,
+      "compact_index_fields": [
+        "score",
+        "status",
+        "reason",
+        "model_forward"
+      ],
+      "fixture_only": true,
+      "model_execution": false,
+      "total_pipeline_memory_constant": false
+    }
+  },
+  "source_sha256": {
+    "pipeline.py": "dca2f3bc03741387a3a95e9a8686afe388f1b8edcd5210c343082efb42aa5224",
+    "common_input.py": "584814113517a2dc89e4117eb5d3087ca925a08ebece93d9b5253c87567f8c09",
+    "export_csv.py": "1d8895459bcc443a237218309245746e996fb2e0f5abd4796564f8b11c70737c",
+    "adapters/runtime.py": "9032e6485cdf9761b4dde6558650d3a412fe5de6a5b7cadd95c695aa67e73559",
+    "adapters/necto/run.py": "4122161b62ac4048c44998dc665d1ca1c2dac3f3ab44c66f6277eaad9ae17fc0",
+    "tests/test_pipeline.py": "fa25c1113a5c89f3e8164fbdcb2bb30fb40362a6f77a5fa05e96c4ee47484f4f"
+  },
+  "limits": [
+    "No new model forward, full benchmark, MSA fit, training or remote process was performed by this QA.",
+    "Family-specific source/checkpoint correctness and historical numerical parity are documented by their separate real-inference receipts.",
+    "The real parent pipeline smoke started before these orchestration-only fixes; the fault-injection tests above exercise the corrected code.",
+    "Compact indexing removes repeated prediction metadata; total memory still depends on the number of input rows, normalized requests and selected methods. The memory experiment used synthetic provenance records, not model predictions or a full-cohort rerun."
+  ]
+}

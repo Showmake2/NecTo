@@ -1,0 +1,82 @@
+{
+  "schema": "NecTo-sequence-author-environment-observation-v1",
+  "utc": "2026-12-01T07:55:12.335202+00:00",
+  "host": "pro6000-2",
+  "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "process": {
+    "host": "pro6000-2",
+    "pid": 1054282,
+    "start_ticks": "526989491",
+    "comm": "NecTo-EnvProbe",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecTo-EnvProbe",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/sequence/validation/environment_probe.py"
+    ]
+  },
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "fair-esm": "2.0.0",
+    "transformers": "4.46.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "biopython": "1.85",
+    "biotite": "1.4.0",
+    "torch-geometric": "2.6.1",
+    "torch-scatter": "2.1.2+pt28cu128",
+    "torch-cluster": "1.6.3+pt28cu128",
+    "torch-sparse": null,
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0",
+    "einops": "0.8.2",
+    "opt-einsum": "3.4.0",
+    "omegaconf": "2.3.1"
+  },
+  "resource_observation": {
+    "mount": {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/cluster/data/hushantong",
+        "-n",
+        "-o",
+        "SOURCE,FSTYPE,TARGET"
+      ],
+      "exit": 0,
+      "stdout": "cfs-Cbtw1WJE3X.lb-7l5gfjgz.cfs.bj.baidubce.com:/ nfs4   /cluster/data\n",
+      "stderr": ""
+    },
+    "disk": {
+      "argv": [
+        "df",
+        "-h",
+        "/cluster/data/hushantong"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem                                        Size  Used Avail Use% Mounted on\ncfs-Cbtw1WJE3X.lb-7l5gfjgz.cfs.bj.baidubce.com:/   10P   88T   10P   1% /cluster/data\n",
+      "stderr": ""
+    },
+    "quota": {
+      "argv": [
+        "quota",
+        "-s"
+      ],
+      "status": "command_unavailable"
+    },
+    "gpu": {
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,uuid,memory.total,memory.used",
+        "--format=csv,noheader"
+      ],
+      "exit": 0,
+      "stdout": "0, GPU-d08d256b-35a6-7af6-923e-00011ad5f230, 97887 MiB, 18316 MiB\n1, GPU-e16a455d-3a52-1f88-80e7-3350ac0da957, 97887 MiB, 29651 MiB\n2, GPU-54b632c1-45fb-6b4f-dce3-2a546e6b0de9, 97887 MiB, 9655 MiB\n3, GPU-b72d95a8-762b-d02e-21d9-ec58abb37ca1, 97887 MiB, 23094 MiB\n4, GPU-9cc08d64-5f90-4279-4971-de7a8ae949f9, 97887 MiB, 31337 MiB\n5, GPU-2f2b300e-0a54-a452-4c34-f6c33d818b5e, 97887 MiB, 13139 MiB\n6, GPU-e97cf40b-3aa0-dc46-2d51-1c314a48e0d9, 97887 MiB, 26266 MiB\n7, GPU-13a22946-c98e-d289-65b9-7e53ac66bcae, 97887 MiB, 25674 MiB\n",
+      "stderr": ""
+    }
+  },
+  "notes": [
+    "Read-only current observation, not a historical execution state.",
+    "Shared NFS capacity is not a personal quota.",
+    "No model weights loaded or downloads performed."
+  ]
+}

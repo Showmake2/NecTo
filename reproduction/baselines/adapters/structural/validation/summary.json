@@ -1,0 +1,146 @@
+{
+  "state": "real_forward_smokes_passed",
+  "checks": [
+    {
+      "task": "binding",
+      "method": "ProteinMPNN",
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "score": -0.029938936233520508,
+          "reference": -0.02993905544281006,
+          "absolute_error": 1.1920928955078125e-07
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "score": -0.03609049320220947,
+          "reference": -0.03609049320220947,
+          "absolute_error": 0.0
+        }
+      ]
+    },
+    {
+      "task": "binding",
+      "method": "PottsMPNN",
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "score": -0.352294921875,
+          "reference": -0.3525390625,
+          "absolute_error": 0.000244140625
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "score": -0.21630859375,
+          "reference": -0.2158203125,
+          "absolute_error": 0.00048828125
+        }
+      ]
+    },
+    {
+      "task": "binding",
+      "method": "COORDinator",
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "score": -1.4860843792557716,
+          "reference": -1.4860843792557716,
+          "absolute_error": 0.0
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "score": -3.457975883036852,
+          "reference": -3.457975883036852,
+          "absolute_error": 0.0
+        }
+      ]
+    },
+    {
+      "task": "binding",
+      "method": "Caliby",
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "score": -0.33537749061360955,
+          "reference": -0.33537749061360955,
+          "absolute_error": 0.0
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "score": -0.6431922963820398,
+          "reference": -0.6431922963820398,
+          "absolute_error": 0.0
+        }
+      ]
+    },
+    {
+      "task": "folding",
+      "method": "ProteinMPNN",
+      "rows": [
+        {
+          "id": "M1261:397",
+          "score": -4.3096160888671875,
+          "reference": -4.3096160888671875,
+          "absolute_error": 0.0
+        },
+        {
+          "id": "M1261:398",
+          "score": -6.5510711669921875,
+          "reference": -6.5510711669921875,
+          "absolute_error": 0.0
+        }
+      ]
+    },
+    {
+      "task": "folding",
+      "method": "PottsMPNN",
+      "rows": [
+        {
+          "id": "M1261:397",
+          "score": -3.2410888671875,
+          "reference": -3.2410888671875,
+          "absolute_error": 0.0
+        },
+        {
+          "id": "M1261:398",
+          "score": -3.3125,
+          "reference": -3.3125,
+          "absolute_error": 0.0
+        }
+      ]
+    },
+    {
+      "task": "folding",
+      "method": "COORDinator",
+      "rows": [
+        {
+          "id": "M1261:397",
+          "score": -1.2689173314720392,
+          "reference": -1.2686677984893322,
+          "absolute_error": 0.0002495329827070236
+        },
+        {
+          "id": "M1261:398",
+          "score": -2.297112425789237,
+          "reference": -2.296813476830721,
+          "absolute_error": 0.0002989489585161209
+        }
+      ]
+    }
+  ],
+  "full_benchmark_executed": false,
+  "archived_predictions_read_by_adapter": false,
+  "reference_scores_used_only_by_posthoc_audit": true,
+  "coordinator_cuda_probe": {
+    "original_author_helper": "fails CPU/CUDA index device check under tested runtime",
+    "final_backend": "explicit CPU reference, including when shared --device cuda:0 is supplied"
+  },
+  "asset_config_example": "../config.example.json",
+  "source_model_integrity": "all recorded source files and fixed checkpoints matched SHA256 before import/load",
+  "limitations": [
+    "Small examples establish only local numerical agreement; whole-paper/all-source equivalence remains unverified.",
+    "PottsMPNN native FP32 scores vary with calc_eners variant batch shape; retain native scores and disclosed differences.",
+    "COORDinator CPU folding sample differs from two frozen values by up to 2.99e-4; CPU/GPU equivalence is not claimed.",
+    "ProteinMPNN folding uses recovered one-order payload seed v3; four-order and MegaScale content-seed histories are distinct."
+  ]
+}

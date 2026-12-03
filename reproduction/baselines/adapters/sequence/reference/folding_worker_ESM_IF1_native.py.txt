@@ -1,0 +1,150 @@
+"""Frozen native full-target teacher-forced ESM-IF1; prepared/hold by default.
+
+No acquisition paths. The original util computes FP32 CE on CPU; the facade only
+transports tensors to/from the admitted GPU, retaining the author's loss code.
+"""
+from pathlib import Path
+import argparse, hashlib, importlib.metadata, json, math, os, signal, sys, time, types
+import stable_io_v1 as io
+from inference_backends import fixed, offline
+READOUT='native_full_nonpadding_teacher_forced_sumLL_MUT_minus_WT_same_WT_geometry'
+SOURCE_SHA={'inverse_folding/util.py':'42ae2797ac4886280411a4e7c7583d5a65ced49019f745e334c828bea764b943',
+ 'inverse_folding/gvp_transformer.py':'62045e7b94bdb8daa7dbb37da5990f57379e4cd77a9e73d48757f5d048b12915',
+ 'pretrained.py':'2104beefc2eec254fb01143b14b89856d03cecf1fb698d1951e0c5c0cbf4a59f'}
+
+class NativeIF1:
+ def __init__(self,cfg,device):
+  if cfg['readout']!=READOUT:raise RuntimeError('Original full-target IF1 readout required')
+  proof=io.ref(cfg['import_receipt'])
+  if proof['status']!='passed'or proof.get('model_instance_created')is not False or proof.get('forward_calls')!=0:raise RuntimeError('Existing software-only receipt required')
+  environment=io.ref(cfg['environment_receipt'])
+  if sys.executable!=environment['executable']:raise RuntimeError('Original verified IF1 auxiliary interpreter required')
+  for name,item in environment['packages'].items():
+   dist=importlib.metadata.distribution(name)
+   if dist.version!=item['version']or str(dist.locate_file('')).rstrip('/')!=item['root']:raise RuntimeError('Frozen IF1 environment changed: '+name)
+  for reference in cfg['source_files']:fixed(reference)
+  fixed(cfg['checkpoint']);self.torch=offline();self.device=device;self.validated=False;self.calls=0
+  import numpy as np,esm,esm.pretrained
+  from esm.inverse_folding.util import CoordBatchConverter,get_sequence_loss,score_sequence
+  root=Path(esm.__file__).parent
+  for relative,digest in SOURCE_SHA.items():
+   if io.sha(root/relative)!=digest:raise RuntimeError('Original IF1 native source changed')
+  self.np=np;self.converter=CoordBatchConverter;self.get_loss=get_sequence_loss;self.native_score=score_sequence
+  self.torch.manual_seed(0)
+  payload=self.torch.load(cfg['checkpoint']['path'],map_location='cpu',weights_only=False)
+  # Use the original architecture/key mapping, then require complete strict keys.
+  model,alphabet,state=esm.pretrained._load_model_and_alphabet_core_v1(payload)
+  if type(model).__name__!='GVPTransformerModel'or set(model.state_dict())!=set(state):raise RuntimeError('Exact native IF1 state-key set required')
+  if any(v.is_floating_point()and v.dtype!=self.torch.float32 for v in state.values()):raise RuntimeError('Original FP32 IF1 checkpoint tensors required')
+  result=model.load_state_dict(state,strict=True)
+  if result.missing_keys or result.unexpected_keys:raise RuntimeError('Strict native IF1 load failed')
+  if not all(bool(self.torch.isfinite(p).all())for p in model.parameters()):raise RuntimeError('Nonfinite IF1 weights')
+  self.model=model.eval().float().to(device);self.alphabet=alphabet
+  owner=self
+  class TransportOnly:
+   def forward(self,coords,padding_mask,confidence,prev_output_tokens):
+    owner.calls+=1
+    with owner.torch.inference_mode():
+     logits,extra=owner.model.forward(coords.to(device),padding_mask.to(device),confidence.to(device),prev_output_tokens.to(device))
+    if logits.dtype!=owner.torch.float32:raise RuntimeError('Original FP32 IF1 logits required')
+    return logits.detach().cpu(),extra
+  self.facade=TransportOnly()
+ def likelihood(self,coords,sequence):
+  np=self.np;torch=self.torch
+  batch=self.converter(self.alphabet)([(coords,None,sequence)])
+  converted,confidence,strings,tokens,padding=batch;target=tokens[:,1:];valid=target!=self.alphabet.padding_idx
+  expected=[self.alphabet.get_idx(a)for a in sequence]
+  if strings!=[sequence]or target[0][valid[0]].tolist()!=expected:raise RuntimeError('Native IF1 BOS/target padding semantics differ from frozen source')
+  loss,pad=self.get_loss(self.facade,self.alphabet,coords,sequence)
+  if loss.shape!=(len(sequence),)or pad.shape!=(len(sequence),)or not np.array_equal(~pad,valid[0].numpy()):raise RuntimeError('Native IF1 full-target mask differs')
+  if not np.isfinite(loss[~pad]).all():raise RuntimeError('Nonfinite native IF1 loss')
+  # Preserve the original helper's FP32 summation, then convert the scalar.
+  total=-np.sum(loss*~pad);count=int(np.sum(~pad))
+  return float(total),loss,pad,count
+ def score(self,sequence,coordinates,valid,rows):
+  np=self.np
+  if any(a not in io.AA+'X'for a in sequence):
+   return [None]*len(rows),{'NA_reasons':{str(i):'unsupported_reference_gap_or_non_native_sequence_token'for i in range(len(rows))},'forward_calls':0}
+  if coordinates.shape!=(len(sequence),3,3):raise RuntimeError('Original NCAC shape required')
+  seqsha=hashlib.sha256(sequence.encode()).hexdigest();eligible=[];reasons={};answers=[None]*len(rows)
+  for i,row in enumerate(rows):
+   if 'reference_sequence_sha256'in row and row['reference_sequence_sha256']!=seqsha:raise RuntimeError('Original IF1 reference sequence differs')
+   if len(row['changes'])!=row['order']or len({p for p,a in row['changes']})!=row['order']:raise RuntimeError('Original complete genotype differs')
+   if any(type(p)is not int or not 0<=p<len(sequence)or a not in io.AA or sequence[p]not in io.AA or sequence[p]==a for p,a in row['changes']):raise RuntimeError('Original mutation identity differs')
+   if any(not bool(valid[p])for p,a in row['changes']):reasons[str(i)]='original_mutation_target_NCAC_missing'
+   else:eligible.append((i,row))
+  if not eligible:return answers,{'NA_reasons':reasons,'forward_calls':0}
+  start=self.calls;wt,wtloss,wtpad,count=self.likelihood(coordinates,sequence);checks={}
+  if not self.validated:
+   repeat,rloss,rpad,rc=self.likelihood(coordinates,sequence)
+   if not np.array_equal(wtloss,rloss)or not np.array_equal(wtpad,rpad)or wt!=repeat or count!=rc:raise RuntimeError('IF1 original same-input exact repeat failed')
+   # Author helper is executed unmodified on the identical fixed geometry.
+   mean,_=self.native_score(self.facade,self.alphabet,coordinates,sequence)
+   original_mean=-np.sum(wtloss*~wtpad)/np.sum(~wtpad)
+   if float(mean)!=float(original_mean):raise RuntimeError('IF1 unmodified author fullseq mean gate failed')
+   checks={'full_nonpadding_target_count':count,'WT_repeat_exact':True,'author_mean_exact':True,
+           'author_mean':float(mean),'native_sumLL':wt,'coordinate_only_mean_used':False}
+   self.validated=True
+  for i,row in eligible:
+   if not row['changes']:answers[i]=0.;continue
+   mutant=list(sequence)
+   for p,a in row['changes']:mutant[p]=a
+   ll,_,_,n=self.likelihood(coordinates,''.join(mutant))
+   if n!=count:raise RuntimeError('WT/MUT native target denominator differs')
+   value=ll-wt
+   if not math.isfinite(value):raise RuntimeError('Nonfinite IF1 native full-genotype score')
+   answers[i]=value
+  return answers,{'readout':READOUT,'native_checks':checks,'NA_reasons':reasons,'forward_calls':self.calls-start,
+     'teacher_forced_full_MUT_prefix':True,'all_changes_simultaneous':True,'geometry':'same_original_WT_NCAC',
+     'coordinate_only_mean_used':False,'loss_execution':'unmodified_author_FP32_cross_entropy_and_numpy_sum_on_CPU',
+     'model_execution_device':self.device,'transport_facade_only':True,'binding_subtraction':False}
+
+def main():
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--job',required=True);parser.add_argument('--sha',required=True);args=parser.parse_args()
+ job=io.ref({'path':args.job,'sha256':args.sha});cfg=io.ref(job['runtime']);io.authorize(cfg,args.job,args.sha)
+ if not cfg['approved']or not cfg['production_forward_allowed']or not cfg['asset_execution_approved']:raise RuntimeError('Prepared ESM-IF1 asset hold; no execution release')
+ if cfg['worker_sha256']!=io.sha(__file__)or job['method']!='ESM-IF1':raise RuntimeError('Exact ESM-IF1 worker required')
+ for reference in cfg['worker_source_files']:fixed(reference)
+ if cfg['device']!='cuda:0':raise RuntimeError('Explicit admitted GPU IF1 execution required')
+ io.gate(job,args.sha)
+ def expired(*_):raise TimeoutError('Finite ESM-IF1 job wall limit elapsed')
+ signal.signal(signal.SIGALRM,expired);signal.alarm(job['max_seconds'])
+ manifest=io.ref(job['input_manifest']);groups=manifest['groups'][job['group_range'][0]:job['group_range'][1]]
+ if manifest['labels_read']or manifest['dataset']!=job['dataset']or not groups:raise RuntimeError('Exact label-free dataset required')
+ out=io.ROOT/'ESM-IF1'/job['dataset'];out.mkdir(parents=True,exist_ok=True);done=out/(job['id']+'.completion.json')
+ if done.exists():
+  previous=json.loads(done.read_bytes())
+  if previous['job_sha256']!=args.sha:raise RuntimeError('Different existing ESM-IF1 completion')
+  for r in previous['units']:io.ref(r)
+  print('ALREADY_COMPLETE_NO_FORWARD');return
+ model=None;mega=None;units=[];started=time.monotonic()
+ for group in groups:
+  path=out/(group['key']+'.json');rows=group['rows']
+  if path.exists():
+   old=json.loads(path.read_bytes())
+   if old['job_sha256']!=args.sha or [r['id']for r in old['predictions']]!=[r['id']for r in rows]:raise RuntimeError('Preserve incompatible IF1 unit')
+   units.append({'path':str(path),'sha256':io.sha(path)});continue
+  if time.monotonic()-started>job['max_seconds']:raise TimeoutError('Finite IF1 group range elapsed')
+  if model is None:model=NativeIF1(cfg['backend'],cfg['device'])
+  torch=model.torch;np=model.np
+  if group['kind']=='canonical':
+   fixed(group['payload']);raw=torch.load(group['payload']['path'],map_location='cpu',weights_only=False);sequence=raw['seq'];xyz=raw['xyz'];mask=raw['mask'].bool()
+   if tuple(xyz.shape)!=(len(sequence),14,3)or tuple(mask.shape)!=(len(sequence),14):raise RuntimeError('Canonical atom14 schema differs')
+   observed=mask[:,:3]&xyz[:,:3].isfinite().all(-1);coordinates=xyz[:,:3].float().numpy().copy();coordinates[~observed.numpy()]=np.nan;valid=observed.all(-1).numpy()
+  elif group['kind']=='mega':
+   if mega is None:
+    sys.path.insert(0,str(Path(cfg['mega_geometry']['path']).parent));bridge=io.mod(cfg['mega_geometry'],'frozen_IF1_MegaScale_geometry_only')
+    ns,refs,records=bridge.inputs(str(io.P),{'torch':torch});mega=bridge,ns,records
+   bridge,ns,records=mega;sequence,coordinates,valid,native_rows,_=bridge.load_background(group['source'],group['shard'],records,ns,{'torch':torch,'np':np})
+   if [r['id']for r in native_rows]!=[r['id']for r in rows]or any(a['changes']!=b['changes']for a,b in zip(native_rows,rows)):raise RuntimeError('Frozen MegaScale complete genotypes differ')
+  else:raise RuntimeError('No accepted ESM-IF1 geometry representation')
+  values,proof=model.score(sequence,coordinates,valid,rows)
+  if len(values)!=len(rows)or set(proof['NA_reasons'])!={str(i)for i,v in enumerate(values)if v is None}:raise RuntimeError('Complete IF1 IDs and explicit NA reasons required')
+  unit={'method':'ESM-IF1','dataset':job['dataset'],'job_sha256':args.sha,'source':group['source'],
+      'predictions':[{'id':r['id'],'order':r['order'],'prediction':v}for r,v in zip(rows,values)],'native_proof':proof,'labels_read':False}
+  io.write(path,unit);units.append({'path':str(path),'sha256':io.sha(path)})
+ result={'status':'complete_dataset_range_no_metrics','method':'ESM-IF1','job_sha256':args.sha,'units':units,
+     'rows':sum(len(g['rows'])for g in groups),'labels_read':False,'public_snapshot_modified':False}
+ io.write(done,result);print(json.dumps({k:v for k,v in result.items()if k!='units'}))
+
+if __name__=='__main__':main()

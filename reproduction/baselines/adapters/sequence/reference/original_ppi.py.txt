@@ -1,0 +1,199 @@
+"""Multi-chain, fixed-backbone Potts scores for measured binding mutations.
+
+Scores use E(WT)-E(MUT), so larger means greater statistical preference.
+Neither an interface term nor a binding subtraction is a physical free energy.
+The existing model, gauge and energy definitions are unchanged.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+import re
+
+import numpy as np
+import torch
+
+from .arch import PottsEnergy, PottsEnergyConfig
+from .cim.pottsenergy_adapter import PottsEnergyTables, pottsenergy_output_to_tables
+
+ALPHABET = 'ACDEFGHIKLMNPQRSTVWYX'
+AA_INDEX = {aa: i for i, aa in enumerate(ALPHABET)}
+BACKBONE = ('N', 'CA', 'C', 'O')
+THREE_TO_ONE = dict(zip(('ALA','CYS','ASP','GLU','PHE','GLY','HIS','ILE','LYS','LEU',
+                        'MET','ASN','PRO','GLN','ARG','SER','THR','VAL','TRP','TYR'), ALPHABET[:20]))
+THREE_TO_ONE['MSE'] = 'M'
+MUTATION = re.compile(r'^([ACDEFGHIKLMNPQRSTVWY])([A-Za-z0-9])(-?\d+)([A-Za-z]?)([ACDEFGHIKLMNPQRSTVWY])$')
+NUMBER = re.compile(r'^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$')
+
+
+@dataclass(frozen=True)
+class ComplexStructure:
+    coordinates: np.ndarray
+    mask: np.ndarray
+    sequence: str
+    chain_index: np.ndarray
+    residue_index: np.ndarray
+    partner: np.ndarray
+    residue_ids: tuple[tuple[str, int, str], ...]
+    left_chains: str
+    right_chains: str
+
+    @property
+    def native(self):
+        return np.array([AA_INDEX[x] for x in self.sequence], dtype=np.int64)
+
+    def tensors(self, device='cpu'):
+        return (torch.as_tensor(self.coordinates, device=device)[None],
+                torch.as_tensor(self.mask, device=device)[None],
+                torch.as_tensor(self.residue_index, device=device)[None],
+                torch.as_tensor(self.chain_index, device=device)[None])
+
+    def subunit(self, partner):
+        ids = np.flatnonzero(self.partner == partner)
+        return ComplexStructure(self.coordinates[ids], self.mask[ids],
+            ''.join(self.sequence[i] for i in ids), self.chain_index[ids], self.residue_index[ids],
+            self.partner[ids], tuple(self.residue_ids[i] for i in ids), self.left_chains, self.right_chains), ids
+
+
+def load_complex(path: str | Path, left_chains: str, right_chains: str) -> ComplexStructure:
+    """Keep first-model backbone residues, explicit chain IDs and PDB numbering.
+
+    Incomplete residues remain in the positional mapping with mask=0. Only
+    blank/A alternate locations are used; mutation sites must be complete.
+    """
+    left, right = list(left_chains), list(right_chains)
+    if not left or not right or len(set(left + right)) != len(left + right):
+        raise ValueError('partner chain lists must be nonempty, disjoint and unique')
+    selected = left + right
+    residues, names = {}, {}
+    for line in Path(path).read_text(errors='replace').splitlines():
+        if line.startswith('ENDMDL'): break
+        if not line.startswith(('ATOM  ', 'HETATM')) or len(line) < 54: continue
+        chain = line[21]
+        if chain not in selected or line[16] not in (' ', 'A'): continue
+        atom, residue = line[12:16].strip(), line[17:20].strip().upper()
+        if atom not in BACKBONE or (line.startswith('HETATM') and residue != 'MSE'): continue
+        key = (chain, int(line[22:26]), line[26].strip())
+        names[key] = THREE_TO_ONE.get(residue, 'X')
+        residues.setdefault(key, {})
+        # A blank alternate-location record has precedence over A.
+        if atom not in residues[key] or line[16] == ' ':
+            residues[key][atom] = [float(line[30:38]), float(line[38:46]), float(line[46:54])]
+    keys = [key for chain in selected for key in residues if key[0] == chain]
+    if any(not any(key[0] == chain for key in keys) for chain in selected):
+        raise ValueError('one or more requested chains have no backbone records')
+    xyz = np.zeros((len(keys), 4, 3), dtype=np.float32)
+    mask = np.zeros(len(keys), dtype=np.float32)
+    chain_index, residue_index, partner = [], [], []
+    last_number = {}
+    for i, key in enumerate(keys):
+        chain, number, _ = key
+        atoms = residues[key]
+        if all(atom in atoms for atom in BACKBONE):
+            xyz[i] = [atoms[atom] for atom in BACKBONE]
+            mask[i] = float(np.isfinite(xyz[i]).all())
+        index = selected.index(chain) + 1
+        # Preserve numbering gaps; insertion-code residues advance by one.
+        position = max(number, last_number.get(chain, number - 1) + 1)
+        last_number[chain] = position
+        chain_index.append(index); residue_index.append(position + 10000 * index)
+        partner.append(0 if chain in left else 1)
+    if not mask.any(): raise ValueError('complex has no complete backbone residues')
+    return ComplexStructure(xyz, mask, ''.join(names[key] for key in keys),
+        np.array(chain_index, dtype=np.int64), np.array(residue_index, dtype=np.int64),
+        np.array(partner, dtype=np.int64), tuple(keys), left_chains, right_chains)
+
+
+def map_mutations(structure: ComplexStructure, mutation: str) -> dict[int, int]:
+    lookup = {key: i for i, key in enumerate(structure.residue_ids)}
+    changes = {}
+    for raw in str(mutation).split(','):
+        match = MUTATION.fullmatch(raw.strip())
+        if match is None: raise ValueError(f'invalid mutation token: {raw}')
+        wt, chain, number, insertion, mutant = match.groups()
+        key = (chain, int(number), insertion)
+        if key not in lookup: raise ValueError(f'mutation residue absent: {raw}')
+        site = lookup[key]
+        if structure.mask[site] == 0: raise ValueError(f'incomplete mutation backbone: {raw}')
+        if structure.sequence[site] != wt: raise ValueError(f'WT identity mismatch: {raw}')
+        if site in changes: raise ValueError(f'duplicate mutation site: {raw}')
+        changes[site] = AA_INDEX[mutant]
+    return changes
+
+
+def experimental_ddg(affinity_mut, affinity_wt, temperature) -> float:
+    values = []
+    for raw in [affinity_mut, affinity_wt, temperature]:
+        text = str(raw).strip()
+        if not NUMBER.fullmatch(text): raise ValueError('non-exact or missing experimental value')
+        value = float(text)
+        if not np.isfinite(value) or value <= 0: raise ValueError('experimental values must be finite and positive')
+        values.append(value)
+    mut, wt, kelvin = values
+    if not 250 <= kelvin <= 350: raise ValueError('temperature outside declared Kelvin range')
+    return float((8.314 / 4184) * kelvin * (np.log(mut) - np.log(wt)))
+
+
+def sequence_energy(tables: PottsEnergyTables, sequence: np.ndarray) -> float:
+    state = np.asarray(sequence, dtype=np.int64)
+    return float(tables.unary[np.arange(len(state)), state].sum(dtype=np.float64)
+        + tables.pair[np.arange(len(tables.pair)), state[tables.edge_src], state[tables.edge_dst]].sum(dtype=np.float64))
+
+
+def score_components(tables: PottsEnergyTables, native, changes, partner) -> dict[str, float]:
+    """Exact E(WT)-E(MUT), with interface edges counted once and cycles kept."""
+    native = np.asarray(native, dtype=np.int64)
+    partner = np.asarray(partner)
+    length, alphabet = tables.unary.shape
+    if native.shape != (length,) or partner.shape != (length,): raise ValueError('sequence/partner shape mismatch')
+    if np.any((native < 0) | (native >= alphabet)): raise ValueError('invalid native state')
+    mutant = native.copy()
+    effective = {}
+    for site, state in changes.items():
+        if not 0 <= site < length or not 0 <= state < alphabet or not tables.mask[site]:
+            raise ValueError('invalid or invisible mutation')
+        mutant[site] = state
+        if state != native[site]: effective[site] = state
+    src, dst = tables.edge_src, tables.edge_dst
+    edge_ids = np.arange(len(src))
+    before = tables.pair[edge_ids, native[src], native[dst]]
+    after = tables.pair[edge_ids, mutant[src], mutant[dst]]
+    delta = before - after
+    cross = partner[src] != partner[dst]
+    field = float((tables.unary[np.arange(length), native] - tables.unary[np.arange(length), mutant]).sum(dtype=np.float64))
+    interface, intra = float(delta[cross].sum(dtype=np.float64)), float(delta[~cross].sum(dtype=np.float64))
+    both = np.array([int(i) in effective and int(j) in effective for i, j in zip(src, dst)], dtype=bool)
+    cycles = -(after - tables.pair[edge_ids, mutant[src], native[dst]]
+               - tables.pair[edge_ids, native[src], mutant[dst]] + before)
+    epistasis = float(cycles[both].sum(dtype=np.float64))
+    full = field + interface + intra
+    return {'full': full, 'field': field, 'interface': interface, 'intra': intra,
+            'additive': full - epistasis, 'epistasis': epistasis,
+            'interface_epistasis': float(cycles[both & cross].sum(dtype=np.float64))}
+
+
+def binding_score(complex_score: float, left_score: float, right_score: float) -> float:
+    return float(complex_score - left_score - right_score)
+
+
+def load_model(path: str | Path, device='cpu'):
+    """Load a portable canonical checkpoint strictly; disable stochastic geometry."""
+    payload = torch.load(path, map_location='cpu', weights_only=True)
+    if payload.get('model_name') != 'PottsEnergy' or payload.get('contains_mutation_head') or payload.get('contains_scalar_readout'):
+        raise ValueError('requires a portable direct-energy PottsEnergy checkpoint')
+    if payload.get('score_definition') != 'E_WT_minus_E_MUT': raise ValueError('incompatible score definition')
+    config = dict(payload['model_config']); config['source_dir'] = ''
+    model = PottsEnergy(PottsEnergyConfig.from_dict(config)).to(device)
+    model.load_state_dict(payload['model'], strict=True)
+    model.eval(); model.features.augment_eps = 0.
+    return model, payload
+
+
+@torch.inference_mode()
+def extract_tables(model, structure: ComplexStructure, device='cpu') -> PottsEnergyTables:
+    output = model(*structure.tensors(device))
+    # Promote reduced tables before lifting them; all score arithmetic is float64.
+    cpu = {key: value.detach().cpu().double() if value.is_floating_point()
+           else value.detach().cpu() for key, value in output.items()}
+    return pottsenergy_output_to_tables(cpu, alphabet_size=21,
+                                       reciprocity_tolerance=1e-5, reciprocity_relative_tolerance=2e-6)

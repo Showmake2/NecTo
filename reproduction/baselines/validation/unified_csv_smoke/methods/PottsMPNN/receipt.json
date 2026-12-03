@@ -1,0 +1,29 @@
+{
+  "method": "PottsMPNN",
+  "sha256": "52786536e59bc340e9ca0719ad057bc3e402d75719e573ea933e87eca0edc9c9",
+  "contract_fingerprint": "09809596f19276060c33be3de5dd4e9f55d2c6d47c1851e611558fdddd9b2668",
+  "counts": {
+    "scored": 3
+  },
+  "model_forwards": 2,
+  "execution": {
+    "python": "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+    "device": "cuda:3",
+    "invoked": true,
+    "command": [
+      "/vdb/projects/hst/envs/ProteinPotts/structural_baselines_20261012/bin/python",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/structural/run.py",
+      "--method",
+      "PottsMPNN",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/PottsMPNN/requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/PottsMPNN/raw.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/output/unified-smoke-20261201/methods/PottsMPNN/config.json",
+      "--device",
+      "cuda:3"
+    ],
+    "exit_code": 0
+  }
+}

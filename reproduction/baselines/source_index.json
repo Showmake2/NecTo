@@ -1,0 +1,490 @@
+{
+  "schema": "NecTo-external-baseline-source-index-v1",
+  "date": "2026-12-01",
+  "files": [
+    {
+      "archived_path": "archive/infer_ESM1v_20261017.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/esm_completion_shared_20261018/remote_metadata/infer_ESM1v_20261017.py",
+      "bytes": 5765,
+      "sha256": "b29c8144c312bad55de70055fa8973a00de3f372dd9f5404de2b624fd4ef7a9a",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "inference_backends",
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/mif_ppi.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/mif_ppi_20261018/mif_ppi.py",
+      "bytes": 16137,
+      "sha256": "d7daa31db4aecbbb7161585ec7cd5394d402944290fc507e8509ae52bb441afd",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/worker_mif_stability_v2.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/mif_review/worker_mif_stability_v2.py",
+      "bytes": 9423,
+      "sha256": "f06d41239d6a0a8a58a14e1396a50bb4d8e7ac7364466784db6da52a236950f1",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "mif_asset_common",
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_esmif1_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_esmif1_worker.py",
+      "bytes": 4172,
+      "sha256": "6744068c4f4d091919e5d0c0e30f34cd672876964d3c883125dda11fd97962f9",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "esm.inverse_folding",
+        "esm.inverse_folding.util",
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_foldx_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_foldx_worker.py",
+      "bytes": 4034,
+      "sha256": "e86032fc1f5c393da5c562b5db591aa6f99a8be21aa77cc094197f6df642d9b6",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_mpnn_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_mpnn_worker.py",
+      "bytes": 10321,
+      "sha256": "004b2c32e056688cc416aedd1fbf87f4b7d635615a94c3cd6f520aff948ea555",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "potts_mpnn_utils"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_native_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_native_worker.py",
+      "bytes": 17249,
+      "sha256": "be0fde0b8938448f63f9d8a5dc3852835997e36ce1a9995992218fdf3a613b0b",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "fampnn",
+        "fampnn.data",
+        "fampnn.data.data",
+        "fampnn.model.sd_model",
+        "omegaconf",
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_saprot_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_saprot_worker.py",
+      "bytes": 6448,
+      "sha256": "22fcb976c1f5d56e316d473c31e0d65787b7af5a9a7d5f35c28f3508e078ee96",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "transformers"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_sdca_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_sdca_worker.py",
+      "bytes": 4523,
+      "sha256": "e0ffe2f93eed084b09af95dbba68e4a5a54e40b319e84fc988abec4052041929",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "structuredca"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_sequence_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_sequence_worker.py",
+      "bytes": 7690,
+      "sha256": "a47a1361bf3b406e017059cca3f8872f8357e76b6ac6357328923338914d590d",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/ppi_node2_sst_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_node2_sst_worker.py",
+      "bytes": 6475,
+      "sha256": "98a9e749377f6a6dc62ba60e121f02ebe600d4eee16a6a48c4af05e4115ef901",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "transformers"
+      ]
+    },
+    {
+      "archived_path": "archive/nonMSA_common.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_prepare_20261016/nonMSA_common.py",
+      "bytes": 4240,
+      "sha256": "882b8d927d6bb0f3b7da96254554f14bc3694e0c745ac005ed2e9825d62ebc0f",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/nonMSA_guarded_worker.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/ppi_prepare_20261016/nonMSA_guarded_worker.py",
+      "bytes": 948,
+      "sha256": "af7e4680d7ac977ded33a00f75f31bb895b1d2728af0e3261289525f42af8027",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": []
+    },
+    {
+      "archived_path": "archive/worker_pythia_stability.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/pythia_stability/worker_pythia_stability.py",
+      "bytes": 11379,
+      "sha256": "c9c4556508599c786b88eefee38b94ef3afe66e2131a76bb18d2c9202e0dd0ee",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "Bio.PDB",
+        "Bio.PDB.Polypeptide",
+        "pathlib",
+        "torch",
+        "torch.nn"
+      ]
+    },
+    {
+      "archived_path": "archive/FAMPNN_PPI_worker_v1.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/saprot_review/fampnn_ppi_full_v1/FAMPNN_PPI_worker_v1.py",
+      "bytes": 9079,
+      "sha256": "6b80a9fd19f6f624087e87688dc894c6cd8d87ce6d126d249737d5bf3fdffc7a",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "archive/worker_saprot_seven_source_v1.py.txt",
+      "original_workspace_path": "ProteinPotts/ops/saprot_review/seven_source_production_v1/worker_saprot_seven_source_v1.py",
+      "bytes": 11969,
+      "sha256": "b476f1da855d40564846c6d914d12a6db1074c8316f17063cbf3ba2027d6b95e",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "transformers"
+      ]
+    },
+    {
+      "archived_path": "archive/external_potts.py.txt",
+      "original_workspace_path": "ProteinPotts/work/repository_20261030/source_snapshot/pottsenergy/external_potts.py",
+      "bytes": 8756,
+      "sha256": "897d0b10ca99f6fbdd8405307398169caf56d02d1d19e85dc755a0658f59f838",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "__future__",
+        "analysis.variant_scoring",
+        "cim.pottsenergy_adapter",
+        "typing"
+      ]
+    },
+    {
+      "archived_path": "archive/msa_dca_coupling_ensemble.py.txt",
+      "original_workspace_path": "ProteinPotts/work/repository_20261030/source_snapshot/pottsenergy/msa_dca_coupling_ensemble.py",
+      "bytes": 14494,
+      "sha256": "bbfd78937876e8f7ad17ca2b61e08bf3f2ea64516974a1ec8ac8bb8679e61c3e",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "analysis.interaction_inference",
+        "attribution.benchmark",
+        "attribution.data",
+        "attribution.runtime",
+        "cim.pottsenergy_adapter",
+        "collections",
+        "msa_context_field_report",
+        "msa_coupling_materialize",
+        "msa_free_energy.analyze",
+        "msa_free_energy.features",
+        "msa_internal.infer",
+        "msa_static_predictor",
+        "pathlib"
+      ],
+      "original_sha256": "f3178ff38a289f2a03132302597e046f6a4038af9cbf4f93c516c5f1387cae12"
+    },
+    {
+      "archived_path": "archive/foldx_worker_20261018.py.txt",
+      "original_workspace_path": "ops/foldx_worker_20261018.py",
+      "bytes": 14756,
+      "sha256": "e14c865400095af6e9b8239a5251d850a754851c9fef55b050425702fd2bd195",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": []
+    },
+    {
+      "archived_path": "archive/proteinpotts_prosst4096_worker_20261012.py.txt",
+      "original_workspace_path": "ops/proteinpotts_prosst4096_worker_20261012.py",
+      "bytes": 8113,
+      "sha256": "0c524fb6408355f415ee54355ce2094eeba631f6287fdc59892c9fbe7463be4b",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "prosst.structure.get_sst_seq",
+        "transformers"
+      ]
+    },
+    {
+      "archived_path": "archive/proteinpotts_six_esm_worker_20261012.py.txt",
+      "original_workspace_path": "ops/proteinpotts_six_esm_worker_20261012.py",
+      "bytes": 6073,
+      "sha256": "46e0c971529be2a248f8f542ab35c732611e8d674ce50f54f492af7955b6f9c6",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "pottsenergy.ppi"
+      ]
+    },
+    {
+      "archived_path": "archive/proteinpotts_six_venus_core_worker_20261012.py.txt",
+      "original_workspace_path": "ops/proteinpotts_six_venus_core_worker_20261012.py",
+      "bytes": 11665,
+      "sha256": "6466876f6dccb0d5ec343b7deea3d42f5c593d7822951afc887069adf7682086",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib",
+        "run_unified_venusrem_fast",
+        "structure.get_sst_seq",
+        "transformers"
+      ]
+    },
+    {
+      "archived_path": "archive/proteinpotts_six_venus_retrieval_20261012.py.txt",
+      "original_workspace_path": "ops/proteinpotts_six_venus_retrieval_20261012.py",
+      "bytes": 3289,
+      "sha256": "fa10d789a9b2b7324b9ef05c34277eee97d58f4d4d2aefd8c0f6085796a5aff3",
+      "status": "source_reference_only",
+      "execution_in_this_release": false,
+      "portability_issues": [
+        "Historical absolute paths and external runtime/input dependencies; inspect before adapting.",
+        "Source is archived as text to prevent importing or launching an old job."
+      ],
+      "imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "archived_path": "records/legacy_baseline_asset_seals.json",
+      "original_workspace_path": "ProteinPotts/release/NecTo/data/benchmarks/baseline_asset_seals.json",
+      "bytes": 2771,
+      "sha256": "e794f54503d59e4553f0a6c90652bed4278c3afd5dd2a10f540674b944d6a5f1",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "records/legacy_asset_restoration.json",
+      "original_workspace_path": "evidence://author-filesystem/ProteinPotts/results/2026-10-12_%E7%BB%9F%E4%B8%80%E5%9F%BA%E5%87%86%E9%A6%96%E8%BD%AE%E8%AF%84%E6%B5%8B/baseline_restore_state.json",
+      "bytes": 24163,
+      "sha256": "9550d8b9fc042cd65c88ee156f24b36c826a7b1682aac718d04d6e8ee27e0d8e",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "records/ProSST4096_asset_transfer.json",
+      "original_workspace_path": "ops/proteinpotts_prosst_asset_transfer_receipt_20261012.json",
+      "bytes": 15925,
+      "sha256": "1b4da2ed45ec23248c53af9d485267172192546b7a321ebd121b6428a2686274",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "records/ProSST4096_asset_validation.json",
+      "original_workspace_path": "ops/proteinpotts_prosst_asset_validation_20261012.json",
+      "bytes": 10071,
+      "sha256": "3dbd67d7f4b97eec22eb9f3818483360017d07aff0c6b14d8bcfdc8118f87c71",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "records/Pythia_backend_contract.json",
+      "original_workspace_path": "ProteinPotts/ops/stability_remaining_batch_v1/remote_metadata/pythia_stability__backend_contract.json",
+      "bytes": 2277,
+      "sha256": "361b70dbc17b493c310028dc67e02980e8a12dc0c1f6117e105c9e87bfadceac",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "environments/VenusREM_observed_environment.json",
+      "original_workspace_path": "ProteinPotts/results/2026-10-12_SKEMPI2164_VenusREM2/environment_versions.json",
+      "bytes": 582,
+      "sha256": "154a475cb7587fe6527fbcebe6135ae46e9b3ef56437d1a1c5e9f0fc8f9fb95c",
+      "status": "historical_evidence",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "environments/PottsMPNN-env.yaml.txt",
+      "original_workspace_path": "See records/metadata_retrieval.json",
+      "bytes": 370,
+      "sha256": "d43d1b70a73c16fcf6a0c8c34ff0673abd0a60e8249f01aef6ad88da7c8088f4",
+      "status": "historical_dependency_snapshot_not_current_lock",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "environments/PottsMPNN-requirements.txt",
+      "original_workspace_path": "See records/metadata_retrieval.json",
+      "bytes": 94,
+      "sha256": "40079f62d5138ad045eff605a11a34748c725d05c86dc4761b1f380f8596a9ed",
+      "status": "historical_dependency_snapshot_not_current_lock",
+      "execution_in_this_release": false
+    },
+    {
+      "archived_path": "environments/VenusREM-requirements.txt",
+      "original_workspace_path": "See records/metadata_retrieval.json",
+      "bytes": 4294,
+      "sha256": "1ebd708ee79b6919fe3c6a9f949d5015285a984fa71f5cda627248bdb1e0c452",
+      "status": "historical_dependency_snapshot_not_current_lock",
+      "execution_in_this_release": false
+    }
+  ],
+  "policy": "Only first-party experiment wrappers and metadata are copied. External model implementations/binaries/weights are obtained separately from their authors. No wrapper was executed in this audit.",
+  "historical_worker_seal_checks": [
+    {
+      "source": "ops/ppi_node2_foldx_worker.py",
+      "archived_path": "archive/ppi_node2_foldx_worker.py.txt",
+      "expected_sha256": "e86032fc1f5c393da5c562b5db591aa6f99a8be21aa77cc094197f6df642d9b6",
+      "actual_sha256": "e86032fc1f5c393da5c562b5db591aa6f99a8be21aa77cc094197f6df642d9b6",
+      "matches_historical_seal": true
+    },
+    {
+      "source": "ops/ppi_node2_esmif1_worker.py",
+      "archived_path": "archive/ppi_node2_esmif1_worker.py.txt",
+      "expected_sha256": "6744068c4f4d091919e5d0c0e30f34cd672876964d3c883125dda11fd97962f9",
+      "actual_sha256": "6744068c4f4d091919e5d0c0e30f34cd672876964d3c883125dda11fd97962f9",
+      "matches_historical_seal": true
+    },
+    {
+      "source": "ops/mif_ppi_20261018/mif_ppi.py",
+      "archived_path": "archive/mif_ppi.py.txt",
+      "expected_sha256": "d7daa31db4aecbbb7161585ec7cd5394d402944290fc507e8509ae52bb441afd",
+      "actual_sha256": "d7daa31db4aecbbb7161585ec7cd5394d402944290fc507e8509ae52bb441afd",
+      "matches_historical_seal": true
+    },
+    {
+      "source": "ops/pythia_stability/worker_pythia_stability.py",
+      "archived_path": "archive/worker_pythia_stability.py.txt",
+      "expected_sha256": "c9c4556508599c786b88eefee38b94ef3afe66e2131a76bb18d2c9202e0dd0ee",
+      "actual_sha256": "c9c4556508599c786b88eefee38b94ef3afe66e2131a76bb18d2c9202e0dd0ee",
+      "matches_historical_seal": true
+    }
+  ]
+}

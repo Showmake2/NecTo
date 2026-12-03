@@ -1,0 +1,16 @@
+{
+  "host": "pro6000-2",
+  "device": "cpu",
+  "date_Asia_Shanghai": "2026-11-30",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "tests": [
+    "WT mapping rejection",
+    "joint self/atom/HH closure",
+    "multi-site I excludes same-partner atom and HH terms",
+    "target identity/sidechain poisoning before encoder"
+  ],
+  "seconds": 5.58,
+  "full_benchmark_inference_repeated": false,
+  "training_repeated": false
+}

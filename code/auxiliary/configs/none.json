@@ -1,0 +1,143 @@
+{
+  "schema": "NecTo_Fig4e_SiteEnergyAblation_v1",
+  "project_root": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3",
+  "expected_host": "pro6000-2",
+  "variant": "H30BB150k_NoSiteEnergy",
+  "seed": 42,
+  "max_steps": 150000,
+  "checkpoint_interval": 10000,
+  "recovery_interval_seconds": 1800,
+  "world_sizes": [
+    2
+  ],
+  "dropout_policy": "per_global_microbatch; original sequential stream when one microbatch",
+  "run_dir": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy",
+  "minimum_free_mib": 16384,
+  "regularizer": {
+    "scope": "all_generated_K",
+    "coefficient": 0.0001,
+    "whole_batch_denominator": true,
+    "zero_denominator": "exact_zero"
+  },
+  "owner_code_root": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/releases/R1_v3_20261108_rc3/code",
+  "source_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/longest_config_rc3.json",
+    "sha256": "3567b0eb7b76cb9b803d6eefe643449026f3c4708648c63b671a0c3db30d0040"
+  },
+  "parent_sources": {
+    "h30_atom_factory.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_20261110/code/train/h30_atom_factory.py",
+      "sha256": "9c9ba63cb8dbf23ebd469cffceeb4394b988e9a46e71524b1e1334c29022e13b"
+    },
+    "NecTo_train_H30_atom.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_20261110/code/train/NecTo_train_H30_atom.py",
+      "sha256": "dc94a30c24bd1215fe07bca10e1646c3b94eaff3d671aba806e56b50cbfbf09c"
+    }
+  },
+  "data_location": {
+    "pool": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_coupling_only_20261110/data/merged.sqlite",
+      "sha256": "9ddfdc195858a3a3c52fe3a1ac1644437dcdf644edcace79f9887eae6ef50871"
+    },
+    "draw_index": {
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/index.sqlite",
+      "sha256": "92cfadb25f9d714fe63ee6f8e4ff5b8a424f18c0db888550402742943d08a7ef"
+    }
+  },
+  "train_sources": {
+    "h30_atom_bb_factory.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/code/train/h30_atom_bb_factory.py",
+      "sha256": "745098a84f448ea6dc0f10d14253268f10b02d6a926e0901885f3651663153a2"
+    },
+    "NecTo_make_H30_atom_bb_config.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/NecTo_make_H30_atom_bb_config.py",
+      "sha256": "7aa92a8e4c98d4130cd4524687cf0fbabe6a60c833b447bfaab854b5b59a555a"
+    },
+    "eval_factory.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/eval_factory.py",
+      "sha256": "ff64f2ca786c2647e390b371ad9653e10a4133e9b6e8126898590831c03eb577"
+    },
+    "NecTo_launch_H30_atom_bb.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/code/train/NecTo_launch_H30_atom_bb.py",
+      "sha256": "d83616c937b4edc7371e8eef4369ba3f890a8a4ffecaf8164aa654734a41d377"
+    },
+    "NecTo_H30_atom_bb_rank.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/code/train/NecTo_H30_atom_bb_rank.py",
+      "sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee"
+    },
+    "ddp_update.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/code/train/ddp_update.py",
+      "sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f"
+    }
+  },
+  "factory_source": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/train/eval_factory.py",
+    "sha256": "ff64f2ca786c2647e390b371ad9653e10a4133e9b6e8126898590831c03eb577"
+  },
+  "model_directory": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/code/model",
+  "model_source_pins": {
+    "__init__.py": "edbf9826604bc06b0a7d9e1596db08baf56a583cdd94e2785ad514ef3c63c177",
+    "model.py": "3be122020c30b60b70780b6dd679c72855535bdced27f637ebe310aefdbfb14f",
+    "atom_head.py": "64cdc68c444ea168141ab92a3989343d0b0a0e0ff68f209f4bb65d9589fbf0eb",
+    "h30_parent.py": "0b77c87059adb9aa8e892b2d856380f35cf753217f55565cabc132d5de2fdf60",
+    "proxy_bmm.py": "98d6bae2fc5310c8a4f9dbeff97488d0a48098ee2d9e14c6e8fe056848ff1447",
+    "proxy_aabb_v3.py": "78d36a332bc039a2f6c4b813e3acee219054c42dd9796250183b641afde7a55e"
+  },
+  "scoring_package": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/code/scoring",
+  "scoring_source_pins": {
+    "__init__.py": "96ec02239aa5eaef623dfd57310e7c6a5c390de96d745ddc7bffddc7dceb9d67",
+    "readout.py": "ff2600e92347ca3b1cf1dd266dc093c743198c27613ee557a2f3010df2a4de46",
+    "selection.py": "8ac5b78b7a7160dadb05db5d0fe199234219d9e6c94cbf4ede23e5d0aa624d68",
+    "scoring.py": "f47c19424bd6d5f443b0fd9193b4c22a418831a2d0ac5b4c0d613977ac57ab79"
+  },
+  "a10_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/A10_allKreg_formal100k_20261108.json",
+    "sha256": "c81b30d9364eb94f04a1ab81773c8cb0647ad891790b0b339a2929073344aa3e"
+  },
+  "a10_sources": {
+    "factory.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_20261108/ATOM/factory.py",
+      "sha256": "c58ccb0157d647d88e86815fb3451382b9ec06b5c4acd7a8b869160ed189ea88"
+    },
+    "NecTo_train_formal_atom.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_20261108/ATOM/NecTo_train_formal_atom.py",
+      "sha256": "ca15238e17cfa7627fb6b3a92d15ebb127192306e3de80ded284d74f94611d9d"
+    },
+    "eval_factory_v2.py": {
+      "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_20261108/ATOM/eval_factory_v2.py",
+      "sha256": "0936df0b74ff398651858761e51bdce0f21df876f0bc9c255c2af168a674ca5d"
+    }
+  },
+  "sampler": {
+    "draws": {
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/draws_A1.npy",
+      "sha256": "4c18244780ac0c60421bf76a14ccc33fd5205616ac18384d7842a7fba0ff13bb"
+    },
+    "schedule": {
+      "path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/schedule.npy",
+      "sha256": "fd1accbbc86cdc089504403d76a37d72c93ce6f625e1f9bc213aebd33acf8c14"
+    }
+  },
+  "proxy_contract": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/future/H30_frozen_CPU960_v1/contract.json",
+    "sha256": "18760d1d759c2cff9da9da9f7de54eb572d56ce8e64bb61195c535bf1c222f51"
+  },
+  "directions": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/future/H30_frozen_CPU960_v1/directions960.f64le",
+    "sha256": "1243626c33f3f95ee81c1518f15190a1140aa090acedcc6b89db27a92b39c0d1"
+  },
+  "site_energy_kind": "none",
+  "code_pins_sha256": "e70f1de302736e057029715b5bc1f14966cddf79e56e8426297950a6fb2c288e",
+  "original_training_config": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/configs/H30_atom_bb_allKreg.json",
+    "sha256": "1efe568050cbbb3e442be405ef1a5ad04a61d53eaaa653f8b9e458077a89f35c"
+  },
+  "original_step0": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/runs/H30_atom_bb_allKreg/checkpoints/step000000.pt",
+    "sha256": "4c28fb46ccae5b0e26a034bbc882c1604b3ced7668f90800267853b7887a13bc"
+  },
+  "full_reference_step150000": {
+    "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/runs/H30_atom_bb_allKreg/checkpoints/step150000.pt",
+    "sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890"
+  }
+}

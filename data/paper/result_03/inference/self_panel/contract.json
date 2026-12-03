@@ -1,0 +1,68 @@
+{
+  "version": "joint_monitor_all17_v2",
+  "created": 1792727004.612305,
+  "sources": [
+    "afdb",
+    "pdb",
+    "plinder",
+    "teddymer"
+  ],
+  "source_counts": {
+    "afdb": 258,
+    "plinder": 187,
+    "teddymer": 317,
+    "pdb": 1
+  },
+  "primary_sources": [
+    "afdb",
+    "plinder",
+    "teddymer"
+  ],
+  "primary": "three sources equal; within source equal70cluster with fractional multi-cluster membership; four masks equal",
+  "secondary": "PDB singleton NLL only; per-source/per-mask and target-weighted descriptive values",
+  "canonical": "no eligible canonical input in existing candidate pool; do not substitute training members",
+  "pdb_limitation": "one structure, no PDB population generalization claim",
+  "plinder_limitation": "187 structures but44 sequence70 clusters; retain cluster weighting",
+  "mask_modes": [
+    "single",
+    "pair",
+    "block",
+    "all"
+  ],
+  "precision": "FP32",
+  "tf32": false,
+  "autocast": false,
+  "dropout": false,
+  "noise": 0,
+  "batch_size": 1,
+  "seed": 42,
+  "steps": [
+    25000,
+    50000
+  ],
+  "model_streams": 18,
+  "current_training_groups": 17,
+  "historical_baseline_separate": true,
+  "files_sha256": {
+    "inputs.pack": "bff19faf8ee149a9bb868415a4b7dda6ba5ba2f43c2cbeee063585c343edfb4c",
+    "monitor.jsonl": "f06144a99ab8c5fe29d8a8ae7ae26bbde8de36cb1118e8dc3efb0885c0597b6a",
+    "fixed_masks.jsonl": "4c8f4589ea0d6e47280d7f87c1cdf7ce46f97f51a84aa464c10bf7da995fc0e5",
+    "pool_audit.json": "a21b87fca9afc5f475fa8b843f2feff723c9d63ed0a00552aac594f855b4dad7",
+    "freeze_audit.json": "7bf11c5adcef0d67704ec701b370450e144a4252aefef3ed4dae91d39fd5433f",
+    "roster.json": "5e3f00f7a2f3138030688ea12bba055142285b8b3b2a1f6587dc7213f31abe23"
+  },
+  "source_sha256": {
+    "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_prep_20261021_v1/merged.sqlite": "9ddfdc195858a3a3c52fe3a1ac1644437dcdf644edcace79f9887eae6ef50871",
+    "/vdc/projects/hst/outputs/ProteinPotts/necto_pdb_capacity_20261021_v2/data/train/index.sqlite": "9e727ed0c9a27687f5bb95caedb5d61261405ed2ec51772692103569481b21f3",
+    "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/nmi_interaction_study_20261013/assets/canonical/canonical_pack/manifest.json": "27e2cf5286ed6b6d8255cac90638947399da7340f6f0eb6534e584a3a651db5b",
+    "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/nmi_interaction_study_20261013/assets/canonical/canonical_pack/index.sqlite": "53151d9e2a914a54571f605701cb1594724029f7d155796396509503df6926d9",
+    "/vdc/projects/hst/outputs/ProteinPotts/necto_joint_monitor_20261022_v1/eligible_pool.json": "960c9ba0b5a3cf672783c2aef769143a4fec2cc957a53a3064ed35e86622a869",
+    "/vdc/projects/hst/outputs/ProteinPotts/necto_joint_monitor_20261022_v1/contract.json": "6e91643d27118a53ec04fbfa0879405c866d033f403cd4c0c04bb406b9068a93"
+  },
+  "old_contract_sha256": "6e91643d27118a53ec04fbfa0879405c866d033f403cd4c0c04bb406b9068a93",
+  "old_manifest_sha256": "481aebe22fd453ee24fb7ccab2b230108b86325e2142613230ccebfc695f3c6e",
+  "old_masks_sha256": "bec7996df4edf3569400bb6902be255e8fa1b40a6151add4e8b8a660a103d539",
+  "selection": "All763 surviving existing candidates; no score-based selection; no new original canonical validation candidates added",
+  "overlap_claim": "all eligible training memberships of17 experiments, not realized prefixes; zero shared frozen95/90/70 clusters/exact sequences/content/aliases/parent; not a new exhaustive all-pairs homology search",
+  "training_modified": false
+}

@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "files": [
+      {
+        "name": "model/config.json",
+        "bytes": 1086,
+        "sha256": "6747bb70d0ff6404b528643890d4a66a9d390735b9fb7fe2cf20ef48fc2388b3"
+      },
+      {
+        "name": "model/configuration_prosst.py",
+        "bytes": 2553,
+        "sha256": "c2ef4d754543e7bafb49c6e0db71ef57b574c57b3d67c40b78d9d6bce371e32b"
+      },
+      {
+        "name": "model/model.safetensors",
+        "bytes": 474912136,
+        "sha256": "c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db"
+      },
+      {
+        "name": "model/modeling_prosst.py",
+        "bytes": 53274,
+        "sha256": "6cf93c4a069173483359789f9d27b980d6efd47f91a9a678481b98b158f5147c"
+      },
+      {
+        "name": "model/special_tokens_map.json",
+        "bytes": 125,
+        "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+      },
+      {
+        "name": "model/tokenizer_config.json",
+        "bytes": 1100,
+        "sha256": "4936dbd615e4bf865502171fcf6e281f9e77d31061439ee7fa1e1396cb6bf182"
+      },
+      {
+        "name": "model/vocab.txt",
+        "bytes": 70,
+        "sha256": "89b5c54e41dff9efbc23323f0750ab329585cb01ccb77144dd8838adddaf358c"
+      },
+      {
+        "name": "source/LICENSE.txt",
+        "bytes": 19577,
+        "sha256": "2041baa50c3d0f068b03c30d5fb28704faab1f42e7c6fd49f3abe9d4e231fee8"
+      },
+      {
+        "name": "source/prosst/structure/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "source/prosst/structure/build_graph.py",
+        "bytes": 4604,
+        "sha256": "6cbdaf156f6d36a9828e8453b30d334ee37a2f635f59792d66a136004fcc0c70"
+      },
+      {
+        "name": "source/prosst/structure/build_subgraph.py",
+        "bytes": 3622,
+        "sha256": "9431f705ab6250f086cd649ce712bdf7a4fb4d5cf882d66247882a63f1f91fb2"
+      },
+      {
+        "name": "source/prosst/structure/encoder/__init__.py",
+        "bytes": 33,
+        "sha256": "63ddf405728300f80eb44bc243581b470fbc4234ec5633d3baf4b99ab2c2b142"
+      },
+      {
+        "name": "source/prosst/structure/encoder/gvp.py",
+        "bytes": 6284,
+        "sha256": "0dc4c927c99248ee42569eb010beeda5431e39bc7885eb6574827f548d9d0f9f"
+      },
+      {
+        "name": "source/prosst/structure/encoder/layer.py",
+        "bytes": 14758,
+        "sha256": "4bdf3a7e315d3bc34e3eca02d5125f492e2cefca8d00277c26073e40c8f970ec"
+      },
+      {
+        "name": "source/prosst/structure/get_sst_seq.py",
+        "bytes": 18064,
+        "sha256": "5f5f83bf4ed00ce39afa0bbe985830bd7d2749517259f58f7eb84d1ef9500ed6"
+      },
+      {
+        "name": "source/prosst/structure/static/4096.joblib",
+        "bytes": 27332076,
+        "sha256": "391ad839ef5019058486661547e34cea6e94234e3d52526659ee43bd1460d97c"
+      },
+      {
+        "name": "source/prosst/structure/static/AE.pt",
+        "bytes": 23669861,
+        "sha256": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3"
+      },
+      {
+        "name": "source/prosst/structure/utils/data_utils.py",
+        "bytes": 6521,
+        "sha256": "7925db715301940d23e24f39e2bad31219543d96b875404181515885227e4576"
+      },
+      {
+        "name": "source/requirements.txt",
+        "bytes": 3683,
+        "sha256": "dfc082d63ab81bc51b93eb51a9d67f077ae71f752514a44f256872972f97e49a"
+      },
+      {
+        "name": "source/zero_shot/proteingym_benchmark.py",
+        "bytes": 4083,
+        "sha256": "524ed3b4e0f9732e34580856ae347ade89d3f2db2cb4603db8f204ac864db5dc"
+      }
+    ],
+    "status": "official_SHA_and_git_blob_verified",
+    "config": {
+      "architectures": [
+        "ProSSTForMaskedLM"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "auto_map": {
+        "AutoConfig": "configuration_prosst.ProSSTConfig",
+        "AutoModelForMaskedLM": "modeling_prosst.ProSSTForMaskedLM"
+      },
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "layer_norm_eps": 1e-07,
+      "mask_token_id": 24,
+      "max_position_embeddings": -1,
+      "max_relative_positions": 1024,
+      "mlm_probability": 0.15,
+      "model_type": "ProSST",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "pooler_dropout": 0.1,
+      "pooler_hidden_act": "gelu",
+      "pooler_hidden_size": 768,
+      "pooling_head": "mean",
+      "pos_att_type": [
+        "aa2pos",
+        "pos2aa",
+        "aa2ss",
+        "ss2aa"
+      ],
+      "position_biased_input": false,
+      "position_embedding_type": "relative",
+      "relative_attention": true,
+      "scale_hidden": 1,
+      "ss_vocab_size": 4099,
+      "token_dropout": true,
+      "torch_dtype": "float32",
+      "transformers_version": "4.38.2",
+      "type_vocab_size": 0,
+      "vocab_size": 25
+    },
+    "source_revision": "13bd56495641a84cd5475eaef7aa98b14fdc6ed5",
+    "weight_revision": "63b0181e1540d45922e2e405281a6da7125c8e2e",
+    "quantizer_AE_sha256": "57cf97ace00c8e0413e3c2a1407d299d86d99ed22982202c1bc652f7f762b3a3"
+  },
+  "code_audit": [
+    {
+      "name": "model/configuration_prosst.py",
+      "imports": [
+        "from transformers import PretrainedConfig"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "model/modeling_prosst.py",
+      "imports": [
+        "from collections.abc import Sequence",
+        "from typing import Optional, Tuple, Union",
+        "import torch",
+        "import torch.utils.checkpoint",
+        "from torch import nn",
+        "from torch.nn import BCEWithLogitsLoss, CrossEntropyLoss, MSELoss",
+        "from transformers.activations import ACT2FN",
+        "from transformers.modeling_outputs import (",
+        "from transformers.modeling_utils import PreTrainedModel",
+        "from .configuration_prosst import ProSSTConfig",
+        "import torch.nn.functional as F"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/__init__.py",
+      "imports": [],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/build_graph.py",
+      "imports": [
+        "import torch",
+        "import math",
+        "import os",
+        "import sys",
+        "import numpy as np",
+        "import scipy.spatial as spa",
+        "import torch.nn.functional as F",
+        "from Bio import PDB",
+        "from Bio.SeqUtils import seq1",
+        "from torch_geometric.data import Data"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/build_subgraph.py",
+      "imports": [
+        "import torch",
+        "import numpy as np",
+        "from tqdm import tqdm",
+        "from torch_geometric.data import Data"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/encoder/__init__.py",
+      "imports": [
+        "from .gvp import AutoGraphEncoder"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/encoder/gvp.py",
+      "imports": [
+        "import torch",
+        "import torch.nn as nn",
+        "from .layer import GVP, GVPConvLayer, LayerNorm",
+        "from torch_scatter import scatter_mean"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/encoder/layer.py",
+      "imports": [
+        "import torch, functools",
+        "from torch import nn",
+        "import torch.nn.functional as F",
+        "from torch_geometric.nn import MessagePassing",
+        "from torch_scatter import scatter_add"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/prosst/structure/get_sst_seq.py",
+      "imports": [
+        "import torch",
+        "import os",
+        "import joblib",
+        "import warnings",
+        "import pandas as pd",
+        "import torch.nn.functional as F",
+        "from tqdm import tqdm",
+        "from torch.utils.data import DataLoader",
+        "from torch_geometric.data import Batch",
+        "from torch_scatter import scatter_mean, scatter_sum, scatter_max",
+        "from prosst.structure.encoder.gvp import AutoGraphEncoder",
+        "from prosst.structure.utils.data_utils import convert_graph, BatchSampler, extract_seq_from_pdb",
+        "from prosst.structure.build_graph import generate_graph",
+        "from prosst.structure.build_subgraph import generate_pos_subgraph",
+        "from pathos.multiprocessing import Pool",
+        "from pathos.threading import ThreadPool",
+        "from pathlib import Path"
+      ],
+      "flagged_lines": [
+        "        model.eval()"
+      ]
+    },
+    {
+      "name": "source/prosst/structure/utils/data_utils.py",
+      "imports": [
+        "import random",
+        "import torch",
+        "import os",
+        "import biotite",
+        "import torch",
+        "import numpy as np",
+        "import torch.utils.data as data",
+        "from torch_geometric.data import Data, Batch",
+        "from tqdm import tqdm",
+        "from typing import List",
+        "from biotite.structure.residues import get_residues",
+        "from biotite.sequence import ProteinSequence",
+        "from biotite.structure.io import pdbx, pdb",
+        "from biotite.structure import filter_backbone",
+        "from biotite.structure import get_chains"
+      ],
+      "flagged_lines": []
+    },
+    {
+      "name": "source/zero_shot/proteingym_benchmark.py",
+      "imports": [
+        "from transformers import AutoTokenizer, AutoModelForMaskedLM",
+        "import torch",
+        "from scipy.stats import spearmanr",
+        "import pandas as pd",
+        "from pathlib import Path",
+        "from Bio import SeqIO",
+        "import torch",
+        "from argparse import ArgumentParser"
+      ],
+      "flagged_lines": []
+    }
+  ]
+}

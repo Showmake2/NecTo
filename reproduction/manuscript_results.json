@@ -1,0 +1,174 @@
+{
+  "schema": "NecTo-current-manuscript-results-v1",
+  "snapshot_date": "2026-11-30",
+  "manuscript": "NecTo_NMI_Article_working_draft_v3.docx",
+  "snapshot_evidence": "manuscript_excerpt.json",
+  "result_order": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "results": [
+    {
+      "result": 2,
+      "title": "Prediction of folding and binding free-energy changes",
+      "figure": "2",
+      "extended_data": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "readout": "interaction-only folding; all cross-partner interface-I binding",
+      "final_checkpoint": 150000,
+      "seed": 42,
+      "folding_common_observations": 366334,
+      "folding_backgrounds": 664,
+      "binding_common_observations": 5089,
+      "binding_backgrounds": 255,
+      "figure2c_training_trace": {
+        "export_verified_date": "2026-12-01",
+        "unaggregated_global_optimizer_steps_per_arm": 150000,
+        "source": "data/paper/result_02/training_trace/provenance.json",
+        "plot_window_steps": 10000,
+        "current_figure_label": "training NLL",
+        "actual_selected_plot_field": "loss",
+        "objective": "nll + 0.0001 * reg",
+        "pure_nll_reported_separately": true,
+        "original_plot_field_preserved": true,
+        "source_window_reproduction_max_error": 0.0
+      }
+    },
+    {
+      "result": 3,
+      "title": "Environment dependence of self-energy and chemical selectivity of atomic scores",
+      "figure": "3",
+      "extended_data": [
+        5,
+        6,
+        7
+      ],
+      "environment_structures": 756,
+      "contact_structures": 198,
+      "contact_sequence_clusters": 196,
+      "example_pdb_ids": [
+        "8Q35",
+        "35SB",
+        "9WYU",
+        "36BS",
+        "9N2Y",
+        "9N30",
+        "12WM"
+      ]
+    },
+    {
+      "result": 4,
+      "title": "Learning trajectories of contact-atom contributions",
+      "figure": "4",
+      "extended_data": [
+        8
+      ],
+      "supplementary_table": 1,
+      "checkpoints": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000
+      ],
+      "frozen_source_directed_contact_counts": [
+        201,
+        521,
+        2805,
+        9223,
+        127,
+        30
+      ],
+      "manuscript_methods_directed_contact_counts": [
+        201,
+        521,
+        2805,
+        9223,
+        126,
+        30
+      ],
+      "class_order": [
+        "sc_sc_hbond",
+        "salt_bridge",
+        "sc_bb_hbond",
+        "nonpolar",
+        "t_pi_pi",
+        "cation_pi"
+      ]
+    },
+    {
+      "result": 5,
+      "title": "Tracing mutation scores to individual atoms",
+      "figure": "5",
+      "examples": [
+        {
+          "pdb": "7KQ1",
+          "variant": "S146R",
+          "target_chain": "B",
+          "partner_chain": "A",
+          "selected_atom": "A:His44:O"
+        },
+        {
+          "pdb": "7A1H",
+          "variant": "D55G",
+          "chain": "A"
+        },
+        {
+          "pdb": "7KQ1",
+          "variant": "T145R/S146R",
+          "target_copies": [
+            "B",
+            "D"
+          ],
+          "partner_chains": [
+            "A",
+            "C",
+            "E"
+          ],
+          "aggregation": "arithmetic mean of two peptide contexts"
+        }
+      ]
+    }
+  ],
+  "model_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+  "manuscript_alignment_issues": [
+    {
+      "id": "figure2c_NLL_label_includes_regularizer",
+      "detail": "The current figure labels its training curve NLL, but the selected original loss_original/loss_filtered values are 10,000-step means of logged loss = nll + 0.0001 * reg. Both arms' individual-step telemetry reproduces all 30 plotted means exactly; pure NLL is slightly different and is reported separately.",
+      "resolution": "preserve the original plotted loss field and disclose the distinction; repository preparation does not change the Word document or silently replace the plotting field"
+    },
+    {
+      "id": "t_pi_pi_contact_denominator",
+      "detail": "Current Methods says 126 T-shaped directed contacts; all frozen magnitude/share inputs and source tables contain 127 contacts in 60 structures and 60 clusters.",
+      "resolution": "retain the actual 127-contact source, report the mismatch and synchronize manuscript after author review"
+    }
+  ],
+  "manuscript_refresh_note": "Live XML recheck found updated English figure captions and no I57V/I57A or future plateau wording. Historical discrepancy notes for those points were removed.",
+  "display_only_revision": {
+    "date": "2026-12-01",
+    "source_word_before": "aa5fdd94bd563bfbe1b5bd3c229bb906907f3969570b67e71fcc6127fb5200fe",
+    "source_word_after": "5a82ef3b8ce509c3f19f30a542fcf3e87f8a35ce9239483ff87320630204e1af",
+    "changed_parts": [
+      "word/media/image5.png"
+    ],
+    "receipt": "validation/manuscript_ui_revision_20261201.json",
+    "frozen_numerical_scope_unchanged": true
+  }
+}

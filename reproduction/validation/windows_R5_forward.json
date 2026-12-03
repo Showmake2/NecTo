@@ -1,0 +1,102 @@
+{
+  "schema": "NecTo-Result5-forward-v1",
+  "new_model_forwards": true,
+  "model": {
+    "model_id": "NecTo_BB150k_seed42_20261115_v1",
+    "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "inference_checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+    "parameters": 8123469,
+    "step": 150000,
+    "seed": 42,
+    "device": "cpu",
+    "checkpoint": "code/weights/necto_BB150k.pt"
+  },
+  "process": {
+    "host": "showmake2",
+    "pid": 18044,
+    "argv": [
+      "NecTo-main/reproduction/infer_result05.py",
+      "--device",
+      "cpu",
+      "--output",
+      "NecTo-main/reproduction/output/windows-R5-forward-v1"
+    ]
+  },
+  "source_inputs": {
+    "ci2/7A1H.pdb": "2ed6bf6a5da6a6d069013534abe5df90774cb237cbcd11ddb480f856e18f8539",
+    "pcna/7KQ1.pdb": "8e50fa6277a6dc95d6197b566c9b5fcce64962b108fd82085a4645b0f7d5406a",
+    "web/native_result.json": "532936ff264b5347c23234d5f0a71cf717a750f57c2d48f66245f8785ae0b8f0"
+  },
+  "contexts": {
+    "a": "A/B only",
+    "b": "7A1H A, D55G interaction-only",
+    "c": "ACE/B and ACE/D, joint RR raw I, equal-copy mean"
+  },
+  "experimental_assays_repeated": false,
+  "elapsed_seconds": 105.82799999997951,
+  "checks": {
+    "website_AB_atoms": {
+      "atoms": 74,
+      "max_abs_error": 1.7276033759117126e-07,
+      "atol": 3e-05,
+      "passed": true
+    },
+    "website_AB_score": {
+      "expected": 0.9228486981863853,
+      "observed": 0.9228470300975005,
+      "passed": true
+    },
+    "website_His44_O": {
+      "wt": -0.007732667960226536,
+      "mutant": -0.08511621505022049,
+      "contribution": 0.07738354708999395,
+      "expected_delta": 0.07738365745171905,
+      "passed": true
+    },
+    "ci2_D55G_atoms": {
+      "atoms": 100,
+      "max_abs_error": 6.034970283508301e-07,
+      "atol": 3e-05,
+      "passed": true
+    },
+    "ci2_D55G_score": {
+      "expected": 0.2567558194242281,
+      "observed": 0.2567565157084175,
+      "passed": true
+    },
+    "pcna_copy_B_atoms": {
+      "atoms": 144,
+      "max_abs_error": 2.5331974029541016e-07,
+      "atol": 3e-05,
+      "passed": true
+    },
+    "pcna_copy_B_score": {
+      "expected": 2.06289865217294,
+      "observed": 2.062891827040703,
+      "passed": true
+    },
+    "pcna_copy_D_atoms": {
+      "atoms": 136,
+      "max_abs_error": 2.1606683731079102e-07,
+      "atol": 3e-05,
+      "passed": true
+    },
+    "pcna_copy_D_score": {
+      "expected": 0.9268025602539112,
+      "observed": 0.9268031152663525,
+      "passed": true
+    },
+    "pcna_copy_mean": {
+      "observed": 1.4948474711535278,
+      "expected": 1.4948506062134257,
+      "passed": true
+    },
+    "current_atom_ranking": {
+      "rows": 216,
+      "max_abs_error": 6.034970283508301e-07,
+      "atol": 3e-05,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,33 @@
+{
+  "method": "StructureDCA",
+  "counts": {
+    "missing_asset": 1
+  },
+  "seconds": 1.5000898838043213,
+  "input_sha256": "cb5cd168ae0f108fa714ac84ef01c8360a64b5b681ad2011153f0158415ff58b",
+  "config_sha256": "22438f5e1d7d5e1039e6afdae7f22c8ce51e25586f10946df11ec88f3e6546ce",
+  "output_sha256": "b2a4832059132430bb96f6026cf4c10bf37f6a1344d7f67157a1c2b1f606635e",
+  "device": "cpu",
+  "process": {
+    "host": "pro6000-2",
+    "pid": 986720,
+    "start_ticks": "526913180",
+    "comm": "NecTo-Special",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/.runtime/bin/NecTo-Special",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/run.py",
+      "--method",
+      "StructureDCA",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/smoke.requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/StructureDCA.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/config.server.example.json",
+      "--device",
+      "cpu"
+    ]
+  },
+  "prediction_replay": false,
+  "full_benchmark_rerun": false
+}

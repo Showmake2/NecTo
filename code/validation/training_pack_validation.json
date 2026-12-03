@@ -1,0 +1,25 @@
+{
+  "archives_checked": 32,
+  "archive_members_checked": 38,
+  "unified_archive_root": true,
+  "portable_index_non_path_mismatches": 0,
+  "unchanged_columns": [
+    "id",
+    "sample_id",
+    "source",
+    "length",
+    "valid_residues",
+    "chain_count",
+    "original_path",
+    "original_offset",
+    "nbytes",
+    "blob_sha",
+    "content_sha",
+    "split",
+    "cell",
+    "offset"
+  ],
+  "portable_index_rows": 1253189,
+  "portable_pack_paths": 31,
+  "all_original_source_stats_stable": true
+}

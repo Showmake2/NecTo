@@ -1,0 +1,174 @@
+"""Frozen Pythia native singles / explicitly additive WT-context multi-site scores."""
+from pathlib import Path
+import argparse,collections,fcntl,gzip,hashlib,importlib.util,json,math,os,signal,sys,tempfile,time
+os.environ.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+O=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015')
+AA='ACDEFGHIKLMNPQRSTVWY'
+THREE='ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR'.split()
+READOUT='native_single_log_ratio_MUT_over_WT__multisite_additive_WT_context'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def load(p):return json.loads(Path(p).read_text())
+def size(root):
+ total=0;seen=set()
+ for d,_,files in os.walk(root):
+  for name in files:
+   p=Path(d)/name
+   try:
+    if p.is_symlink():continue
+    st=p.stat();key=(st.st_dev,st.st_ino)
+    if key not in seen:seen.add(key);total+=st.st_size
+   except FileNotFoundError:pass
+ return total
+def atom(p,x):
+ data=json.dumps(x,separators=(',',':'),allow_nan=False).encode()
+ with (O/'results_ingest.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX);assert size(O)+len(data)<67108864,'shared64MiB peak'
+  tmp=p.with_suffix(p.suffix+'.partial');tmp.write_bytes(data);tmp.replace(p)
+def module(path):
+ spec=importlib.util.spec_from_file_location('frozen_pythia_subset',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+def backend(contract,torch,device):
+ import numpy as np
+ from torch import nn,Tensor
+ from torch.nn import functional as F
+ from Bio.PDB import PDBParser,FastMMCIFParser
+ from Bio.PDB.Polypeptide import three_to_index
+ helper=module(contract['subset_helper']['path'])
+ assert [three_to_index(x) for x in THREE]==list(range(20))
+ namespace=dict(torch=torch,nn=nn,np=np,F=F,Tensor=Tensor,gzip=gzip,PDBParser=PDBParser,
+  FastMMCIFParser=FastMMCIFParser,three_to_index=three_to_index)
+ src={Path(x['path']).name:x['path'] for x in contract['source_files']}
+ helper.extract(Path(src['model.py']),{'AMPNNLayer','AMPNN'},namespace)
+ helper.extract(Path(src['pdb_utils.py']),{'ProtBB','mk_zero_prot','read_pdb_to_protbb','get_neighbor'},namespace)
+ models=[]
+ for weight in contract['weights']:
+  model=namespace['AMPNN'](embed_dim=128,edge_dim=27,node_dim=28,dropout=.2,layer_nums=3,token_num=21)
+  state=torch.load(weight['path'],map_location='cpu',weights_only=True);model.load_state_dict(state,strict=True)
+  assert all(torch.isfinite(x).all() for x in state.values())
+  assert sum(p.numel() for p in model.parameters())==1298325
+  model.eval().to(device)
+  for p in model.parameters():p.requires_grad_(False)
+  models.append(model)
+ return namespace,models
+def pdb_input(payload,records,target,torch,ns):
+ import numpy as np
+ from Bio.PDB import PDBParser
+ raw=torch.load(payload,map_location='cpu',weights_only=False)
+ seq=raw['seq'];xyz=raw['xyz'].float();mask=raw['mask'].bool()
+ assert isinstance(seq,str) and xyz.shape==(len(seq),14,3) and mask.shape==(len(seq),14)
+ assert set(seq)<=set(AA+'X-') and len(seq)<=9999
+ observed=mask[:,:5]&xyz[:,:5].isfinite().all(-1)
+ keep=[p for p,a in enumerate(seq) if a in AA and bool(observed[p,:4].all())]
+ assert keep,'no valid residues';mapping={p:i for i,p in enumerate(keep)}
+ seqsha=hashlib.sha256(seq.encode()).hexdigest();centers=set()
+ for r in records:
+  if 'reference_sequence_sha256' in r:assert r['reference_sequence_sha256']==seqsha
+  assert len(r['changes'])==r['order']==len({p for p,a in r['changes']})>0
+  for pos,mut in r['changes']:
+   assert pos in mapping and seq[pos] in AA and mut in AA and mut!=seq[pos],('target_lost_or_WT_invalid',r['id'],pos)
+   centers.add(mapping[pos])
+ lines=[];serial=0;cb_count=0;written=[]
+ for pos in keep:
+  for slot,name in enumerate(('N','CA','C','O','CB')):
+   if slot==4 and not bool(observed[pos,4]):continue
+   values=xyz[pos,slot].tolist();coords=''.join(f'{x:8.3f}' for x in values);assert len(coords)==24
+   serial+=1;assert serial<=99999
+   lines.append(f'ATOM  {serial:5d} {name:>4s} {THREE[AA.index(seq[pos])]} A{pos+1:4d}    {coords}  1.00  0.00          {name[0]:>2s}\n')
+   written.append((pos,name,values));cb_count+=int(slot==4)
+ data=(''.join(lines)+'TER\nEND\n').encode()
+ with (O/'results_ingest.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX);assert size(O)+len(data)<67108864,'PDB temporary peak'
+  target.write_bytes(data)
+ parsed=PDBParser(QUIET=True).get_structure('roundtrip',str(target))[0]
+ residues=list(parsed['A'].get_residues());assert len(residues)==len(keep)
+ error=0.
+ for pos,name,values in written:
+  actual=parsed['A'][(' ',pos+1,' ')][name].coord
+  error=max(error,float(np.max(np.abs(actual-np.asarray(values)))))
+ assert error<=.00051,('PDB_quantization_bound',error)
+ prot=ns['read_pdb_to_protbb'](str(target))
+ assert len(prot.seq)==len(keep)
+ assert [int(x) for x in prot.seq.flatten()]==[AA.index(seq[p]) for p in keep]
+ assert [int(x) for x in prot.resseq.flatten()]==[p+1 for p in keep]
+ node,edge,_=ns['get_neighbor'](prot,noise_level=0.0)
+ return node,edge,seq,keep,mapping,sorted(centers),dict(original_length=len(seq),valid_residues=len(keep),
+  filtered_nonstandard_or_backbone_missing=len(seq)-len(keep),observed_CB=cb_count,
+  virtual_CB_fallback=len(keep)-cb_count,coordinate_roundtrip_max_abs_A=error,pdb_sha256=hasha(data))
+def hasha(data):return hashlib.sha256(data).hexdigest()
+def main():
+ parser=argparse.ArgumentParser();parser.add_argument('--job',required=True);parser.add_argument('--sha',required=True)
+ parser.add_argument('--smoke',action='store_true');parser.add_argument('--device',default='cuda:0');a=parser.parse_args()
+ assert sha(a.job)==a.sha;job=load(a.job);assert job['method']=='Pythia' and job['readout']==READOUT
+ assert sha(__file__)==job['worker_sha256'] and sha(O/'user_execution_authorization.json')==job['authorizations_sha256']
+ if 'throughput_amendment' in job:assert sha(job['throughput_amendment']['path'])==job['throughput_amendment']['sha256']
+ assert sha(job['source_job']['path'])==job['source_job']['sha256'];source=load(job['source_job']['path'])
+ records=source['records'];assert len(records)==job['rows'] and source['dataset']==job['dataset']
+ for r in records:assert set(r)<=set(('id','dataset','payload','payload_sha256','changes','order','input_origin','reference_sequence_sha256'))
+ ref=job['backend_contract'];assert sha(ref['path'])==ref['sha256'];contract=load(ref['path'])
+ assert contract['readout']==READOUT and contract['labels_enter_prediction'] is False
+ for x in contract['source_files']+contract['weights']+[contract['subset_helper']]:assert sha(x['path'])==x['sha256']
+ out=Path(job['output_dir']);assert out.parent==O/'pythia_stability/predictions'
+ if a.smoke:out=out.with_name(out.name+'-smoke')
+ out.mkdir(parents=True,exist_ok=True);lock=(out/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ if (out/'completion.json').exists():assert load(out/'completion.json')['job_sha256']==a.sha;print('ALREADY_COMPLETE');return
+ import torch,numpy as np
+ torch.set_num_threads(1);torch.set_num_interop_threads(1)
+ if a.device.startswith('cuda'):
+  assert torch.cuda.is_available() and os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-')
+  torch.cuda.set_device(0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ else:assert a.smoke,'CPU only permitted for smoke'
+ def deadline(signum,frame):raise TimeoutError('15min bounded Pythia job; validated shards retained')
+ signal.signal(signal.SIGALRM,deadline);signal.alarm(min(900,job['max_seconds']))
+ started=time.time();ns,models=backend(contract,torch,a.device);groups=collections.defaultdict(list)
+ for r in records:groups[r['payload'],r['payload_sha256']].append(r)
+ ordered=sorted(groups.items())
+ if a.smoke:
+  key,rr=ordered[0];ordered=[(key,sorted(rr,key=lambda r:(-r['order'],r['id']))[:3])]
+ total=0;completed=0;validation=(out/'adapter_validation.json').exists()
+ for (payload,digest),rr in ordered:
+  target=out/(hasha((payload+digest+a.sha+str(a.smoke)).encode())+'.json')
+  if target.exists():
+   old=load(target);assert old['job_sha256']==a.sha and old['payload_sha256']==digest
+   assert [x['id'] for x in old['predictions']]==[r['id'] for r in rr]
+   assert all(math.isfinite(x['prediction']) for x in old['predictions']);total+=len(rr);completed+=1;continue
+  assert sha(payload)==digest
+  with tempfile.TemporaryDirectory(prefix='canonical_pdb_',dir=out) as tmp:
+   node,edge,seq,keep,mapping,centers,identity=pdb_input(payload,rr,Path(tmp)/'canonical.pdb',torch,ns)
+   center_lookup={pos:i for i,pos in enumerate(centers)};energy=np.zeros((len(centers),21),dtype=np.float64)
+   full_error=0.;repeat_error=0.
+   for model in models:
+    for begin in range(0,len(centers),128):
+     selected=centers[begin:begin+128];n=node[:,selected,:].to(a.device);e=edge[:,selected,:].to(a.device)
+     with torch.inference_mode():
+      logits,_=model(n,e)
+      if not validation:
+       full,_=model(node.to(a.device),edge.to(a.device));observed=full[selected,:]
+       full_error=max(full_error,float((observed-logits).abs().max().cpu()))
+       assert torch.allclose(observed,logits,atol=1e-5,rtol=1e-5)
+       replay,_=model(n,e);repeat_error=max(repeat_error,float((replay-logits).abs().max().cpu()));assert torch.equal(replay,logits)
+      prob=torch.softmax(logits,-1).cpu().numpy();wt=np.array([AA.index(seq[keep[p]]) for p in selected])
+      part=-np.log(prob/prob[np.arange(len(selected)),wt,None]);assert np.isfinite(part).all()
+      energy[begin:begin+len(selected)]+=part
+   assert all(energy[i,AA.index(seq[keep[p]])]==0 for i,p in enumerate(centers))
+   predictions=[]
+   for r in rr:
+    v=-sum(float(energy[center_lookup[mapping[pos]],AA.index(mut)]) for pos,mut in r['changes'])
+    assert math.isfinite(v);predictions.append(dict(id=r['id'],prediction=v,order=r['order']))
+   if not validation:
+    atom(out/'adapter_validation.json',dict(status='passed',job_sha256=a.sha,backend_contract_sha256=ref['sha256'],
+     payload_sha256=digest,identity=identity,full_forward_max_abs_diff=full_error,repeat_max_abs_diff=repeat_error,
+     WT_self_score=0.,labels_used=False,native_score_sign=-1,multi_site='additive_WT_context_not_joint'))
+    validation=True
+  atom(target,dict(status='validated_prediction_shard',job_sha256=a.sha,payload_sha256=digest,predictions=predictions,
+   readout=READOUT,identity=identity))
+  total+=len(rr);completed+=1
+  atom(out/'state.json',dict(status='running',pid=os.getpid(),rows=total,complete_backgrounds=completed,time=time.time(),
+   peak_cuda_mib=torch.cuda.max_memory_reserved()/1048576 if a.device.startswith('cuda') else 0))
+  print(json.dumps(dict(dataset=job['dataset'],backgrounds=completed,rows=total)),flush=True)
+  assert size(out)<job['output_peak_bytes']
+ expected=sum(len(r) for _,r in ordered);assert total==expected
+ atom(out/'completion.json',dict(status='succeeded',smoke_only=a.smoke,job_sha256=a.sha,source_job_sha256=job['source_job']['sha256'],
+  backend_contract_sha256=ref['sha256'],rows=total,expected_rows=expected,backgrounds=completed,seconds=time.time()-started,
+  peak_cuda_mib=torch.cuda.max_memory_reserved()/1048576 if a.device.startswith('cuda') else 0,
+  gpu_uuid=os.environ.get('CUDA_VISIBLE_DEVICES'),pid=os.getpid(),labels_used=False,readout=READOUT))
+ signal.alarm(0)
+if __name__=='__main__':main()

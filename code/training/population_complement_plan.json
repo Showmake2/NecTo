@@ -1,0 +1,11 @@
+{
+  "host": "pro6000-2",
+  "records": 29300,
+  "selected_bytes": 1811238188,
+  "source_files": 14139,
+  "all_readable": true,
+  "all_bounds_fit": true,
+  "source_locations_archive": "population_source_locations.json.gz",
+  "source_locations_archive_sha256": "ee77078840ce18942661ab3f4e06731a6d66c5b83baa7d58a765ed6b0a3f7815",
+  "source_locations_json_sha256": "ac95e87980d195b809a77989cc2119eba655c280b64d018111e94e66da368b1c"
+}

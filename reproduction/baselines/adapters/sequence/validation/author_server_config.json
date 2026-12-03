@@ -1,0 +1,41 @@
+{
+  "schema": "NecTo-sequence-baseline-assets-v1",
+  "methods": {
+    "ESM-2": {
+      "weights": [
+        "/vdb/projects/hst/models/shared/ESM/esm2_t33_650M_UR50D.pt"
+      ]
+    },
+    "ESM-1v": {
+      "weights": [
+        "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_1.pt",
+        "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_2.pt",
+        "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_3.pt",
+        "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_4.pt",
+        "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM1v/esm1v_t33_650M_UR90S_5.pt"
+      ]
+    },
+    "ESM-IF1": {
+      "weight": "/vdc/projects/hst/models/ProteinPotts/nine_tables_dl_20261016/ESM-IF1/esm_if1_gvp4_t16_142M_UR50.pt"
+    },
+    "SaProt": {
+      "model_dir": "/vdb/projects/hst/models/ProteinPotts/SaProt_650M_PDB",
+      "foldseek": "/vdb/projects/hst/tools/SaltGuide/foldseek/10-941cd33/foldseek/bin/foldseek"
+    },
+    "ProSST-4096": {
+      "model_dir": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/model",
+      "source_dir": "/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096/source"
+    },
+    "MIF": {
+      "weight": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015/mif_review/assets/weights/mif.pt",
+      "source_dir": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015/mif_review/assets/source"
+    },
+    "Pythia": {
+      "source_dir": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015/pythia_audit/stability/official_source_snapshot/9b35d1c8de17d1b13fc2aecef801ee5fb68bfada",
+      "weights": [
+        "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015/pythia_audit/stability/assets/pythia-c.pt",
+        "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/comparison_tables_20261015/pythia_audit/stability/assets/pythia-p.pt"
+      ]
+    }
+  }
+}

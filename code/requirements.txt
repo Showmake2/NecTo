@@ -1,0 +1,3 @@
+# Tested historical science runtime. Install the PyTorch build appropriate to hardware.
+numpy==1.26.4
+torch==2.8.0

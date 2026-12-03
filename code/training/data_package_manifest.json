@@ -1,0 +1,1014 @@
+{
+  "schema": "NecTo_BB150k_training_data_packages_v2",
+  "state": "complete",
+  "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+  "archive_root": "NecTo-main/data/training",
+  "archives": [
+    {
+      "path": "NecTo-training-raw-000.tar",
+      "bytes": 755200000,
+      "sha256": "614fa7a4aa2bd143b10e659053cb1ea6f4309700c16f6a72e15d5112852ad2da",
+      "files": [
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/inputs_150k_200k.pack",
+          "path": "NecTo-main/data/training/raw/packs/000/input.pack",
+          "bytes": 755197222,
+          "sha256": "4f5732a5f27d5693d9a35a048b15cd1c5c228661035c8dbde4ec49bdc0965ada",
+          "stat_before": {
+            "bytes": 755197222,
+            "mtime_ns": 1794110238828851750,
+            "device": 50,
+            "inode": 1391612284916031741
+          },
+          "stat_after": {
+            "bytes": 755197222,
+            "mtime_ns": 1794110238828851750,
+            "device": 50,
+            "inode": 1391612284916031741
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 13646,
+      "completed_unix": 1796052405.4212081
+    },
+    {
+      "path": "NecTo-training-raw-001.tar",
+      "bytes": 657868800,
+      "sha256": "2b196d700135d457e271988f07e34bfed69d0defb26998d1292067f0d8ee3424",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_00.pack",
+          "path": "NecTo-main/data/training/raw/packs/001/input.pack",
+          "bytes": 657865459,
+          "sha256": "ed2f3b90aab1cbb774f6febbd031a8dac5f62d671cf823fd414a3a6983d5174c",
+          "stat_before": {
+            "bytes": 657865459,
+            "mtime_ns": 1792802350054490715,
+            "device": 64801,
+            "inode": 119057153
+          },
+          "stat_after": {
+            "bytes": 657865459,
+            "mtime_ns": 1792802350054490715,
+            "device": 64801,
+            "inode": 119057153
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 11157,
+      "completed_unix": 1796052408.621128
+    },
+    {
+      "path": "NecTo-training-raw-002.tar",
+      "bytes": 596776960,
+      "sha256": "303f5abd945d3b0a7ddc3a68803c2717b26466f59f8b25bec33a77c174f93690",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_01.pack",
+          "path": "NecTo-main/data/training/raw/packs/002/input.pack",
+          "bytes": 596765487,
+          "sha256": "6f96ccdac783875d1748d065841420ef26dae8f82e1d5537c8d7761b230d466f",
+          "stat_before": {
+            "bytes": 596765487,
+            "mtime_ns": 1792802373196669645,
+            "device": 64801,
+            "inode": 119057373
+          },
+          "stat_after": {
+            "bytes": 596765487,
+            "mtime_ns": 1792802373196669645,
+            "device": 64801,
+            "inode": 119057373
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 10025,
+      "completed_unix": 1796052411.5405455
+    },
+    {
+      "path": "NecTo-training-raw-003.tar",
+      "bytes": 541112320,
+      "sha256": "4491d24a791504ac970c54425c3ddbc301245b7b06e26827519a4c487f499e7e",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_02.pack",
+          "path": "NecTo-main/data/training/raw/packs/003/input.pack",
+          "bytes": 541106527,
+          "sha256": "68ba28c965fedff15e9641fa9e8a25469767e9ab5c3c73f3b96e4439c6218de0",
+          "stat_before": {
+            "bytes": 541106527,
+            "mtime_ns": 1792802395692843580,
+            "device": 64801,
+            "inode": 119057431
+          },
+          "stat_after": {
+            "bytes": 541106527,
+            "mtime_ns": 1792802395692843580,
+            "device": 64801,
+            "inode": 119057431
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 9089,
+      "completed_unix": 1796052414.088713
+    },
+    {
+      "path": "NecTo-training-raw-004.tar",
+      "bytes": 482816000,
+      "sha256": "ed07407a829c052cc76651d62931dd8d8f4a60242d4fa4ecf738958fcc630629",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_03.pack",
+          "path": "NecTo-main/data/training/raw/packs/004/input.pack",
+          "bytes": 482811215,
+          "sha256": "dc715b23000e7246d519dd1aef57bedde2a8c521a3e75f0c06da5d5e91aeec6c",
+          "stat_before": {
+            "bytes": 482811215,
+            "mtime_ns": 1792802414958992542,
+            "device": 64801,
+            "inode": 119057528
+          },
+          "stat_after": {
+            "bytes": 482811215,
+            "mtime_ns": 1792802414958992542,
+            "device": 64801,
+            "inode": 119057528
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 8157,
+      "completed_unix": 1796052416.3637652
+    },
+    {
+      "path": "NecTo-training-raw-005.tar",
+      "bytes": 423669760,
+      "sha256": "d5617dcc6237f3930c534a2002dc8c600aca1bb1cbf5266e2e3a7e6de416fa65",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_04.pack",
+          "path": "NecTo-main/data/training/raw/packs/005/input.pack",
+          "bytes": 423660375,
+          "sha256": "90a05b2453b0b418e4408df6de119b90880603fa21a731a9b9c1aaa57024e15b",
+          "stat_before": {
+            "bytes": 423660375,
+            "mtime_ns": 1792802432464127889,
+            "device": 64801,
+            "inode": 119057770
+          },
+          "stat_after": {
+            "bytes": 423660375,
+            "mtime_ns": 1792802432464127889,
+            "device": 64801,
+            "inode": 119057770
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 7189,
+      "completed_unix": 1796052418.4179814
+    },
+    {
+      "path": "NecTo-training-raw-006.tar",
+      "bytes": 378787840,
+      "sha256": "34dc6a5e28106e3f9e750d1917b67091e2cc988e2ec9a62fa77fa20d7240d4ab",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_05.pack",
+          "path": "NecTo-main/data/training/raw/packs/006/input.pack",
+          "bytes": 378785142,
+          "sha256": "2a63c13795b72ec9105b4107ad05bcfb143e0451af20a7afb81f6db52be757a0",
+          "stat_before": {
+            "bytes": 378785142,
+            "mtime_ns": 1792802448240249866,
+            "device": 64801,
+            "inode": 119057877
+          },
+          "stat_after": {
+            "bytes": 378785142,
+            "mtime_ns": 1792802448240249866,
+            "device": 64801,
+            "inode": 119057877
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 6460,
+      "completed_unix": 1796052420.2284806
+    },
+    {
+      "path": "NecTo-training-raw-007.tar",
+      "bytes": 348579840,
+      "sha256": "d40f22e6e97e216cf6c4fb686ddb0bc17a19d91ff520632de8f1fbb43216d015",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_06.pack",
+          "path": "NecTo-main/data/training/raw/packs/007/input.pack",
+          "bytes": 348569034,
+          "sha256": "0a3c8b56ec525a45ce0cbc95b2de426fdb24a6ea789dfb49dbe7f71a7ee99f8c",
+          "stat_before": {
+            "bytes": 348569034,
+            "mtime_ns": 1792802462319358723,
+            "device": 64801,
+            "inode": 119057983
+          },
+          "stat_after": {
+            "bytes": 348569034,
+            "mtime_ns": 1792802462319358723,
+            "device": 64801,
+            "inode": 119057983
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 5744,
+      "completed_unix": 1796052421.8276918
+    },
+    {
+      "path": "NecTo-training-raw-008.tar",
+      "bytes": 310896640,
+      "sha256": "5fbbf4792f2e6bc5da8f4f4130fe6887559dafbc082d44500d2d06a22e7d83d6",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_07.pack",
+          "path": "NecTo-main/data/training/raw/packs/008/input.pack",
+          "bytes": 310893062,
+          "sha256": "e45ffacf9c7b88515fc19d8013cb934de4c0107061d75ef320d438d69bed7ff2",
+          "stat_before": {
+            "bytes": 310893062,
+            "mtime_ns": 1792802475527460845,
+            "device": 64801,
+            "inode": 119057999
+          },
+          "stat_after": {
+            "bytes": 310893062,
+            "mtime_ns": 1792802475527460845,
+            "device": 64801,
+            "inode": 119057999
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 5156,
+      "completed_unix": 1796052423.3277118
+    },
+    {
+      "path": "NecTo-training-raw-009.tar",
+      "bytes": 282122240,
+      "sha256": "e8ff9745ba276503a6108870617b85215a48f632ac11332e61b68c7ef275bc0a",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_08.pack",
+          "path": "NecTo-main/data/training/raw/packs/009/input.pack",
+          "bytes": 282113665,
+          "sha256": "d762ed4eec9e25f06d6e97549766cbbdcde4e3fc43fea658a4d881d1eee93cc3",
+          "stat_before": {
+            "bytes": 282113665,
+            "mtime_ns": 1792802486790547929,
+            "device": 64801,
+            "inode": 119058149
+          },
+          "stat_after": {
+            "bytes": 282113665,
+            "mtime_ns": 1792802486790547929,
+            "device": 64801,
+            "inode": 119058149
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 4725,
+      "completed_unix": 1796052424.6087804
+    },
+    {
+      "path": "NecTo-training-raw-010.tar",
+      "bytes": 259358720,
+      "sha256": "e80e698c7407c6c5fabd29e34d5310ae5e11ae5bc0267ed937bec8e388ba473d",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/inputs_09.pack",
+          "path": "NecTo-main/data/training/raw/packs/010/input.pack",
+          "bytes": 259347978,
+          "sha256": "6145493e345dd50b20348fefd8e4f1a66769099904109fb6ceed5a9750f57c4f",
+          "stat_before": {
+            "bytes": 259347978,
+            "mtime_ns": 1792802497836633335,
+            "device": 64801,
+            "inode": 119058334
+          },
+          "stat_after": {
+            "bytes": 259347978,
+            "mtime_ns": 1792802497836633335,
+            "device": 64801,
+            "inode": 119058334
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 4328,
+      "completed_unix": 1796052425.8373513
+    },
+    {
+      "path": "NecTo-training-raw-011.tar",
+      "bytes": 14315356160,
+      "sha256": "0ee1db5d1c1e062544a7bd47e9d54035e8ffac45532060d95e212d20653f397d",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/data/inputs.pack",
+          "path": "NecTo-main/data/training/raw/packs/011/input.pack",
+          "bytes": 14315351107,
+          "sha256": "a9b57929fecf5e9e82d159b5e3930b4a54016feef8fc2981fa03d192f123e6ad",
+          "stat_before": {
+            "bytes": 14315351107,
+            "mtime_ns": 1792584358008836695,
+            "device": 64801,
+            "inode": 119047732
+          },
+          "stat_after": {
+            "bytes": 14315351107,
+            "mtime_ns": 1792584358008836695,
+            "device": 64801,
+            "inode": 119047732
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 193937,
+      "completed_unix": 1796052426.9719942
+    },
+    {
+      "path": "NecTo-training-raw-012.tar",
+      "bytes": 10396897280,
+      "sha256": "bd644407bb3162eceb354e51ece0b46187ea2abcad86245591c29520a1f25f16",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_00.pack",
+          "path": "NecTo-main/data/training/raw/packs/012/input.pack",
+          "bytes": 10396892692,
+          "sha256": "49dbaa244631836fd0c97e98405e3247392af915eb5b508fc1281ff5623dc4bc",
+          "stat_before": {
+            "bytes": 10396892692,
+            "mtime_ns": 1792631600571594600,
+            "device": 64801,
+            "inode": 120478317
+          },
+          "stat_after": {
+            "bytes": 10396892692,
+            "mtime_ns": 1792631600571594600,
+            "device": 64801,
+            "inode": 120478317
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 149326,
+      "completed_unix": 1796052494.67418
+    },
+    {
+      "path": "NecTo-training-raw-013.tar",
+      "bytes": 8176209920,
+      "sha256": "cb802095cb63c631f7b3737598f9150b38d19c72c3297c9497ebb295145c6360",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_01.pack",
+          "path": "NecTo-main/data/training/raw/packs/013/input.pack",
+          "bytes": 8176202225,
+          "sha256": "320ea7a7ef55789651692798bed9ef605321dd41b1f44d972ec4c681da51e007",
+          "stat_before": {
+            "bytes": 8176202225,
+            "mtime_ns": 1792631927878132348,
+            "device": 64801,
+            "inode": 120478332
+          },
+          "stat_after": {
+            "bytes": 8176202225,
+            "mtime_ns": 1792631927878132348,
+            "device": 64801,
+            "inode": 120478332
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 121775,
+      "completed_unix": 1796052543.4547763
+    },
+    {
+      "path": "NecTo-training-raw-014.tar",
+      "bytes": 6606940160,
+      "sha256": "0ab4af30c0b61d6d412296867026982fe721ec4c70ee1425970f0e265ed574dd",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_02.pack",
+          "path": "NecTo-main/data/training/raw/packs/014/input.pack",
+          "bytes": 6606927507,
+          "sha256": "6ff74f734e6c7d92bb8cecdbe04c23a5fa90eb9e985b2eb63abca371425a723f",
+          "stat_before": {
+            "bytes": 6606927507,
+            "mtime_ns": 1792632189437160326,
+            "device": 64801,
+            "inode": 120478370
+          },
+          "stat_after": {
+            "bytes": 6606927507,
+            "mtime_ns": 1792632189437160326,
+            "device": 64801,
+            "inode": 120478370
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 101947,
+      "completed_unix": 1796052575.774835
+    },
+    {
+      "path": "NecTo-training-raw-015.tar",
+      "bytes": 5500160000,
+      "sha256": "a2a5034922e1fa8a6c00f805b3c81719d3bda0b3082a75ab7e8c5a9f0b0ecfc2",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_03.pack",
+          "path": "NecTo-main/data/training/raw/packs/015/input.pack",
+          "bytes": 5500155031,
+          "sha256": "06dc3a31e6cc3514bcf9a5fc496c65cbe22a182660dafc46d021c9a8e5e614f1",
+          "stat_before": {
+            "bytes": 5500155031,
+            "mtime_ns": 1792632406904844619,
+            "device": 64801,
+            "inode": 120478372
+          },
+          "stat_after": {
+            "bytes": 5500155031,
+            "mtime_ns": 1792632406904844619,
+            "device": 64801,
+            "inode": 120478372
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 86615,
+      "completed_unix": 1796052601.2776651
+    },
+    {
+      "path": "NecTo-training-raw-016.tar",
+      "bytes": 4652595200,
+      "sha256": "069c3caedc6333ca9ab78179f2711e37085fdb11e10ed70590ad1160ba611ea1",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_04.pack",
+          "path": "NecTo-main/data/training/raw/packs/016/input.pack",
+          "bytes": 4652586755,
+          "sha256": "c72bc0ee018e296fb3efb75e6f0086a168866aa2baed0198c6f7e7554bc0da13",
+          "stat_before": {
+            "bytes": 4652586755,
+            "mtime_ns": 1792632586351234069,
+            "device": 64801,
+            "inode": 120478376
+          },
+          "stat_after": {
+            "bytes": 4652586755,
+            "mtime_ns": 1792632586351234069,
+            "device": 64801,
+            "inode": 120478376
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 73925,
+      "completed_unix": 1796052622.8599124
+    },
+    {
+      "path": "NecTo-training-raw-017.tar",
+      "bytes": 3966832640,
+      "sha256": "a270f91b94767b1f58fa1ab780b30b638ad78353e80918ca8ba47a112a74da6f",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_05.pack",
+          "path": "NecTo-main/data/training/raw/packs/017/input.pack",
+          "bytes": 3966821547,
+          "sha256": "1babf7477680430f9225fe251430f53d999b916f3b207050451b66d8df0c5711",
+          "stat_before": {
+            "bytes": 3966821547,
+            "mtime_ns": 1792632742678444506,
+            "device": 64801,
+            "inode": 120478402
+          },
+          "stat_after": {
+            "bytes": 3966821547,
+            "mtime_ns": 1792632742678444506,
+            "device": 64801,
+            "inode": 120478402
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 64181,
+      "completed_unix": 1796052641.2444541
+    },
+    {
+      "path": "NecTo-training-raw-018.tar",
+      "bytes": 3413012480,
+      "sha256": "03887ed2973eba6cdbcddd93d84db9814abbde2741a5642b92094521442c0fe0",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_06.pack",
+          "path": "NecTo-main/data/training/raw/packs/018/input.pack",
+          "bytes": 3413005151,
+          "sha256": "09fd9f0482422317a1c6c95fd99c05e5799fca7728a2d0687f8b31574b802d33",
+          "stat_before": {
+            "bytes": 3413005151,
+            "mtime_ns": 1792632876408479975,
+            "device": 64801,
+            "inode": 120478384
+          },
+          "stat_after": {
+            "bytes": 3413005151,
+            "mtime_ns": 1792632876408479975,
+            "device": 64801,
+            "inode": 120478384
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 55823,
+      "completed_unix": 1796052657.4164076
+    },
+    {
+      "path": "NecTo-training-raw-019.tar",
+      "bytes": 2955059200,
+      "sha256": "d3b432faf18f4b584261c42d63e7c6ee461b490e91ce4c0f5b364700c1c90626",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_07.pack",
+          "path": "NecTo-main/data/training/raw/packs/019/input.pack",
+          "bytes": 2955054311,
+          "sha256": "749e998ffb2e542aa39e2a16e88524aa5e892d1dce8a429ec1f8537eac084047",
+          "stat_before": {
+            "bytes": 2955054311,
+            "mtime_ns": 1792632992363377811,
+            "device": 64801,
+            "inode": 120478407
+          },
+          "stat_after": {
+            "bytes": 2955054311,
+            "mtime_ns": 1792632992363377811,
+            "device": 64801,
+            "inode": 120478407
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 48529,
+      "completed_unix": 1796052672.0273852
+    },
+    {
+      "path": "NecTo-training-raw-020.tar",
+      "bytes": 2587279360,
+      "sha256": "ecbebde4ba03079785a3a7e74a6ad3c042dec2523936b7c5817e399864a5050c",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_08.pack",
+          "path": "NecTo-main/data/training/raw/packs/020/input.pack",
+          "bytes": 2587271508,
+          "sha256": "b3248538682f1bd4820c5713c5bbce743dedcf5606c13d61f39ccb4a8e581ad1",
+          "stat_before": {
+            "bytes": 2587271508,
+            "mtime_ns": 1792633093573161476,
+            "device": 64801,
+            "inode": 120478413
+          },
+          "stat_after": {
+            "bytes": 2587271508,
+            "mtime_ns": 1792633093573161476,
+            "device": 64801,
+            "inode": 120478413
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 42764,
+      "completed_unix": 1796052684.1932187
+    },
+    {
+      "path": "NecTo-training-raw-021.tar",
+      "bytes": 2247905280,
+      "sha256": "dd1f0cc992f43befab116b130cc5644d6f22f0af48e33d48bc4687d82ea6a351",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_09.pack",
+          "path": "NecTo-main/data/training/raw/packs/021/input.pack",
+          "bytes": 2247902366,
+          "sha256": "7329848ed3238c045e0605567e6478430e571effea99f063db265a3eed6d5c77",
+          "stat_before": {
+            "bytes": 2247902366,
+            "mtime_ns": 1792633182052846571,
+            "device": 64801,
+            "inode": 120478415
+          },
+          "stat_after": {
+            "bytes": 2247902366,
+            "mtime_ns": 1792633182052846571,
+            "device": 64801,
+            "inode": 120478415
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 37292,
+      "completed_unix": 1796052694.9735105
+    },
+    {
+      "path": "NecTo-training-raw-022.tar",
+      "bytes": 1952215040,
+      "sha256": "f318ae3b32e4be37ee03c5fedfa2ac73c34d3322bfcd8a9600156f8df4619e2b",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_10.pack",
+          "path": "NecTo-main/data/training/raw/packs/022/input.pack",
+          "bytes": 1952210134,
+          "sha256": "197f121390e2d56e21743e161693e46eb72e2de748acb79c6e019c977cf553d1",
+          "stat_before": {
+            "bytes": 1952210134,
+            "mtime_ns": 1792633260324452626,
+            "device": 64801,
+            "inode": 120478417
+          },
+          "stat_after": {
+            "bytes": 1952210134,
+            "mtime_ns": 1792633260324452626,
+            "device": 64801,
+            "inode": 120478417
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 32784,
+      "completed_unix": 1796052704.435134
+    },
+    {
+      "path": "NecTo-training-raw-023.tar",
+      "bytes": 1735690240,
+      "sha256": "36eca0448b08c7f6b56c108e03d6670ba16802f0e51d104fb470b6c0092c7448",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_11.pack",
+          "path": "NecTo-main/data/training/raw/packs/023/input.pack",
+          "bytes": 1735681233,
+          "sha256": "b05aedbe1379afce981543f921ab96c7fd02811648b25202f4934402caf1f653",
+          "stat_before": {
+            "bytes": 1735681233,
+            "mtime_ns": 1792633330877999267,
+            "device": 64801,
+            "inode": 120478419
+          },
+          "stat_after": {
+            "bytes": 1735681233,
+            "mtime_ns": 1792633330877999267,
+            "device": 64801,
+            "inode": 120478419
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 29039,
+      "completed_unix": 1796052712.4638348
+    },
+    {
+      "path": "NecTo-training-raw-024.tar",
+      "bytes": 1542635520,
+      "sha256": "d2d0e8b95182257433486a973ad4062e032d3786799c2a5d4f7bc93af52439a8",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_12.pack",
+          "path": "NecTo-main/data/training/raw/packs/024/input.pack",
+          "bytes": 1542631585,
+          "sha256": "636390b5d528736e36242f9261e8643aeebef9282e32a40f7c85c35f2a775b28",
+          "stat_before": {
+            "bytes": 1542631585,
+            "mtime_ns": 1792633394036488656,
+            "device": 64801,
+            "inode": 120478421
+          },
+          "stat_after": {
+            "bytes": 1542631585,
+            "mtime_ns": 1792633394036488656,
+            "device": 64801,
+            "inode": 120478421
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 25589,
+      "completed_unix": 1796052719.5310166
+    },
+    {
+      "path": "NecTo-training-raw-025.tar",
+      "bytes": 1347891200,
+      "sha256": "f02bccd7dce20b32f2da77b993f4e84cc774bb256e1384b88b00290d5e1dc85c",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_13.pack",
+          "path": "NecTo-main/data/training/raw/packs/025/input.pack",
+          "bytes": 1347885711,
+          "sha256": "2ff58db5a1e319cc42d69bb93d08c17210259d49202eaf12f03029259b6d84b6",
+          "stat_before": {
+            "bytes": 1347885711,
+            "mtime_ns": 1792633447490902851,
+            "device": 64801,
+            "inode": 120478423
+          },
+          "stat_after": {
+            "bytes": 1347885711,
+            "mtime_ns": 1792633447490902851,
+            "device": 64801,
+            "inode": 120478423
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 22635,
+      "completed_unix": 1796052725.7521806
+    },
+    {
+      "path": "NecTo-training-raw-026.tar",
+      "bytes": 1201274880,
+      "sha256": "d8673416586b444878673e0436039fca8c4e6760bb49e8ec822845eb36f3c22c",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_14.pack",
+          "path": "NecTo-main/data/training/raw/packs/026/input.pack",
+          "bytes": 1201266733,
+          "sha256": "b251c4fc67a539e0363947ea262424abe8ec06a3329535df95858b442045dba8",
+          "stat_before": {
+            "bytes": 1201266733,
+            "mtime_ns": 1792633515200427504,
+            "device": 64801,
+            "inode": 120478422
+          },
+          "stat_after": {
+            "bytes": 1201266733,
+            "mtime_ns": 1792633515200427504,
+            "device": 64801,
+            "inode": 120478422
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 20177,
+      "completed_unix": 1796052731.4381642
+    },
+    {
+      "path": "NecTo-training-raw-027.tar",
+      "bytes": 1079029760,
+      "sha256": "c511742a752a97512c7c38793a48444957b846c92947fe41c31712377435170f",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_15.pack",
+          "path": "NecTo-main/data/training/raw/packs/027/input.pack",
+          "bytes": 1079025645,
+          "sha256": "97cc7f971d8efb78cbedc51f39a58b30616cf7e3f5b2e1a820e1464f52299f1d",
+          "stat_before": {
+            "bytes": 1079025645,
+            "mtime_ns": 1792633589754005188,
+            "device": 64801,
+            "inode": 120478436
+          },
+          "stat_after": {
+            "bytes": 1079025645,
+            "mtime_ns": 1792633589754005188,
+            "device": 64801,
+            "inode": 120478436
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 18053,
+      "completed_unix": 1796052736.513252
+    },
+    {
+      "path": "NecTo-training-raw-028.tar",
+      "bytes": 962068480,
+      "sha256": "39a8a9e1965da111bc95231aad626999a357fa4cd0cf97c40170c7eec2069230",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_16.pack",
+          "path": "NecTo-main/data/training/raw/packs/028/input.pack",
+          "bytes": 962063887,
+          "sha256": "4fe8182b2b25bee019f72fe309e9197ca1d3868bd7a980454339d4761e92a1b0",
+          "stat_before": {
+            "bytes": 962063887,
+            "mtime_ns": 1792633628123302495,
+            "device": 64801,
+            "inode": 120478444
+          },
+          "stat_after": {
+            "bytes": 962063887,
+            "mtime_ns": 1792633628123302495,
+            "device": 64801,
+            "inode": 120478444
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 16069,
+      "completed_unix": 1796052741.389455
+    },
+    {
+      "path": "NecTo-training-raw-029.tar",
+      "bytes": 849582080,
+      "sha256": "c22362dc74be66069923460e6ad16c1110c7742d0529d48bdba14cff8ea50d54",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_17.pack",
+          "path": "NecTo-main/data/training/raw/packs/029/input.pack",
+          "bytes": 849570242,
+          "sha256": "368bf7452291ec9319f2d36c90ec00d2fe3b9abd2de9c05e29533d38d84a2207",
+          "stat_before": {
+            "bytes": 849570242,
+            "mtime_ns": 1792633661996564965,
+            "device": 64801,
+            "inode": 120478446
+          },
+          "stat_after": {
+            "bytes": 849570242,
+            "mtime_ns": 1792633661996564965,
+            "device": 64801,
+            "inode": 120478446
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 14284,
+      "completed_unix": 1796052745.7555826
+    },
+    {
+      "path": "NecTo-training-raw-030.tar",
+      "bytes": 759244800,
+      "sha256": "fbe34abc90f5cb98ccf27c12984dba760e5d098853c107e76cb49bd22658bf9a",
+      "files": [
+        {
+          "source_path": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_train_20261021_v1/extension100k_20261022/data/inputs_18.pack",
+          "path": "NecTo-main/data/training/raw/packs/030/input.pack",
+          "bytes": 759238467,
+          "sha256": "df574bab917f35c47b2a6cb4f61030aa6084b5ed39c59f709aa595c1966f052f",
+          "stat_before": {
+            "bytes": 759238467,
+            "mtime_ns": 1792633693121806141,
+            "device": 64801,
+            "inode": 120478455
+          },
+          "stat_after": {
+            "bytes": 759238467,
+            "mtime_ns": 1792633693121806141,
+            "device": 64801,
+            "inode": 120478455
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "indexed_rows": 12769,
+      "completed_unix": 1796052749.3936803
+    },
+    {
+      "path": "NecTo-training-metadata.tar",
+      "bytes": 4917524480,
+      "sha256": "8f8be46cfdfdc9a6a10fc7d4bf743c4d2162200d4736f89b22395eb475854140",
+      "files": [
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/data/D0_manifest_v1/D0_manifest.sqlite",
+          "path": "NecTo-main/data/training/metadata/D0_manifest.sqlite",
+          "bytes": 790089728,
+          "sha256": "b135e355fe85280c24d02c62eb435a63ab3612857728a51a1f88328674d1c2d0",
+          "stat_before": {
+            "bytes": 790089728,
+            "mtime_ns": 1794062762032561480,
+            "device": 50,
+            "inode": 5445977849456279947
+          },
+          "stat_after": {
+            "bytes": 790089728,
+            "mtime_ns": 1794062762032561480,
+            "device": 50,
+            "inode": 5445977849456279947
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_coupling_only_20261110/data/merged.sqlite",
+          "path": "NecTo-main/data/training/metadata/pool.sqlite",
+          "bytes": 2626256896,
+          "sha256": "9ddfdc195858a3a3c52fe3a1ac1644437dcdf644edcace79f9887eae6ef50871",
+          "stat_before": {
+            "bytes": 2626256896,
+            "mtime_ns": 1794323829059075554,
+            "device": 50,
+            "inode": 1428766981842095714
+          },
+          "stat_after": {
+            "bytes": 2626256896,
+            "mtime_ns": 1794323829059075554,
+            "device": 50,
+            "inode": 1428766981842095714
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/index.sqlite",
+          "path": "NecTo-main/data/training/metadata/draw_index.sqlite",
+          "bytes": 699371520,
+          "sha256": "92cfadb25f9d714fe63ee6f8e4ff5b8a424f18c0db888550402742943d08a7ef",
+          "stat_before": {
+            "bytes": 699371520,
+            "mtime_ns": 1794110239428101634,
+            "device": 50,
+            "inode": 2544533789522878717
+          },
+          "stat_after": {
+            "bytes": 699371520,
+            "mtime_ns": 1794110239428101634,
+            "device": 50,
+            "inode": 2544533789522878717
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/draws_A1.npy",
+          "path": "NecTo-main/data/training/metadata/draws_A1.npy",
+          "bytes": 25600128,
+          "sha256": "4c18244780ac0c60421bf76a14ccc33fd5205616ac18384d7842a7fba0ff13bb",
+          "stat_before": {
+            "bytes": 25600128,
+            "mtime_ns": 1794110227959582668,
+            "device": 50,
+            "inode": 6723874243722699005
+          },
+          "stat_after": {
+            "bytes": 25600128,
+            "mtime_ns": 1794110227959582668,
+            "device": 50,
+            "inode": 6723874243722699005
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/fixed_fields_20261106/extension200k/data/schedule.npy",
+          "path": "NecTo-main/data/training/metadata/schedule.npy",
+          "bytes": 76800128,
+          "sha256": "fd1accbbc86cdc089504403d76a37d72c93ce6f625e1f9bc213aebd33acf8c14",
+          "stat_before": {
+            "bytes": 76800128,
+            "mtime_ns": 1794110227908769446,
+            "device": 50,
+            "inode": 2112188225295311101
+          },
+          "stat_after": {
+            "bytes": 76800128,
+            "mtime_ns": 1794110227908769446,
+            "device": 50,
+            "inode": 2112188225295311101
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/metadata-stage/portable_index.sqlite",
+          "path": "NecTo-main/data/training/metadata/portable_index.sqlite",
+          "bytes": 699371520,
+          "sha256": "2211d1c3b2a110cce5feeb4605e026ad0673ca8776fa7cff5c2545ba26406836",
+          "stat_before": {
+            "bytes": 699371520,
+            "mtime_ns": 1796052778913147502,
+            "device": 50,
+            "inode": 3946279173544602503
+          },
+          "stat_after": {
+            "bytes": 699371520,
+            "mtime_ns": 1796052778913147502,
+            "device": 50,
+            "inode": 3946279173544602503
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1/metadata-stage/provenance.json",
+          "path": "NecTo-main/data/training/metadata/provenance.json",
+          "bytes": 20046,
+          "sha256": "63400132f463f7f8d35b13617310d4d274dba4a8436088a208cf57931bd6b168",
+          "stat_before": {
+            "bytes": 20046,
+            "mtime_ns": 1796052780643396707,
+            "device": 50,
+            "inode": 334392272393464711
+          },
+          "stat_after": {
+            "bytes": 20046,
+            "mtime_ns": 1796052780643396707,
+            "device": 50,
+            "inode": 334392272393464711
+          }
+        }
+      ],
+      "source_inventory_sha256": "061f8828ac48038022e3c75c8a2350d6d82072f9e3113ca83910101c2d979504",
+      "completed_unix": 1796052780.6468368
+    }
+  ],
+  "original_paths_preserved_in_provenance": true,
+  "training_run": false,
+  "integrity": "SHA256 accumulated during archive writes; source SHA256 in same stream; equal source before/after stat"
+}

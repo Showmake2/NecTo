@@ -1,0 +1,13 @@
+{
+  "host": "pro6000-2",
+  "pid": 3287723,
+  "start_ticks": "521058819",
+  "comm": "NecToDataPack",
+  "argv": [
+    "/cluster/data/hushantong/NecTo-main/.runtime/bin/NecToDataPack",
+    "/cluster/data/hushantong/NecTo-main/.runtime/NecTo_data_pack_boot.py"
+  ],
+  "session": "NecTo-DataPack-20261130",
+  "socket": "/cluster/data/hushantong/state/pro6000-2/tmux.sock",
+  "output": "/cluster/data/hushantong/NecTo-main/data/training-packages-v1"
+}

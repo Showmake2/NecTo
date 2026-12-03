@@ -1,0 +1,91 @@
+{
+  "state": "passed",
+  "results": [
+    {
+      "method": "ProteinMPNN",
+      "exit_code": 0,
+      "seconds": 4.175938682630658,
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "status": "scored",
+          "score": -0.029938936233520508,
+          "reason": null
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "status": "scored",
+          "score": -0.03609049320220947,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "method": "PottsMPNN",
+      "exit_code": 0,
+      "seconds": 4.5273331347852945,
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "status": "scored",
+          "score": -0.352294921875,
+          "reason": null
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "status": "scored",
+          "score": -0.21630859375,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "method": "COORDinator",
+      "exit_code": 0,
+      "seconds": 3.9771871771663427,
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "status": "scored",
+          "score": -1.4860843792557716,
+          "reason": null
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "status": "scored",
+          "score": -3.457975883036852,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "method": "Caliby",
+      "exit_code": 0,
+      "seconds": 26.168275510892272,
+      "rows": [
+        {
+          "id": "pred:e22102fcc9ff1429615335934f929227a6effea42179ea0b3fd39fe2607ed2e8",
+          "status": "scored",
+          "score": -0.33537749061360955,
+          "reason": null
+        },
+        {
+          "id": "pred:64d1f07cac1e0b1c266147316fe3ba401633c54144e0db2ee63746f5a3635a97",
+          "status": "scored",
+          "score": -0.6431922963820398,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "process": {
+    "host": "pro6000-2",
+    "pid": 987399,
+    "start_ticks": "526913711",
+    "comm": "NecToStructCtl",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecToStructCtl",
+      "/cluster/data/hushantong/NecTo-main/.runtime/structural_smoke/NecTo_structural_smoke.py"
+    ]
+  }
+}

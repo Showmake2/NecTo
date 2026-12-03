@@ -1,0 +1,189 @@
+{
+  "schema": "NecTo-simulated-independent-reviewer-qa-v1",
+  "date": "2026-11-30",
+  "disclosure": "Simulated independent QA within the author-assisted preparation team; not external peer review or journal approval. Entry read order was README.md, AGENTS.md and repository SKILL.md; archived author validation was not counted as this reviewer's execution.",
+  "scope": {
+    "tested": [
+      "Result 5 numerical reanalysis in new output directories",
+      "Seven archive/integrity unit tests",
+      "Fresh-inference command dry-run and manifest/script path checks",
+      "README/skill link and protocol review",
+      "All released Markdown local links and 50 documented Python script command flag sets",
+      "Eight script --help invocations",
+      "Nineteen Python files compiled",
+      "Saved real binding prediction rechecked with the corrected comparator; 1/4697 predictions, maximum error 2.3587926945012327e-7"
+    ],
+    "not_executed": [
+      "Fresh model inference locally",
+      "Independent Results 2-4 bootstrap replay",
+      "Clean environment dependency installation",
+      "Docker build",
+      "External baseline inference",
+      "Training",
+      "New contact annotation",
+      "Experimental assays"
+    ]
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "analysis_dependencies": "ProteinPotts/work/NecTo-main-maintainer/analysis-deps via PYTHONPATH; not a fresh environment"
+  },
+  "result5": {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "reproduction/run.py",
+      "--result",
+      "5",
+      "--output",
+      "reproduction/output/NecTo-reviewer-qa-strict-20261130",
+      "--allow-unsealed",
+      "--require-complete"
+    ],
+    "receipt": "reproduction\\output\\NecTo-reviewer-qa-strict-20261130\\reproduction_receipt.json",
+    "status": "supported_calculations_passed_with_gaps",
+    "integrity_at_execution": {
+      "status": "unsealed",
+      "reason": "release_manifest.json has not been generated"
+    },
+    "model_forward": 0,
+    "atom_max_error": 0.0,
+    "ci2_D55G_score": 0.2567558194242281,
+    "pcna_double_score_mean": 1.4948506062134257,
+    "website_AB_score": 0.9228486981863853,
+    "website_His44_O_delta": 0.07738365745171905,
+    "input_sha256": {
+      "data/paper/result_05/ci2/folding_atoms.csv": "aefde8b9d3b9025fd9134c972655e4f51afa9a881448cc55f7ac4cdcd97ffe50",
+      "data/paper/result_05/pcna/partner_atoms.csv": "44aa4b62674edc2bdbb23d4c20b76a9f1a3e3a7c2240c526a3b9afd05063bf65",
+      "data/paper/result_05/expected_atom_ranking.csv": "5ad86cdf67c49114b6b22961607c60c707b0d8153e2e6e4110296ece21fe8e85",
+      "data/paper/result_05/web/native_result.json": "532936ff264b5347c23234d5f0a71cf717a750f57c2d48f66245f8785ae0b8f0"
+    }
+  },
+  "tests": {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "reproduction/tests",
+      "-v"
+    ],
+    "run": 9,
+    "passed": 9,
+    "dependencies": "Analysis requirements required for the two comparator fixtures"
+  },
+  "inference_dry_run": {
+    "exit_code": 0,
+    "planned_jobs": 5,
+    "path_checks": [
+      {
+        "result": 2,
+        "path": "data\\paper\\result_02\\inference\\stability\\scoring_manifest.json.gz",
+        "exists": true
+      },
+      {
+        "result": 2,
+        "path": "data\\paper\\result_02\\inference\\binding\\scoring_manifest.json.gz",
+        "exists": true
+      },
+      {
+        "result": 3,
+        "path": "reproduction\\infer_result03.py",
+        "exists": true
+      },
+      {
+        "result": 4,
+        "path": "reproduction\\infer_contacts.py",
+        "exists": true
+      },
+      {
+        "result": 5,
+        "path": "reproduction\\infer_result05.py",
+        "exists": true
+      }
+    ]
+  },
+  "documentation_links": {
+    "checked": 54,
+    "missing": []
+  },
+  "fixed_issues": [
+    {
+      "id": "partial-download-integrity",
+      "finding": "Full-manifest verification blocked a software+paper-data user if model or optional trajectory archives were absent.",
+      "fix": "Explicit repeated --group verification; numerical runner checks software and paper-data only. Partial verification reports its scope, and absent requested groups fail."
+    },
+    {
+      "id": "unsealed-reanalysis",
+      "finding": "Numerical runner accepted a missing release manifest and returned success.",
+      "fix": "Default rejects unsealed releases before making output; explicit --allow-unsealed is maintainer-only and never bypasses failed file integrity."
+    },
+    {
+      "id": "comparison-false-pass",
+      "finding": "The comparator silently discarded unknown IDs with an inner join and skipped non-finite errors, allowing full-cohort equality to be reported for unsupported input.",
+      "fix": "Validate every source ID and score before joining. Unsupported/NA scores and unknown IDs produce explicit failing receipts even in subset mode. Valid finite subsets report missing-ID counts; full mode checks complete source membership and comparison coverage. Two fixture regressions and one saved real binding prediction passed."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "release-seal",
+      "status": "maintainer-final-step",
+      "detail": "All QA edits and portable evidence are ready for the final maintainer seal/package step. This QA executed before sealing and cannot certify the final archive hash."
+    }
+  ],
+  "assessment": "Numerical replay, fresh inference, external-method prediction replay, training and artwork are described separately. The independent Result 5 replay matched frozen numerical references exactly. No all-paper-complete claim is supported by this QA.",
+  "final_checks": {
+    "checked_local_links": 54,
+    "missing_links": [],
+    "py_compile_files": [
+      "reproduction/__init__.py",
+      "reproduction/atom_forward.py",
+      "reproduction/compare_predictions.py",
+      "reproduction/infer.py",
+      "reproduction/infer_contacts.py",
+      "reproduction/infer_learning_curve.py",
+      "reproduction/infer_result03.py",
+      "reproduction/infer_result05.py",
+      "reproduction/results/__init__.py",
+      "reproduction/results/common.py",
+      "reproduction/results/result_02.py",
+      "reproduction/results/result_03.py",
+      "reproduction/results/result_04.py",
+      "reproduction/results/result_05.py",
+      "reproduction/run.py",
+      "reproduction/tests/test_data_archives.py",
+      "reproduction/tests/test_prediction_comparison.py",
+      "reproduction/tests/test_runner_integrity.py",
+      "data/manage.py"
+    ],
+    "help_checks": 8,
+    "help_failures": [],
+    "documentation_commands_checked": 50,
+    "command_errors": [],
+    "comparator_false_pass": "Fixed; two regression fixtures pass, including unsupported/unknown binding records and explicit incomplete folding coverage.",
+    "binding_real_saved_prediction_comparison": "reproduction/validation/reviewer_binding_comparison.json"
+  },
+  "resolved_checks": [
+    {
+      "id": "validation-entry",
+      "status": "resolved",
+      "detail": "VALIDATION.md and all four per-result entry guides exist. Validation evidence now links to portable validation JSON receipts rather than excluded output directories."
+    },
+    {
+      "id": "web-case-link",
+      "status": "resolved",
+      "detail": "The per-result Result 5 guide now exists, and local Markdown links resolve."
+    },
+    {
+      "id": "inference-unsealed",
+      "status": "resolved",
+      "detail": "Unified infer.py rejects unsealed execution unless explicitly allowed for development; changed sealed inputs are never bypassed."
+    },
+    {
+      "id": "proof-portability",
+      "status": "resolved",
+      "detail": "R3, final-checkpoint R4, R5, 10k benchmark smoke, partial benchmark comparison and mixed-source contact-interface receipts are present locally. The mixed interface receipt explicitly lists the single new step and 15 archived steps."
+    }
+  ]
+}

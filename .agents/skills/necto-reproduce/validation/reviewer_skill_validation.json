@@ -1,0 +1,72 @@
+{
+  "schema": "NecTo-reviewer-skill-local-acceptance-v1",
+  "date": "2026-12-01",
+  "status": "passed",
+  "model_forward": false,
+  "model_forwards": 0,
+  "external_environments_installed": false,
+  "external_weights_downloaded": false,
+  "remote_jobs_started": false,
+  "scientific_data_or_models_modified": false,
+  "execution": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "standard_library_only_tests": true,
+    "command": "python -S -X utf8 -m unittest discover -s .agents/skills/necto-reproduce/tests -v",
+    "tests_passed": 15,
+    "test_names": [
+      "test_changed_registry_requires_a_new_plan",
+      "test_cli_help_uses_standard_library_only",
+      "test_empty_msa_mappings_are_not_configured",
+      "test_esm1v_requires_five_members",
+      "test_existing_outputs_and_immutable_directories_are_not_overwritten",
+      "test_foldx_presence_does_not_set_licence_confirmation",
+      "test_missing_interpreter_and_weights_remain_gaps",
+      "test_nonempty_bogus_msa_entries_do_not_pass_presence_check",
+      "test_numeric_or_empty_asset_paths_cannot_become_present_directories",
+      "test_plan_portable_roster_and_no_author_runtime_paths",
+      "test_provenance_paths_and_urls_are_preserved_as_source_evidence",
+      "test_relative_paths_become_local_absolute_config_without_readiness_claim",
+      "test_sdca_false_string_cannot_enable_fitting_or_change_rsa_protocol",
+      "test_skill_references_methods_and_saprot_pins_are_resolvable",
+      "test_task_roster_rejects_an_inapplicable_method"
+    ],
+    "exit_code": 0,
+    "skill_creator_quick_validate": "passed"
+  },
+  "verified": [
+    "The skill has an actionable one-prompt workflow, method setup reference and explicit execution/coverage stages.",
+    "The helper runs help/plan/configure with Python site packages disabled; it does not install, download or execute models.",
+    "A temporary repository at a different local location, including spaces, generates its own roster, environment map and absolute local config.",
+    "The method plan strips archived author asset paths; generated configuration uses the supplied local asset and interpreter manifests.",
+    "17 total methods and task-specific main rosters are preserved; inapplicable requested methods are rejected.",
+    "Missing interpreters/weights, an incomplete ESM-1v ensemble, FoldX without reviewer licence confirmation, empty MSAs and bogus nonempty MSA entries remain explicit gaps.",
+    "String false values cannot enable StructureDCA fitting/RSA; numeric/empty paths cannot silently count as present assets.",
+    "MSA source provenance including historical paths/URLs remains unchanged while actual asset paths are made local and absolute.",
+    "Existing output files and immutable data/code destinations are protected; registry changes require a new plan.",
+    "Skill support paths and all 16 official method entries resolve locally as documented indexes; two packaged SaProt history records match immutable SHA256 pins and retain ready_for_inference=false."
+  ],
+  "fixes_in_skill_scope": [
+    "Preserve provenance objects instead of converting historical evidence paths/URLs to local paths.",
+    "Reject wrong asset-path types and preserve empty values as missing.",
+    "Require valid MSA key format and safe StructureDCA Boolean/coefficients configuration.",
+    "Document identical plan/run device values."
+  ],
+  "fixture_boundary": "Temporary tiny files test path/config inspection only. Presence can pass that inspection while imports_verified/model_forward remain false; these fixtures are not model, interpreter or MSA validation.",
+  "not_verified": [
+    "New-host installation of all upstream environments, asset acquisition/network reachability, imports/ABI compatibility and model forwards were not attempted.",
+    "Pinned assets must still be acquired/hashed and actual small forwards executed by the reviewer agent on its own machine.",
+    "Full benchmark reruns, full historical parity, training and public upload were not performed.",
+    "Previous real external-method execution remains in reproduction/baselines/validation/unified_inference_20261201.json and family receipts; it is not a result of these skill tests."
+  ],
+  "source_sha256": {
+    "SKILL.md": "c5e65343697911d2a337221130c06efa15537c9568fa2dc5eff3d0efe4229cbb",
+    "scripts/prepare_review.py": "7e78cf7f99bbbeeef226bc7f397fe49d4366b71918d10853e68da760ba6c865d",
+    "references/reviewer_workflow.md": "abb4db303532c8460652eb4867970f3be817494c22366109d1cedf4cc893501c",
+    "references/baseline_setup.md": "5865e7bbc585545a6aa8f42ab2220d5baf949fcea39427800cb5ace69b8672ed",
+    "tests/test_reviewer_setup.py": "462faacb4577371a99ee0b88672f94a008aba3ff9f433a9111adb5eb8de55214",
+    "assets/saprot_provenance/README.md": "df13d3782639fef67e10c0cc833d8b4dd4b97b2afa878075f453be7497518e01",
+    "assets/saprot_provenance/restore_completion_v1.json": "0980f0f63c996b34200936907a35b1160aa03678f913cfad0a87b12e113663ff",
+    "assets/saprot_provenance/restore_exit_v1.json": "7a9abd55b38f198c3cfe7a3e7953f4fa2a998a592445eb7c52048331114f86f9"
+  }
+}

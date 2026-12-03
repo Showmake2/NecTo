@@ -1,0 +1,436 @@
+{
+  "manuscript_sha256": "2c19d1fa1cc502a59a67d13e9d69e6429410cd98ad1c900b1d5a7765b4ebbd54",
+  "date": "2026-11-30",
+  "paragraphs": [
+    {
+      "index": 17,
+      "text": "Prediction of folding and binding free-energy changes"
+    },
+    {
+      "index": 18,
+      "text": "We tested whether interaction scores learned by inverse folding could predict mutational changes in folding free energy. Predictions improved during training, and NecTo achieved the highest weighted Spearman correlation coefficient (SPCC) on a shared benchmark. The folding score reflects changes in interactions between mutated sites and nearby atoms. For multiple substitutions, it also includes pair terms between neighbouring mutated sites (Fig. 2a, upper branch). Most of the 367,676 folding records came from MegaScale (Fig. 2b, left ring). From 10,000 to 150,000 steps, the training negative log-likelihood fell from 2.364 to 1.558 and the weighted SPCC rose from 0.568 to 0.667 (Fig. 2c). On 366,334 records shared by 14 methods, PottsMPNN and VenusREM reached 0.648 and 0.636, respectively (Fig. 2d, left). We standardized scores and measurements separately within each experimental background and obtained a Pearson correlation coefficient (PCC) of 0.664 (Fig. 2d, right). Weighting proteins equally gave SPCCs of 0.541 for NecTo and 0.499 for PottsMPNN (Extended Data Fig. 1b). Grouping test proteins by sequence similarity gave a weighted SPCC of 0.683 for proteins without a qualifying training match and 0.681 for proteins with an exact match over the aligned region (Extended Data Fig. 3b,e). To test the effect of exposure to related structures, we filtered training inputs by sequence similarity and parent-structure relationships and retrained with the same settings. At 150,000 steps, the filtered model reached 0.658, a decrease of 0.009 (95% confidence interval for the paired difference, −0.015 to −0.004, Extended Data Figs. 2b and 3a)."
+    },
+    {
+      "index": 19,
+      "text": "We then tested whether the same inverse folding model could predict changes in binding free energy. With the same parameters, we scored only interactions between binding partners and found that these scores tracked the measured mutation effects (Fig. 2a, lower branch). SKEMPI 2.0 and AB-Bind provided 5,291 measurements (Fig. 2b, right ring). From 10,000 to 150,000 steps, the weighted SPCC rose from 0.304 to 0.431 (Fig. 2c). On 5,089 measurements shared by 14 methods, NecTo ranked first. FoldX and PottsMPNN reached 0.387 and 0.337, respectively (Fig. 2e, left). Higher scores generally corresponded to more favourable measured effects. The correlation was lower than for folding (PCC = 0.444, Fig. 2e, right). The gap between NecTo and FoldX was largest for single substitutions, with weighted SPCCs of 0.438 and 0.348, respectively (Extended Data Fig. 4b). With the same filters and 150,000 training steps, the filtered model reached 0.409, a paired difference of −0.021 from the original (95% confidence interval −0.039 to 0.001, Extended Data Figs. 2c and 3a). Filtering reduced the training set from 1,281,209 to 931,591 inputs, a decrease of 27.3%. Changes in both training set size and composition may have affected binding predictions."
+    },
+    {
+      "index": 20,
+      "text": ""
+    },
+    {
+      "index": 21,
+      "text": "Fig. 2 | Scoring and benchmarking changes in folding and binding free energy. a, Gold marks masked substitution sites in the wild-type (WT) structure. NecTo subtracts the interaction terms for the mutant (Mut) from those for WT. Binding scores use only terms between partners. Higher scores indicate more favourable predicted effects. b, Ring centres give the total numbers of folding (left) and binding (right) records. Sectors show the proportions with one, two or at least three substitutions. c, NecTo training on the full dataset. The left axis shows the weighted Spearman correlation coefficient (SPCC) on each test set. The right axis shows the mean training negative log-likelihood (NLL) over the 10,000 steps ending at each point. d, Comparison on 366,334 shared folding observations. Bars show SPCC weighted by the number of valid observations in each experimental background. Each point represents an observation. Measured values and NecTo scores were standardized separately within each background. Darker colour indicates higher point density, and the line shows a linear fit. PCC, Pearson correlation coefficient. RMSE, root mean square error. e, Comparison on 5,089 shared binding observations, using the same axes and statistics as in d."
+    },
+    {
+      "index": 22,
+      "text": "Environmental effects on self-energy and chemical selectivity in atom scores"
+    },
+    {
+      "index": 23,
+      "text": "To test whether the self-energy score captures how amino acid preferences vary with the local structure, we compared buried and surface sites with similar backbone conformations. Self-energy scores varied more across candidates at buried sites, and the two environments favoured different amino acids. In YTHDC1, the same Ala-to-Trp substitution raised the self-energy by 5.017 model units at the buried site and by 0.536 at the surface site (Fig. 3a). Across 756 structures with matched sites, buried sites showed larger self-energy differences between candidates in every structure (Extended Data Fig. 5a). Relative to the mean self-energy of the 20 candidates at each site, Ala, Gly and Val had more favourable scores at buried sites, and Trp, Phe and Tyr incurred smaller penalties at surface sites. The preference reversed between buried and surface sites even for Leu and Ile, which have similar volumes. NecTo favoured Ile at buried sites and Leu at surface sites (Fig. 3b)."
+    },
+    {
+      "index": 24,
+      "text": ""
+    },
+    {
+      "index": 25,
+      "text": "Fig. 3 | Site self-energy and atom contributions for six contact types. a, Relative solvent accessibility (RSA) and self-energies for 20 candidates at two sites in chain A of 8Q35. Both rows share the candidate order and colour scale. Blue and pink indicate values below and above the candidate mean at each site, respectively. b, Buried (RSA ≤ 5%) and surface (RSA ≥ 25%) sites were matched within chains and backbone dihedral-angle bins. Structures were weighted equally. Diamonds and circles show the buried and surface means, respectively. Shaded bands show their difference. c, Examples of a side-chain–side-chain hydrogen bond, salt bridge, side-chain–backbone hydrogen bond, nonpolar packing, T-shaped – contact and cation– contact. Structures and distances are from the wild type. Blue, pink and gold columns show the native candidate and candidates that remove or retain the contact group, respectively. Molecule sums the scored heavy atoms in the partner residue. Atom is the indicated atom, and Ring sums the six carbons of the indicated aromatic ring. Lower scores are more favourable. See Extended Data Figs. 6 and 7 for matched-contact tests and comparisons with partner-residue totals, respectively."
+    },
+    {
+      "index": 26,
+      "text": "To test whether NecTo could identify mutation preferences at different chemical contacts, we compared candidates that retained or removed the relevant chemical group across six contact types. We traced the score advantage of retaining the group to the atoms or aromatic rings involved in the contact. At an interchain salt bridge, the score assigned by Lys113 was 0.871 model units lower for Asp, which retains a negative charge, than for neutral Gln. The terminal nitrogen of Lys113 accounted for 0.869 of this difference. In two hydrogen-bond examples, we traced the score advantage of retaining the donor to the side-chain carbonyl oxygen of Gln21 and the backbone carbonyl oxygen of Gly95, respectively. At a T-shaped π–π contact, the aromatic ring of Phe45 also gave a more favourable score to F68Y, which retains an aromatic ring (Fig. 3c). In a matched analysis of 198 structures, side-chain–backbone hydrogen-bond contacts favoured retention of the donor more strongly than matched sites in the same protein. For T-shaped π–π contacts, the aromatic ring involved in the contact more often showed a larger score change than a matched ring at the same site (Extended Data Fig. 6b,c)."
+    },
+    {
+      "index": 27,
+      "text": "Changes in contact-atom contributions during training"
+    },
+    {
+      "index": 28,
+      "text": "To test whether inverse folding training learns the relative importance of different chemical contacts in atom scoring, we tracked the absolute contributions of contact atoms or rings and their shares within the partner residue for six contact types across 198 structures. After training, contributions for salt bridges and hydrogen bonds were more concentrated on the atoms that form the contacts. At initialization, contact atoms accounted for about 16% of the contribution for salt bridges, both hydrogen-bond types and nonpolar packing. After 150,000 training steps, this share reached 48.7% for salt bridges, about 29% for both hydrogen-bond types and 19.2% for nonpolar packing (Fig. 4a–d). The share for salt bridges had already reached 46.8% by step 30,000, the largest early change. The signs of the scores also reflected the charges of the contact partners. In four direct charge-contact examples, the terminal nitrogen of a partner Lys contributed a mean of +0.201 to the score of the target Lys, and the carboxylate oxygen of a partner Asp or Glu contributed a mean of −0.402. The model thus distinguished contacts between like and opposite charges in these examples (Supplementary Table 1)."
+    },
+    {
+      "index": 29,
+      "text": "The absolute contributions and their shares followed different patterns during training. For nonpolar packing, the absolute contribution of the contact carbon rose from 0.046 to 0.091, while its share within the partner residue rose from 17.2% to 19.2% (Fig. 4d). For T-shaped π–π contacts, the aromatic ring’s share settled at about 70% after step 30,000, while its absolute contribution continued to rise (Fig. 4e). For cation–π contacts, the aromatic ring’s share rose briefly at step 10,000 and fell to 49.0% by the end of training, below its initial value of 56.1% (Fig. 4f). These changes depended on the contact type. For some contacts, scores became more concentrated on the atoms involved. For others, training mainly changed the size of their contributions."
+    },
+    {
+      "index": 30,
+      "text": ""
+    },
+    {
+      "index": 31,
+      "text": "Fig. 4 | Atom contributions for six contact types during inverse folding training. a, Side-chain–side-chain hydrogen bond. b, Salt bridge. c, Side-chain–backbone hydrogen bond. d, Nonpolar packing. e, T-shaped – contact. f, Cation– contact. Contacts were taken from 198 structures. Panels a–f contain 201, 521, 2,805, 9,223, 126 and 30 directed contacts, respectively. Upper plots show the magnitude of the specified atom’s contribution to the wild-type amino acid, or of the sum across six ring carbons. Lower plots show the sum of absolute contributions of the contact atom or ring carbons as a percentage of the total for all scored heavy atoms in the partner residue. At 10,000-step intervals, we averaged first within structures, then within sequence clusters, and finally across clusters with equal weight. SC, side chain."
+    },
+    {
+      "index": 32,
+      "text": "Tracing mutation scores to individual atoms"
+    },
+    {
+      "index": 33,
+      "text": "An interpretable method should make clear how it arrives at a prediction and which atoms in the structure contribute to it. We therefore developed NecTo as a local web app that breaks down mutation scores into atom-level contributions and maps them onto the wild-type structure. For the single substitution S146R at the PCNA–p21 interface, NecTo gave an interface score of +0.9228. Selecting the backbone carbonyl oxygen of PCNA His44 highlights the atom in the structure and shows its scores for both sequences. The score term drops from −0.0077 for the wild type to −0.0851 for the mutant, giving a contribution of +0.0774 to the S146R interface score (Fig. 5a)."
+    },
+    {
+      "index": 34,
+      "text": "To test whether this breakdown could locate the sources of a predicted increase in folding stability, we compared atom scores before and after D55G on the wild-type CI2 structure. Favourable changes were mainly concentrated at residues 52–58 around Asp55. At 298 K, the original study estimated that D55G lowered the folding free energy from −30.5 to −38.4 kJ mol⁻¹ and noted that wild-type Asp55 lies in the left-handed α region (αL) of the Ramachandran plot, where glycine is more common11. NecTo located the largest favourable change in this region at the side-chain carbonyl oxygen Oδ1 of Asn56. Its score term fell from +0.1909 to −0.0103. The Nδ2 atom of the same amide group changed in the opposite direction. On the other side of Asp55, the backbone carbonyl oxygen and carbon of Leu54 both showed favourable changes (Fig. 5b). The model thus attributed the predicted gain in stability mainly to residues on either side of the mutation site and distinguished the contributions of atoms in the same side chain."
+    },
+    {
+      "index": 35,
+      "text": ""
+    },
+    {
+      "index": 36,
+      "text": "Fig. 5 | Mapping mutation scores to atoms with NecTo. a, NecTo web app showing p21 S146R in the PCNA–p21 interface (7KQ1, chains A and B). The selected atom is the backbone carbonyl oxygen of PCNA His44. b, Atom contributions for D55G in CI2 (7A1H, chain A). c, Atom contributions for p21 T145R/S146R, averaged across p21 chains B and D scored separately against the PCNA trimer (chains A, C and E). Orange and purple denote sites 145 and 146, respectively. b,c, Centre labels sum wild-type minus mutant scores across all modelled atoms at each site. Yellow marks the 10 atoms with the highest signed contributions, ranked by their combined contribution from both sites in c. Line length represents the shortest distance from the selected atom to a heavy atom of the wild-type target side chain. In c, distances use chains A and B of 7KQ1. Line width increases with the square root of the contribution magnitude. Dot arrays show contributions for every heavy atom in each displayed residue. In c, the upper row is site 145 and the lower row is site 146. Filled and open dots indicate positive and negative contributions, respectively. Dot area also increases with the square root of the contribution magnitude, and a dash indicates no model term. Scores are in model units. Folding and binding measurements are from Hamborg et al.11 and Horsfall et al.12, respectively."
+    },
+    {
+      "index": 37,
+      "text": "At a binding interface, atom-level scores show which partner atoms contribute to each substitution and where those contributions overlap. For p21 T145R/S146R, the measured dissociation constant for PCNA fell from 12.3 nM to 1.83 nM, a roughly 6.7-fold gain in affinity. In the wild-type complex, Thr145 formed a backbone hydrogen bond with Pro253. Ser146 contacted the backbone carbonyl oxygen of His44 in one crystallographic copy12. We separated the two sites’ contributions in the double-mutant calculation. Favourable changes for T145R centred on PCNA residues 249–255, including Pro253, and extended to the backbone carbonyl oxygen of Asp232. For S146R, they centred on residues 40–46, especially the backbone carbonyl oxygens of His44 and Ser43. The His44 oxygen contributed favourably to both substitutions (Fig. 5c). The affinity gain may thus involve effects in both regions, including on shared interface atoms."
+    },
+    {
+      "index": 43,
+      "text": "Methods"
+    },
+    {
+      "index": 44,
+      "text": "Structural inputs, masking and training"
+    },
+    {
+      "index": 45,
+      "text": "Sources of training structures. We extracted protein chains from the training split of the Protein Data Bank (PDB) dataset assembled by Dauparas et al. for ProteinMPNN (2 August 2021 snapshot)17. Following the approach used by Didi et al. to assemble the Proteina-Complexa dataset18, we supplemented these chains with multichain structures and interacting domain pairs. For additional PDB entries, the publicly released lists specified which chains to extract from the asymmetric unit. For PLINDER19 entries, only the coordinates of the receptor protein were retained from each protein–ligand complex. Predicted structures comprised monomers selected using the public La-Proteina list20 from version 4 of the AlphaFold Protein Structure Database (AFDB)21, and domain pairs from Teddymer. In Teddymer, two contacting domains from a single predicted monomer are represented as separate chains. Domain pairs were retained if their cluster had at least two members, their interface spanned more than 10 residues, their mean interface predicted aligned error was below 10 Å and their mean interface predicted local distance difference test (pLDDT) score exceeded 70."
+    },
+    {
+      "index": 46,
+      "text": "Source manifests. The original PDB, additional PDB, PLINDER, AFDB and Teddymer sets contributed 336,665, 35,746, 54,434, 344,243 and 510,121 inputs, respectively, to the final training pool. For additional PDB entries, we used the selected protein chains from the first coordinate model in the asymmetric unit. AFDB v4 coordinates were reconstructed with Foldcomp. The source lists and accession mappings are indexed in the Source Data and Reproducibility Inventory."
+    },
+    {
+      "index": 47,
+      "text": "Structure standardization and data partitioning. A common representation accommodated up to 14 heavy atoms per residue and recorded which atoms had valid coordinates. Chain identifiers, residue numbers, insertion codes and chain breaks were retained. Records were merged only when the sequence, atomic coordinates, pattern of missing atoms and identifiers all agreed. This preserved distinct conformations of the same sequence and structures in which the same chain occurred in different complexes. Linclust22 in MMseqs2 clustered chains separately at 95%, 90% and 70% sequence identity, with the alignment covering at least 90% of both the member and representative sequences. A set of 1,280 structural inputs was held out to monitor training. An input was excluded from the training pool if it shared a parent structure or source group with a held-out input, or if any of its chains clustered with a held-out chain at any of the three thresholds. The resulting training pool contained 1,281,209 structural inputs."
+    },
+    {
+      "index": 48,
+      "text": "Of the 1,399,244 distinct inputs after merging, 1,280 were assigned to the sequence-recovery monitoring set and 116,755 to the exclusion set, leaving 1,281,209 in the training pool. We drew 256 monitoring inputs per source, using seed 7301 and stratifying by valid residue count. For the additional PDB and PLINDER sets, we first drew 64 multichain examples per source, then 192 from the remaining eligible inputs. We applied the exclusion rule directly to the monitoring inputs and their matching keys."
+    },
+    {
+      "index": 49,
+      "text": "Training-set sampling. Training inputs were sampled with replacement within source strata. PDB chains from the ProteinMPNN dataset, additional PDB chain combinations, PLINDER receptors, AFDB monomers and Teddymer domain pairs accounted for 30%, 10%, 10%, 25% and 25% of draws, respectively. Each source was further stratified by the number of valid residues, in bins of 64, and by chain count (1, 2, 3–4 or ≥5). Within each stratum, sampling weights reduced the representation of common sequence families using clusters defined at 95% sequence identity. For each structure, the occurrence counts of its constituent clusters in the training pool were averaged, weighting each cluster by its fraction of the valid residues in that structure. The reciprocal of this average gave the sampling weight."
+    },
+    {
+      "index": 50,
+      "text": "Structural encoding and masking. NecTo constructs a residue graph from backbone geometry following ProteinMPNN17 and includes side-chain heavy atoms of unmasked residues in the structural input. Before encoding, the backbone at each target site is retained, and the amino acid identity, side-chain atom types and side-chain coordinates are masked. The backbone N, Cα and C atoms define a virtual Cβ that serves as a common reference point for all candidate amino acids. Backbone and side-chain heavy atoms of visible graph neighbours are scored individually if they lie less than 10 Å from this point. Four masking tasks each accounted for 25% of training updates. They masked a single site, a pair of spatial neighbours, a random subset of sites or all valid sites in a structure. The random-subset task masked approximately 15–50% of valid sites, which could be non-contiguous in sequence. During training, zero-mean Gaussian noise with a standard deviation of 0.2 Å was added to backbone and visible side-chain coordinates."
+    },
+    {
+      "index": 51,
+      "text": "Self-supervised training. NecTo was trained by sitewise conditional pseudolikelihood23,24, using the amino acid identities in each structure as supervision. The model predicts a conditional distribution over the 20 standard amino acids at each masked site. When several sites are masked, their shared structural context is encoded once. The conditional probability at each site is then evaluated using the native identities of the other masked sites in the corresponding pairwise coupling terms. Cross-entropy was averaged first across masked sites within each structure and then across structures in the batch. The loss included a mean-square penalty on all predicted residue-pair coupling parameters, with coefficient 10−4. The main run was initialized with random seed 42 and used AdamW25 with 16 structural inputs per update (β1 = 0.9, β2 = 0.999, ε = 10−8, weight decay 0.01 and gradient norm clipped at 1.0). The learning rate increased linearly to 3 × 10−4 over the first 1,000 updates, followed a cosine decay to 3 × 10−5 at update 100,000 and remained at that value for the rest of training. We used the checkpoint at 150,000 updates for the manuscript, based solely on inverse-folding negative log-likelihood (NLL). Experimental mutation free-energy changes were used to develop and evaluate the scoring rules."
+    },
+    {
+      "index": 52,
+      "text": "Sequence-recovery monitoring. The checkpoint archive records conditional NLL on four fixed masking tasks for 763 structures at 10,000-update intervals. This archive comprises 762 primary structures from AFDB, Teddymer and PLINDER, and one auxiliary PDB structure reported separately. The evaluation contract, fixed-input assignments and per-checkpoint results are indexed in the Source Data and Reproducibility Inventory."
+    },
+    {
+      "index": 53,
+      "text": "NecTo architecture"
+    },
+    {
+      "index": 54,
+      "text": "The inputs to NecTo are the protein backbone, the identities of unmasked residues and the coordinates of their visible heavy atoms. The model scores all 20 standard amino acids at each masked site. Drawing on the separation of self-energies and interaction terms in fixed-backbone protein design6, we trained neural networks to compute the self-energy of each candidate at the target site, the contribution of each visible environmental heavy atom to that candidate’s score and, for jointly masked sites, the pairwise coupling between candidate identities."
+    },
+    {
+      "index": 55,
+      "text": "Protein structure encoder. The encoder uses the backbone geometry representation of ProteinMPNN17. Residues form the nodes of a graph, with up to 48 neighbours per residue selected by Cα distance. For each neighbouring pair, radial basis functions encode all 25 pairwise distances between the two sets of N, Cα, C, O and virtual Cβ atoms. Edges also encode relative sequence position and chain membership. To distinguish sites with similar geometry but different chemical environments, the encoder incorporates the identities of visible residues and the element types, relative distances and local coordinates of their side-chain atoms. Atom features from each neighbour are aggregated into the corresponding edge, and features from the full neighbourhood are aggregated into the central node. Four message-passing layers update the node and edge features to produce 320-dimensional representations of residues and residue pairs."
+    },
+    {
+      "index": 56,
+      "text": "Residue self-energy. This branch represents the chemical structure of each candidate amino acid and the conformational constraints imposed by the target site. Each of the 20 standard amino acids was modelled as a free zwitterion. A single reference conformer per amino acid was generated with ETKDGv3 in RDKit26 and optimized with MMFF94s. Each conformer was represented as a heavy-atom graph. Node features included element, formal charge, aromaticity and chirality, and edge features encoded bond types and intramolecular distances. After two rounds of message passing, the heavy-atom features were pooled into a 64-dimensional amino acid vector shared across target sites. At each site, this vector is concatenated with a 13-dimensional structural descriptor that includes backbone dihedral angles, local residue density and local accessibility. A multilayer perceptron then outputs the self-energy hi(si) of amino acid si at site i. The reference conformer supplies the chemical features of the candidate, and the protein structure supplies the site environment."
+    },
+    {
+      "index": 57,
+      "text": "Atom-level interactions. At each masked site i, the model processes each heavy atom from a visible neighbouring residue if the atom lies less than 10 Å from the virtual Cβ at i. For atom a, the encoded representations of the target residue and the residue containing a are concatenated with the atom features and passed to a multilayer perceptron with two hidden layers of 128 units each. The atom features describe its element, chemical position within the residue, local coordinates in the target backbone frame and distance features. Backbone and side-chain atoms share the same network. The atom-type encoding distinguishes chemically distinct positions, such as carbonyl and hydroxyl oxygens. The network outputs 20 signed contributions for each atom, one per candidate amino acid. Each contribution carries a distance weight of one up to 8 Å that tapers smoothly to zero from 8 to 10 Å according to a cosine function. The weighted contributions are summed separately for each candidate. For example, subtracting a carbonyl oxygen’s contribution for phenylalanine from its contribution for tyrosine gives that atom’s contribution to the score difference between the two candidates."
+    },
+    {
+      "index": 58,
+      "text": "The atom network projects 19 outputs onto the zero-sum subspace of the 20 candidate scores, so that the contributions of a given atom sum to zero across the 20 candidate identities before distance weighting. The same projection and distance weighting are used for backbone and side-chain atoms."
+    },
+    {
+      "index": 59,
+      "text": "Couplings between jointly masked sites and model output. When two masked sites i and j are mutual neighbours in the structure graph, the side chains of both sites are hidden. The edge representation for the pair yields a 20 × 20 coupling matrix with one entry for each ordered pair of candidate identities. Averaging the forward matrix with the transpose of the reverse matrix makes the score invariant to site order. Let M denote the set of masked sites, Ai the visible heavy atoms included around site i and P the set of eligible unordered pairs of masked sites, with each pair counted once. For a candidate assignment s, the dimensionless model score is"
+    },
+    {
+      "index": 60,
+      "text": "     (1)"
+    },
+    {
+      "index": 61,
+      "text": "In equation (1), h is the residue self-energy, c is the interaction term between a candidate identity and a visible environmental atom, and J is the coupling between two masked sites. For a fixed structure and mask, lower scores indicate more favourable candidate assignments. Contributions from the visible environment can be assigned to individual atoms, whereas couplings between jointly masked sites are resolved at the residue-pair level. For the example at residue 101 of chain B in PDB entry 1VFB (Fig. 1), each candidate’s self-energy was added to its 208 environmental atom terms. Candidates were ranked by the unrounded totals. The probabilities shown were obtained by normalizing exp(−E) over all candidates."
+    },
+    {
+      "index": 62,
+      "text": "Scoring mutation effects on folding and binding free energies"
+    },
+    {
+      "index": 63,
+      "text": "Comparison of wild-type and mutant identities. For each mutant, all substituted sites are masked together in the fixed wild-type structure. The model encodes this context once, and wild-type and mutant terms are retrieved from the same score tables. Both tasks in Fig. 2 use the atom-level interaction terms and the couplings between jointly masked sites. The self-energy term contributes to training the full model and is examined separately in the analyses of self-energy and training progress. Let wi and mi denote the wild-type and mutant amino acids at site i. For task t, At denotes the set of pairs comprising a substituted site and a visible atom, and Pt denotes the set of pairs of substituted sites included for that task. The mutation score is"
+    },
+    {
+      "index": 64,
+      "text": "     (2)"
+    },
+    {
+      "index": 65,
+      "text": "Because lower component scores favour a candidate, the mutation score is the wild-type score minus the mutant score. The first term in equation (2) retains the signed contribution of each environmental atom. The second compares the coupling when both sites carry their wild-type identities with the coupling when both carry their mutant identities. Each unordered pair is counted once. For multisite mutants, the complete wild-type and mutant assignments are evaluated in the same structural context."
+    },
+    {
+      "index": 66,
+      "text": "Scoring changes in folding free energy. The folding score includes all visible heavy atoms within the model’s distance cutoff in the graph neighbourhood of each substituted site, together with all pairs of substituted sites that are mutual neighbours in the graph. For a single substitution, the score is the sum of the surrounding atoms’ contributions. An atom that neighbours two substituted sites contributes separately to each. Multisite scores also include the differences in coupling scores for all eligible pairs. A higher folding score predicts a more stabilizing substitution or combination of substitutions."
+    },
+    {
+      "index": 67,
+      "text": "Scoring changes in binding free energy. Chains are assigned to the two binding partners as defined in the experiment. Each partner may comprise one or more chains. The bound complex is encoded as a whole. The binding score sums interactions between each substituted site and visible atoms on the opposite partner, together with couplings between substituted sites that are mutual graph neighbours and belong to different partners. If all substitutions occur on one partner, the score is the sum of their contributions from atoms on the opposite partner. A higher binding score predicts stronger binding after mutation. Both tasks use dimensionless scores to rank mutants."
+    },
+    {
+      "index": 68,
+      "text": "The two readouts are denoted NecTo-stab and NecTo-PPI in Fig. 2a. For each input, graph neighbours were taken from the prepared wild-type structure and held fixed after masking. The benchmark binding implementation used the cross-partner form of equation (2) at every mutation order. A pair of jointly masked sites contributed to this score only when the two sites belonged to different binding partners."
+    },
+    {
+      "index": 69,
+      "text": "Experimental datasets and statistical analysis"
+    },
+    {
+      "index": 70,
+      "text": "Folding free-energy data. The folding benchmark combined experimental measurements of single and multiple amino acid substitutions from six sources. MegaScale was derived from the cDNA display proteolysis experiments of Tsuboyama et al.8, who estimated the folding stability of wild-type and mutant proteins from their susceptibility to cleavage at different protease concentrations. The S669 and M1261 datasets were obtained from the curated GeoStab release27. PTMul comprises multiple substitutions compiled from ProTherm28. The FireProt data included single substitutions curated for the ThermoMPNN study29 and multiple substitutions from FireProtDB30. The remaining records came from ThermoMutDB31. Comparisons required a folding free-energy change relative to the corresponding wild type (ΔΔG, kcal mol−1). The sign was harmonized across sources according to whether the original study reported folding or unfolding free energies, so that larger values indicated greater stabilization."
+    },
+    {
+      "index": 71,
+      "text": "Folding variants and replicate measurements. Each reported wild-type amino acid was checked against the full reference sequence before reconstructing the mutant sequence. Substitutions were ordered by sequence position, and identical pairs of wild-type and mutant sequences received the same identifier. Experimental backgrounds were defined by the reference sequence, endpoint, source experiment and reported conditions, including temperature and pH. Records from different tables were combined only when the experimental conditions could be matched, as for single and double substitutions measured in the same MegaScale background. For replicate records of the same variant within a background, experimental values and replicate predictions were averaged separately using the arithmetic mean. Measurements under different conditions were retained separately. Records were excluded if a substitution could not be mapped unambiguously or if conflicting replicate values could not be distinguished by experimental conditions. This yielded 367,659 background–variant pairs across 1,114 backgrounds. The inventory in Fig. 2b also included 17 absolute folding free energies (ΔG) for SH3 variants reported by Cianferoni et al.32, bringing the total to 367,676. A further 1,417 entries reporting only melting temperature or its change were excluded before aggregation. None of the 17 absolute ΔG entries entered the common comparison in Fig. 2d."
+    },
+    {
+      "index": 72,
+      "text": "Structural inputs for the folding benchmark. We used the prepared wild-type structures recorded in the frozen folding scoring manifest. Each structure job records the input coordinates and the mutation requests assigned to that input. We aligned the requested substitutions to the coordinates before scoring, using the wild-type residue identities to check each mapping. The registered folding scoring panel comprised 795 structure jobs, of which 601 contributed to the common comparison in Fig. 2d. Scores for source records assigned to the same eligible genotype and experimental background were averaged before calculating correlations."
+    },
+    {
+      "index": 73,
+      "text": "Binding free-energy data. The binding benchmark comprised 4,545 protein–protein binding observations from SKEMPI 2.09 and 855 from AB-Bind10. SKEMPI 2.0 compiles binding measurements for structurally characterized complexes and their variants. For records with wild-type and mutant dissociation constants, the binding free-energy change was calculated as ΔΔGbind = RT ln(KD,Mut/KD,WT), where R is the gas constant, T is the absolute temperature reported for that record (K), and both dissociation constants are expressed in the same units. For AB-Bind, which covers mutations in antibodies and their binding partners, the binding free-energy changes were taken as reported. Values from both sources were expressed in kcal mol−1 and ranked using −ΔΔGbind, so that positive values indicated stronger binding. The censoring flags in SKEMPI identified 79 observations with only a lower bound and 30 with only an upper bound. Their exclusion left 4,436 numerical observations from SKEMPI and 855 from AB-Bind."
+    },
+    {
+      "index": 74,
+      "text": "Binding variants and experimental backgrounds. Each structural scoring entry was defined by the PDB structure, the chains assigned to each binding partner and the full set of substitutions. The chain, residue number, insertion code and wild-type amino acid were checked for each substitution. The 5,291 observations mapped to 4,697 distinct scoring entries across 264 structural contexts. Measurements of the same variant in the same structure shared a prediction, even when they came from different experiments. For comparison, experimental backgrounds were distinguished by data source, reference construct, binding partners, experiment identifier and, where available, temperature, pH and buffer conditions. Individual observations were retained. Thus, the binding benchmark counted experimental observations, whereas the folding benchmark counted distinct variants within each background after averaging replicates."
+    },
+    {
+      "index": 75,
+      "text": "Comparators and common cohorts. NecTo was compared with 13 methods for each task. Both comparisons included PottsMPNN, ProteinMPNN, ESM-IF1, FoldX, COORDinator, MIF, SaProt, ProSST-4096, ESM-2 and ESM-1v5,17,33–40. The folding comparison also included VenusREM, Pythia and StructureDCA41,42,43, and the binding comparison included FAMPNN, Caliby and CarbonDesign4,44,45. Archived scores had been generated using the inputs required by each method. Score directions were aligned according to each method’s original definition so that higher values indicated more favourable substitutions. For folding, variants were matched within experimental backgrounds and retained if all methods returned finite scores. Binding comparators were first required to provide scores for all 5,291 observations. The same background eligibility criteria for correlation analysis then applied to both tasks. The common folding cohort comprised 366,334 background–variant pairs across 664 backgrounds, of which 359,888 pairs came from MegaScale. The common binding cohort comprised 5,089 observations across 255 backgrounds. Both benchmarks were used during development of the scoring rules."
+    },
+    {
+      "index": 76,
+      "text": "Within-background correlation and weighting. A background was eligible if it contained at least three shared observations and if the experimental values and the scores from each method varied within that background. Experimental values and model scores were ranked separately within each background b, with ties assigned their mean rank. The Pearson correlation between these two sets of ranks gave the within-background Spearman correlation ρb. Let B denote the set of eligible backgrounds for a task and nb the number of observations included from background b. The weighted Spearman correlation was calculated across the same set of backgrounds, with the same weights for every method, as"
+    },
+    {
+      "index": 77,
+      "text": "     (3)"
+    },
+    {
+      "index": 78,
+      "text": "This statistic measures how well a method ranks variants of the same reference protein or complex under the same experimental conditions, with each background weighted in proportion to its sample size. To estimate uncertainty in the difference between the weighted folding correlations for NecTo and PottsMPNN, the common cohort was divided into 295 blocks of related proteins. Blocks were sampled with replacement 5,000 times (random seed 20261029). Each draw retained all backgrounds, experimental values and paired model scores in the sampled blocks. The difference in weighted correlations was recalculated for each draw, and the 2.5th and 97.5th percentiles gave the 95% interval."
+    },
+    {
+      "index": 79,
+      "text": "Standardization for scatter plots. Experimental labels and NecTo scores were converted separately to z scores using the mean and population standard deviation within each background. The paired z scores were pooled within each task to calculate the Pearson correlation and the root-mean-square difference in standard-deviation units. The lines in Fig. 2d,e are ordinary least-squares fits to these pooled coordinates. Point colour represents local density, estimated from two-dimensional counts smoothed with a Gaussian kernel (standard deviation of 0.17 z-score units). Density was scaled to the panel maximum and mapped to colour using log(1 + 12d)/log(13), where d is the scaled density. Spearman correlations were calculated from the original within-background ranks."
+    },
+    {
+      "index": 80,
+      "text": "Sensitivity of the folding score to self-energy and cohort weighting. Extended Data Fig. 1a compares three readouts of the same step-150,000 model on the common folding cohort. The interaction-only score is defined in equation (2). The full score includes the sum of the wild-type minus mutant self-energies at the substituted sites. For the exposure-corrected score, we subtracted the corresponding wild-type minus mutant self-energy difference under an idealized fully exposed reference from the full score. We computed reference self-energies with the same wild-type site geometry and set both exposure inputs to their fully accessible value of one, corresponding to all 960 probe directions being accessible for each exposure input. The atom and residue-pair interaction terms were held fixed."
+    },
+    {
+      "index": 81,
+      "text": "In Extended Data Fig. 1b, we compared NecTo and PottsMPNN on the full common cohort and separately in MegaScale and the combined other sources, using the experimental source assigned to each background in the benchmark. For the protein-weighted estimate, we first averaged correlations of backgrounds sharing the same full reference sequence, weighting each background by its observation count, and then averaged the resulting protein-level correlations with equal weights. For each readout or stratum in Extended Data Fig. 1, we used 5,000 paired resamples of the archived related-protein blocks (seed 20261029). Error bars show the 2.5th and 97.5th percentiles of the correlation for each method or readout. Intervals for differences were calculated from the same draws after subtracting the paired estimates."
+    },
+    {
+      "index": 82,
+      "text": "Stratified analyses of binding predictions. Starting with the 5,089 observations in the common binding cohort, we compared NecTo and FoldX separately for SKEMPI 2.0 and AB-Bind and for variants with one, two or at least three substituted sites (Extended Data Fig. 4). We recalculated ranks and correlations in every stratum. A background remained eligible if it contained at least three shared observations in the stratum and if its experimental labels and the scores of both methods varied. Correlations were averaged using the post-filter observation counts as weights. The background-weighted estimate assigns each eligible background equal weight. We drew 10,000 paired bootstrap samples of the archived related-complex blocks within each stratum (seed 20261118). The two methods used the same sampled blocks, and the error bars show the 2.5th and 97.5th percentiles of each method's own correlation. For strata with fewer than ten blocks, we reported point estimates alone."
+    },
+    {
+      "index": 83,
+      "text": "Residue self-energy and the local structural environment"
+    },
+    {
+      "index": 84,
+      "text": "Within-site comparison of self-energies. We used the main model at 150,000 updates and a fixed archive of 763 held-out validation inputs with per-position scores. We masked each target residue’s identity and side chain separately and read all 20 self-energies from the same structural context. Each self-energy was centred by subtracting the mean over the 20 candidate identities at that site. Figure 3a shows Ala390 and Ala436 in chain A of human YTHDC1 (PDB 8Q35). The two sites were selected before inspecting their scores because they shared the same native identity and backbone dihedral-angle bin and represented the buried and surface environments."
+    },
+    {
+      "index": 85,
+      "text": "Independent estimate of solvent exposure. Solvent-accessible surface area (SASA) was calculated from the observed protein heavy atoms in the original structure using the Shrake–Rupley algorithm46. Each atom was assigned its element-specific van der Waals radius. A probe radius of 1.4 Å and 960 Fibonacci sampling directions per atom were used. Relative solvent accessibility (RSA) was calculated by dividing each residue’s SASA by the theoretical maximum reported by Tien et al.47 for its native amino acid. Target residues were required to contain all standard heavy atoms. Occlusion by surrounding residues was calculated from their observed coordinates. Sites with RSA ≥ 0.25 were classified as surface sites and those with RSA ≤ 0.05 as buried sites."
+    },
+    {
+      "index": 86,
+      "text": "Matching and uncertainty. We excluded sites without a complete set of standard heavy atoms or defined backbone φ and ψ angles. Surface and buried sites were matched within each structure and chain in periodic 30° bins of φ and ψ. We retained only strata containing both classes, weighting each stratum by the smaller of its two site counts. Mean centred self-energies were calculated separately for each environment with these same weights and averaged equally across structures. The 756 matched structures comprised 557 connected components formed by shared membership in the original 70%-identity sequence clusters. We estimated 95% percentile intervals for each surface-minus-buried contrast by resampling these components 2,000 times. In sensitivity analyses, we additionally matched the native amino acid or shifted both angular bin origins by 15°."
+    },
+    {
+      "index": 87,
+      "text": "Pairwise self-energy differences and residue volumes. We quantified candidate separation at each site as the mean absolute difference across all 190 unordered pairs of candidate self-energies. We applied the same matching and weights to obtain paired buried and surface estimates for each structure (Extended Data Fig. 5a). The mean buried-minus-surface gap and its 95% percentile interval were estimated from these pairs with 2,000 resamples of the 557 sequence components (random seed 20261124). For Extended Data Fig. 5b, we calculated Spearman correlations across the 20 amino acid identities between the mean centred self-energies and the residue volumes in Table 1 of Harpaz et al.48, using the volume for reduced cysteine. We calculated the Leu-minus-Ile contrast within each structure and estimated its interval by resampling the same sequence components 2,000 times."
+    },
+    {
+      "index": 88,
+      "text": "Contributions of environmental atoms at chemical contacts"
+    },
+    {
+      "index": 89,
+      "text": "Geometric definitions of contacts. We registered six classes of contact from native structures using atom identities and the geometry of each targeted side chain and partner. In the bulk analysis, contacts were directed target–partner pairs on the same chain, separated by at least four positions along the observed chain. Both residues had complete backbone heavy atoms, and the registered partner endpoint lay within 9.7 Å of the target virtual Cβ. The local region was required to be clear of non-protein, non-water heavy atoms within 5.5 Å. For side-chain hydrogen bonds, the donor–acceptor distance was 2.55–3.25 Å, the idealized D–H···A angle was at least 115° and the D···A–X angle was at least 100°, where X is a heavy atom bonded to the acceptor. For side-chain–backbone hydrogen bonds, the corresponding thresholds were 2.55–3.35 Å, 105° and 95°. Salt bridges required a minimum distance of 2.42–3.30 Å between an Asp or Glu carboxylate oxygen and an Arg or Lys cationic nitrogen. For nonpolar packing, we used the nearest designated side-chain carbon pair at 3.25–4.02 Å."
+    },
+    {
+      "index": 90,
+      "text": "Aromatic contact geometry. T-shaped π–π registration required ring-centroid distances of 3.30–5.60 Å, an acute interplanar angle of at least 60°, lateral displacement of at most 1.65 Å for at least one ring and a minimum ring-atom distance of 3.1–4.2 Å. Cation–π registration required a charge-centre-to-ring-centroid distance of 3.1–5.5 Å, a height of 2.9–5.5 Å above the ring plane, a lateral displacement of at most 2.15 Å and a minimum heavy-atom distance of 2.85–4.5 Å. For the cohort analysis of both aromatic classes, the partner ring was the complete six-carbon ring of Phe or Tyr. Each directed pair contributed at most one endpoint or ring per contact class."
+    },
+    {
+      "index": 91,
+      "text": "Selection of structural examples. The structural context was taken from the reported biological assembly or the native chains under analysis. Contacts were excluded if the local coordinates were insufficient to identify the interaction or if any component other than protein or water was present within 5.5 Å of the contact. Both the deposited chains and the chains used as model inputs were searched against indexed training sequences with MMseqs249. A qualifying alignment required ≥30% sequence identity, ≥80% query coverage and an E value ≤10−3. None of the six examples in Fig. 3c had a qualifying match in this index. Full-length source sequences were indexed for 77.19% of training inputs. Examples were selected from eligible contacts on the basis of native geometry, heavy-atom coverage of the contact partner, and the location and sign of the model contributions. Each example was used to examine whether the model’s attribution was consistent with the chemistry of the native contact."
+    },
+    {
+      "index": 92,
+      "text": "Selection of structures for contact analysis. We assembled the cohort for Extended Data Fig. 6 and Fig. 4 separately from the six illustrative cases. The initial set comprised 22 soluble proteins with experimental structures at 2.8 Å resolution or better and 44 Saccharomyces cerevisiae enzymes. The expansion added 52 S. cerevisiae and 80 Arabidopsis thaliana enzyme structures. Enzyme candidates came from the RCSB PDB 30%-identity sequence groups and were screened for X-ray resolution of 2.3 Å or better, an entity length of 70–420 residues, at most four deposited polymer chains and the annotated organism and enzyme identity. The expansion additionally required one polymer entity and an eligible construct. We used one chain per structure, selecting the first eligible chain in author-chain order with 70–420 usable observed residues for each added structure. We aligned observed chain sequences locally using BLOSUM6250, a gap-opening penalty of 10 and a gap-extension penalty of 0.5. We excluded an added structure if its selected chain matched any previously included chain at ≥30% sequence identity and ≥80% coverage of the longer sequence. The final cohort comprised 198 structures in 196 sequence clusters. We registered contact endpoints, candidate identities and controls for the additional structures before scoring. The structure and chain identifiers and contact-specific sample counts are listed in the source data."
+    },
+    {
+      "index": 93,
+      "text": "Comparison of three candidate identities on a fixed structure. At 150,000 updates, we masked the target identity and side chain and scored the native, group-removing and group-retaining amino acids in the same wild-type structure. Table 1 lists the substitutions in the six examples in Fig. 3c. For the 198-structure analysis, the candidate identities were fixed by contact class and native target identity in the geometric registry. For hydrogen bonds, salt bridges and nonpolar packing, we read the signed contribution of the registered partner atom. For aromatic contacts, we summed the signed contributions of the six carbons of the registered partner ring. The partner residue score was the sum over all its scored heavy atoms. For the illustrative examples, the fraction of the absolute response at the contact was calculated by summing the absolute group-removing minus group-retaining score differences over the specified atom or ring carbons and dividing by the corresponding sum over all scored heavy atoms in the partner residue."
+    },
+    {
+      "index": 94,
+      "text": "Table 1 | Six types of native contact and the candidate amino acids used for comparison"
+    },
+    {
+      "index": 95,
+      "text": "Contact type"
+    },
+    {
+      "index": 96,
+      "text": "Native contact (PDB author numbering)"
+    },
+    {
+      "index": 97,
+      "text": "Candidates1"
+    },
+    {
+      "index": 98,
+      "text": "Side-chain hydrogen bond"
+    },
+    {
+      "index": 99,
+      "text": "35SB, B:Arg63 NH1 ··· B:Gln21 OE1"
+    },
+    {
+      "index": 100,
+      "text": "Arg / Leu / Lys"
+    },
+    {
+      "index": 101,
+      "text": "Salt bridge"
+    },
+    {
+      "index": 102,
+      "text": "9WYU, B:Glu127 OE1 ··· E:Lys113 NZ"
+    },
+    {
+      "index": 103,
+      "text": "Glu / Gln / Asp"
+    },
+    {
+      "index": 104,
+      "text": "Side-chain–backbone hydrogen bond"
+    },
+    {
+      "index": 105,
+      "text": "36BS, A:Arg70 NE ··· A:Gly95 O"
+    },
+    {
+      "index": 106,
+      "text": "Arg / Met / Lys"
+    },
+    {
+      "index": 107,
+      "text": "Nonpolar packing"
+    },
+    {
+      "index": 108,
+      "text": "9N2Y, A:Tyr92 CE1 ··· A:Ala27 Cβ"
+    },
+    {
+      "index": 109,
+      "text": "Tyr / Gly / Trp"
+    },
+    {
+      "index": 110,
+      "text": "T-shaped aromatic contact"
+    },
+    {
+      "index": 111,
+      "text": "9N30, A:Phe68 ring ··· A:Phe45 ring"
+    },
+    {
+      "index": 112,
+      "text": "Phe / Ala / Tyr"
+    },
+    {
+      "index": 113,
+      "text": "Cation–π contact"
+    },
+    {
+      "index": 114,
+      "text": "12WM, A:Arg7 guanidinium ··· A:Tyr44 ring"
+    },
+    {
+      "index": 115,
+      "text": "Arg / Asn / Lys"
+    },
+    {
+      "index": 116,
+      "text": "1 Candidates are listed in the order of the native amino acid, the substitution that removes the chemical feature required for the contact and the substitution that retains it. Atom names follow PDB conventions."
+    },
+    {
+      "index": 117,
+      "text": "Matched controls for candidate scoring. For Extended Data Fig. 6, same-site controls used the same masked site and candidate identities with a chemically matched alternative partner outside the geometric definition of the contact. We retained the closest eligible endpoint for each alternative partner residue. Cross-site controls used a different target on the same chain with the same native identity, target atom definition and candidate substitutions. Both controls matched the partner chemical type and atom-group definition. The contact and control distances could differ by at most 2 Å for the registered endpoints and 1.5 Å from the target virtual Cβ to the partner. For cross-site controls, the counts of neighbouring Cα atoms within 10 Å of the target Cα could differ by at most four. We ranked cross-site controls by the sum of these three absolute differences divided by their respective tolerances, retaining up to three distinct target sites per contact. We repeated the analyses with the endpoint-distance tolerance reduced to 1 Å."
+    },
+    {
+      "index": 118,
+      "text": "Aggregation of contact responses. The signed response was the group-removing score minus the group-retaining score, summed over the specified partner atoms (Extended Data Fig. 6a). The cross-site analysis subtracted the mean response of the matched controls from the response of each contact (Extended Data Fig. 6b). In the same-site analysis, we calculated the fraction of matched controls whose absolute response was smaller than that of the contact, counting ties as one-half (Extended Data Fig. 6c). A comparison required scores for all specified atoms. We averaged over controls within contacts, contacts within structures and structures within sequence clusters, weighting the clusters equally. We obtained 95% percentile intervals from 5,000 resamples of whole sequence clusters. Each panel and distance window used its own set of eligible contacts and controls."
+    },
+    {
+      "index": 119,
+      "text": "Reconstruction from partner-residue scores. In Extended Data Fig. 7a, we masked Arg41 in NovoTag657 (PDB 11MQ) and compared the contributions of Asn50 Oδ1 and Nδ2 with the sum over all eight partner heavy atoms across the 20 candidate identities. For Extended Data Fig. 7b, we used 19 RCSB PDB structures annotated as de novo-designed scaffolds or ligand-binding proteins from three frozen batches and the 22 soluble proteins from the initial natural contact cohort. We excluded the six main-figure examples and the disqualified structure 21GI from the designed set. We deduplicated the target–partner pairs by structure, target site and partner residue. Each retained pair required the full complement of standard partner heavy atoms and all 20 candidate scores."
+    },
+    {
+      "index": 120,
+      "text": "Reconstruction error. For each target–partner pair, we predicted the contribution of every atom for one held-out amino acid identity using its partner-residue total and the other 19 identities. The equal rule divided the total by the number of partner atoms. The fixed rule fitted a separate signed least-squares slope for each atom with zero intercept. The affine rule fitted each atom’s slope and intercept. Because the partner total was the sum of its atomic contributions, fitted slopes summed to one and affine intercepts summed to zero, up to numerical precision. We repeated the fit for each candidate identity. Within each structure, the normalized root-mean-square error was the square root of the pooled squared held-out residuals divided by the pooled sum of squared deviations of each atom’s scores from its own mean across the 20 candidates. We report individual structures and the median per cohort."
+    },
+    {
+      "index": 121,
+      "text": "Independent contact annotation. For Fig. 4, we applied a second geometric check to registered contacts and their cross-site controls. We verified hydrogen bonds with HBPLUS 3.251, using the registered donor, acceptor and direction. The maximum donor–acceptor and hydrogen–acceptor distances were 3.9 and 2.5 Å, respectively, with a 90° minimum for each of the three angular criteria. For nonpolar packing, we added hydrogens with Reduce 3.24.13072452 without side-chain flips. PROBE 2.16.13052053 identified van der Waals contacts between the registered carbons or their bonded hydrogens, using a 0.25 Å probe and 16 dots Å⁻². We required reliable coordinates and no severe clashes and read the model term at the registered partner carbon. For salt bridges and aromatic contacts, inclusion used local recomputation of the published RING 4.0 criteria54, with a separate cross-check against official ring-v4 outputs for all 198 structures. These criteria required a charge-centre distance of at most 4.0 Å for salt bridges, a ring-centroid distance of at most 6.5 Å and an acute interplanar angle greater than 50° for T-shaped π–π contacts, and a charge-centre-to-ring-centroid distance of at most 5.0 Å and an acute angle of at most 45° between that vector and the ring normal for cation–π contacts. We checked both tryptophan indole rings when excluding controls that met the T-shaped criterion. The salt-bridge and aromatic checks identified the charged groups and rings, respectively. The model was read at the partner atom or ring identified in the original registration."
+    },
+    {
+      "index": 122,
+      "text": "Contact contributions across training checkpoints. A contact had to pass the independent geometric check and retain at least one eligible same-chain control that was evaluable and failed the corresponding contact criterion. The selected contact, required atom scores and all partner atoms used for normalization were fixed over the 16 checkpoints from initialization to 150,000 updates in increments of 10,000. For each masked site, we read only its native amino acid channel. The magnitude was the absolute value of the signed sum over the specified partner atom or six ring carbons (Fig. 4, upper plots). The share was 100 times the sum of the absolute contributions of those atoms divided by the sum of the absolute contributions of all scored heavy atoms in the partner residue (Fig. 4, lower plots). We required complete readouts for the specified atoms and a nonzero denominator at all checkpoints. We averaged over contacts within structures, then across structures within sequence clusters and across equally weighted clusters. In panel order, the plots comprise 201, 521, 2,805, 9,223, 126 and 30 directed contacts."
+    },
+    {
+      "index": 123,
+      "text": "Signed Lys contact comparisons. For Supplementary Table 1, we searched the selected chain of each of the 198 structures for native Lys–Lys and Lys–Asp/Glu contacts. We used the first coordinate model, standard residues with complete backbones separated by at least four positions along the observed chain, and terminal atoms with occupancy ≥0.50. We preferred blank alternative locations, followed by A, and required both Asp or Glu carboxylate oxygens. Distances were measured between the two Lys Nζ atoms, or from Lys Nζ to the nearest carboxylate oxygen. We matched the two contact classes one-to-one without replacement within each structure and distance stratum (≤4 Å or >4 to 6 Å), requiring terminal-atom distances within 0.5 Å and both endpoint RSA values within 0.15. RSA was calculated on the native chain using the procedure above. Matching first maximized the number of pairs, then the number with the same target Lys site, and finally minimized the sum of differences normalized by their matching tolerances. At 150,000 updates, we masked the target Lys and read the signed contribution to its native channel at the partner Nζ or registered carboxylate oxygen. Negative values favour Lys on the model’s scoring scale. We computed the paired difference as the Lys–Lys score minus the Lys–Asp/Glu score. We report all four direct pairs individually. For the more distant contact stratum, paired estimates excluded incomplete readouts and 95% percentile intervals were obtained from 20,000 paired sequence-cluster resamples (seed 20261128)."
+    },
+    {
+      "index": 124,
+      "text": "Sequence similarity to the training set and retraining after homology filtering"
+    },
+    {
+      "index": 125,
+      "text": "Sequence similarity between evaluation and training data. Evaluation sequences were aligned to sequences in the training pool with MMseqs249. For the sequence-identity analyses in Extended Data Fig. 3b,e, a match required at least 30% sequence identity, at least 90% query coverage and an E value of at most 10−3. For folding, each full-length wild-type reference sequence was assigned the highest sequence identity among its qualifying matches. For binding, the highest qualifying identity was determined separately for each chain, and the complex was assigned the lowest of these chain-level values. A complex was placed in the no-match group if any required chain lacked a qualifying match. The remaining experimental backgrounds were grouped by sequence identity (30% to below 70%, 70% to below 100% or 100%). An identity of 100% refers to the aligned region. Intervals for the weighted correlation within each group were estimated by resampling blocks of related proteins or complexes. For binding, the no-match and 30% to below 70% groups contained only six and five blocks, respectively, and are represented by point estimates."
+    },
+    {
+      "index": 126,
+      "text": "The performance strata in Extended Data Fig. 3b use the common comparison cohorts, which cover 432 distinct folding reference sequences and 163 binding structural contexts. For the composition in Extended Data Fig. 3e, we counted each of the 556 unique folding reference sequences and 264 binding structural contexts in the full benchmark once. Chains from the same complex were allowed to match chains in different training inputs. Within each performance stratum, blocks were sampled with replacement 5,000 times for folding (seed 20261028) and 10,000 times for binding (seed 20261104), with draws restricted to blocks represented in the stratum. We recalculated the observation-weighted Spearman correlation for each draw. The boxes summarize the interquartile range and median, and the whiskers span the 2.5th to 97.5th percentiles."
+    },
+    {
+      "index": 127,
+      "text": "Public training-set overlap. The source data for Extended Data Fig. 3 also include an audit of membership in the ProteinMPNN PDB-clust training pool (2 August 2021 snapshot) and the public CATH 4.2 training split. For PDB-clust, we used the published chain list and omitted the official validation and test clusters. We recorded PDB accession and chain-identifier membership in each training list. For PDB-clust, we additionally checked exact equality of available full reference sequences to the eligible training-chain sequences. For binding contexts, we recorded whether any required chain or all required chains matched the relevant list. The audit quantifies overlap with public training lists."
+    },
+    {
+      "index": 128,
+      "text": "Learning curves. For each training pool, 15 checkpoints from the same run were evaluated at intervals of 10,000 updates from step 10,000 to step 150,000. Figure 2c shows the mean training conditional negative log-likelihood (NLL) for each non-overlapping window of 10,000 updates ending at the indicated step. Extended Data Fig. 2a shows the full training objective, including the residue-pair regularization penalty, averaged over the same windows for each of the two runs. Folding and binding curves in Fig. 2c and Extended Data Fig. 2b,c use the same interaction-only scores and the same sets of mutations as the comparisons in Fig. 2d,e. The folding set comprised 366,334 records across 664 experimental backgrounds, and the binding set comprised 5,089 observations across 255 backgrounds. At each checkpoint, Spearman correlations were calculated within each background and averaged with weights proportional to the number of observations."
+    }
+  ],
+  "previous_excerpt_source_sha256": "4e3995d549dbdc297c94dff052c50a27cd2d3672a1fd810c991cc0e0a0952490",
+  "caption_refresh_note": "Four captions updated to the current English manuscript. Numerical source contracts unchanged."
+}

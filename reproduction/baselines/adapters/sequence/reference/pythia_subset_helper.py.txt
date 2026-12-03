@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Remote Pythia target-only adapter. No labels, fitting, or downloads.
+
+Manifest: [{"record_id":"id", "mutations":[{"chain":"A","resseq":1,
+"icode":"","wt":"M","mut":"A"}]}]. One WT structure per invocation.
+Multi-site values are strictly sums of WT-context single-site scores.
+"""
+import argparse
+import ast
+import gzip
+import hashlib
+import json
+import time
+from pathlib import Path
+
+AA = "ACDEFGHIKLMNPQRSTVWY"
+THREE = "ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR".split()
+
+
+def digest(path, git=False):
+    value = hashlib.sha1() if git else hashlib.sha256()
+    if git:
+        value.update(b"blob " + str(path.stat().st_size).encode() + b"\0")
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def extract(path, wanted, namespace):
+    parsed = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    nodes = [node for node in parsed.body if isinstance(node, (ast.FunctionDef, ast.ClassDef))
+             and node.name in wanted]
+    if set(node.name for node in nodes) != set(wanted):
+        raise RuntimeError("Required official definitions missing: " + str(path))
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), "exec"), namespace)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", required=True)
+    parser.add_argument("--expected-model-sha256", required=True)
+    parser.add_argument("--expected-pdb-utils-sha256", required=True)
+    parser.add_argument("--checkpoint-c", required=True)
+    parser.add_argument("--checkpoint-p", required=True)
+    parser.add_argument("--expected-c-blob", required=True)
+    parser.add_argument("--expected-p-blob", required=True)
+    parser.add_argument("--pdb", required=True)
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--allow-legacy-aa-map", action="store_true")
+    parser.add_argument("--verify-full-forward", action="store_true")
+    parser.add_argument("--max-residues", type=int, default=600)
+    parser.add_argument("--max-output-bytes", type=int, default=2_000_000)
+    args = parser.parse_args()
+    import numpy as np
+    import torch
+    from torch import nn, Tensor
+    from torch.nn import functional as F
+    from Bio.PDB import PDBParser, FastMMCIFParser
+    from Bio.PDB import Polypeptide
+    torch.set_num_threads(2)
+    started = time.monotonic()
+    repo = Path(args.repo).resolve()
+    source = repo / "pythia/model.py"
+    pdb_source = repo / "pythia/pdb_utils.py"
+    if digest(source) != args.expected_model_sha256 or digest(pdb_source) != args.expected_pdb_utils_sha256:
+        raise RuntimeError("Official source SHA mismatch")
+    checkpoint_paths = [Path(args.checkpoint_c).resolve(), Path(args.checkpoint_p).resolve()]
+    for path, expected in zip(checkpoint_paths, (args.expected_c_blob, args.expected_p_blob)):
+        if digest(path, git=True) != expected:
+            raise RuntimeError("Official weight Git blob mismatch")
+    legacy = getattr(Polypeptide, "three_to_index", None)
+    mapping_mode = "Biopython legacy three_to_index"
+    if legacy is None:
+        if not args.allow_legacy_aa_map:
+            raise RuntimeError("Missing Biopython legacy mapping; explicit compatibility opt-in required")
+        lookup = dict(zip(THREE, range(20)))
+        legacy = lambda residue_name: lookup[residue_name]
+        mapping_mode = "explicit compatibility table ACDEFGHIKLMNPQRSTVWY"
+    if [legacy(x) for x in THREE] != list(range(20)):
+        raise RuntimeError("Unexpected amino-acid token order")
+    namespace = dict(torch=torch, nn=nn, np=np, F=F, Tensor=Tensor, gzip=gzip,
+                     PDBParser=PDBParser, FastMMCIFParser=FastMMCIFParser,
+                     three_to_index=legacy)
+    extract(source, {"AMPNNLayer", "AMPNN"}, namespace)
+    extract(pdb_source, {"ProtBB", "mk_zero_prot", "read_pdb_to_protbb", "get_neighbor"}, namespace)
+    pdb = Path(args.pdb).resolve()
+    pdb_name = str(pdb)
+    parse = FastMMCIFParser(QUIET=True) if pdb_name.endswith(".cif") else PDBParser(QUIET=True)
+    if pdb_name.endswith(".gz"):
+        with gzip.open(pdb, "rt") as handle:
+            structure = parse.get_structure("mapping", handle)[0]
+    else:
+        structure = parse.get_structure("mapping", pdb_name)[0]
+    mapped = []
+    for chain in structure.get_chains():
+        for residue in chain.get_residues():
+            if residue.id[0] == " " and all(atom in residue for atom in ("N", "CA", "C", "O")):
+                try:
+                    token = legacy(residue.get_resname())
+                except Exception:
+                    token = 20
+                mapped.append(dict(chain=chain.id, resseq=residue.id[1], icode=residue.id[2].strip(),
+                                   wt=AA[token] if token < 20 else "X", token=token))
+    if not mapped or len(mapped) > args.max_residues:
+        raise RuntimeError("Structure empty or exceeds explicit residue cap")
+    keys = [(x["chain"], x["resseq"], x["icode"]) for x in mapped]
+    if len(set(keys)) != len(keys):
+        raise RuntimeError("Ambiguous residue mapping")
+    index = {key: i for i, key in enumerate(keys)}
+    records = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    ids = [r["record_id"] for r in records]
+    if not records or len(set(ids)) != len(ids):
+        raise RuntimeError("Empty manifest or duplicate record IDs")
+    resolved = []
+    centers = set()
+    for row in records:
+        if set(row) != {"record_id", "mutations"}:
+            raise RuntimeError("Manifest must contain only record_id/mutations; no labels")
+        local, seen = [], set()
+        for mut in row["mutations"]:
+            if set(mut) != {"chain", "resseq", "icode", "wt", "mut"}:
+                raise RuntimeError("Unexpected mutation fields")
+            key = (mut["chain"], int(mut["resseq"]), mut["icode"].strip())
+            pos = index[key]
+            if pos in seen or mapped[pos]["wt"] != mut["wt"] or mut["wt"] not in AA or mut["mut"] not in AA:
+                raise RuntimeError("WT/token/duplicate-site validation failed")
+            seen.add(pos)
+            centers.add(pos)
+            local.append((pos, AA.index(mut["wt"]), AA.index(mut["mut"])))
+        if not local:
+            raise RuntimeError("No mutations")
+        resolved.append(local)
+    prot = namespace["read_pdb_to_protbb"](pdb_name)
+    if len(prot.seq) != len(mapped) or [int(x) for x in prot.seq.flatten()] != [x["token"] for x in mapped]:
+        raise RuntimeError("Official parser and explicit mapping disagree")
+    node, edge, seq = namespace["get_neighbor"](prot, noise_level=0.0)
+    selected = sorted(centers)
+    inverse = {pos: i for i, pos in enumerate(selected)}
+    selected_node, selected_edge = node[:, selected, :].to(args.device), edge[:, selected, :].to(args.device)
+    energy = np.zeros((len(selected), 21), dtype=np.float64)
+    errors, checkpoint_receipts = [], []
+    full_diff = 0.0
+    stable_diff = 0.0
+    for checkpoint in checkpoint_paths:
+        model = namespace["AMPNN"](embed_dim=128, edge_dim=27, node_dim=28,
+                                    dropout=0.2, layer_nums=3, token_num=21)
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        model.load_state_dict(state, strict=True)
+        if any(not torch.isfinite(value).all().item() for value in state.values()):
+            raise RuntimeError("Nonfinite checkpoint")
+        model.eval().to(args.device)
+        with torch.inference_mode():
+            logits, _ = model(selected_node, selected_edge)
+            if args.verify_full_forward:
+                full, _ = model(node.to(args.device), edge.to(args.device))
+                observed = full[selected, :]
+                full_diff = max(full_diff, float((observed - logits).abs().max().cpu()))
+                if not torch.allclose(observed, logits, atol=1e-5, rtol=1e-5):
+                    raise RuntimeError("Target slicing differs from official all-center forward")
+            prob = F.softmax(logits, dim=-1).cpu().numpy()
+            native_tokens = np.array([mapped[pos]["token"] for pos in selected])
+            part = -np.log(prob / prob[np.arange(len(selected)), native_tokens, None])
+            stable = -F.log_softmax(logits, dim=-1)
+            stable = stable - stable[torch.arange(len(selected), device=args.device),
+                                     torch.tensor(native_tokens, device=args.device), None]
+            stable_diff = max(stable_diff, float(np.max(np.abs(stable.cpu().numpy() - part))))
+            if not np.isfinite(part).all():
+                raise RuntimeError("Native probability-ratio score nonfinite")
+            energy += part
+        checkpoint_receipts.append(dict(path=str(checkpoint), bytes=checkpoint.stat().st_size,
+                                        sha256=digest(checkpoint), git_blob=digest(checkpoint, git=True),
+                                        parameters=sum(p.numel() for p in model.parameters())))
+        del model
+    output_rows = []
+    for row, mutations in zip(records, resolved):
+        values = [float(energy[inverse[pos], mt]) for pos, wt, mt in mutations]
+        output_rows.append(dict(record_id=row["record_id"], mutation_order=len(mutations),
+                                score=sum(values), per_site_scores=values,
+                                readout="native_single" if len(mutations) == 1 else "additive_WT_context"))
+    wt_zero = max(abs(float(energy[i, mapped[pos]["token"]])) for i, pos in enumerate(selected))
+    if wt_zero != 0.0:
+        raise RuntimeError("WT self-score not zero")
+    result = dict(test_only=True, labels_read=False, score_formula="sum_models[-ln(p_mut/p_wt)]",
+                  score_direction="positive=less compatible with WT structure; no label-derived sign",
+                  multi_readout="sum of independently masked WT-context single-site scores; no joint coupling",
+                  source_sha256=dict(model=digest(source), pdb_utils=digest(pdb_source)),
+                  checkpoints=checkpoint_receipts, pdb_sha256=digest(pdb),
+                  manifest_sha256=digest(Path(args.manifest)), aa_mapping=mapping_mode,
+                  center_mapping=[dict(mapped[pos], parsed_zero_based_index=pos) for pos in selected],
+                  residues=len(mapped), selected_centers=len(selected), rows=output_rows,
+                  wt_self_score_max_abs=wt_zero, full_forward_verified=args.verify_full_forward,
+                  full_forward_max_abs_diff=full_diff, stable_log_score_max_abs_diff=stable_diff,
+                  device=args.device, elapsed_seconds=time.monotonic()-started)
+    encoded = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode()
+    if len(encoded) > args.max_output_bytes:
+        raise RuntimeError("Output exceeds explicit budget")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(encoded)
+    print(json.dumps(dict(output=str(out), output_bytes=len(encoded), records=len(records),
+                          residues=len(mapped), centers=len(selected), wt_zero=wt_zero,
+                          full_forward_max_abs_diff=full_diff, elapsed_seconds=result["elapsed_seconds"])))
+
+
+if __name__ == "__main__":
+    main()

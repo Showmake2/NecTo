@@ -1,0 +1,107 @@
+{
+  "schema": "NecTo-restored-studio-reviewer-qa-v1",
+  "status": "passed",
+  "disclosure": "Simulated independent scientific/interface QA within the preparation team; not external peer review. This reviewer inspected sources, input identities and runtime receipts. Model forwards were executed by the backend agent; visual browser checks were executed by root using CUA.",
+  "checks": {
+    "all_required_original_controls_present": true,
+    "normal_page_has_no_version_stamps": true,
+    "JSON_model_identity_retained": true,
+    "paper_input_and_context_bound": true,
+    "mapped_atoms": true,
+    "His44_O_identity": true,
+    "fresh_forward_reference_tolerance": true,
+    "single_interface_score_closes": true,
+    "nineteen_alternatives_same_context": true,
+    "export_provenance_retained": true,
+    "HTTP_science_error_export_and_joint_checks_passed": true,
+    "linux_identity_checks_passed": true,
+    "browser_original_viewer_and_numbers": true,
+    "tested_backend_sources_match_frozen_files": true
+  },
+  "numerical_observations": {
+    "fresh_score": 0.9228470300975005,
+    "reference_score": 0.9228486981863853,
+    "score_absolute_error": 1.6680888847986353e-06,
+    "score_tolerance": 1e-05,
+    "fresh_His44_O_delta": 0.07738354708999395,
+    "reference_His44_O_delta": 0.07738365745171905,
+    "atom_delta_absolute_error": 1.103617250919342e-07,
+    "atom_tolerance": 1e-06,
+    "per_atom_WT_minus_mutant_max_error": 0.0,
+    "atom_sum_score_error": 0.0,
+    "atom_count": 74,
+    "selected_atom_serial": 328,
+    "alternatives": 19,
+    "R_rank": 3,
+    "pair_sum": 0.0,
+    "displayed_score": "+0.9228",
+    "displayed_atom_delta": "+0.0774"
+  },
+  "scientific_review": {
+    "readout": "Current binding I, all mutation orders; stability interaction_only. Raw C tables, no isolated-partner subtraction for I.",
+    "atoms": "c20 native-minus-mutant values; atom term assigned to its visible residue. Atom name comes from core canonical atom map, where branch slots10/11/12/13 are N/CA/C/O.",
+    "HH": "Each frozen unique masked-site table is evaluated once; same-partner tables excluded for I; residue explanation allocates half to each endpoint.",
+    "closure": "Every target mask checks raw table readout against the current core score; candidate and explanation are checked again; displayed residue sum must agree within 1e-8.",
+    "identity_masking": "Session passes the prepared WT item and declared target positions to current Engine.score_prepared; masking is performed by context_from_prepared before model encoding. No alternate native-label/sidechain forward is inserted.",
+    "public_api": "Public jobs strip underscore state; POST token, Host and Origin validation retained; failed or nonfinite backend results cannot be marked completed.",
+    "live_output": "No lookup of archived predictions/atom result is used by studio.py. reference_replay is explicitly false; actual runtime proof remains separate."
+  },
+  "resolved_issue": "Standalone atom JSON/CSV now bind the source structure SHA, selected partner groups, model identity and checkpoint SHA. Filtering changes only the displayed rows; download() uses the full report rows.",
+  "source_pins_from_executed_HTTP_tests": [
+    {
+      "path": "web/src/necto_web/backend.py",
+      "expected_sha256": "f64e966440b110a4c7dfa3a1b4cad54f4b5f32f38dc8da64834ec3476c6bfde9",
+      "actual_sha256": "f64e966440b110a4c7dfa3a1b4cad54f4b5f32f38dc8da64834ec3476c6bfde9",
+      "matches": true
+    },
+    {
+      "path": "web/src/necto_web/studio.py",
+      "expected_sha256": "beb7387bc7c612e344da2bfe5ecb2e16955e5b640fcaf77842d1fcd00a045b59",
+      "actual_sha256": "beb7387bc7c612e344da2bfe5ecb2e16955e5b640fcaf77842d1fcd00a045b59",
+      "matches": true
+    },
+    {
+      "path": "web/src/necto_web/server.py",
+      "expected_sha256": "43fa2f557171f5486b7d4394423ab0641b51ab5ca7a2dc4b3743f574740bea9a",
+      "actual_sha256": "43fa2f557171f5486b7d4394423ab0641b51ab5ca7a2dc4b3743f574740bea9a",
+      "matches": true
+    },
+    {
+      "path": "web/src/necto_web/process.py",
+      "expected_sha256": "eacca418806ae4db57f12b915ad5d336aaf710c484d9ebcde7e22dcef7905b75",
+      "actual_sha256": "eacca418806ae4db57f12b915ad5d336aaf710c484d9ebcde7e22dcef7905b75",
+      "matches": true
+    },
+    {
+      "path": "web/NecTo_web.py",
+      "expected_sha256": "77dcb48ae0e1b866150da7a63f6ed5e953aa83f2198bc0d8e01811d8ca1c2267",
+      "actual_sha256": "77dcb48ae0e1b866150da7a63f6ed5e953aa83f2198bc0d8e01811d8ca1c2267",
+      "matches": true
+    },
+    {
+      "path": "web/tests/test_web.py",
+      "expected_sha256": "66fdde308df31e094d150ea43875214b47c47dd07565a061969b12a71de8fe94",
+      "actual_sha256": "66fdde308df31e094d150ea43875214b47c47dd07565a061969b12a71de8fe94",
+      "matches": true
+    }
+  ],
+  "evidence_sha256": {
+    "web/validation/studio_backend.json": "2cdf9678fc63b5c09daedc781f2a4fa2fbb36dee558e562a940ad66c527f58d1",
+    "web/validation/studio_atom_forward.json": "9426987b5068fb1153f05028c3608d23b7812cc119a096a76f15f4b25004fe2c",
+    "web/validation/studio_linux_identity.json": "02219e4551030600895f7e0a250d174684d21c431312b304697608f40aca197f",
+    "web/validation/ui_restoration_20261201.json": "2f31aca8ff1564709d434772ba1eb8330309dd72b8b8386994b8c413698a212f",
+    "web/output/ui-reference/reference_source.json": "b828489a23f194120ac767acd84d26f54817c075939e23252e468576079bfa45"
+  },
+  "execution_scope": {
+    "new_tests_written_by_reviewer": 0,
+    "model_forwards_by_reviewer": 0,
+    "distinct_HTTP_integration_tests_reviewed": 4,
+    "metadata_regression_test_reviewed": 1,
+    "browser_performer": "root / CUA",
+    "changed_by_reviewer": "Evidence under web/output/ui-review and this authorized small validation receipt only; source, data and weights unchanged."
+  },
+  "limitations": [
+    "The numerical comparison is tolerance-based across the tested Windows CPU execution; it is not a byte-identical forward claim.",
+    "This bounded UI validation does not rerun manuscript-wide benchmark cohorts, training or Docker."
+  ]
+}

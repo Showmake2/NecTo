@@ -1,0 +1,38 @@
+{
+  "host": "pro6000-2",
+  "archive_sha256_independently_verified": "f5170de666ce0849329b8724112e4f4cf50084d330fef9e123c323b6bd2d8189",
+  "archive_bytes": 2522859520,
+  "full_population_counts": {
+    "monitor": 1280,
+    "train": 1281209
+  },
+  "population_missing_D0_IDs": 0,
+  "population_extra_D0_IDs": 0,
+  "population_identity_field_mismatches": 0,
+  "replay_rows_changed": 0,
+  "complement_records": 29300,
+  "complement_pack_bytes": 1811238188,
+  "missing_pack_locators": 0,
+  "out_of_bounds_locators": 0,
+  "raw_packs_combined": 32,
+  "archives_combined": 33,
+  "ordered_complement_descriptor_sha256": "e09fbdf5b3a5f4fc373baa0b6801498035460ce88c3d9a7eb2c20fa3da0193e1",
+  "frozen_metadata_SHA256_rechecked": true,
+  "normalized_content_checks_from_runtime": 29300,
+  "blob_SHA256_checks_from_runtime": 29300,
+  "runtime_builder": {
+    "path": "training/source/population_export_runtime_v1.py",
+    "sha256": "e7bec4842ee914294f602b62d0b110cd3885fac346f3a55f4f05624a6fd1684e"
+  },
+  "shipping_builder": {
+    "path": "training/build_population_complement.py",
+    "sha256": "9fb7a27d41f175a00cbc140008d9a2e14c6bfae6b109c4b09edc461fb52373dc"
+  },
+  "shipping_control_additions": [
+    "Frozen D0/pool/index SHA checks before selecting records",
+    "Ordered full selected-row digest bound into resume plan",
+    "Copied portable replay index SHA checked before union insertion",
+    "Completed archive existence/size/SHA rechecked on resume"
+  ],
+  "scope": "Runtime v1 built the byte-exact complement; the independent post-build verifier checked archive SHA, complete population IDs/identity fields, replay preservation and all locator bounds. Shipping controls were added after that run."
+}

@@ -1,0 +1,61 @@
+from pathlib import Path
+import os,sys,json,time,hashlib,traceback,argparse,importlib.util
+ENV='/vdb/projects/hst/envs/PottsBinding/zero_shot_aux/bin/python'
+if sys.executable!=ENV:os.execv(ENV,[ENV,'-u',__file__])
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
+import torch,numpy as np,pandas as pd
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts');N=P/'runs/skempi_common2164_venus_prosst4096_20261012';A=Path('/vdb/projects/hst/models/ProteinPotts/zeroshot_baselines_20261012/ProSST4096');W=N/'ProSST4096';W.mkdir(exist_ok=True);state={'status':'initializing_frozen_ProSST4096','pid':os.getpid(),'started':time.time(),'structure_K':4096,'device':'cuda:3','memory_fraction':.08,'CPU_threads':2,'scored_contexts':0,'exclusions':{}}
+def sha(path):
+ h=hashlib.sha256()
+ with Path(path).open('rb') as f:
+  for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def save():
+ f=N/'prosst4096_state.json';t=f.with_suffix('.tmp');t.write_text(json.dumps(state,indent=2));t.replace(f)
+save()
+try:
+ receipt=json.loads((A/'download_receipt.json').read_text());assert receipt['status']=='complete_transfer_pending_server_hash_and_code_audit'
+ for entry in receipt['files']:assert Path(entry['remote']).stat().st_size==entry['bytes'] and sha(entry['remote'])==entry['sha256']
+ state.update(weight_revision=receipt['HF_revision'],source_revision=receipt['GitHub_revision'],weight_sha256=sha(A/'model/model.safetensors'),quantizer_sha256=sha(A/'source/prosst/structure/static/AE.pt'),cluster4096_sha256=sha(A/'source/prosst/structure/static/4096.joblib'));assert state['weight_sha256']=='c31a7e74863e77d89338e5c0c61a75de8126e2f15ce7aa45c1131afd086ee6db';save()
+ torch.set_num_threads(2);torch.set_num_interop_threads(2);torch.manual_seed(20261012);torch.cuda.set_device(3);torch.cuda.set_per_process_memory_fraction(.08,3);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ sys.path.insert(0,str(A/'source'));from prosst.structure.get_sst_seq import SSTPredictor;import prosst.structure.get_sst_seq as q;q.iter_parallel_map=lambda func,data,workers=2:iter(map(func,data))
+ unsafe=torch.serialization.get_unsafe_globals_in_checkpoint(str(A/'source/prosst/structure/static/AE.pt'));assert unsafe==[],unsafe
+ predictor=SSTPredictor(model_path=str(A/'source/prosst/structure/static/AE.pt'),cluster_dir=str(A/'source/prosst/structure/static'),cluster_model=['4096.joblib'],structure_vocab_size=4096,num_processes=0,num_threads=2,max_batch_nodes=5000,device='cuda:3')
+ for p in predictor.model.parameters():p.requires_grad_(False)
+ data=json.loads((W/'core_inputs.json').read_text());aa3=dict(zip('ACDEFGHIKLMNPQRSTVWYX',['ALA','CYS','ASP','GLU','PHE','GLY','HIS','ILE','LYS','LEU','MET','ASN','PRO','GLN','ARG','SER','THR','VAL','TRP','TYR','UNK']));tokens={};folder=W/'tokens';folder.mkdir(exist_ok=True)
+ for i,c in enumerate(data['contexts']):
+  cid=c['context_id']
+  try:
+   lines=[];serial=1
+   for j,(aa,coords) in enumerate(zip(c['WT_sequence'],c['X']),1):
+    for atom,(x,y,z) in zip(['N','CA','C','O'],coords):lines.append(f'ATOM  {serial:5d} {atom:>4s} {aa3[aa]:>3s} A{j:4d}    {x:8.3f}{y:8.3f}{z:8.3f}{1:6.2f}{90:6.2f}          {atom[0]:>2s}\n');serial+=1
+   f=folder/(cid+'.pdb');f.write_text(''.join(lines)+'TER\nEND\n');result=predictor.predict_from_pdb(str(f));assert len(result)==1 and result[0]['aa_seq']==c['WT_sequence'];tok=result[0]['4096_sst_seq'];assert len(tok)==len(c['WT_sequence']) and min(tok)>=0 and max(tok)<4096;tokens[cid]=tok;(folder/(cid+'.json')).write_text(json.dumps({'tokens':tok,'WT_sequence_sha256':c['query_id'],'WT_backbone_PDB_sha256':sha(f)}))
+  except Exception as e:state['exclusions'][cid]='native_structure_tokenization_failed: '+repr(e)
+  state.update(status='tokenizing_observed_WT',tokenized_contexts=len(tokens),processed_contexts=i+1,total_contexts=len(data['contexts']));save()
+ del predictor;torch.cuda.empty_cache();os.environ['HF_MODULES_CACHE']=str(W/'hf_modules');os.environ['HF_HOME']=str(W/'hf_cache');from transformers import AutoModelForMaskedLM,AutoTokenizer
+ model=AutoModelForMaskedLM.from_pretrained(str(A/'model'),trust_remote_code=True,local_files_only=True).eval().to('cuda:3');tokenizer=AutoTokenizer.from_pretrained(str(A/'model'),trust_remote_code=True,local_files_only=True);vocab=tokenizer.get_vocab();assert model.config.ss_vocab_size==4099;state['model_class']=model.__class__.__name__;state['parameters']=sum(p.numel() for p in model.parameters());save()
+ for p in model.parameters():p.requires_grad_(False)
+ profiles={};AA='ACDEFGHIKLMNPQRSTVWY'
+ with torch.inference_mode():
+  for c in data['contexts']:
+   cid=c['context_id']
+   if cid not in tokens:continue
+   try:
+    enc=tokenizer([c['WT_sequence']],return_tensors='pt');ss=torch.tensor([[1,*[int(t)+3 for t in tokens[cid]],2]],device='cuda:3');assert enc['input_ids'].shape==ss.shape;out=model(input_ids=enc['input_ids'].to('cuda:3'),attention_mask=enc['attention_mask'].to('cuda:3'),ss_input_ids=ss);logp=out.logits[0,1:-1].float().log_softmax(-1);profiles[cid]=logp[:,[vocab[a] for a in AA]].double().cpu().numpy();assert np.isfinite(profiles[cid]).all()
+   except Exception as e:state['exclusions'][cid]='native_frozen_model_scoring_failed: '+repr(e)
+   state.update(status='scoring_frozen_WT',scored_contexts=len(profiles));save()
+ byid={c['context_id']:c for c in data['contexts']};rows=[];missing=[]
+ for r in data['variants']:
+  if any(cid not in profiles for cid,j,a in r['events']):missing.append({'variant_id':r['variant_id'],'reason':'native_profile_unavailable'});continue
+  score=sum(float(profiles[cid][j,AA.index(mt)]-profiles[cid][j,AA.index(byid[cid]['WT_sequence'][j])]) for cid,j,mt in r['events']);rows.append({'variant_id':r['variant_id'],'group_id':r['group_id'],'dataset_id':'core','score':score,'origin':'frozen_official_ProSST4096_native_unmasked_WT_structure_log_odds_chainwise_additive_no_MSA'})
+ pd.DataFrame(rows).to_csv(N/'ProSST4096_fixed2164.csv',index=False);pd.DataFrame(missing,columns=['variant_id','reason']).to_csv(N/'ProSST4096_missing2164.csv',index=False)
+ # Native author's scoring function is checked on existing single-chain records, using the same tokens.
+ spec=importlib.util.spec_from_file_location('official_prosst_benchmark',A/'source/zero_shot/proteingym_benchmark.py');official=importlib.util.module_from_spec(spec);spec.loader.exec_module(official);official.device='cuda:3';parity=[];checks=W/'native_function_check';checks.mkdir(exist_ok=True);scored={r['variant_id']:r['score'] for r in rows}
+ for r in data['variants']:
+  if len(parity)>=3:break
+  cids={x[0] for x in r['events']}
+  if len(cids)!=1 or r['variant_id'] not in scored:continue
+  cid=next(iter(cids));c=byid[cid];name='check'+str(len(parity));(checks/(name+'.fasta')).write_text('>WT\n'+c['WT_sequence']+'\n');struct=checks/'structure';struct.mkdir(exist_ok=True);(struct/(name+'.fasta')).write_text('>structure\n'+','.join(str(t) for t in tokens[cid])+'\n');mutant=':'.join(c['WT_sequence'][j]+str(j+1)+mt for _,j,mt in r['events']);pd.DataFrame([{'mutant':mutant,'DMS_score':0.}]).to_csv(checks/(name+'.csv'),index=False)
+  official.score_protein(model,tokenizer,str(checks),str(struct),str(checks),name,'native_score');native=float(pd.read_csv(checks/(name+'.csv')).native_score.iloc[0]);delta=abs(native-scored[r['variant_id']]);assert delta<1e-5;parity.append({'variant_id':r['variant_id'],'max_abs_error':delta,'native_function_equal':True})
+ assert len(parity)==3;state.update(status='complete_with_explicit_native_input_coverage',scored_variants=len(rows),excluded_variants=len(missing),native_function_checks=parity,prediction_sha256=sha(N/'ProSST4096_fixed2164.csv'),score_contract='Official unmasked-WT conditioned log_softmax mutation log odds; K4096 native structure quantizer; original FP32 frozen weights; sum existing substitutions across chains; no MSA, sequence generation, trained readout, or label-dependent fitting',finished=time.time());save()
+except Exception as e:state.update(status='failed',error=repr(e),traceback=traceback.format_exc());save();raise

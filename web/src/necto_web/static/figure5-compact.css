@@ -1,0 +1,75 @@
+body {font-size:14px;color:#161d19;background:#f3f6f2}
+  .topbar{height:52px;padding:0 14px;gap:17px}
+  .topbar .brand{font-size:27px;gap:7px}
+  .topbar .brand svg{width:29px;height:29px}
+  .product-name{font-size:13px;color:#1f2723;padding-left:15px;letter-spacing:1.15px}
+  .product-name span,.local-badge{font-size:13px;color:#202822}
+  .top-right{gap:13px}
+  .top-right a,.top-right .text-button,.intro,.example-row,.example-grid,.upload-icon,#uploadDetail,#taskHint,
+  .config-section:nth-of-type(n+4),.config .range-caption,.config input[type=range],.experiment-count,.count-line small,
+  .run-area, .locator, .locator-message, .sequence-area, #resultsCard,.science-note,footer,
+  .model-stamp,.viewer-help,.viewer-badges,.atom-filter,#atomClose,#resetView,.atom-note{display:none!important}
+  main{width:100%;max-width:none;padding:10px 12px 12px}
+  .workspace{gap:10px;grid-template-columns:192px minmax(0,1fr);align-items:stretch}
+  .config,.structure-card{border-radius:9px;box-shadow:none}
+  .panel-title{padding:10px 10px;min-height:0}
+  .panel-title h2{font-size:17px;letter-spacing:-.15px}
+  .panel-title > span,.step-label > span{display:none!important}
+  .config-section{padding:9px 10px}
+  .step-label{margin:0 0 6px;gap:4px}
+  .step-label h3{font-size:14px;color:#212721}
+  .task-options{gap:5px}
+  .task-card{gap:6px;padding:6px 6px}
+  .task-card b{font-size:14px}
+  .task-card small{font-size:11px;color:#27342a;margin-top:2px}
+  .task-icon{font-size:21px;width:21px}
+  .upload{padding:6px 5px}
+  .upload b{font-size:15px;max-width:none;color:#1b211e}
+  .chain-fields{margin-top:5px;display:grid;gap:5px}
+  .chain-fields label{font-size:13px;color:#202822}
+  .chain-fields select{font-size:14px;padding:4px 5px;margin-top:2px;height:28px;color:#202822}
+  .count-line{gap:6px}
+  .count-line b{font-size:13px}
+  .stepper{height:25px}
+  .stepper button{padding:2px 4px;color:#202822}
+  .stepper output{font-size:15px;width:20px}
+  .viewer-toolbar{padding:7px 10px;min-height:0;max-height:none}
+  .viewer-toolbar :is(.eyebrow,h2){margin:0;color:#1d2922}
+  .viewer-toolbar .eyebrow{font-size:10px;letter-spacing:.8px}
+  #structureName{font-size:20px;line-height:1.05}
+  .viewer-controls{gap:5px}
+  .viewer-controls select,#atomOpen{font-size:13px;padding:4px 8px;min-height:28px;color:#1e2a26}
+  .structure-quick-layout.has-quick{grid-template-columns:minmax(0,1fr) 348px}
+  .has-quick .viewer-stage,#atomInspector{height:420px;min-height:420px}
+  #viewer,#viewer canvas{width:100%!important;height:100%!important}
+  #atomViewerKey{font-size:13px;gap:10px;bottom:8px;left:8px;color:#1b201b}
+  #atomInspector{padding:8px 10px;background:#fcfefd;overflow:hidden}
+  .atom-heading{margin:0 0 3px!important}
+  .atom-heading :is(.eyebrow,h3){color:#212824;margin:0}
+  .atom-heading .eyebrow{font-size:11px;letter-spacing:.6px}
+  #atomInspectorHeading{font-size:19px;line-height:1.2;margin-top:1px}
+  .atom-form{margin:2px 0 4px!important;grid-template-columns:minmax(0,1fr) 114px;column-gap:7px;row-gap:4px}
+  .atom-form label{font-size:13px;color:#182520}
+  .atom-form select{font-size:14px;height:27px;padding:3px 6px;margin-top:1px;color:#1e2a26}
+  #atomRun{min-height:26px;padding:4px 7px;font-size:13px}
+  #atomOutput{margin:0!important;min-height:0}
+  .atom-score{padding:6px 7px;margin:2px 0 3px;}
+  #atomVariant,#atomTotal{font-size:17px;color:#172923}
+  .atom-score>span:nth-child(2){font-size:13px;color:#172923}
+  .atom-breakdown{font-size:13px;gap:6px;margin:0 0 4px;color:#202823}
+  .atom-breakdown b,.atom-breakdown span{color:#202823}
+  .atom-active{margin:3px 0 5px;padding:5px 7px}
+  #atomActiveName{font-size:15px;color:#1d2521}
+  #atomActive dl{margin:3px 0 0}
+  #atomActive dl dt{font-size:12px;color:#222923}
+  #atomActive dl dd{font-size:15px;margin:1px 0 0}
+  #atomActiveDelta{font-weight:650}
+  .atom-table-scroll{min-height:0;height:91px;flex:none}
+  .atom-table-scroll .quick-table th{font-size:10px;padding:3px 7px;color:#232a26}
+  .atom-table-scroll .quick-table td:last-child,.atom-table-scroll .quick-table td button{
+    font-size:14px;line-height:20px;padding:1px 7px;
+  }
+  .atom-table-scroll .quick-table td button{color:#222824}
+  .atom-downloads{margin:4px 0 0;gap:4px}
+  .atom-downloads button{font-size:11px;padding:2px 5px}
+  #atomCountShown{font-size:12px;color:#232a26}

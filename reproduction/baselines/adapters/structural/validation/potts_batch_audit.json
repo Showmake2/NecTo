@@ -1,0 +1,63 @@
+{
+  "process": {
+    "host": "pro6000-2",
+    "pid": 1019043,
+    "start_ticks": "526950718",
+    "comm": "NecToPottsQA",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/.NecTo-runtime/bin/NecToPottsQA",
+      "/cluster/data/hushantong/NecTo-main/.runtime/structural_smoke/NecTo_potts_batch_audit.py"
+    ]
+  },
+  "by_batch": {
+    "1": {
+      "terms": {
+        "complex": [
+          -2.400390625,
+          -3.818359375
+        ],
+        "left": [
+          -2.048095703125,
+          -3.60205078125
+        ]
+      },
+      "scores": [
+        -0.352294921875,
+        -0.21630859375
+      ]
+    },
+    "2": {
+      "terms": {
+        "complex": [
+          -2.400390625,
+          -3.81787109375
+        ],
+        "left": [
+          -2.048095703125,
+          -3.60205078125
+        ]
+      },
+      "scores": [
+        -0.352294921875,
+        -0.2158203125
+      ]
+    },
+    "8": {
+      "terms": {
+        "complex": [
+          -2.400390625,
+          -3.818359375
+        ],
+        "left": [
+          -2.0478515625,
+          -3.60205078125
+        ]
+      },
+      "scores": [
+        -0.3525390625,
+        -0.21630859375
+      ]
+    }
+  },
+  "weights_sha256": "91724231680a066384847a537fe2b1c9b40b06bbd272f3d8e0600b434cb45b93"
+}

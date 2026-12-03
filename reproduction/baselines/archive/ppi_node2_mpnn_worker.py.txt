@@ -1,0 +1,135 @@
+"""Native ProteinMPNN/PottsMPNN predictions; immutable identities, per-ID resume."""
+from pathlib import Path
+import os,sys,json,time,hashlib,sqlite3,traceback,argparse,random,collections,math
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2',CUBLAS_WORKSPACE_CONFIG=':4096:8')
+R=Path('/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def atom(p,z):
+ t=p.with_suffix(p.suffix+'.partial');t.write_text(json.dumps(z,indent=2,allow_nan=False));t.replace(p)
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--method',choices=['ProteinMPNN','PottsMPNN'],required=True);ap.add_argument('--smoke',action='store_true');a=ap.parse_args();m=a.method
+ import torch,numpy as np
+ torch.set_num_threads(2);torch.set_num_interop_threads(2);torch.manual_seed(0);np.random.seed(0);random.seed(0)
+ torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ assert torch.cuda.is_available();device='cuda:0';torch.cuda.set_device(0);torch.cuda.set_per_process_memory_fraction(.20,0)
+ V=R/'vendor'/m;sys.path.insert(0,str(V))
+ if m=='ProteinMPNN':
+  import protein_mpnn_utils as u
+  w=V/'vanilla_model_weights/v_48_020.pt'
+  model=u.ProteinMPNN(num_letters=21,node_features=128,edge_features=128,hidden_dim=128,num_encoder_layers=3,num_decoder_layers=3,k_neighbors=48,augment_eps=0.)
+ else:
+  import data_utils as u,etab_utils
+  from potts_mpnn_utils import PottsMPNN
+  w=V/'vanilla_model_weights/pottsmpnn_msa_20.pt'
+  model=PottsMPNN(num_letters=22,node_features=128,edge_features=128,hidden_dim=128,potts_dim=400,vocab=22,num_encoder_layers=3,num_decoder_layers=3,k_neighbors=48,augment_eps=0.)
+ transfer=json.loads((R/'asset_transfer_plan.json').read_text());pinned=next(e for e in transfer['entries'] if e['target']==str(w));assert sha(w)==pinned['sha256']
+ weights=torch.load(w,map_location='cpu',weights_only=True);model.load_state_dict(weights['model_state_dict'],strict=True);model.eval().to(device)
+ for p in model.parameters():p.requires_grad_(False)
+ out=R/('smoke' if a.smoke else 'predictions')/m;out.mkdir(parents=True,exist_ok=True)
+ import fcntl
+ lock=(out/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ identity=dict(method=m,weight_sha256=sha(w),checkpoint=str(w),worker_sha256=sha(__file__),benchmark_manifest_sha256=sha(R/'benchmark/release/v2/manifest.json'),readout=('complex_meanLL_MUT_minus_WT' if m=='ProteinMPNN' else 'author_binding_cycle_WT_minus_MUT'),gpu=os.environ.get('CUDA_VISIBLE_DEVICES'),host=os.uname().nodename,labels_read=False)
+ if (out/'identity.json').exists():
+  old=json.loads((out/'identity.json').read_text())
+  for k in ['method','weight_sha256','worker_sha256','benchmark_manifest_sha256','readout']:assert old[k]==identity[k],('resume identity mismatch',k)
+ else:atom(out/'identity.json',identity)
+ db=sqlite3.connect(out/'predictions.sqlite3');db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA synchronous=FULL')
+ db.execute('CREATE TABLE IF NOT EXISTS predictions(prediction_id TEXT PRIMARY KEY,context TEXT,panel TEXT,pair_type TEXT,score REAL,status TEXT,reason TEXT,raw_json TEXT,structure_sha256 TEXT,weight_sha256 TEXT,created REAL)')
+ index=json.loads((R/'prepared/job_index.json').read_text());start=time.time();contexts=0;smoke_rows=0;native_checks=[]
+ def save(rows,job,values=None,reason=None):
+  with db:
+   for k,row in enumerate(rows):
+    val=None if values is None else values[k];raw={} if val is None else val[1];value=None if val is None else float(val[0])
+    if value is not None:assert math.isfinite(value)
+    db.execute('INSERT INTO predictions VALUES(?,?,?,?,?,?,?,?,?,?,?)',(row['prediction_id'],job['reference_context_id'],job['panel'],job['pair_type'],value,'ok' if value is not None else 'NA_input_unsupported',reason,json.dumps(raw),job['source_structure_sha256'],identity['weight_sha256'],time.time()))
+ def featurize(job,chains):
+  random.seed(0);np.random.seed(0)
+  import inspect
+  kwargs={'input_chain_list':chains}
+  if 'skip_gaps' in inspect.signature(u.parse_PDB).parameters:kwargs['skip_gaps']=False
+  pdb=u.parse_PDB(job['native_pdb'],**kwargs)[0]
+  kw={'vocab':22} if m=='PottsMPNN' else {}
+  f=u.tied_featurize([pdb],device,{pdb['name']:[chains,[]]},None,None,None,None,None,ca_only=False,**kw)
+  X,S,mask,M,chainenc,residx=f[0],f[1],f[2],f[4],f[5],f[12];order=f[6][0]
+  actual=collections.defaultdict(set)
+  for line in Path(job['native_pdb']).read_text().splitlines():
+   if line.startswith(('ATOM  ','HETATM')) and line[17:20] in ['ALA','CYS','ASP','GLU','PHE','GLY','HIS','ILE','LYS','LEU','MET','ASN','PRO','GLN','ARG','SER','THR','VAL','TRP','TYR','MSE'] and line[21] in chains:actual[line[21]].add((int(line[22:26]),line[26].strip()))
+  mapping={};offset=0
+  for ch in order:
+   observed=actual[ch];ordered=[]
+   for num in range(min(x[0] for x in observed),max(x[0] for x in observed)+1):ordered.extend(sorted(k for k in observed if k[0]==num) or [(num,'__gap__')])
+   assert len(ordered)==len(pdb['seq_chain_'+ch]),('native position length',ch,len(ordered),len(pdb['seq_chain_'+ch]))
+   for i,(num,ins) in enumerate(ordered):mapping[(ch,num,ins)]=offset+i
+   offset+=len(ordered)
+  assert offset==int(S.shape[1]);return X,S,mask,M,chainenc,residx,mapping,order
+ for ref in index:
+  job=json.loads(Path(ref['path']).read_text());assert sha(ref['path'])==ref['sha256']
+  exists={q[0] for q in db.execute('SELECT prediction_id FROM predictions WHERE context=?',(job['reference_context_id'],))}
+  rows=[q for q in job['rows'] if q['prediction_id'] not in exists]
+  if a.smoke:
+   chosen=[]
+   for cls in ['single','double','higher']:
+    q=next((r for r in rows if r['mutation_class']==cls and r['input_issue'] is None),None)
+    if q:chosen.append(q)
+   rows=chosen
+  if not rows:continue
+  supported=[]
+  for row in rows:
+   if row['input_issue']:save([row],job,reason=row['input_issue'])
+   else:supported.append(row)
+  if not supported:continue
+  try:
+   assert sha(job['native_pdb'])==job['native_pdb_sha256']
+   allchains=sorted(job['partner_groups']['left']+job['partner_groups']['right'])
+   contexts_list=[('complex',allchains,1)] if m=='ProteinMPNN' else [('complex',allchains,1),('left',job['partner_groups']['left'],-1),('right',job['partner_groups']['right'],-1)]
+   result={};unsupported={};valid=supported
+   for cname,chains,sign in contexts_list:
+    X,S,mask,M,enc,idx,mapping,order=featurize(job,chains)
+    local=[]
+    for row in valid:
+     change={};why=None
+     for e in row['events']:
+      if e['chain'] not in chains:continue
+      key=(e['chain'],e['num'],e['icode']);pos=mapping.get(key)
+      if pos is None or not bool(mask[0,pos]):why='target_missing_native_backbone';break
+      if int(S[0,pos])!='ACDEFGHIKLMNPQRSTVWY'.index(e['wt']):why='native_target_WT_mismatch';break
+      change[pos]='ACDEFGHIKLMNPQRSTVWY'.index(e['mut'])
+     if why:unsupported[row['prediction_id']]=why
+     local.append(change)
+    with torch.inference_mode():
+     if m=='PottsMPNN':
+      _,edges,_,table=model.run_encoder(X,mask,idx,enc);table=torch.nn.functional.pad(etab_utils.functionalize_etab(table,edges),(0,2,0,2))
+      def evaluate(seq):return etab_utils.calc_eners(table,edges,seq.unsqueeze(0),None,filter=False)[0].squeeze(0).double().cpu().numpy()
+     else:
+      gen=torch.Generator(device=device);gen.manual_seed(int(hashlib.sha256((job['native_pdb_sha256']+''.join(order)).encode()).hexdigest()[:8],16));noise=torch.randn(S.shape,generator=gen,device=device)
+      def evaluate(seq):
+       b=len(seq);lp=model(X.expand(b,-1,-1,-1),seq,mask.expand(b,-1),M.expand(b,-1),idx.expand(b,-1),enc.expand(b,-1),noise.expand(b,-1));return ((lp.gather(2,seq.unsqueeze(-1)).squeeze(-1)*mask).sum(-1)/mask.sum(-1)).double().cpu().numpy()
+     wt=float(evaluate(S)[0]);wt_repeat=float(evaluate(S)[0]);assert abs(wt-wt_repeat)<1e-6
+     if a.smoke:native_checks.append(dict(context=job['reference_context_id'],component=cname,WT=wt,repeat_error=abs(wt-wt_repeat),native_sequence_length=int(S.shape[1]),valid_residues=int(mask.sum())))
+     vals=[];bs=max(1,min(8,3000//S.shape[1]))
+     for at in range(0,len(local),bs):
+      batch=local[at:at+bs];seq=S.expand(len(batch),-1).clone()
+      for k,chg in enumerate(batch):
+       for pos,aa in chg.items():seq[k,pos]=aa
+      mut=evaluate(seq);vals.extend((float(v)-wt if m=='ProteinMPNN' else wt-float(v)) for v in mut)
+      if cname==contexts_list[-1][0]:
+       chunk=[];chunkrows=[]
+       for k,row in enumerate(valid[at:at+bs],at):
+        if row['prediction_id'] in unsupported:save([row],job,reason=unsupported[row['prediction_id']]);continue
+        terms={n:result[n][k] for n in result};terms[cname]=vals[k]
+        score=terms['complex'] if m=='ProteinMPNN' else terms['complex']-terms['left']-terms['right'];chunk.append((score,terms));chunkrows.append(row)
+       save(chunkrows,job,chunk)
+      if (at//bs)%30==0:
+       count,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone();atom(out/'state.json',dict(status='predicting',pid=os.getpid(),host=os.uname().nodename,method=m,rows=count,finite=finite,context=job['reference_context_id'],component=cname,updated=time.time(),seconds=time.time()-start))
+     result[cname]=vals
+   contexts+=1;smoke_rows+=len(valid)
+   if a.smoke and contexts>=2:break
+  except Exception as e:
+   # Technical failures are retained separately and never relabelled as protein NA.
+   atom(out/('failure_'+hashlib.sha256(job['reference_context_id'].encode()).hexdigest()[:16]+'.json'),dict(stage='prediction',context=job['reference_context_id'],rows=[q['prediction_id'] for q in supported],error=repr(e),traceback=traceback.format_exc(),time=time.time()))
+   if a.smoke:raise
+   continue
+ count,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone()
+ state=dict(status='smoke_passed' if a.smoke else ('complete' if count==371446 else 'partial_prediction_results'),method=m,rows=count,finite=finite,NA=count-(finite or 0),contexts=contexts,seconds=time.time()-start,PID=os.getpid(),failures=len(list(out.glob('failure_*.json'))),native_checks=native_checks,identity=identity)
+ atom(out/'completion.json',state);print(json.dumps(state),flush=True)
+if __name__=='__main__':main()

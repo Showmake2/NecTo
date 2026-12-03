@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-16",
+  "status": "primary_readout_frozen_no_execution_release",
+  "root_acceptance": {
+    "time": "2026-10-16T01:25:31.315477+08:00",
+    "scope": "protocol metadata only",
+    "pending_contract_sha256": "a2ddd6029b031bf933dda09d879c5f0cfc0508bedf24fef8c83c112471b9537b",
+    "reason": "explicit WT single-mask log-odds follows pinned public stability evaluation; multisite remains additive; original-author Stability PLL implementation is not certified",
+    "does_not_release_weights_install_or_predictions": true
+  },
+  "primary_protocol": "WT_single_mask_additive",
+  "display_name": "MIF WT single-mask log-odds; multisite WT-context additive",
+  "scope": "existing_frozen_routine_stability_benchmarks_test_only",
+  "original_MIF_Stability_PLL_replication": false,
+  "protocol_selected_using_test_labels": false,
+  "formula": "sum_i_in_T [log p(mut_i|mask_i(WT),X_WT)-log p(WT_i|mask_i(WT),X_WT)]",
+  "higher_is_better": true,
+  "WT_baseline_score": 0.0,
+  "fit_label_scale_intercept_or_sign": false,
+  "physical_ddG_calibration": false,
+  "source": {
+    "MIF_repository": "https://github.com/microsoft/protein-sequence-models",
+    "MIF_commit": "af695772c4a1c056d930c95ec7e6428aa042f5cd",
+    "MIF_metadata_receipt": "mif_minimal_metadata.json",
+    "MIF_metadata_sha256": "de92f7db52b4a568dff17ec0cadf24b03ffe23397d86c91c1bab1b67344a1b84",
+    "stability_evaluation_paper": "https://www.nature.com/articles/s42256-024-00887-7",
+    "PSLMs_commit": "d2f361002980adebab20b06db2bdb06f753f6b82",
+    "PSLMs_path": "inference_scripts/mif.py",
+    "PSLMs_source_url": "https://raw.githubusercontent.com/skalyaanamoorthy/PSLMs/d2f361002980adebab20b06db2bdb06f753f6b82/inference_scripts/mif.py",
+    "PSLMs_bytes": 8784,
+    "PSLMs_sha256": "07ec5cd9589bbd8e51a9de325c8d7084c5ada2e80834d1f45889ee9095d78006",
+    "PSLMs_local_receipt": "PSLMs_mif_pinned_receipt.json",
+    "PSLMs_local_bytes_and_hash_verified": true,
+    "PSLMs_program_executed": false,
+    "PSLMs_inverse_mutant_structure_branch_adopted": false,
+    "pin_does_not_resolve_original_author_PLL_unknowns": true
+  },
+  "native_readout": {
+    "vocabulary": "official PROTEIN_ALPHABET, all30 tokens in softmax",
+    "mask_token": "#; resolve its index from pinned official alphabet",
+    "one_target_per_masked_input": true,
+    "other_mutation_positions_in_input": "retain_WT_residues",
+    "site_score": "logsoftmax30(logits_i)[mut]-logsoftmax30(logits_i)[WT]",
+    "equivalent_logit_difference_allowed": true,
+    "renormalize_to20_AA": false,
+    "multisite_combination": "sum independent single-target scores in the same WT context",
+    "native_joint_multisite_probability_or_Potts_coupling_claim": false
+  },
+  "input_and_validity": {
+    "structure": "existing frozen WT canonical geometry; no mutant modelling",
+    "native_geometry": "official N/CA/C process_coords; virtual CB reconstructed by author code",
+    "effective_targets": "unique mapped positions; WT and mutant in20 standard AA; WT identity matches; finite valid N/CA/C",
+    "target_mapping": "strict source_job mutation-to-canonical index mapping; no silent offset guessing",
+    "all_requested_targets_must_survive": true,
+    "missing_or_conflicting_target": "fail variant with explicit reason; never drop target, score partial multisite or fill zero",
+    "context_gap_nonstandard_missing_coordinate_adapter": null,
+    "context_missing_handling_status": "pending native parser/collater equivalence smoke; preserve original indices and native masks; no unverified gap deletion",
+    "input_adapter_source_SHA": null
+  },
+  "execution_contract_after_separate_release": {
+    "model": "MIF only; no CARP or MIF-ST automatic acquisition",
+    "precision": "FP32 eval/inference; no autocast or reduced-precision substitution",
+    "TF32": "disabled for FP32 reference and batch equivalence acceptance",
+    "batching": "each input is a full graph with exactly one target masked; batch complete graphs",
+    "crop_graph_to_target_centers": false,
+    "geometry_reuse": "reuse fixed WT geometry; deduplicate WT-background/target forwards",
+    "share_target_logits_across_mutant_AA": true,
+    "parameter_count_measured": null,
+    "checkpoint_SHA256": null,
+    "strict_weight_load_passed": false,
+    "batching_numerical_tolerance": null,
+    "pending_smoke": [
+      "native alphabet and full30 logsoftmax/logit-difference agreement",
+      "strict local MIF checkpoint identity/load and parameter count",
+      "canonical mapping, native geometry and context missing-mask equivalence",
+      "WT score0 and all multisite target coverage",
+      "FP32 batched full-graph scores versus serial native single-target forwards",
+      "label-free runtime/memory/peak-storage admission"
+    ]
+  },
+  "release": {
+    "weights_download_authorized": false,
+    "install_authorized": false,
+    "inference_authorized": false,
+    "budget_reconciled": false,
+    "benchmark_predictions_produced": false,
+    "shared_manifests_modified": false
+  }
+}

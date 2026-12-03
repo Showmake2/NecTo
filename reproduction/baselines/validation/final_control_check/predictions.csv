@@ -1,0 +1,4 @@
+﻿id,task,input_path,input_kind,left,right,mutations,numbering,measurement,NecTo,NecTo__status,NecTo__reason,ESM-2,ESM-2__status,ESM-2__reason
+ubq_K27R,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27R,author,,-2.2202272409267607,scored,,,missing_asset,Configure an existing isolated python environment and method assets
+ubq_joint,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27R;A:D52E,author,,-4.5998476545655755,scored,,,missing_asset,Configure an existing isolated python environment and method assets
+ubq_declared_noop,folding,../../../code/examples/1UBQ.pdb,pdb,A,,A:K27K,author,,0.0,scored,,,missing_asset,Configure an existing isolated python environment and method assets

@@ -1,0 +1,317 @@
+{
+  "schema": "NecTo-panel-source-map-v1",
+  "date": "2026-11-30",
+  "evidence_manifest": "../data/paper/source_manifest.json",
+  "execution_definitions": {
+    "reanalysis": "Recalculate numbers from archived per-observation, per-contact or per-atom model outputs.",
+    "inference": "Load frozen weights and compute model outputs from prepared WT structure input.",
+    "training": "Regenerate weights from the complete frozen training set and optimizer schedule."
+  },
+  "panels": [
+    {
+      "panel": "2a",
+      "purpose": "scoring-rule schematic",
+      "type": "schematic",
+      "source": "code scoring implementation and manuscript scoring formulas"
+    },
+    {
+      "panel": "2b",
+      "purpose": "mutation-order composition",
+      "type": "labels",
+      "inputs": [
+        "data/paper/result_02/folding/raw_units_scores.csv.gz",
+        "data/paper/result_02/folding/raw_backgrounds.csv.gz",
+        "data/paper/result_02/binding/labels.csv"
+      ],
+      "expected_counts": [
+        367676,
+        5291
+      ]
+    },
+    {
+      "panel": "2c",
+      "purpose": "learning trajectories",
+      "type": "raw_training_telemetry_and_prediction_reanalysis",
+      "runner": "results/result_02.py:training_trace",
+      "inputs": [
+        "data/paper/result_02/learning_curves.csv",
+        "data/paper/result_02/current_training_and_filtered_curves.csv",
+        "data/paper/result_02/training_trace/original_steps_1_150000.csv.gz",
+        "data/paper/result_02/training_trace/filtered_steps_1_150000.csv.gz",
+        "data/paper/result_02/training_trace/provenance.json",
+        "data/paper/result_02/training_trace/ddp_update.py"
+      ],
+      "training_trace": {
+        "unaggregated_rows_per_arm": 150000,
+        "window_updates": 10000,
+        "windows_per_arm": 15,
+        "current_figure_label": "training NLL",
+        "original_selected_plot_field": "loss",
+        "exact_logged_objective": "nll + 0.0001 * reg",
+        "pure_nll_separately_recomputed": true,
+        "cross_rank_reduction": "Original writer merges global microbatches using structure_count/16 for NLL and a global regularizer denominator; each saved row is one global optimizer update. Average updates equally, without another rank or target-count weighting.",
+        "validation": "reproduction/validation/training_trace_20261201/training_trace_recalculation.json",
+        "maximum_absolute_window_error": 0.0
+      },
+      "fresh_inference_requires": "all 15 trained model checkpoints, same folding/binding common rosters"
+    },
+    {
+      "panel": "2d",
+      "purpose": "folding 14-method comparison and normalized scatter",
+      "type": "reanalysis",
+      "runner": "results/result_02.py",
+      "inputs": [
+        "data/paper/result_02/folding/raw_units_scores.csv.gz",
+        "data/paper/result_02/folding/interaction_unit_predictions.csv.gz",
+        "data/paper/result_02/folding/raw_backgrounds.csv.gz"
+      ],
+      "inference_inputs": "data/paper/result_02/inference/stability/",
+      "expected_SPCC": 0.6667397800386713,
+      "expected_n": 366334
+    },
+    {
+      "panel": "2e",
+      "purpose": "binding 14-method comparison and normalized scatter",
+      "type": "reanalysis",
+      "runner": "results/result_02.py",
+      "inputs": [
+        "data/paper/result_02/binding/labels.csv",
+        "data/paper/result_02/binding/baseline_scores.csv.gz",
+        "data/paper/result_02/binding/component.csv"
+      ],
+      "inference_inputs": "data/paper/result_02/inference/binding/",
+      "expected_SPCC": 0.4306204625639219,
+      "expected_n": 5089
+    },
+    {
+      "panel": "ED1/ED4",
+      "purpose": "source, mutation-order and weighting sensitivity",
+      "type": "observation_and_background_reanalysis",
+      "inputs": [
+        "data/paper/result_02/folding/",
+        "data/paper/result_02/binding/",
+        "data/paper/result_02/supplementary/"
+      ],
+      "runner": "results/result_02.py and results/supplementary_02.py",
+      "outputs": [
+        "ED1_folding_source_weighting.csv",
+        "ED1_folding_source_composition.csv",
+        "ED1_folding_cross_source_sensitivity.csv",
+        "ED1_folding_readout_components.csv",
+        "ED1_folding_readout_paired.csv",
+        "binding_source_order_paired_statistics.csv"
+      ],
+      "scope": "All current ED1a-b and ED4a-b statistics, including source/readout/weight sensitivities and paired intervals; no external method execution claimed."
+    },
+    {
+      "panel": "ED2/ED3",
+      "purpose": "homology strata and retraining",
+      "type": "raw_training_trace_and_background_reanalysis",
+      "inputs": [
+        "data/paper/result_02/homology_filtered/",
+        "data/paper/result_02/training_trace/",
+        "data/paper/result_02/folding/exposure_protein_exposure_homology.csv",
+        "data/paper/result_02/supplementary/binding_homology.csv",
+        "data/paper/result_02/supplementary/binding_filtered_I_scores.csv"
+      ],
+      "fresh_inference_requires": "filtered model trajectory plus exact sequence/parent filtering ledger",
+      "runner": "results/result_02.py and results/supplementary_02.py",
+      "scope": "All current ED2a-c and ED3a-e numerical panels; original/filtered endpoint intervals, per-background scatter, identity-stratum intervals, full-benchmark identity composition. Frozen alignment results are reused; MMseqs searches are a separate regeneration stage."
+    },
+    {
+      "panel": "3a",
+      "purpose": "8Q35 buried and surface example",
+      "type": "reanalysis",
+      "runner": "results/result_03.py",
+      "inputs": [
+        "data/paper/result_03/self/8Q35_example.json",
+        "data/paper/result_03/structures/8Q35_A.pdb"
+      ]
+    },
+    {
+      "panel": "3b/ED5",
+      "purpose": "self-energy environment preferences",
+      "type": "reanalysis_and_inference",
+      "runner": "results/result_03.py",
+      "inference_runner": "infer_result03.py --mode self",
+      "inputs": [
+        "data/paper/result_03/inference/self_panel/reference_sites.csv.gz",
+        "data/paper/result_03/self/native_rsa.csv.gz",
+        "data/paper/result_03/self/original_summarize_self_rsa.py",
+        "data/paper/result_03/self/per_structure_effects.csv"
+      ],
+      "bootstrap": 2000,
+      "bootstrap_seed": 20261124,
+      "fresh_analysis": "run(data_root, output, self_scores=Path(fresh_self_sites), rsa_path=Path(fresh_RSA_or_frozen_RSA))",
+      "scope": "Raw-site centering and RSA/torsion matching, 2000-component bootstrap, 756 structure candidate-gap points, 190 candidate-pair contrasts, volume-associated means and Leu/Ile inset."
+    },
+    {
+      "panel": "3c",
+      "purpose": "six illustrative contact chemistries",
+      "type": "inference",
+      "inference_runner": "infer_result03.py --mode contacts",
+      "inputs": [
+        "data/paper/result_03/inference/six_cases.json",
+        "data/paper/result_03/inference/six_cases_reference.csv"
+      ],
+      "case_definitions": [
+        {
+          "pdb": "35SB",
+          "target": "B:R63",
+          "partner": "B:Q21:OE1",
+          "candidates": "R/L/K"
+        },
+        {
+          "pdb": "9WYU",
+          "target": "B:E127",
+          "partner": "E:K113:NZ",
+          "candidates": "E/Q/D"
+        },
+        {
+          "pdb": "36BS",
+          "target": "A:R70",
+          "partner": "A:G95:O",
+          "candidates": "R/M/K"
+        },
+        {
+          "pdb": "9N2Y",
+          "target": "A:Y92",
+          "partner": "A:A27:CB",
+          "candidates": "Y/G/W"
+        },
+        {
+          "pdb": "9N30",
+          "target": "A:F68",
+          "partner": "A:F45:ring6C",
+          "candidates": "F/A/Y"
+        },
+        {
+          "pdb": "12WM",
+          "target": "A:R7",
+          "partner": "A:Y44:ring6C",
+          "candidates": "R/N/K"
+        }
+      ]
+    },
+    {
+      "panel": "ED6",
+      "purpose": "matched-control contact response",
+      "type": "reanalysis",
+      "runner": "results/result_03.py",
+      "inputs": [
+        "data/paper/result_03/contacts/original66_contact_plot.csv",
+        "data/paper/result_03/contacts/original66_matched_controls.csv",
+        "data/paper/result_03/contacts/new_contact_measures.csv.gz",
+        "data/paper/result_03/contacts/sequence_clusters.csv"
+      ],
+      "replicates": 5000,
+      "scope": "Original66, additional132 and pooled198 cohorts; 1A/2A controls; all 90 class/metric/cohort estimates and their cluster bootstrap."
+    },
+    {
+      "panel": "ED7",
+      "purpose": "atomic response versus residue-total explanation",
+      "type": "reanalysis",
+      "runner": "results/result_03.py",
+      "inputs": [
+        "data/paper/result_03/atom_weights/atom_source.csv.gz",
+        "data/paper/result_03/atom_weights/native_atom_source.csv.gz",
+        "data/paper/result_03/atom_weights/geometry.csv",
+        "data/paper/result_03/atom_weights/native_geometry.csv"
+      ],
+      "scope": "20-candidate atom/residue-total scatter and LOAO equal/fixed/affine/train-mean fits in both complete-partner cohorts."
+    },
+    {
+      "panel": "4a-f",
+      "purpose": "native-channel contribution magnitude and within-partner share",
+      "type": "reanalysis",
+      "runner": "results/result_04.py",
+      "inputs": [
+        "data/paper/result_04/raw/",
+        "data/paper/result_04/raw_magnitude/",
+        "data/paper/result_04/paired_registry.csv.gz",
+        "data/paper/result_04/expected_counts.csv"
+      ],
+      "replicates": 5000,
+      "fresh_inference_requires": "198 registered structures, physical query registry, 16 checkpoints, frozen atom support"
+    },
+    {
+      "panel": "ED8",
+      "purpose": "independent-self, node-self and no-self ablations",
+      "type": "per_background_reanalysis",
+      "inputs": [
+        "data/paper/result_02/supplementary/ablation_folding_full_backgrounds.csv.gz",
+        "data/paper/result_02/supplementary/ablation_folding_mutant_backgrounds.csv.gz",
+        "data/paper/result_02/supplementary/ablation_binding_backgrounds.csv.gz"
+      ],
+      "fresh_inference_requires": "three separately trained 15-checkpoint trajectories",
+      "runner": "results/supplementary_02.py:ablations",
+      "scope": "90 current figure points recomputed from per-background correlations; six paired endpoint comparisons. No efficiency, timing or parameter-count panels occur in the eight current ED figures."
+    },
+    {
+      "panel": "Supplementary Table 1",
+      "purpose": "signed direct charge-contact contributions",
+      "type": "raw_signed_score_reanalysis",
+      "inputs": [
+        "data/paper/result_04/signed_charge_raw_scores.csv",
+        "data/paper/result_04/original_charge_stats.py"
+      ],
+      "runner": "results/result_04.py:signed_charge_table",
+      "scope": "Four direct signed charge pairs, original structure/cluster weighting and 20000 bootstrap replicates."
+    },
+    {
+      "panel": "5a",
+      "purpose": "web S146R score and selected His44 oxygen",
+      "type": "reanalysis_and_web",
+      "runner": "results/result_05.py",
+      "inputs": [
+        "data/paper/result_05/pcna/7KQ1.pdb",
+        "data/paper/result_05/web/native_result.json"
+      ],
+      "structure_context": "A/B only; distinct from A/C/E trimer examples",
+      "expected_score_rounded": 0.9228,
+      "expected_atom_gain_rounded": 0.0774
+    },
+    {
+      "panel": "5b",
+      "purpose": "CI2 D55G attribution",
+      "type": "reanalysis",
+      "runner": "results/result_05.py",
+      "inputs": [
+        "data/paper/result_05/ci2/7A1H.pdb",
+        "data/paper/result_05/ci2/folding_atoms.csv",
+        "data/paper/result_05/ci2/table1_single_substitutions.csv"
+      ],
+      "source_doi": "10.1038/s42003-021-02490-7"
+    },
+    {
+      "panel": "5c",
+      "purpose": "joint T145R/S146R attribution averaged over copies",
+      "type": "reanalysis",
+      "runner": "results/result_05.py",
+      "inputs": [
+        "data/paper/result_05/pcna/7KQ1.pdb",
+        "data/paper/result_05/pcna/partner_atoms.csv",
+        "data/paper/result_05/pcna/experimental_SPR.csv"
+      ],
+      "source_doi": "10.1016/j.jbc.2021.100773",
+      "copy_divisor": 2
+    }
+  ],
+  "forward_entries": {
+    "result_02": "infer.py --result 2; compare_predictions.py; infer_learning_curve.py for 15 stored checkpoints",
+    "result_03": "infer_result03.py; run.py --self-scores [--rsa]",
+    "result_04": "infer_contacts.py; run.py --fresh-contacts",
+    "result_05": "infer_result05.py"
+  },
+  "coverage_record": "../VALIDATION.md",
+  "numerical_scope_audit": {
+    "date": "2026-12-01",
+    "current_extended_data_figures": 8,
+    "efficiency_or_parameter_panel_present": false,
+    "validation_directories": [
+      "reproduction/validation/final_supplementary_20261201",
+      "reproduction/validation/final_ED5_20261201",
+      "reproduction/validation/final_charge_20261201"
+    ]
+  }
+}

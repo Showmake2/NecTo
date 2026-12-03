@@ -1,0 +1,32 @@
+{
+  "model": "node",
+  "training_repeated": false,
+  "steps": [
+    {
+      "step": 10000,
+      "checkpoint_sha256": "be7e02689f228d89413968884553f0d91d98c2d7ade3c35fc18c9f8839944cb6",
+      "tasks": {
+        "binding": {
+          "predictions": 1,
+          "jobs": 1,
+          "full_cohort": false
+        }
+      }
+    },
+    {
+      "step": 150000,
+      "checkpoint_sha256": "0d8f2c7cf5ca3dc55589aa073a18449beb2edfba07e5269e77d4fd09137c416a",
+      "tasks": {
+        "binding": {
+          "predictions": 1,
+          "jobs": 1,
+          "full_cohort": false
+        }
+      }
+    }
+  ],
+  "cli_returncode": 0,
+  "stdout": "{\"context\": 1, \"total\": 1, \"predictions\": 1}\n{\"context\": 1, \"total\": 1, \"predictions\": 1}\n",
+  "stderr": "",
+  "fixture": "First frozen binding context only; original full-cohort manifest; max-jobs1 explicitly partial"
+}

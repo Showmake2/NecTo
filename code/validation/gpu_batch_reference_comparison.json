@@ -1,0 +1,8 @@
+{
+  "stability_source_rows": 1215,
+  "maximum_GPU_minus_CPU_score": 2.0062077965121716e-05,
+  "GPU_vs_frozen_reference_upper_bound": 4.012415593024343e-05,
+  "binding_I_absolute_error": 0.0,
+  "tolerance": 0.0001,
+  "passed": true
+}

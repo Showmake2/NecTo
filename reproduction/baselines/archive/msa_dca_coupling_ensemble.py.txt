@@ -1,0 +1,165 @@
+# Original SHA256: f3178ff38a289f2a03132302597e046f6a4038af9cbf4f93c516c5f1387cae12
+"""Add explicit family-specific StructureDCA couplings at a fixed equal weight.
+
+The existing RMS+IDP single effects are retained at every canonical state.
+No stability outcomes determine the coupling weight or input coverage.
+"""
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import time
+
+import numpy as np
+import pandas as pd
+import torch
+
+from .attribution.data import sha256
+from .attribution.runtime import atomic_json,append_json
+from .attribution.benchmark import selected_frame
+from .analysis.interaction_inference import mutation_tokens
+from .cim.pottsenergy_adapter import PottsEnergyTables
+from .msa_coupling_materialize import compatibility_tables,mix_fixed_singles
+from .msa_static_predictor import StaticPottsPredictor
+from .msa_internal.infer import table_terms
+from .msa_free_energy.features import sparse_scores
+from .msa_free_energy.analyze import calculate,summarize,paired_interval
+from .msa_context_field_report import focus
+
+
+def prepare(root,parent,teacher):
+    root,parent,teacher=map(lambda p:Path(p).resolve(),[root,parent,teacher]);root.mkdir(exist_ok=False)
+    for n in ['inputs','logs','reports','snapshot']:(root/n).mkdir()
+    p=json.loads((parent/'protocol.json').read_text());fm=json.loads((parent/'features/completion.json').read_text())
+    if fm['status']!='complete':raise ValueError('Parent predictions incomplete')
+    for n,h in [('features/completed.jsonl',fm['journal_sha256']),('features/parameters/completed.jsonl',fm['parameter_journal_sha256'])]:
+        if sha256(parent/n)!=h:raise ValueError('Parent parameters changed')
+    source=json.loads((teacher/'execution.json').read_text())
+    if source['status']!='completed' or source['failures'] or source['limited_run']:raise ValueError('DCA source incomplete')
+    if sha256(teacher/'fit_tasks.json')!=source['fit_tasks_sha256']:raise ValueError('DCA fit provenance changed')
+    task_by_unit={}
+    for task in json.loads((teacher/'fit_tasks.json').read_text()):
+        for r in task['records']:task_by_unit[r['panel']+':'+r['DMS_id']]=task
+    index={x['panel']+':'+x['DMS_id']:x for x in source['completed']};binding={};groups={}
+    for n in ['records.json','units.csv','epistasis_records.json']:
+        if sha256(parent/'inputs'/n)!=p['inputs'][n]:raise ValueError('Cohort changed')
+        shutil.copyfile(parent/'inputs'/n,root/'inputs'/n)
+    original=json.loads((parent/'inputs/context_by_unit.json').read_text());records=json.loads((root/'inputs/records.json').read_text());covered=0
+    for r in records:
+        alias=r['panel'].removesuffix('_single')+':'+r['DMS_id'];entry=index.get(alias)
+        if entry:
+            task=task_by_unit[alias]
+            if task['reference']!=r['target_seq']:raise ValueError('DCA reference mismatch')
+            for path,h in [(entry['tables_path'],entry['tables_sha256']),(task['msa'],task['msa_sha256']),(task['pdb'],task['pdb_sha256'])]:
+                if sha256(path)!=h:raise ValueError('DCA input/parameters changed')
+            covered+=1
+        elif r['panel'] in ['megascale','multipoint','proteingym']:
+            raise ValueError('A multisite unit lacks its declared DCA table')
+        key=hashlib.sha256((original[r['id']]+'|'+(entry['tables_sha256'] if entry else 'no_teacher')).encode()).hexdigest()
+        groups.setdefault(key,dict(key=key,parent_context=original[r['id']],teacher=entry,length=len(r['target_seq'])))
+        binding[r['id']]=key
+    atomic_json(root/'inputs/contexts.json',groups);atomic_json(root/'inputs/context_by_unit.json',binding)
+    candidates=['current','mixed_dca','dca_couplings','fixed_marginal']
+    atomic_json(root/'inputs/candidates.json',[dict(name=n,unary=None,unary_scale=0.,pair=None,pair_scale=0.,absolute_full=n+'_full',absolute_pair=n+'_pair') for n in candidates])
+    eligible=sorted([g for g in groups.values() if g['teacher']],key=lambda g:(g['length'],g['key']));probes=[eligible[i]['key'] for i in [0,len(eligible)//2,len(eligible)-1]]
+    atomic_json(root/'protocol.json',dict(time=time.time(),parent=str(parent),teacher=str(teacher),primary='mixed_dca',weight=.5,
+        contexts=len(groups),units=len(records),teacher_covered_units=covered,engineering_contexts=probes,
+        construction='Union of full canonical pair graphs;mix WT-anchored pair cycles equally;all RMS+IDP single effects preserved',
+        fallback='No existing matching DCA model:retain complete parent potential;all multisiteunits require DCA;missing native-single contexts are recorded',
+        controls='current=existingRMS+IDP;dca_couplings=100%DCAJwithsamefixedsingles;not nativeDCAfullscore',
+        score_direction='Higher compatibility preferred;external lower-energy tables are negated once',
+        supervision='NaturalMSA/structureDCAfitonly;fixedweight0.5;nostabilitylabelsfortrainingorcoefficients',
+        independent_confirmation=False,paper_before=p['paper_before'],inputs={f.name:sha256(f) for f in (root/'inputs').iterdir()},
+        parent_protocol_sha256=sha256(parent/'protocol.json'),parent_features_sha256=sha256(parent/'features/completion.json'),
+        teacher_execution_sha256=sha256(teacher/'execution.json'),teacher_tasks_sha256=sha256(teacher/'fit_tasks.json')))
+    shutil.copyfile(__file__,root/'snapshot'/Path(__file__).name)
+    print(json.dumps(dict(units=len(records),contexts=len(groups),covered_units=covered)),flush=True)
+
+
+@torch.no_grad()
+def infer(root,engineering=False):
+    root=Path(root);p=json.loads((root/'protocol.json').read_text());parent=Path(p['parent']);torch.set_num_threads(2)
+    if sha256(parent/'protocol.json')!=p['parent_protocol_sha256'] or sha256(parent/'features/completion.json')!=p['parent_features_sha256']:raise ValueError('Parent changed')
+    for n,h in p['inputs'].items():
+        if sha256(root/'inputs'/n)!=h:raise ValueError('Frozen input changed')
+    params={x['context']:x for x in map(json.loads,(parent/'features/parameters/completed.jsonl').read_text().splitlines())}
+    features={x['id']:x for x in map(json.loads,(parent/'features/completed.jsonl').read_text().splitlines())}
+    contexts=json.loads((root/'inputs/contexts.json').read_text());bindings=json.loads((root/'inputs/context_by_unit.json').read_text());groups=defaultdict(list)
+    for r in json.loads((root/'inputs/records.json').read_text()):groups[bindings[r['id']]].append(r)
+    out=root/('engineering' if engineering else 'features');out.mkdir(exist_ok=False);(out/'parameters').mkdir();keys=p['engineering_contexts'] if engineering else sorted(contexts)
+    maximum=0.;canonical=0;count=0;start=time.time()
+    for number,key in enumerate(keys,1):
+        context=contexts[key];entry=params[context['parent_context']]
+        current=StaticPottsPredictor.from_export(entry['path'],expected_sha256=entry['sha256'],field_key='rms_idp_field');teacher=context['teacher']
+        if teacher:
+            if sha256(teacher['tables_path'])!=teacher['tables_sha256']:raise ValueError('DCA table changed')
+            with np.load(teacher['tables_path']) as z:
+                external=PottsEnergyTables(z['unary'].copy(),z['pair'].copy(),z['edge_src'].copy(),z['edge_dst'].copy(),np.ones(len(current.native),bool),0.)
+            dca=compatibility_tables(external)
+        else:dca=current.tables
+        mixed=mix_fixed_singles(current.tables,dca,current.native,.5);only=mix_fixed_singles(current.tables,dca,current.native,1.)
+        phi=table_terms(current.tables,current.native,set())[0]
+        np.testing.assert_array_equal(table_terms(mixed,current.native,set())[0],phi)
+        canonical+=len(current.native)*20
+        wanted=set(zip(dca.source.tolist(),dca.target.tolist()));_,dc,di,dj=table_terms(dca,current.native,wanted)
+        all_pairs=set(zip(mixed.source.tolist(),mixed.target.tolist()));mp,mc,mi,mj=table_terms(mixed,current.native,all_pairs)
+        for r in groups[key]:
+            if sha256(r['input_csv'])!=r['input_sha256']:raise ValueError('Variant input changed')
+            frame,offsets=selected_frame(r,labels=False);variants=[mutation_tokens(str(m),current.reference,allow_noop=True) for m in frame.mutant];old=features[r['id']]
+            if sha256(old['path'])!=old['sha256']:raise ValueError('Parent score changed')
+            with np.load(old['path']) as z:
+                np.testing.assert_array_equal(offsets,z['source_offsets']);arrays={n:z[n].copy() for n in ['source_offsets','effective_order','native_full','native_pair_correction','fixed_marginal_full','fixed_marginal_pair']}
+                full=z['rms_idp_full'].copy();pair=z['rms_idp_pair'].copy()
+            dca_pair=sparse_scores(variants,np.zeros_like(phi),dc,di,dj)[1]
+            mixed_pair=.5*(pair+dca_pair);mixed_full=full+.5*(dca_pair-pair)
+            u,j=sparse_scores(variants,mp,mc,mi,mj);error=float(max(np.max(np.abs(u+j-mixed_full),initial=0),np.max(np.abs(j-mixed_pair),initial=0)));maximum=max(maximum,error)
+            if error>1e-10:raise ValueError('Compiled coupling ensemble differs from frozen-vector construction')
+            one=arrays['effective_order']<=1;np.testing.assert_array_equal(mixed_full[one],full[one])
+            arrays.update(current_full=full,current_pair=pair,mixed_dca_full=mixed_full,mixed_dca_pair=mixed_pair,dca_couplings_full=full+dca_pair-pair,dca_couplings_pair=dca_pair)
+            path=out/(hashlib.sha256(r['id'].encode()).hexdigest()+'.npz')
+            with path.open('xb') as f:np.savez_compressed(f,**arrays)
+            append_json(out/'completed.jsonl',dict(id=r['id'],path=str(path),sha256=sha256(path),context=key,teacher_available=bool(teacher),labels_loaded=False));count+=1
+        path=out/'parameters'/(key+'.npz')
+        with path.open('xb') as f:np.savez_compressed(f,field=mixed.field.numpy(),pair=mixed.pair.numpy(),source=mixed.source.numpy(),target=mixed.target.numpy(),mask=mixed.mask.numpy(),native=current.native.numpy(),dca_only_field=only.field.numpy(),dca_only_pair=only.pair.numpy())
+        append_json(out/'parameters/completed.jsonl',dict(context=key,path=str(path),sha256=sha256(path),parent=entry,teacher=teacher,length=len(current.native)))
+        atomic_json(out/'state.json',dict(status='compiling',contexts=number,total=len(keys),units=count,time=time.time()))
+    done=dict(status='complete',engineering=engineering,contexts=len(keys),units=count,canonical_single_states=canonical,max_parameter_replay_error=maximum,experimental_labels_loaded=False,seconds=time.time()-start,
+        journal_sha256=sha256(out/'completed.jsonl'),parameter_journal_sha256=sha256(out/'parameters/completed.jsonl'))
+    atomic_json(out/'completion.json',done);atomic_json(out/'state.json',done);print(json.dumps(done),flush=True)
+
+
+def evaluate(root):
+    root=Path(root);p=json.loads((root/'protocol.json').read_text());done=json.loads((root/'features/completion.json').read_text())
+    if done['status']!='complete' or done['engineering'] or done['units']!=p['units'] or sha256(root/'features/completed.jsonl')!=done['journal_sha256']:raise ValueError('Incomplete inference')
+    receipts={x['id']:x for x in map(json.loads,(root/'features/completed.jsonl').read_text().splitlines())};specs=json.loads((root/'inputs/candidates.json').read_text())
+    out=root/'analysis';out.mkdir(exist_ok=False);atomic_json(out/'prediction_lock.json',dict(time=time.time(),features_sha256=sha256(root/'features/completion.json')));frames=[]
+    for split in ['development','assessment']:
+        per=calculate(root,split,receipts,specs);per.to_csv(out/(split+'_per_unit.csv'),index=False);frames.append(per)
+    per=pd.concat(frames,ignore_index=True);blocks,summary=summarize(per.assign(split='all_exploratory'));blocks.to_csv(out/'all_blocks.csv',index=False);summary.to_csv(out/'all_summary.csv',index=False)
+    rows=[]
+    for block,part in per.groupby('block'):
+        for target,_ in part.groupby(['kind','order','energy_group']):rows.append(dict(block=block,**paired_interval(part,'mixed_dca','current',target)))
+    pd.DataFrame(rows).to_csv(out/'contrasts.csv',index=False);table=focus(blocks,'all_exploratory');table.to_csv(root/'reports/focus.csv',index=False)
+    lines=['# Equal-weight mixing of explicit DCA couplings','','Mix RMS+IDP and native-MSA StructureDCA[RSA] couplings at fixed weight 0.5 while preserving the complete single-site effects. No label fitting or per-protein selection.',
+        'The dca_couplings control retains the same single-site terms and uses 100% DCA couplings. It differs from native full StructureDCA scoring. Single-site contexts without a frozen DCA model retain the original potential; all multisite units require DCA parameters.','',
+        '|Candidate|MegaScale single|MegaScale double|Other ddG >=3|epsilon|Tm >=3|dTm >=3|','|---|---:|---:|---:|---:|---:|---:|']
+    cols=['MegaScale_single','MegaScale_double','other_ddG_higher','MegaScale_epsilon','Tm_higher','dTm_higher']
+    for row in table.to_dict('records'):lines.append('|'+row['candidate']+'|'+'|'.join(f'{row[c]:.6f}' for c in cols)+'|')
+    lines+=['','Difference intervals are in analysis/contrasts.csv; they exclude multiple-testing correction and seed variation.']
+    (root/'reports/Results.md').write_text('\n'.join(lines)+'\n')
+    for path,h in p['paper_before'].items():
+        if sha256(path)!=h:raise ValueError('Formal manuscript changed')
+    atomic_json(out/'completion.json',dict(status='complete',time=time.time(),units=p['units'],paper_unchanged=True,files={f.name:sha256(f) for f in out.iterdir() if f.is_file()},SOTA_achieved=False))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('command',choices=['prepare','infer','evaluate']);parser.add_argument('--root',required=True);parser.add_argument('--parent');parser.add_argument('--teacher');parser.add_argument('--engineering',action='store_true');a=parser.parse_args()
+    try:
+        if a.command=='prepare':prepare(a.root,a.parent,a.teacher)
+        elif a.command=='infer':infer(a.root,a.engineering)
+        else:evaluate(a.root)
+    except BaseException as exc:
+        if Path(a.root).exists():append_json(Path(a.root)/'failures.jsonl',dict(time=time.time(),stage=a.command,engineering=a.engineering,error=repr(exc)))
+        raise

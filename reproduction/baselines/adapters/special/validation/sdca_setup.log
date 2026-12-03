@@ -1,0 +1,56 @@
+Collecting littlecsv
+  Downloading littlecsv-1.0.6-py3-none-any.whl.metadata (2.9 kB)
+Downloading littlecsv-1.0.6-py3-none-any.whl (12 kB)
+Installing collected packages: littlecsv
+Successfully installed littlecsv-1.0.6
+running build_ext
+building 'structuredca.dca_model.dca_solvers.plmdca.lib_plmdcaBackend' extension
+creating /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/lbfgs/lib
+x86_64-linux-gnu-g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -fPIC -Istructuredca/dca_model/dca_solvers/plmdca/include/ -Istructuredca/dca_model/dca_solvers/plmdca/lbfgs/include/ -I/usr/include/python3.12 -c structuredca/dca_model/dca_solvers/plmdca/lbfgs/lib/lbfgs.cpp -o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/lbfgs/lib/lbfgs.o -std=c++17 -O3
+x86_64-linux-gnu-g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -fPIC -Istructuredca/dca_model/dca_solvers/plmdca/include/ -Istructuredca/dca_model/dca_solvers/plmdca/lbfgs/include/ -I/usr/include/python3.12 -c structuredca/dca_model/dca_solvers/plmdca/plmdca.cpp -o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/plmdca.o -std=c++17 -O3
+x86_64-linux-gnu-g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -fPIC -Istructuredca/dca_model/dca_solvers/plmdca/include/ -Istructuredca/dca_model/dca_solvers/plmdca/lbfgs/include/ -I/usr/include/python3.12 -c structuredca/dca_model/dca_solvers/plmdca/plmdcaBackend.cpp -o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/plmdcaBackend.o -std=c++17 -O3
+x86_64-linux-gnu-g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall -shared -Wl,-O1 -Wl,-Bsymbolic-functions /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/lbfgs/lib/lbfgs.o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/plmdca.o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/build/structuredca/dca_model/dca_solvers/plmdca/plmdcaBackend.o -L/usr/lib/x86_64-linux-gnu -o /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies/structuredca/dca_model/dca_solvers/plmdca/lib_plmdcaBackend.cpython-312-x86_64-linux-gnu.so -O3
+SOURCE /cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/StructureDCA-95f70b5c9eb70e0c28b8bd76725129bce4909a72
+pyproject.toml 
+# Pip Build Setup --------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Pip Package Metadata ---------------------------------------------------------
+[project]
+name = "structuredca"
+version = "1.1.1"
+description = "Structure-Informed Direct Couplings Analysis."
+readme = "README.md"
+authors = [
+  { name = "Matsvei Tsishyn", email = "matsvei.tsishyn@protonmail.com" },
+  { name = "Hugo Talibart",   email = "hugo.talibart@protonmail.com"   }
+]
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy",
+  "biopython>=1.75",
+  "littlecsv",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "Programming Language :: C",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Bio-Informatics"
+]
+urls = { Homepage = "https://github.com/3BioCompBio/StructureDCA" }
+
+# Entry Points for CLI ---------------------------------------------------------
+[project.scripts]
+structuredca = "structuredca.cli:main"
+
+# Setup pip Package ------------------------------------------------------------
+# this finds all the python packages recursively
+[tool.setuptools]
+packages = { find = {} }
+
+{"url": "https://codeload.github.com/3BioCompBio/StructureDCA/tar.gz/95f70b5c9eb70e0c28b8bd76725129bce4909a72", "archive_sha256": "cd92b28da117253398c8d510c3aac4c59403825398215fdd4a710392cbfbfa16", "source_root": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies", "identity": {"host": "pro6000-2", "pid": 1032798, "start_ticks": "526964173", "comm": "NecTo-SDCA-Set", "argv": ["/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/.runtime/bin/NecTo-SDCA-Set", "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/setup_sdca.py"]}, "cpp_extensions": [{"path": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies/structuredca/dca_model/dca_solvers/plmdca/lib_plmdcaBackend.cpython-312-x86_64-linux-gnu.so", "sha256": "aba9ad8c9b18b63d58c42267989fa3ff3d485550f6e35116d1bc6617efe94baa"}]}

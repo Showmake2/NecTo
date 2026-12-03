@@ -1,5 +1,0 @@
-﻿group,points,observations,weighted_SPCC,blocks
-full_chain_set_not_sampled,123,4033,0.4282213517091829,46
-no_exact_chain_sampled,55,1361,0.39583471719691804,26
-mutation_chain_not_sampled,130,2361,0.45308899512919165,36
-mutation_chain_no_hit,9,56,0.5050324609995438,3

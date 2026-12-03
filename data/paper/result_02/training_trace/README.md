@@ -1,0 +1,11 @@
+# Original optimizer-step training telemetry
+
+These two gzip CSV files contain **all 150,000 optimization-step records** for the original BB150k run and the homology-filtered run, with a column subset of their actual `training.jsonl` files. They contain individual step values, not the 15 previously saved window means. Original float-token text is retained; the original per-step microbatch identities, hashes and timing/memory fields were omitted from this compact export. Full JSONL identities, byte counts and prefix hashes are in `provenance.json`.
+
+The original run's full JSONL contains 200,000 steps. Only its contiguous first 150,000 steps are exported. The filtered JSONL contains exactly 150,000 steps. Both original complete-file SHA256 values were checked against the historical source receipts before export.
+
+The figure uses the logged **`loss`** field, calculated as `nll + 0.0001 * reg`. The plot's historical NLL label therefore includes the small all-K regularization contribution. Reproduction preserves that selected field and separately reports pure `nll`, raw `reg` and the weighted penalty. It does not substitute another loss field to obtain a preferred number.
+
+For each non-overlapping 10,000-step interval, use an arithmetic mean with equal weight for every global optimizer step. The source writer has already gathered every rank's microbatches in global order. Each step's `nll` is the sum of microbatch NLL values weighted by their structure count divided by 16; `reg` sums regularizer numerators divided by the global regularizer denominator. Each JSONL row is one globally merged update. Do not average rank records again or weight steps by their different numbers of masked targets. Both groups' pinned original rank drivers and the shared `ddp_update.py` are included to inspect this contract.
+
+Run the normal Result 2 numerical-replay command. The `training_trace` function in `reproduction/results/result_02.py` verifies 150,000 unique contiguous steps, rank metadata, 16 structures per update, the per-step objective identity and all 30 figure means. It writes `training_trace_window_means.csv` and `training_trace_recalculation.json` in the chosen output directory. This calculation reads saved training telemetry and starts no training or model forward.

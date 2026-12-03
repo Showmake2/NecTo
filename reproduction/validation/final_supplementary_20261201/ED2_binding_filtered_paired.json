@@ -1,0 +1,12 @@
+{
+  "original": 0.4306204625639219,
+  "filtered": 0.40935529473400983,
+  "delta": -0.02126516782991211,
+  "ci_low": -0.03877984791042174,
+  "ci_high": 0.000625039833875291,
+  "backgrounds": 255,
+  "observations": 5089,
+  "related_blocks": 65,
+  "replicates": 10000,
+  "seed": 20261104
+}

@@ -1,0 +1,21 @@
+{
+  "url": "https://codeload.github.com/3BioCompBio/StructureDCA/tar.gz/95f70b5c9eb70e0c28b8bd76725129bce4909a72",
+  "archive_sha256": "cd92b28da117253398c8d510c3aac4c59403825398215fdd4a710392cbfbfa16",
+  "source_root": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies",
+  "identity": {
+    "host": "pro6000-2",
+    "pid": 1032798,
+    "start_ticks": "526964173",
+    "comm": "NecTo-SDCA-Set",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/.runtime/bin/NecTo-SDCA-Set",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/setup_sdca.py"
+    ]
+  },
+  "cpp_extensions": [
+    {
+      "path": "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/.runtime/sdca/dependencies/structuredca/dca_model/dca_solvers/plmdca/lib_plmdcaBackend.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "aba9ad8c9b18b63d58c42267989fa3ff3d485550f6e35116d1bc6617efe94baa"
+    }
+  ]
+}

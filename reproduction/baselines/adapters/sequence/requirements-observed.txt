@@ -1,0 +1,18 @@
+# Observed author-server package versions; not a cross-platform lock.
+# See README: install matching torch/CUDA geometric wheels separately.
+torch==2.8.0+cu128
+fair-esm==2.0.0
+transformers==4.46.3
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.2.3
+biopython==1.85
+biotite==1.4.0
+torch-geometric==2.6.1
+torch-scatter==2.1.2+pt28cu128
+torch-cluster==1.6.3+pt28cu128
+scikit-learn==1.6.1
+joblib==1.6.0
+einops==0.8.2
+opt-einsum==3.4.0
+omegaconf==2.3.1

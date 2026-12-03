@@ -1,0 +1,29 @@
+{
+  "structure": "117E",
+  "queries": 258,
+  "checkpoint": 150000,
+  "device": "cpu",
+  "reference_comparison": {
+    "num": {
+      "finite_mask_equal": true,
+      "max_abs_error": 1.0728836059570312e-06,
+      "passed": true
+    },
+    "den": {
+      "finite_mask_equal": true,
+      "max_abs_error": 1.650303602218628e-06,
+      "passed": true
+    },
+    "share": {
+      "finite_mask_equal": true,
+      "max_abs_error": 2.317379754979143e-06,
+      "passed": true
+    },
+    "wt_signed": {
+      "finite_mask_equal": true,
+      "max_abs_error": 1.0728836059570312e-06,
+      "passed": true
+    }
+  },
+  "passed": true
+}

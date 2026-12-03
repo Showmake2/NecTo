@@ -1,0 +1,17 @@
+{
+  "observations": 5089,
+  "backgrounds": 255,
+  "ID_LF_sha256": "8067520cffd53938912e6ad2ed6265430be3fc9187e8cb17529618fd80731560",
+  "SPCC_weighted": 0.4306204625639219,
+  "PCC_z": 0.44444020657033245,
+  "RMSE_z": 1.0540965737821821,
+  "coordinate_sha256": "8e8b47fc5766bf9fde7dac6e57b204c4fbe1e0a8bc92c7c0101be9629eb750ca",
+  "model_forward": 0,
+  "inputs": {
+    "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/result3/components/component.csv": "c7189076021ac581085b2691dfd4af63e8e33b57e715e17f80e51fa80458fb02",
+    "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_baseline_scores.csv.gz": "42975e157d77684b3859f03ee4b7f108f3f331e5316f78485482ba2a148e4553",
+    "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/inputs/reference/PPI_labels.csv": "87dab1b6bf699c028d2acbeab05ce3c047491be100ab5184744c053c11fb31fc",
+    "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/code/aggregation/NecTo_BB150k_component_statistics.py": "f30d1f93d1fa3528098175ea3f30706da8726f6812c73bc9dbd79d94dc635fa8",
+    "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/code/math_source/run.py": "c44e0d069cf03b577fd0e51acafe26ab25dea1dc41c67a11201770e597ebab81"
+  }
+}

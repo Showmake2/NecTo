@@ -1,0 +1,100 @@
+{
+  "result": 2,
+  "execution": "frozen_prediction_reanalysis",
+  "model_forward": 0,
+  "folding": {
+    "observations": 366334,
+    "PCC_z": 0.6643924667252452,
+    "RMSE_z": 0.8192771610081131,
+    "backgrounds": 664,
+    "weighted_SPCC": 0.6667397800386716,
+    "score_source": "raw frozen Full_interaction scores joined by unit_id",
+    "supplementary": {
+      "numerical_panels": [
+        "ED1",
+        "ED3b/e folding"
+      ],
+      "source_weighting_rows": 16,
+      "homology_bins": 4,
+      "maximum_reference_error": 4.440892098500626e-16
+    }
+  },
+  "homology_filtered_folding": {
+    "replicates": 5000,
+    "blocks": 295,
+    "seed": 20261029,
+    "paired_difference": -0.008994661535018293
+  },
+  "binding": {
+    "observations": 5089,
+    "PCC_z": 0.4444402065703324,
+    "RMSE_z": 1.0540965737821821,
+    "backgrounds": 255,
+    "weighted_SPCC": 0.4306204625639219,
+    "supplementary": {
+      "numerical_panels": [
+        "ED2 binding endpoint",
+        "ED3 binding identity bins"
+      ],
+      "maximum_reference_error": 1.1102230246251565e-16
+    }
+  },
+  "self_energy_ablations": {
+    "curve_points": 90,
+    "paired_endpoint_contrasts": 6,
+    "source": "per-background correlations, not saved final curve means"
+  },
+  "training_trace": {
+    "execution": "unaggregated_training_telemetry_reanalysis",
+    "model_forward": 0,
+    "training_updates_executed": 0,
+    "window_updates": 10000,
+    "windows_per_arm": 15,
+    "selected_figure_field": "loss",
+    "objective": "nll + 0.0001 * reg",
+    "pure_nll_reported_separately": true,
+    "reduction": "Equal weight per global optimization step after the original cross-rank structure-weighted merge; no second rank or target-count weighting.",
+    "source_column_subset": true,
+    "files": [
+      {
+        "arm": "original",
+        "rows": 150000,
+        "global_optimizer_steps": 150000,
+        "selected_figure_field": "loss",
+        "source_jsonl_sha256": "a7ccb4ae92c21de963baf40b3ef6d9225b0b44419ea5267b252fe655a572b254",
+        "source_prefix_sha256": "723e4745b4820167a7086774bdb360b8453a427fbeb5a2e6fea0323b1863efcf",
+        "export_sha256": "88960720f67d064bd955f9a010e91f89f5a89d4ca00da3b2175ba618c924b3d6",
+        "distributed_world_sizes": [
+          2
+        ],
+        "distributed_working_ranks": [
+          2
+        ],
+        "maximum_step_objective_reconstruction_error": 0.0,
+        "maximum_figure_window_error": 0.0
+      },
+      {
+        "arm": "filtered",
+        "rows": 150000,
+        "global_optimizer_steps": 150000,
+        "selected_figure_field": "loss",
+        "source_jsonl_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+        "source_prefix_sha256": "29da83f4ebb4a65ee8b12662ddff623e7bf722ea51989f4cbbd56c3180ed0404",
+        "export_sha256": "62b4334790549f627a65d34340560facc124274f997d27263c6318b4db730c48",
+        "distributed_world_sizes": [
+          2
+        ],
+        "distributed_working_ranks": [
+          2
+        ],
+        "maximum_step_objective_reconstruction_error": 0.0,
+        "maximum_figure_window_error": 0.0
+      }
+    ]
+  },
+  "all_main_figure_numeric_panels_reproduced": true,
+  "all_paper_panels_reproduced": false,
+  "remaining": "Numerical reanalysis covers current ED1 source/readout/weighting sensitivities, ED2 original-filtered curves and paired endpoints, ED3 identity bins and ED4 binding source/order statistics. Training trace means are rebuilt from raw steps. External baseline model reruns, redoing sequence-alignment searches and Office artwork rendering are distinct execution stages; none is required to regenerate these numerical panels from the bundled frozen inputs.",
+  "supplementary_numeric_scope_verified": "reproduction/validation/numerical_coverage_20261201.json",
+  "coverage_note": "All current statistical numerical panels for this result are recalculated from bundled raw site/contact/atom or per-background records. Experimental, external annotation, model rerun and Office rendering stages are separate."
+}

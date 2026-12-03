@@ -1,0 +1,360 @@
+{
+  "state": "passed",
+  "own_models_only": true,
+  "checkpoint_count": 48,
+  "models": {
+    "filtered": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "sha256": "614325b4f0fe9b21664c14271a9237269c55cab798b9010b9edb6e0f565be40b",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 10000,
+          "sha256": "09755f882e98e40c44924861a670a391185958069906e040c5ea7b61013f0329",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 20000,
+          "sha256": "a1a065555dc439447560ff380d198cbcb5580d19d2f8fd56e3cf4bf2ec3c4567",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 30000,
+          "sha256": "84d4261fe584bb6917e2c8ab60d015654b10f752140e6f711ecaa9ccd095598a",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 40000,
+          "sha256": "bbb8bfb96f98470a0402e549532f29c0cdcce9de1363be7a9f23c4bee1c0d0de",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 50000,
+          "sha256": "18521cea14bb136d37287828554d6cff24225d9db5347202c59c529b47a78692",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 60000,
+          "sha256": "85222532f6ed603713a9d2419ac422be2d773b0dc50512b97d4cf842bffa6a0b",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 70000,
+          "sha256": "087f7668ec5e3f8808337294947d5ec765153a48ced68cdb7d7c82769820c126",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 80000,
+          "sha256": "25a89f4e042c813888833a77e00219f3c987792d91705b8f5838aa46aa4a0297",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 90000,
+          "sha256": "63e66ad05842b53a70d54a7cafa4adbe9475c17e4225361126f683c777e2312f",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 100000,
+          "sha256": "6235c295569e54c0d777de7190755b590ce910cd64e9516cf4eca301b489ef70",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 110000,
+          "sha256": "df1280939b676a8fb9eb2d28b9779bfcd940b79ab0d2e58a52d11956ca852245",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 120000,
+          "sha256": "7471be79eeeea229e0be5548e83bff9f592f449060fe35ac7dc0b0d9e778ce83",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 130000,
+          "sha256": "43f1316a099536b74ef9524af615c2e8255bcfe95b64b3ffdb455248cad8d1a5",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 140000,
+          "sha256": "caca24911512277ff91c0affe9bbd52a0e1d96056d42cb511f63f728e6c858bd",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 150000,
+          "sha256": "c17a3c4ddc9c91c400ec8bf130b5dee3d5564d00f52be87ba65334fa6a233e85",
+          "state_tensors": 209,
+          "strict_load": true,
+          "all_finite": true
+        }
+      ],
+      "parameters": 8123469
+    },
+    "node": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "sha256": "ba3f0143b43ffe4601ab202c95be9bee997f3d0a7190810bc1b175a6773d4836",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 10000,
+          "sha256": "be7e02689f228d89413968884553f0d91d98c2d7ade3c35fc18c9f8839944cb6",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 20000,
+          "sha256": "beab85cafbc78060b5c296dea3459ec16edeca39f23dd6daf14a1a3be729219f",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 30000,
+          "sha256": "038bf59f9ccad357b66c3305e44390987059292193500edba5d1da79990d5e91",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 40000,
+          "sha256": "3094c8738aa1d70e075f1e4bcef4989a312d73e58e7a7a5f7661126228596862",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 50000,
+          "sha256": "fa60e83b17705ad52fbab7bc716da7972ff5f44c225cc9138c530d561a144f2b",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 60000,
+          "sha256": "c23a6ab2fead9f04b206fad902688a5aa7fe4f58b1df7d1e776ae813681faae9",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 70000,
+          "sha256": "77e79e819b288118f725ed0863e191c0f408ff56675c986ed5222b1b8541fb2f",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 80000,
+          "sha256": "055702d7a3bc321df0e442677d20e8fbc6e09c1c3f61e398a8c97ed0e4b04ca1",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 90000,
+          "sha256": "4651d6f69079e74322a7f7ad1210a8cbad79e4a196c3237ba9afa16f33ed4f00",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 100000,
+          "sha256": "2aa99386dd46951f850fc2cb8bc70d1af17f97abebf4a6eb7df2ba71dd3b4319",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 110000,
+          "sha256": "53f11699a36004109a9d6f920fa4832324c5d8c14482afd7d1e3ab7ddd514066",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 120000,
+          "sha256": "2cc7a515066cbc62dd61ef709fb46bdb8df78816b2a87eba47b7e624a3bfcc60",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 130000,
+          "sha256": "c588b1ab2ff6977e5e072476d046d92e9a43b7ae61d9aa0448d4d78c6896c0e7",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 140000,
+          "sha256": "715cb53b0bfcb21f1275523cee63a59bfe169ebab8c93e7cefadaaa08cfe1a26",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 150000,
+          "sha256": "0d8f2c7cf5ca3dc55589aa073a18449beb2edfba07e5269e77d4fd09137c416a",
+          "state_tensors": 122,
+          "strict_load": true,
+          "all_finite": true
+        }
+      ],
+      "parameters": 8048716
+    },
+    "none": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "sha256": "5d26bed2cfa3f4117bebe38d21690404a14ced51e1ad87afc65d8188b7e695d1",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 10000,
+          "sha256": "56f9f6420e8963b276d108135e730de47d16a1ed09036998fc3e7d4a0889a7e6",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 20000,
+          "sha256": "cc494b1984e2f132d053988c8a514b32a3d14abe1d23a1ff716fe49ddcd11acd",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 30000,
+          "sha256": "e891fb8f6f4a0676b46e9c4b47b7d9cdcbeda5deae8782b995d828c447f37f03",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 40000,
+          "sha256": "0ff1019b035751c3c5fc2f3236802336542c8a255224149930ebc0cb15b41fb3",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 50000,
+          "sha256": "81c54a47bf59e52bd6dfd9477e55e2a1fea75252af2feda932da283e632819ca",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 60000,
+          "sha256": "04084e4955b9ccbdda9905795d12edf8973d68fb510fe4528a29e984257222ef",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 70000,
+          "sha256": "ec0a9f4201f6af4a860562a78ee48f6eac5f9eacc25943fc7108b526e60a0cb3",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 80000,
+          "sha256": "296e10fa89d1ae689a845fc2f6feaffa681a9461b58cab5d24d0c5dceae3fc22",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 90000,
+          "sha256": "23583a55bc0d71614c491e1724ef052b60bfded7f60eba32fbc81a89bc2f7813",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 100000,
+          "sha256": "d3d4ea35032d6ff3a21686b20f9fed7277d075e5ded0b372cad97e4a5c64fbf9",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 110000,
+          "sha256": "a786c9fa42303ad4e5413168d9b974540bf762a9d6f25a63ffc0e312556e6646",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 120000,
+          "sha256": "14177f8f89cde0cc1777f6de81a10dad3d952dba597ff26a40c0fd5b7bef5e54",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 130000,
+          "sha256": "877664ea4b924c439696f38adf0d42371c8ff04a03197c12709f2718e66f486d",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 140000,
+          "sha256": "1318bfcfecd64f105413bbe20b82920c137f58a1e9966e298ba8533c21653df1",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        },
+        {
+          "step": 150000,
+          "sha256": "b01c0d50fab3bedae3d5765a030511ed8abbb70df449b200fe1adc1c4f492f92",
+          "state_tensors": 120,
+          "strict_load": true,
+          "all_finite": true
+        }
+      ],
+      "parameters": 8042296
+    }
+  },
+  "full_cohort_inference_repeated": false,
+  "training_repeated": false
+}

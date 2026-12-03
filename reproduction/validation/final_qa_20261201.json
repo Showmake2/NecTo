@@ -1,0 +1,1486 @@
+{
+  "schema": "NecTo-final-readonly-qa-v1",
+  "started_utc": "2026-11-30T16:52:23.448072+00:00",
+  "completed_utc": "2026-11-30T16:52:57.761491+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sealed_tree_written": false,
+  "evidence_directory": "evidence://author-filesystem/D:/%E6%96%87%E6%A1%A3/%E9%A1%B9%E7%9B%AE%E4%BB%BB%E5%8A%A1/ProteinPotts/work/NecTo-main-maintainer/final-qa",
+  "documents_checked": [
+    ".agents/skills/necto-reproduce/SKILL.md",
+    "AGENTS.md",
+    "code/auxiliary/README.md",
+    "code/README.md",
+    "code/training/README.md",
+    "code/training/source/native/adapter/D0_README_CN.md",
+    "code/training/source/native/adapter/D1_parallel_v2_README_CN.md",
+    "code/training/source/native/adapter/D1_v2_CHANGELOG_CN.md",
+    "code/training/source/native/adapter/PPI_exposure_README_CN.md",
+    "code/training/source/native/adapter/PPI_exposure_union_v3_README_CN.md",
+    "code/training/source/native/adapter/PPI_homolog_primitives_v2_README_CN.md",
+    "code/training/source/native/adapter/README_CN.md",
+    "code/training/source/native/training/README_CN.md",
+    "data/DATA_CARD.md",
+    "data/HOSTING.md",
+    "data/paper/result_02/training_trace/README.md",
+    "data/paper/result_03/inference/README.md",
+    "data/README.md",
+    "README.md",
+    "README.zh-CN.md",
+    "reproduction/baselines/README.md",
+    "reproduction/INFERENCE.md",
+    "reproduction/README.md",
+    "reproduction/REPRODUCTION_MAP.md",
+    "reproduction/result_02/README.md",
+    "reproduction/result_03/README.md",
+    "reproduction/result_04/README.md",
+    "reproduction/result_05/README.md",
+    "reproduction/validation/reviewer_qa.md",
+    "THIRD_PARTY_NOTICES.md",
+    "VALIDATION.md",
+    "web/README.md"
+  ],
+  "local_links_checked": 91,
+  "missing_links": [],
+  "documented_script_commands": [
+    {
+      "document": ".agents/skills/necto-reproduce/SKILL.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": ".agents/skills/necto-reproduce/SKILL.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/auxiliary/README.md",
+      "script": "code/auxiliary/run.py",
+      "exists": true,
+      "parser": "code/auxiliary/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/auxiliary/README.md",
+      "script": "code/auxiliary/run.py",
+      "exists": true,
+      "parser": "code/auxiliary/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/auxiliary/README.md",
+      "script": "code/auxiliary/run.py",
+      "exists": true,
+      "parser": "code/auxiliary/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/auxiliary/README.md",
+      "script": "code/auxiliary/run.py",
+      "exists": true,
+      "parser": "code/auxiliary/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/auxiliary/README.md",
+      "script": "code/auxiliary/run.py",
+      "exists": true,
+      "parser": "code/auxiliary/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "parser": "code/training/build_data_packages.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "parser": "code/training/build_data_packages.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "code/training/README.md",
+      "script": "code/training/build_data_packages.py",
+      "exists": true,
+      "parser": "code/training/build_data_packages.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "parser": "reproduction/infer_result03.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "parser": "reproduction/infer_result03.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/paper/result_03/inference/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "parser": "reproduction/infer_result03.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "NecTo-main/data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "NecTo-main/data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "data/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "web/check_health.py",
+      "exists": true,
+      "parser": "web/check_health.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "README.zh-CN.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/baselines/README.md",
+      "script": "reproduction/baselines/audit.py",
+      "exists": true,
+      "parser": "reproduction/baselines/audit.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/baselines/README.md",
+      "script": "reproduction/baselines/export_requests.py",
+      "exists": true,
+      "parser": "reproduction/baselines/export_requests.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/baselines/README.md",
+      "script": "reproduction/baselines/export_requests.py",
+      "exists": true,
+      "parser": "reproduction/baselines/export_requests.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "parser": "reproduction/infer.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "parser": "reproduction/infer.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "parser": "reproduction/infer.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/compare_predictions.py",
+      "exists": true,
+      "parser": "reproduction/compare_predictions.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_learning_curve.py",
+      "exists": true,
+      "parser": "reproduction/infer_learning_curve.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "parser": "reproduction/infer_result03.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "parser": "reproduction/infer_contacts.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "parser": "reproduction/infer_contacts.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/INFERENCE.md",
+      "script": "reproduction/infer_result05.py",
+      "exists": true,
+      "parser": "reproduction/infer_result05.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/README.md",
+      "script": "data/manage.py",
+      "exists": true,
+      "parser": "data/manage.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_02/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_02/README.md",
+      "script": "reproduction/infer.py",
+      "exists": true,
+      "parser": "reproduction/infer.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_03/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_03/README.md",
+      "script": "reproduction/infer_result03.py",
+      "exists": true,
+      "parser": "reproduction/infer_result03.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_04/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_04/README.md",
+      "script": "reproduction/infer_contacts.py",
+      "exists": true,
+      "parser": "reproduction/infer_contacts.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_05/README.md",
+      "script": "reproduction/run.py",
+      "exists": true,
+      "parser": "reproduction/run.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "reproduction/result_05/README.md",
+      "script": "reproduction/infer_result05.py",
+      "exists": true,
+      "parser": "reproduction/infer_result05.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/check_health.py",
+      "exists": true,
+      "parser": "web/check_health.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_test_web.py",
+      "exists": true,
+      "parser": "web/NecTo_test_web.py",
+      "unknown_flags": []
+    },
+    {
+      "document": "web/README.md",
+      "script": "web/NecTo_web.py",
+      "exists": true,
+      "parser": "web/src/necto_web/server.py",
+      "unknown_flags": []
+    }
+  ],
+  "compile_results": [
+    {
+      "path": "code/auxiliary/loader.py",
+      "source_sha256": "a90d47581158e0a185c0c2acfb23dc484ee962f43f78676b6b771a658e36bc73",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/run.py",
+      "source_sha256": "66a577c04b8065aff9a7d91d6ab7aceb0fd274131046de711335c78f1681cf79",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/factories/filtered/bb_excluded_factory.py",
+      "source_sha256": "b85fdbb114c87acfb0d135a8628c6fcc9a607e09a97b283bf47af9bf3fbe1283",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/factories/filtered/eval_factory.py",
+      "source_sha256": "0885ef1bbfc39671bc2162e7ad422582f42e8311110739869ec4a2d4a5fb515f",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/factories/site_ablation/h30_atom_bb_factory.py",
+      "source_sha256": "745098a84f448ea6dc0f10d14253268f10b02d6a926e0901885f3651663153a2",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/__init__.py",
+      "source_sha256": "edbf9826604bc06b0a7d9e1596db08baf56a583cdd94e2785ad514ef3c63c177",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/atom_head.py",
+      "source_sha256": "64cdc68c444ea168141ab92a3989343d0b0a0e0ff68f209f4bb65d9589fbf0eb",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/h30_parent.py",
+      "source_sha256": "0b77c87059adb9aa8e892b2d856380f35cf753217f55565cabc132d5de2fdf60",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/model.py",
+      "source_sha256": "3be122020c30b60b70780b6dd679c72855535bdced27f637ebe310aefdbfb14f",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/proxy_aabb_v3.py",
+      "source_sha256": "78d36a332bc039a2f6c4b813e3acee219054c42dd9796250183b641afde7a55e",
+      "passed": true
+    },
+    {
+      "path": "code/auxiliary/source/site_ablation/proxy_bmm.py",
+      "source_sha256": "98d6bae2fc5310c8a4f9dbeff97488d0a48098ee2d9e14c6e8fe056848ff1447",
+      "passed": true
+    },
+    {
+      "path": "code/src/candidates/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "path": "code/src/candidates/r2_atom_model_v1/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "path": "code/src/candidates/r2_atom_model_v1/atom_head.py",
+      "source_sha256": "e892a84d6ebbf4fe731c6dd72fd8f31ff2476229b89544c6a5b78793075719fb",
+      "passed": true
+    },
+    {
+      "path": "code/src/candidates/r2_atom_model_v1/model.py",
+      "source_sha256": "a13e6bbafc143fd89e5695717477bc56e070c7078b5bededb0d16d76d517dd9b",
+      "passed": true
+    },
+    {
+      "path": "code/src/evaluation/__init__.py",
+      "source_sha256": "2824b273c6c643073aadb0ce7be68e08688f97ae61ebb12aa1a5ff0be8ece65c",
+      "passed": true
+    },
+    {
+      "path": "code/src/evaluation/production_inputs.py",
+      "source_sha256": "61825bd6a5997698f4dcbe39e586844406288b3380a6d320621cd0e0fe967861",
+      "passed": true
+    },
+    {
+      "path": "code/src/evaluation/r1_scoring_v2.py",
+      "source_sha256": "da74eba6d7390228a98025ac4ed32627423eba26558dd32b2f28bcabcaab796c",
+      "passed": true
+    },
+    {
+      "path": "code/src/models/__init__.py",
+      "source_sha256": "846b2306b6db9d066d14be4033a991e2c202a560416248cde8f53eb0b381a5b9",
+      "passed": true
+    },
+    {
+      "path": "code/src/models/common_graph.py",
+      "source_sha256": "c011fce944f01c6204cd12f0fe7878c41b2ce2bb79561cf9cffd48700e4ecd62",
+      "passed": true
+    },
+    {
+      "path": "code/src/models/geometry.py",
+      "source_sha256": "7ea57e61e40b24efb7a34c36c61f5ab33241ed32ec71b5d6a803da9c1f51f0f9",
+      "passed": true
+    },
+    {
+      "path": "code/src/models/r1_bridge.py",
+      "source_sha256": "1ed323e6560ab4af92556fe93ba4049c62a1d83115928216e164d39481751d83",
+      "passed": true
+    },
+    {
+      "path": "code/src/models/self_net.py",
+      "source_sha256": "4f020c1d117a1cb02cf395acff980da5b9e8cd7d75afef623ae7ace600e90216",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/__init__.py",
+      "source_sha256": "89a8ce99f4958ff648100e9ad71708ed9ce20683248e17ad698f469f52e66f43",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/__main__.py",
+      "source_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/_vendor/__init__.py",
+      "source_sha256": "e2e92c8169fc44bc54ce7e3622edc88a2c37c237c8b4591e11bc7ed306c661d7",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/_vendor/proteinmpnn/__init__.py",
+      "source_sha256": "615868ee2a3ef73926c4a7028042e70a47964e6f5a9836ff6ae687dd24583a51",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/_vendor/proteinmpnn/protein_mpnn_utils.py",
+      "source_sha256": "74c8f9b7553422a7a0bbd705874844ee103c8926c2c96f154a87e0b824071e1b",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/api.py",
+      "source_sha256": "9416dd864d0d9fcb9b8aed1dd44dfe06a9c36b881e64356631ee199c1ac2ea18",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/base_model.py",
+      "source_sha256": "fa6b53c9c16dcac6e9f1595326654d91accb9c1056ce3eaa2f4d038bb25ba4e8",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/batch.py",
+      "source_sha256": "0c1e03ccd9749f695ff066761dfb1840a7a47698655f2f996954bc1efe7d3232",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/__init__.py",
+      "source_sha256": "edbf9826604bc06b0a7d9e1596db08baf56a583cdd94e2785ad514ef3c63c177",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/atom_head.py",
+      "source_sha256": "64cdc68c444ea168141ab92a3989343d0b0a0e0ff68f209f4bb65d9589fbf0eb",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/h30_parent.py",
+      "source_sha256": "0b77c87059adb9aa8e892b2d856380f35cf753217f55565cabc132d5de2fdf60",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/model.py",
+      "source_sha256": "422bfcf9845310d3b272701ef86d85c54550f5791c738564bdac64c3dfd83042",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/proxy_aabb_v3.py",
+      "source_sha256": "78d36a332bc039a2f6c4b813e3acee219054c42dd9796250183b641afde7a55e",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/proxy_bmm.py",
+      "source_sha256": "98d6bae2fc5310c8a4f9dbeff97488d0a48098ee2d9e14c6e8fe056848ff1447",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/scoring/__init__.py",
+      "source_sha256": "96ec02239aa5eaef623dfd57310e7c6a5c390de96d745ddc7bffddc7dceb9d67",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/scoring/readout.py",
+      "source_sha256": "ff2600e92347ca3b1cf1dd266dc093c743198c27613ee557a2f3010df2a4de46",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/scoring/scoring.py",
+      "source_sha256": "f47c19424bd6d5f443b0fd9193b4c22a418831a2d0ac5b4c0d613977ac57ab79",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/bb150k/scoring/selection.py",
+      "source_sha256": "8ac5b78b7a7160dadb05db5d0fe199234219d9e6c94cbf4ede23e5d0aa624d68",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/cli.py",
+      "source_sha256": "b18a4369d5117fd9c0bf5845771848560784a9820232b9598454e0fd4d0c3e89",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/identity.py",
+      "source_sha256": "fd01422fa57bf2a6e1ce934bcbe57f9eb834297c7325d5b8ec895d470fdf7065",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/pdb_reference.py",
+      "source_sha256": "fc4dd23760fca574dd2e9ef4631df3d434eaa73de491d716f4d086ae7719bc18",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/process.py",
+      "source_sha256": "621904c17016a33840c19926c5b7215961049573ba4861c454a87c86bdb6c60f",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/stability_reference.py",
+      "source_sha256": "961820270ed9669c70af7f8373c4dc11c0776697bb0ddfaad1d27f42115760b6",
+      "passed": true
+    },
+    {
+      "path": "code/src/necto/structures.py",
+      "source_sha256": "f93865537e97e836503402fc6f028624a6febe18e847e88391be7d298f1d3bb6",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/__init__.py",
+      "source_sha256": "0f016f566482204ace9c5844e5b9f9a7d63bca9a9d447a242e156e7e38fabd9a",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/arch.py",
+      "source_sha256": "ca5896a573c8f55dbefe92503aaea37548c2d0952d6735fa8668493df2802ee6",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/cim/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/cim/pottsenergy_adapter.py",
+      "source_sha256": "9b766acc3c0553960db03813dc61c9c51a568480209864e4f28c6100c1969e5c",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/core.py",
+      "source_sha256": "51c3e5dd8b421c8c76ff3d877c072588115fb66ad907c046bc9d6f23bfa11469",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/gauge.py",
+      "source_sha256": "645b17e4715d06e6a7146d9a41c732c4eaae901e0c0061e2258092cc8c42d04a",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/graph.py",
+      "source_sha256": "f718563fe6a59b41d139e8fa26dedc521da5e5ccb55df4e7a627dc1fc5c8bf90",
+      "passed": true
+    },
+    {
+      "path": "code/src/pottsenergy/ppi.py",
+      "source_sha256": "79b91ab1f10e7e5f66abba66107fad72b24e440565cc46dc778f9fd98e460058",
+      "passed": true
+    },
+    {
+      "path": "code/src/proteinpotts/__init__.py",
+      "source_sha256": "27278799176a2456d096fd6ea584976b49b568efcaab22041ee0c089840d9496",
+      "passed": true
+    },
+    {
+      "path": "code/src/proteinpotts/atoms.py",
+      "source_sha256": "39ff09f59a98a31a4541729a4aedd3b2d42e9779683bf3943d37b2e5b59429b1",
+      "passed": true
+    },
+    {
+      "path": "code/src/proteinpotts/data.py",
+      "source_sha256": "367770c8fd07d20f90c081f812e7deeda7880024e6cd74277a6eaf852f5107cf",
+      "passed": true
+    },
+    {
+      "path": "code/src/proteinpotts/features.py",
+      "source_sha256": "37deb37fb1517ee850a33d9a231e70b66b5a434d62eb02baf9957bcdc26dfe3c",
+      "passed": true
+    },
+    {
+      "path": "code/src/proteinpotts/upstream.py",
+      "source_sha256": "4266f1727ed4ab4563fc3f548bd5b1c92a21ff322dbe65a410d8b5a065229aa5",
+      "passed": true
+    },
+    {
+      "path": "code/tests/test_core.py",
+      "source_sha256": "ba5c983a4304d4410976e1d3d95d711cba7b48a7391be9b5f2fa1ff7bb49b70e",
+      "passed": true
+    },
+    {
+      "path": "code/training/build_data_packages.py",
+      "source_sha256": "56b1dd1d8c84bdc03e0b68039a8acd2189144fa97f2e23a1646c72d3a8b90eb8",
+      "passed": true
+    },
+    {
+      "path": "code/training/build_population_complement.py",
+      "source_sha256": "9fb7a27d41f175a00cbc140008d9a2e14c6bfae6b109c4b09edc461fb52373dc",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_A10/eval_factory_v2.py",
+      "source_sha256": "0936df0b74ff398651858761e51bdce0f21df876f0bc9c255c2af168a674ca5d",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_A10/factory.py",
+      "source_sha256": "c58ccb0157d647d88e86815fb3451382b9ec06b5c4acd7a8b869160ed189ea88",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_A10/NecTo_train_formal_atom.py",
+      "source_sha256": "ca15238e17cfa7627fb6b3a92d15ebb127192306e3de80ded284d74f94611d9d",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/__init__.py",
+      "source_sha256": "edbf9826604bc06b0a7d9e1596db08baf56a583cdd94e2785ad514ef3c63c177",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/atom_head.py",
+      "source_sha256": "64cdc68c444ea168141ab92a3989343d0b0a0e0ff68f209f4bb65d9589fbf0eb",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/h30_parent.py",
+      "source_sha256": "0b77c87059adb9aa8e892b2d856380f35cf753217f55565cabc132d5de2fdf60",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/model.py",
+      "source_sha256": "422bfcf9845310d3b272701ef86d85c54550f5791c738564bdac64c3dfd83042",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/proxy_aabb_v3.py",
+      "source_sha256": "78d36a332bc039a2f6c4b813e3acee219054c42dd9796250183b641afde7a55e",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/model/proxy_bmm.py",
+      "source_sha256": "98d6bae2fc5310c8a4f9dbeff97488d0a48098ee2d9e14c6e8fe056848ff1447",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/scoring/__init__.py",
+      "source_sha256": "96ec02239aa5eaef623dfd57310e7c6a5c390de96d745ddc7bffddc7dceb9d67",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/scoring/readout.py",
+      "source_sha256": "ff2600e92347ca3b1cf1dd266dc093c743198c27613ee557a2f3010df2a4de46",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/scoring/scoring.py",
+      "source_sha256": "f47c19424bd6d5f443b0fd9193b4c22a418831a2d0ac5b4c0d613977ac57ab79",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/scoring/selection.py",
+      "source_sha256": "8ac5b78b7a7160dadb05db5d0fe199234219d9e6c94cbf4ede23e5d0aa624d68",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/ddp_update.py",
+      "source_sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/eval_factory.py",
+      "source_sha256": "ff64f2ca786c2647e390b371ad9653e10a4133e9b6e8126898590831c03eb577",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/h30_atom_bb_factory.py",
+      "source_sha256": "9477f5b4661233b0d89b8d41aaaeb0de95df4a72c7f25d7aed6014aad8dda0c6",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/NecTo_H30_atom_bb_rank.py",
+      "source_sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/NecTo_launch_H30_atom_bb.py",
+      "source_sha256": "948174c88ca3143bf014dad6cbecced021259704700bc8cdbbfece598d46e955",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/formal_BB/train/NecTo_make_H30_atom_bb_config.py",
+      "source_sha256": "7aa92a8e4c98d4130cd4524687cf0fbabe6a60c833b447bfaab854b5b59a555a",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/d0_adapter.py",
+      "source_sha256": "fbb9496be4cd716fb2b36b3eaa4c826cb66999d84f1ec49580c543fd41d62878",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/legacy_pack.py",
+      "source_sha256": "cb0cc1676db2e5369aab016cf760ba53dac98642e65ba14c0330f7217cb32b34",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_audit_PPI_exposure.py",
+      "source_sha256": "09fb38d0e6c77bf61d3d790e6546068264051bb330272a955b416216012b8683",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_audit_PPI_exposure_v3.py",
+      "source_sha256": "9e6143d38149a1a3e9eba5b2873e12a5007aa5736b05199d6ae13f9e714d0bfa",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_PPI_homolog_primitives_v2.py",
+      "source_sha256": "e2c344cf0540b66f0a99dc085c78986a2f943d2d49d6d010e9ad613b38f427b8",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_PPI_homolog_search.py",
+      "source_sha256": "4c63fbdb7c03c5b401081321d645b2b785ee51f75a5141ea644212a87686a5a2",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_project_D0.py",
+      "source_sha256": "b7c7b07f7186576895875693db6e91ab4074eac98c9ecee943be3e738065c5ff",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_project_D1.py",
+      "source_sha256": "ea8af500f62d0c255d753220efbe12e57724445cbbd383ab7c922e8173f4fe9d",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_project_D1_exposure_subset.py",
+      "source_sha256": "1f81365dcc623342ddde1550c06dc04a7fcb98ce5753507bdbc40909b6d83b44",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_project_D1_parallel_v2.py",
+      "source_sha256": "ee71da05f6530538835ec9396439790aaa4af2e7f71c5f2bc37877f3291c954c",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/NecTo_project_D1_v2.py",
+      "source_sha256": "a7b7570e76acd31b580997d2b4f5606494cd67aa63ecd6fecaf061a462d4ba20",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/protein_adapter_v1.py",
+      "source_sha256": "c6e52749325c5b6bb3d42c3c9b606916d3b45cde4c7fb41235109b4487ab5dfd",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/protein_adapter_v2.py",
+      "source_sha256": "afb735d6cdf06e220d20222feefc386ed75e3563f42837209b28a3442ac0f4f6",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/adapter/protein_model_context_v1.py",
+      "source_sha256": "f8a8797ae16742ac8b1c5ef4bf07aa9d2cc583dc22c48da15f2a1cd925776e7b",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/monomers/monomer_interface.py",
+      "source_sha256": "35a1b65cbf5383262dd32717521bddbacd52fd2e13cbe64ee54c64670781b098",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/monomers/NecTo_monomers.py",
+      "source_sha256": "c78f8c8e98b000cf4e17ef9d6ffa1d44f7690912b9cd38d3ab75894746362cdb",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/monomers/NecTo_verify_monomers.py",
+      "source_sha256": "bbd0c3b82eda61c9967b4ab1e4f562374e7e8744e5a603491bcb6ad0a353f4a7",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/NecTo_entry.py",
+      "source_sha256": "8ada1b4639485b404685ff8e2a2034c853cd0672355876c80849cacdf950c24f",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/training/__init__.py",
+      "source_sha256": "09d087d90307879d664995ff1da7b02000d1b08af8ecb7aa05d80cef4be74073",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/training/factory.py",
+      "source_sha256": "d97af9b495112f58c8553da8ca411ec777ca00be5f3a517162a7cbc5cc101397",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/training/NecTo_train_R1.py",
+      "source_sha256": "dd10e81a6f02f59b71d9987ba7ac68881a94c5d0e44e3e83ca330410d13b9646",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/native/validation/runtime.py",
+      "source_sha256": "0410d37370ff5db6cae6764f13e895633438e5a32c981740cc6b5023407bf23c",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/parent_H30/eval_factory.py",
+      "source_sha256": "dd3c26cad55ea86d2762905b734e6d4c790054a6e6479717720b7a5dc9d63f01",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/parent_H30/h30_atom_factory.py",
+      "source_sha256": "9c9ba63cb8dbf23ebd469cffceeb4394b988e9a46e71524b1e1334c29022e13b",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/parent_H30/NecTo_make_H30_atom_config.py",
+      "source_sha256": "5825662a1f6d93fb3a5d2a0820741a6e7affe6e64189f4fe26d13001f1f38dcb",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/parent_H30/NecTo_train_H30_atom.py",
+      "source_sha256": "dc94a30c24bd1215fe07bca10e1646c3b94eaff3d671aba806e56b50cbfbf09c",
+      "passed": true
+    },
+    {
+      "path": "code/training/source/population_export_runtime_v1.py",
+      "source_sha256": "e7bec4842ee914294f602b62d0b110cd3885fac346f3a55f4f05624a6fd1684e",
+      "passed": true
+    },
+    {
+      "path": "data/manage.py",
+      "source_sha256": "d2e3317b7451b0833556b495e46a69cec4e1f927ad2f7abc0844cf64622bd40b",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_02/binding/original_binding_strata.py",
+      "source_sha256": "af6d29afb5eafa0829d450b1236c4081519d69225cc1203fc247769c1a13b684",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_02/supplementary/original_binding_analysis.py",
+      "source_sha256": "804199293cc96dbe369ca6ebe9b16b579125c5bfc7e08c46d05cf0f1938b882f",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_02/supplementary/original_folding_supplement.py",
+      "source_sha256": "6224d09c8f8f9a5f549cf1451806201312d6d7be124c10a3ad9be3d7cfeab7c8",
+      "passed": true,
+      "localized_source_sha256": "47db8531a8eb2e1365468314fe90cdc1b334536beec0aaf36b2e036bb2c13842"
+    },
+    {
+      "path": "data/paper/result_02/training_trace/ddp_update.py",
+      "source_sha256": "4da297083eb409a99a46b1a42591ec7751a3c37b5610d48ec35f2c49ffcd796f",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_02/training_trace/filtered_train_rank.py",
+      "source_sha256": "b4cd82a12837257a918f722fac181e84e5c13774b7fbcb97ec015023c228a4f7",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_02/training_trace/original_train_rank.py",
+      "source_sha256": "6bbf08ab81fa83b78bb3ff4c4fe3088a5f8f85160c55fc2ca0b232250ac990ee",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/contacts/original_merge_six_classes.py",
+      "source_sha256": "627d34120a62d5c8844ccb0ca4200e380658bd76f071fc9e195a7b32681d6abc",
+      "passed": true,
+      "localized_source_sha256": "dd4c34c1ca6521cb68a1fc26a33ae28cb8d3a407a567d938a47d315c3e1243d4"
+    },
+    {
+      "path": "data/paper/result_03/inference/source/d0_adapter.py",
+      "source_sha256": "fbb9496be4cd716fb2b36b3eaa4c826cb66999d84f1ec49580c543fd41d62878",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/figure3_contacts_holdout26mono2/NecTo_score_holdout_contacts.py",
+      "source_sha256": "435b477b17947af4428eeaff102d566e8a1216855e281754bcdc0692c33d493b",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/figure3_contacts_holdout26r1/NecTo_score_holdout_contacts.py",
+      "source_sha256": "1cec6ac7428823c30edab3dddeda43cd0f089ac0ab5fd87ccf59854d77c7141c",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/figure3_contacts_holdout26wave2/NecTo_score_holdout_contacts.py",
+      "source_sha256": "435b477b17947af4428eeaff102d566e8a1216855e281754bcdc0692c33d493b",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/legacy_pack.py",
+      "source_sha256": "cb0cc1676db2e5369aab016cf760ba53dac98642e65ba14c0330f7217cb32b34",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/NecTo_extract_native_rsa.py",
+      "source_sha256": "df6e27af9c3e7befa228f8a065c4fc5ed8c8405b5f9972ce90be7ba3d1794a70",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/self_energy_20261115_v1/code/worker_v3/NecTo_export_self.py",
+      "source_sha256": "9fcc6eb9c344d93c9be2ffb8c3d6e98c1ddb1f0cbae36557371bdceb13f010ef",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/self_energy_20261115_v1/code/worker_v3/self_exposure.py",
+      "source_sha256": "e9cc37110303e410d97490789b07b76bbeda5202d4c31debb93e2362c8e41c2c",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/inference/source/self_energy_20261115_v1/code/worker_v3/self_metadata.py",
+      "source_sha256": "5d8e172c9be9f38009cbbf13a610eb09dab192889fd9875d6a7c3b758001a49f",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_03/self/original_summarize_self_rsa.py",
+      "source_sha256": "cf2e0b7a16e3d38c801b2b76ae7f8619f26d83cee0a7166730f0fb0a6a556d32",
+      "passed": true
+    },
+    {
+      "path": "data/paper/result_04/original_aggregate_shares.py",
+      "source_sha256": "dab92830a2ce52204c0ed0d0b24c876e5f75e3c0323acf195b5f5b56a3e17ccb",
+      "passed": true,
+      "localized_source_sha256": "d6591cccbc7d6f02fafe51164ad842273330b20ddead6a159240db0fc85faa97"
+    },
+    {
+      "path": "reproduction/__init__.py",
+      "source_sha256": "d3d287ff2cff2eedfae54d1985a34e16625b2f3ac5a720eb3e2a030f432cda78",
+      "passed": true
+    },
+    {
+      "path": "reproduction/atom_forward.py",
+      "source_sha256": "cd1b7b565d20cbf8b2343181172832871095906b18cb80f24671fc3890c6b207",
+      "passed": true
+    },
+    {
+      "path": "reproduction/baselines/audit.py",
+      "source_sha256": "fdc575da28feb843332849b091ea5e53a0d772354a62de97745bde0bec3ee5e3",
+      "passed": true
+    },
+    {
+      "path": "reproduction/baselines/export_requests.py",
+      "source_sha256": "6775792e06107a9dd1d4fc44bb7984fd2a1555ca87ba591ddbfaa9ee08596933",
+      "passed": true
+    },
+    {
+      "path": "reproduction/compare_predictions.py",
+      "source_sha256": "ee253fca16fb4136fa358a9daa0609b664503cc2ffdf4e96e3f58d53c5031892",
+      "passed": true
+    },
+    {
+      "path": "reproduction/infer.py",
+      "source_sha256": "e3c96f7642a337a1ab2b27a1e501225339117e86181c247516349a40ee2db175",
+      "passed": true
+    },
+    {
+      "path": "reproduction/infer_contacts.py",
+      "source_sha256": "0f7f990335e3a939612293dfd4af0edcb382f9881388fd1c7a2c48e994b06f33",
+      "passed": true
+    },
+    {
+      "path": "reproduction/infer_learning_curve.py",
+      "source_sha256": "62f7f963445cd5a3c1d59994d6b21a80c94a0499d06257d2c4bda03d1f27d9bc",
+      "passed": true
+    },
+    {
+      "path": "reproduction/infer_result03.py",
+      "source_sha256": "ac92a33d9e13fd47b23491dbf743ea9ab74471f519819a69ec558bdf892cd503",
+      "passed": true
+    },
+    {
+      "path": "reproduction/infer_result05.py",
+      "source_sha256": "986de5ee97f496ae331c9f6a6867bf263ba5a95a55a2cfc90bab5209f8b747a3",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/__init__.py",
+      "source_sha256": "93a5f405726f00dea4b57c9800609fd590211e18c51e3e67646b86f22e537acc",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/common.py",
+      "source_sha256": "64ae6c4b46a943b04e0d71e47d14808d9f016f6e82761bdf5aeb11abb23bc85d",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/result_02.py",
+      "source_sha256": "aa7776ff77181e0a83946ec1b8c339a8791e7cb8aa6f03f500b44d42a49aa59b",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/result_03.py",
+      "source_sha256": "eea2a46e1d65bde9e82aeba478acd828f2a266530e73d578abf476d587ba5ae9",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/result_04.py",
+      "source_sha256": "4ecc6984b3acb6d0d095938b642df4e8246dbff393edc26d5cef055ff0439067",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/result_05.py",
+      "source_sha256": "40dcc1c80db556cba19ac913ff019a35c2754efe5f4b804f13c26e76ee498ada",
+      "passed": true
+    },
+    {
+      "path": "reproduction/results/supplementary_02.py",
+      "source_sha256": "f2be11cc32e1372fdbdb6061875114dd21c05c34474da666dfb81f549b18bea0",
+      "passed": true
+    },
+    {
+      "path": "reproduction/run.py",
+      "source_sha256": "64107974fc8546e551165582bbf50f8f35d2ba817d213624addf905140ce1f02",
+      "passed": true
+    },
+    {
+      "path": "reproduction/tests/test_data_archives.py",
+      "source_sha256": "399be5d939ed7548e3228428e4e1af7733c5a3a45785c744702d8e4a1570cc33",
+      "passed": true
+    },
+    {
+      "path": "reproduction/tests/test_prediction_comparison.py",
+      "source_sha256": "db14faa586fa98bdec5a9387f4192410384a54a976d39b81078816b51af00064",
+      "passed": true
+    },
+    {
+      "path": "reproduction/tests/test_runner_integrity.py",
+      "source_sha256": "74330b05b50e91b66ab16d6daf8fe91adf8323fb0d9681944f5107d04ef0e047",
+      "passed": true
+    },
+    {
+      "path": "web/check_health.py",
+      "source_sha256": "10a9852038d201f7d07238385c8eaa4d9d0e676cb18a4c76e45ca94f25ec0d5c",
+      "passed": true
+    },
+    {
+      "path": "web/NecTo_test_web.py",
+      "source_sha256": "0dd0c1ce95f7b277b055847ad640996f40c7a6161f758f935de03c80e7977e2d",
+      "passed": true
+    },
+    {
+      "path": "web/NecTo_web.py",
+      "source_sha256": "c105fd28da23042efff194932c40d14a7a4f492e6fc8180f9db9b6093021bfe4",
+      "passed": true
+    },
+    {
+      "path": "web/src/necto_web/__init__.py",
+      "source_sha256": "689b1bd8e1ddbfb13e9742ed6503e6370af4a96cd0bfede5dcc9ea5dad12f951",
+      "passed": true
+    },
+    {
+      "path": "web/src/necto_web/__main__.py",
+      "source_sha256": "f62b759b2fe633bc41a4387bf504a2ec502f643dd5922dc64053c9203670ff3b",
+      "passed": true
+    },
+    {
+      "path": "web/src/necto_web/backend.py",
+      "source_sha256": "f99bc5232b1ef628abd44867274d162c0108fcda136f946d8a3374dbf90a160b",
+      "passed": true
+    },
+    {
+      "path": "web/src/necto_web/server.py",
+      "source_sha256": "f44bdb01a386081675140685209d0489fa2d2c1babdfddbd19047be997569116",
+      "passed": true
+    },
+    {
+      "path": "web/src/necto_web/structures.py",
+      "source_sha256": "8e38b18cf52ff4d7a90d4b793aaf05cf1f0ee37dee869045cdc12e4f0c85a119",
+      "passed": true
+    },
+    {
+      "path": "web/tests/test_web.py",
+      "source_sha256": "269fca6322e0615660a38ea54c4d3883ad9d6850bca62d2b3b1bee08ef13a7e7",
+      "passed": true
+    }
+  ],
+  "help_results": [
+    {
+      "script": "data/manage.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "data/manage.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.46899999998277053
+    },
+    {
+      "script": "reproduction/run.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/run.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.39000000001396984
+    },
+    {
+      "script": "reproduction/infer.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/infer.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21899999998277053
+    },
+    {
+      "script": "reproduction/compare_predictions.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/compare_predictions.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.20300000003771856
+    },
+    {
+      "script": "reproduction/infer_learning_curve.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/infer_learning_curve.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.18699999997625127
+    },
+    {
+      "script": "reproduction/infer_result03.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/infer_result03.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3279999999795109
+    },
+    {
+      "script": "reproduction/infer_result05.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/infer_result05.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.40700000000651926
+    },
+    {
+      "script": "reproduction/infer_contacts.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/infer_contacts.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.34299999999348074
+    },
+    {
+      "script": "reproduction/baselines/audit.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/baselines/audit.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.26600000000325963
+    },
+    {
+      "script": "reproduction/baselines/export_requests.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "reproduction/baselines/export_requests.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.31200000003445894
+    },
+    {
+      "script": "code/training/build_data_packages.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "code/training/build_data_packages.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.39100000000325963
+    },
+    {
+      "script": "code/training/build_population_complement.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "code/training/build_population_complement.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.35899999999674037
+    },
+    {
+      "script": "code/auxiliary/run.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "code/auxiliary/run.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3279999999795109
+    },
+    {
+      "script": "web/NecTo_web.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "web/NecTo_web.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5619999999762513
+    },
+    {
+      "script": "web/check_health.py",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "web/check_health.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4850000000442378
+    }
+  ],
+  "tests": {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "reproduction/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests_run": 9,
+    "seconds": 3.375,
+    "log": "tests.txt"
+  },
+  "source_changes_during_checks": [
+    {
+      "path": "reproduction/validation/final_supplementary_20261201/ED2_binding_filtered_paired.json",
+      "before_sha256": null,
+      "after_sha256": "00dc165dc64d5106c274e402a5a21c9b2f3aa91807da078a0aa00d82ae69dc69"
+    }
+  ],
+  "scope_note": "No model forward, full bootstrap, training or bulk-data revalidation was run. Compiled files and all execution logs are outside NecTo-main. Parent disclosed possible concurrent Result 2/map/data and source-manifest finalization.",
+  "status": "passed",
+  "supplementary_02_review": {
+    "evidence": "supplementary_02_review.json",
+    "blocker": null,
+    "compiled_source_matches_reviewed_source": true,
+    "folding_ids_checked": 369093,
+    "binding_ids_checked": 4697,
+    "model_forward": 0,
+    "bootstrap_run": false
+  },
+  "post_update_recompilations": [
+    {
+      "path": "reproduction/results/result_02.py",
+      "previous_sha256": "54866fc5b75882ca6bd1e5913f272904a03159ea3bbb7b00fd1b9632c213abb9",
+      "current_sha256": "aa7776ff77181e0a83946ec1b8c339a8791e7cb8aa6f03f500b44d42a49aa59b"
+    },
+    {
+      "path": "reproduction/results/result_03.py",
+      "previous_sha256": "01247a561033ef64d5f2850ef8aec14adb5a65b5d497766e3c34166376e55e2c",
+      "current_sha256": "eea2a46e1d65bde9e82aeba478acd828f2a266530e73d578abf476d587ba5ae9"
+    },
+    {
+      "path": "reproduction/results/result_04.py",
+      "previous_sha256": "7454541d9fc21496d4dfb484657e102c74ea4e6666ad5d865dd1ed10e4ed27dc",
+      "current_sha256": "4ecc6984b3acb6d0d095938b642df4e8246dbff393edc26d5cef055ff0439067"
+    },
+    {
+      "path": "reproduction/results/supplementary_02.py",
+      "previous_sha256": "19566f30ea7077f61dc913bdb6f0e5659da52467f01d5af6d6e0c83a3c79e71d",
+      "current_sha256": "f2be11cc32e1372fdbdb6061875114dd21c05c34474da666dfb81f549b18bea0"
+    }
+  ],
+  "post_update_local_links_checked": 92,
+  "post_update_missing_links": []
+}

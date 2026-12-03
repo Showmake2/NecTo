@@ -1,0 +1,204 @@
+"""Frozen native model readouts on every feasible benchmark ID; no protein repair."""
+from pathlib import Path
+import os,sys,json,time,hashlib,sqlite3,traceback,argparse,math,importlib.util,collections,tempfile,copy,gc
+os.environ.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2',CUBLAS_WORKSPACE_CONFIG=':4096:8',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+R=Path('/vdb/projects/hst/outputs/ProteinPotts/ppi_benchmark_models_20261025_v1')
+P=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts');O=P/'runs/comparison_tables_20261015';AA='ACDEFGHIKLMNPQRSTVWY'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def atom(p,z):
+ p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix(p.suffix+'.partial');t.write_text(json.dumps(z,indent=2,allow_nan=False));t.replace(p)
+def module(p,name):
+ spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+def native_source():
+ b=module(R/'code/legacy_bridge.py','newppi_parser_bridge')
+ import numpy as np
+ return b.canonical_parser(P.parent/'PottsEnergy/src/pottsenergy/ppi.py',np)
+def input_case(job,rows,parser):
+ s=parser(job['native_pdb'],job['partner_groups']['left'],job['partner_groups']['right']);lookup={tuple(k):i for i,k in enumerate(s.residue_ids)};good=[];bad=[]
+ for row in rows:
+  genotype=[];why=row['input_issue']
+  for e in row['events']:
+   i=lookup.get((e['chain'],e['num'],e['icode']))
+   if i is None:why=why or 'target_absent_native_parser'
+   elif s.sequence[i]!=e['wt']:why=why or 'native_parser_target_WT_mismatch'
+   else:genotype.append([i,AA.index(e['mut'])])
+  if why:bad.append((row,None,'NA_input_unsupported',why,{}))
+  else:good.append(dict(input_id=row['prediction_id'],genotype=genotype))
+ src=dict(structure=dict(path=job['native_pdb'],sha256=job['native_pdb_sha256'],left_chains=job['partner_groups']['left'],right_chains=job['partner_groups']['right']),rows=good)
+ return s,good,src,bad
+
+class Native:
+ def __init__(self,method,smoke):
+  import torch,numpy as np
+  self.torch=torch;self.np=np;self.m=method;self.smoke=smoke;self.parser=native_source()
+  torch.set_num_threads(2);torch.manual_seed(0);np.random.seed(0);torch.set_grad_enabled(False);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+  self.device='cpu' if method=='COORDinator' else 'cuda:0'
+  if self.device!='cpu':torch.cuda.set_device(0);torch.cuda.set_per_process_memory_fraction(.26)
+  self.shared=module(O/'remaining_method_readiness_20261016/ppi_C0_native_bridge_CANDIDATE_v2.py','newppi_shared_bridge')
+  if method=='NecTo':
+   c=P/'runs/nmi_interaction_study_20261013/evaluation/C2_fixed_context_v1';sys.path.insert(0,str(c))
+   import c0_model_factory_v2 as factory,formal_inference_bridge_v1 as frozen
+   checkpoint=P/'runs/nmi_interaction_study_20261013/training/C0_core12_v1/c0-f11-seed42-100k-v1/final.pt';identity=json.loads(checkpoint.with_name('identity.json').read_text())
+   self.model,self.loading=frozen.load_fixed_C0(checkpoint,'8dea3abe7b1d1ff8ff01ba80061a3a49e52618057ab5ea7673e4c9be08c081b9',identity,self.device,factory.construct_C0)
+   import proteinpotts
+   proteinpotts.__path__.append(str(P/'src/proteinpotts'));self.data=module(P/'src/proteinpotts/data.py','proteinpotts.newppi_data');self.ppi=module(P/'src/proteinpotts/ppi.py','proteinpotts.newppi_ppi');self.ppi.collate=self.data.collate;self.ppi.make_context=self.data.make_context;self.ppi.to_device=self.data.to_device
+  elif method in ['Caliby','CarbonDesign']:
+   if method=='Caliby':sys.path.insert(0,str(R/'caliby_packages'))
+   self.k=module(R/'code/remaining_kernels.py','newppi_remaining_kernels');self.state=self.k.load(method,self.device)
+  elif method=='COORDinator':
+   torch.set_num_threads(1)
+   self.k=module(R/'code/legacy_kernel.py','newppi_coord_kernel');self.coord=self.k.load_coordinator_CPU(torch,np)
+   source=Path(self.k.__file__).read_text();code=source[source.index('def coordinator_CPU('):]
+   for old,new in [("for name in ('complex','left','right'):","for name in ('complex',):"),("binding = [values['complex'][i]-values['left'][i]-values['right'][i] for i in range(len(rows)+1)]","binding = values['complex']"),('ExportSink(states,common.AA_to_int)','ExportSink(states[:2],common.AA_to_int)'),('zip(sink.energies,states,strict=True)','zip(sink.energies,states[:2],strict=True)')]:code=code.replace(old,new)
+   ns=dict(vars(self.k));exec(compile(code,str(self.k.__file__),'exec'),ns);self.coord_predict=ns['coordinator_CPU'];self.coordbridge=module(R/'code/legacy_bridge.py','newppi_coord_bridge')
+  elif method=='FAMPNN':
+   sys.path.insert(0,str(R/'vendor/FAMPNN'));from fampnn.model.sd_model import SeqDenoiser
+   from fampnn import scoring_utils,sampling_utils
+   from fampnn.data.data import load_feats_from_pdb,process_single_pdb
+   from fampnn.data import residue_constants as rc
+   from omegaconf import OmegaConf
+   w=R/'vendor/FAMPNN/weights/fampnn_0_3.pt'
+   if not w.exists():w=next((R/'vendor/FAMPNN/weights').glob('*.pt'))
+   payload=torch.load(w,map_location='cpu',weights_only=False);self.model=SeqDenoiser(payload['model_cfg']).eval();self.model.load_state_dict(payload['state_dict'],strict=True);self.model.to(self.device)
+   self.fam=(scoring_utils,sampling_utils,load_feats_from_pdb,process_single_pdb,rc)
+   self.diff=OmegaConf.to_container(OmegaConf.load(R/'vendor/FAMPNN/configs/score.yaml').scn_diffusion,resolve=True);self.times=sampling_utils.get_timesteps_from_schedule(**self.diff['timestep_schedule'])
+  elif method=='MIF':
+   root=O/'mif_review';sys.path.insert(0,str(root));self.mif=module(root/'mif_native_adapter_v2.py','newppi_mif_adapter')
+   self.state=self.mif.checked_backend(dict(source_root=str(root/'assets/source'),metadata_path=str(root/'metadata/mif_minimal_metadata.json'),parameter_audit=dict(path=str(root/'parameter_audit_v2.json'),sha256=self.mif.AUDIT_SHA),protocol=dict(path=str(root/'mif_common_comparison_protocol_frozen_no_execution.json'),sha256=self.mif.PROTOCOL_SHA)),self.device)
+  else:raise ValueError(method)
+ def predict(self,job,rows):
+  torch,np=self.torch,self.np;s,good,src,bad=input_case(job,rows,self.parser)
+  yield from bad
+  if not good:return
+  original={r['prediction_id']:r for r in rows}
+  if self.m=='NecTo':
+   item,st=self.ppi.load_complex_item(job['native_pdb'],''.join(job['partner_groups']['left']),''.join(job['partner_groups']['right']));lookup={tuple(k):i for i,k in enumerate(st.residue_ids)};index_maps={};parts={}
+   for partner in [0,1]:
+    sub,ids=self.ppi.subunit_item(item,partner);parts[partner]=sub;index_maps[partner]={int(i):j for j,i in enumerate(ids)}
+   original_lookup={tuple(k):i for i,k in enumerate(s.residue_ids)}
+   for at in range(0,len(good),128):
+    batch=good[at:at+128];changes=[{lookup[tuple(s.residue_ids[i])]:a for i,a in row['genotype']} for row in batch];eligible=[];validchanges=[]
+    for row,chg in zip(batch,changes):
+     if any(not item['mask'][i] for i in chg):yield original[row['input_id']],None,'NA_input_unsupported','target_missing_NecTo_backbone',{}
+     else:eligible.append(row);validchanges.append(chg)
+    if not eligible:continue
+    scores=self.ppi.score_changes(self.model,item,validchanges,self.device,max_tokens=3000,max_batch=4)['complex'];components={'complex':scores}
+    for partner in [0,1]:
+     mapped=[{index_maps[partner][i]:a for i,a in chg.items() if i in index_maps[partner]} for chg in validchanges];components['left' if partner==0 else 'right']=self.ppi.score_changes(self.model,parts[partner],mapped,self.device,max_tokens=3000,max_batch=4)['complex']
+    if self.smoke:
+     replay=self.ppi.score_changes(self.model,item,validchanges[:1],self.device,max_tokens=3000,max_batch=1)['complex'][0];assert abs(float(replay)-float(scores[0]))<1e-4
+    for j,row in enumerate(eligible):
+     raw={k:float(v[j]) for k,v in components.items()};value=raw['complex']-raw['left']-raw['right'];yield original[row['input_id']],value,'ok',None,dict(native_scores=raw,loading=self.loading)
+  elif self.m in ['Caliby','CarbonDesign']:
+   shared=self.shared
+   if self.m=='Caliby':
+    # Only direct complex energy. Partner subtraction is not imposed on Caliby.
+    import types
+    shared=types.SimpleNamespace(**{k:getattr(self.shared,k) for k in dir(self.shared) if not k.startswith('__')});shared.contexts=lambda st:{'complex':self.shared.contexts(st)['complex']}
+    code=Path(self.k.__file__).read_text();start=code.index('def caliby(');end=code.index('\ndef carbon(',start)
+    code=code[start:end].replace("score=value['complex']-value['left']-value['right']","score=value['complex']")
+    ns=dict(vars(self.k));exec(compile(code,str(self.k.__file__),'exec'),ns);predict=ns['caliby']
+   else:predict=self.k.carbon
+   with tempfile.TemporaryDirectory(dir=R/'tmp') as d:values,proof=predict(self.state,src,s,good,shared,Path(d))
+   for r in good:
+    v=values[r['input_id']];yield original[r['input_id']],v['score'],v['status'],json.dumps(v.get('reasons',[])),dict(v,proof=proof)
+  elif self.m=='COORDinator':
+   eligible=[]
+   for row in good:
+    if any(not s.mask[i] or s.sequence[i] not in AA for i,a in row['genotype']):yield original[row['input_id']],None,'NA_input_unsupported','target_missing_native_backbone',{}
+    else:eligible.append(row)
+   if eligible:
+    proof=self.coord_predict(dict(structure=s,rows=eligible),self.coordbridge,torch,np,*self.coord[:4]);vals=proof.pop('production_values')
+    for row,v in zip(eligible,vals,strict=True):yield original[row['input_id']],v,'ok',None,dict(readout='complex_EWT_minus_EMUT',proof=proof)
+  elif self.m=='FAMPNN':
+   scoring,sampling,load,process,rc=self.fam;feats=load(job['native_pdb']);batch=process(feats)
+   seq=''.join(rc.idx_to_restype_with_x[int(x)] for x in batch['aatype']);keys=[]
+   # The official parser emits observed residues; verify its complete sequence/order.
+   expected=''.join(s.sequence[i] for i in range(len(s.sequence)))
+   if seq!=expected:raise ValueError('native_FAMPNN_sequence_order_unsupported')
+   xyz=batch['x'][:,[rc.atom_order[n] for n in ('N','CA','C','O')],:].numpy()
+   observed=s.mask.astype(bool)
+   if xyz.shape!=s.coordinates.shape or not np.isfinite(xyz[observed]).all() or np.max(np.abs(xyz[observed]-s.coordinates[observed]))>.00051:raise ValueError('native_FAMPNN_observed_backbone_unsupported')
+   batches={k:batch[k][None].to(self.device) for k in ('x','aatype','seq_mask','missing_atom_mask','residue_index','chain_index')}
+   for row in good:
+    if any(not s.mask[i] for i,a in row['genotype']):yield original[row['input_id']],None,'NA_input_unsupported','native_FAMPNN_target_backbone_missing',{};continue
+    chg=[(i,AA[a]) for i,a in row['genotype'] if AA[a]!=s.sequence[i]]
+    if not chg:yield original[row['input_id']],0.,'ok',None,dict(WT_self=0);continue
+    mutations=':'.join(seq[i]+str(i)+aa for i,aa in chg);seed=int(hashlib.sha256((row['input_id'][4:]+'complex').encode()).hexdigest()[:8],16)%(2**31)
+    def run(text,method):
+     sampling.seed_everything(seed);scd=dict(num_steps=self.diff['num_steps'],timesteps=self.times[None].to(self.device),step_scale=self.diff['step_scale'],churn_cfg=copy.deepcopy(self.diff['churn_cfg']))
+     return float(scoring.score_seq(model=self.model,**{k:v.clone() for k,v in batches.items()},mutations=[text],scd_inputs=scd,method=method,seq_only=False).cpu()[0])
+    try:
+     method='single' if len(chg)==1 else 'multiple';v=run(mutations,method);raw=dict(native_method=method,seed=seed,packing_steps=self.diff['num_steps'])
+     if self.smoke:
+      repeat=run(mutations,method);assert abs(v-repeat)<=1e-6;assert run('wt','single')==0;raw['repeat_error']=abs(v-repeat)
+     yield original[row['input_id']],v,'ok',None,raw
+    except Exception as e:yield original[row['input_id']],None,'prediction_failure',repr(e),dict(traceback=traceback.format_exc())
+  elif self.m=='MIF':
+   atoms={}
+   for line in Path(job['native_pdb']).read_text().splitlines():
+    if line.startswith('ENDMDL'):break
+    if not line.startswith(('ATOM  ','HETATM')) or line[16] not in (' ','A'):continue
+    key=(line[21],int(line[22:26]),line[26].strip());name=line[12:16].strip()
+    if name in ('N','CA','C'):atoms.setdefault(key,{})[name]=[float(line[j:j+8]) for j in (30,38,46)]
+   profiles={};invalid=set();proof={}
+   for chain in dict.fromkeys(s.residue_ids[i][0] for row in good for i,a in row['genotype']):
+    ids=[i for i,k in enumerate(s.residue_ids) if k[0]==chain];positions=s.residue_index[ids]-s.residue_index[ids[0]];length=int(positions[-1])+1
+    seq=['X']*length;coords=np.full((length,3,3),np.nan,dtype=np.float64);lookup={}
+    for i,pos in zip(ids,positions):
+     j=int(pos);lookup[i]=j;seq[j]=s.sequence[i]
+     for slot,name in enumerate(('N','CA','C')):
+      if name in atoms.get(tuple(s.residue_ids[i]),{}):coords[j,slot]=atoms[tuple(s.residue_ids[i])][name]
+    seq=''.join(seq);centers=set()
+    for row in good:
+     selected=[i for i,a in row['genotype'] if i in lookup]
+     if any(not np.isfinite(coords[lookup[i]]).all() or seq[lookup[i]] not in AA for i in selected):invalid.add(row['input_id'])
+     else:centers.update(lookup[i] for i in selected)
+    logits=self.mif.score_centers(seq,coords,sorted(centers),self.state,2)
+    for i in ids:
+     j=lookup[i]
+     if j in logits:profiles[i]=(torch.log_softmax(logits[j],dim=-1).double().cpu().numpy(),seq[j])
+    proof[chain]=dict(length=length,centers=len(centers))
+   for row in good:
+    if row['input_id'] in invalid:yield original[row['input_id']],None,'NA_input_unsupported','native_target_NCAC_unavailable',{}
+    else:
+     value=sum(float(profiles[i][0][AA.index(AA[a])]-profiles[i][0][AA.index(profiles[i][1])]) for i,a in row['genotype']);yield original[row['input_id']],value,'ok',None,dict(chain_profiles=proof,readout='physical_chain_WT_single_mask_additive')
+
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--method',required=True);ap.add_argument('--smoke',action='store_true');a=ap.parse_args()
+ out=R/('smoke' if a.smoke else 'predictions')/a.method;out.mkdir(parents=True,exist_ok=True);(R/'tmp').mkdir(exist_ok=True)
+ import fcntl
+ lock=(out/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ ident=dict(method=a.method,worker_sha256=sha(__file__),manifest_sha256=sha(R/'benchmark/release/v2/manifest.json'),source_bundle_sha256=json.loads((R/'supplemental_code.json').read_text())['sha256'],labels_read=False)
+ if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==ident
+ else:atom(out/'identity.json',ident)
+ db=sqlite3.connect(out/'predictions.sqlite3');db.execute('PRAGMA journal_mode=WAL');db.execute('CREATE TABLE IF NOT EXISTS predictions(prediction_id TEXT PRIMARY KEY,context TEXT,panel TEXT,pair_type TEXT,score REAL,status TEXT,reason TEXT,raw_json TEXT,structure_sha256 TEXT,created REAL)')
+ backend=Native(a.method,a.smoke);index=json.loads((R/'prepared/job_index.json').read_text());start=time.time();countctx=0
+ def save(row,value,status,reason,raw):
+  if value is not None:assert math.isfinite(value)
+  with db:db.execute('INSERT INTO predictions VALUES(?,?,?,?,?,?,?,?,?,?)',(row['prediction_id'],job['reference_context_id'],job['panel'],job['pair_type'],value,status,reason,json.dumps(raw,allow_nan=False),job['source_structure_sha256'],time.time()))
+ for ref in index:
+  job=json.loads(Path(ref['path']).read_text());assert sha(ref['path'])==ref['sha256'];exists={v[0] for v in db.execute('SELECT prediction_id FROM predictions WHERE context=?',(job['reference_context_id'],))};rows=[r for r in job['rows'] if r['prediction_id'] not in exists]
+  if a.smoke:
+   chosen=[]
+   for cls in ['single','double','higher']:
+    r=next((r for r in rows if r['mutation_class']==cls and not r['input_issue']),None)
+    if r:chosen.append(r)
+   rows=chosen
+  if not rows:continue
+  try:
+   for i,result in enumerate(backend.predict(job,rows)):
+    save(*result)
+    if i%50==0:
+     n,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone();atom(out/'state.json',dict(method=a.method,status='predicting',pid=os.getpid(),rows=n,finite=finite,context=job['reference_context_id'],seconds=time.time()-start,time=time.time()))
+   countctx+=1
+   if a.smoke and countctx>=2:break
+  except Exception as e:
+   atom(out/('failure_'+hashlib.sha256(job['reference_context_id'].encode()).hexdigest()[:16]+'.json'),dict(context=job['reference_context_id'],error=repr(e),traceback=traceback.format_exc(),IDs=[r['prediction_id'] for r in rows]))
+   if a.smoke:raise
+   remaining={v[0] for v in db.execute('SELECT prediction_id FROM predictions WHERE context=?',(job['reference_context_id'],))}
+   for row in rows:
+    if row['prediction_id'] not in remaining:save(row,None,'context_prediction_failure',repr(e),dict(failure_stage='native_prediction'))
+ n,finite=db.execute('SELECT count(*),sum(score IS NOT NULL) FROM predictions').fetchone();assert finite and finite>0
+ result=dict(status='smoke_passed' if a.smoke else 'complete',method=a.method,rows=n,finite=finite,NA=n-finite,contexts=countctx,seconds=time.time()-start,pid=os.getpid(),identity=ident);atom(out/'completion.json',result);print(json.dumps(result))
+if __name__=='__main__':main()

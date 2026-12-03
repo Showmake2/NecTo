@@ -1,0 +1,157 @@
+"""Source-bound current PPI input bridge candidate, without models or filesystem output.
+
+Execution is pending a separate root CPU release. No entrypoint submits work.
+The only intended data read is a frozen existing source PDB passed by its SHA.
+"""
+from pathlib import Path
+from dataclasses import dataclass
+import ast
+import hashlib
+import io
+
+PARSER_SHA = '7f99fa41af5136bc78b0954dd88624d2b9ce38948ecfe84432531551d984bd3c'
+COORD_PARSER_SHA = '4f01a4de60e579fd8bad493c084c3400cfdb3cc778e9e604845f3e8eeddc9a3a'
+AA = 'ACDEFGHIKLMNPQRSTVWY'
+AA3 = dict(zip(AA, ('ALA','CYS','ASP','GLU','PHE','GLY','HIS','ILE','LYS',
+                   'LEU','MET','ASN','PRO','GLN','ARG','SER','THR','VAL','TRP','TYR')))
+ATOMS = ('N', 'CA', 'C', 'O')
+
+
+def need(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def digest(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+def canonical_parser(path, np):
+    """Compile exact constants/class/load_complex; omit all torch/model imports.
+
+    ComplexStructure.native/tensors contain lazy references; only load_complex
+    is called. No subclass, changed normalization, Store or generated cache.
+    """
+    raw = Path(path).read_bytes()
+    need(digest(raw) == PARSER_SHA, 'frozen canonical parser SHA mismatch')
+    nodes = []
+    for n in ast.parse(raw).body:
+        if isinstance(n, ast.Assign):
+            target = n.targets[0]
+            name = target.id if isinstance(target, ast.Name) else (
+                target.value.id if isinstance(target, ast.Subscript) and
+                isinstance(target.value, ast.Name) else None)
+            if name in ('ALPHABET', 'AA_INDEX', 'BACKBONE', 'THREE_TO_ONE'):
+                nodes.append(n)
+        elif isinstance(n, (ast.ClassDef, ast.FunctionDef)) and n.name in ('ComplexStructure', 'load_complex'):
+            nodes.append(n)
+    need({n.name for n in nodes if isinstance(n, (ast.ClassDef, ast.FunctionDef))}
+         == {'ComplexStructure', 'load_complex'}, 'canonical parser definitions')
+    ns = {'Path': Path, 'np': np, 'dataclass': dataclass, '__name__': __name__}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), 'exec'), ns)
+    return ns['load_complex']
+
+
+def source_structure(ref, load_complex):
+    need(set(ref) == {'path', 'sha256', 'left_chains', 'right_chains'}, 'source structure schema')
+    path = Path(ref['path'])
+    raw = path.read_bytes()
+    need(digest(raw) == ref['sha256'], 'source PDB SHA mismatch')
+    result = load_complex(path, ref['left_chains'], ref['right_chains'])
+    # Detect a changing producer input rather than accepting a mixed read.
+    need(digest(path.read_bytes()) == ref['sha256'], 'source changed during canonical parse')
+    need(len(result.sequence) == len(result.residue_ids) == len(result.mask), 'canonical position coverage')
+    return result, raw.decode('utf-8', errors='replace')
+
+
+def genotype(row, structure):
+    need(set(row) == {'input_id', 'genotype'} and isinstance(row['input_id'], str), 'label-free row schema')
+    result = {}
+    for pair in row['genotype']:
+        need(type(pair) is list and len(pair) == 2, 'canonical genotype pair schema')
+        site, state = pair
+        need(type(site) is int and type(state) is int and 0 <= site < len(structure.sequence)
+             and 0 <= state < 20 and site not in result, 'canonical genotype index or alphabet')
+        # Never remove self substitutions or alter source target membership.
+        result[site] = state
+    return result
+
+
+def contexts(structure, np):
+    """All standard complete observed residues; source indices remain explicit.
+
+    Missing/nonstandard context is omitted transparently. Targets are validated
+    per original row, so one failed target cannot silently remove a variant.
+    """
+    valid = np.asarray([bool(structure.mask[i]) and a in AA
+                        for i, a in enumerate(structure.sequence)], dtype=bool)
+    need(structure.coordinates.shape == (len(valid), 4, 3), 'native backbone shape')
+    need(np.isfinite(structure.coordinates[valid]).all(), 'valid backbone nonfinite')
+    ids = [i for i in range(len(valid)) if valid[i]]
+    chains = {}
+    for chain in structure.left_chains + structure.right_chains:
+        chains[chain] = [i for i in ids if structure.residue_ids[i][0] == chain]
+    return {'complex': ids, 'left': [i for i in ids if structure.partner[i] == 0],
+            'right': [i for i in ids if structure.partner[i] == 1], 'chains': chains,
+            'canonical_to_observed': {i: j for j, i in enumerate(ids)},
+            'removed_context': [i for i in range(len(valid)) if not valid[i]]}
+
+
+def targets_preserved(changes, context):
+    need(set(changes) <= set(context['canonical_to_observed']), 'mutation target missing native geometry')
+
+
+def pdb_text(structure, ids, *, legacy_prosst_single_chain=False):
+    """RAM-only native backbone PDB; no atom completion or coordinate fitting.
+
+    ProSST serializes ONE physical chain as A/1..L, exactly like the old author
+    helper adapter. Canonical original chain/number/icode remain in the map.
+    COORDinator preserves original chain/number/icode for all three contexts.
+    """
+    need(bool(ids), 'empty native context')
+    if legacy_prosst_single_chain:
+        need(len({structure.residue_ids[i][0] for i in ids}) == 1, 'do not concatenate physical ProSST chains')
+    lines = []
+    for q, i in enumerate(ids, 1):
+        aa = structure.sequence[i]
+        need(aa in AA and structure.mask[i], 'unobserved residue entered native PDB')
+        chain, number, insertion = ('A', q, '') if legacy_prosst_single_chain else structure.residue_ids[i]
+        need(len(chain) == 1 and len(insertion) <= 1 and -999 <= number <= 9999, 'native PDB residue field overflow')
+        for atom, xyz in zip(ATOMS, structure.coordinates[i], strict=True):
+            x, y, z = map(float, xyz)
+            need(all(-999.999 <= c <= 9999.999 for c in (x, y, z)), 'native PDB coordinate field overflow')
+            serial = len(lines) + 1
+            need(serial <= 99999, 'native PDB atom serial overflow')
+            lines.append(f'ATOM  {serial:5d} {atom:>4s} {AA3[aa]:>3s} {chain}{number:4d}{insertion or " "}   {x:8.3f}{y:8.3f}{z:8.3f}  1.00 90.00          {atom[0]:>2s}\n')
+    return ''.join(lines) + 'TER\nEND\n'
+
+
+def coordinator_parser_RAM(path, text, aa_three_to_one, np):
+    """Exact author parseCoords AST, only read open replaced by StringIO.
+
+    save=False is mandatory; no .coords/.seq/PDB output or pickle access.
+    aa_three_to_one must come from the separately SHA-bound author common.py.
+    """
+    raw = Path(path).read_bytes()
+    need(digest(raw) == COORD_PARSER_SHA, 'official parseCoords SHA mismatch')
+    nodes = [n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef) and n.name == 'parseCoords']
+    need(len(nodes) == 1, 'official parseCoords definition')
+    def ram_open(name, mode='r'):
+        need(name == 'opaque.red.pdb' and mode == 'r', 'native parser attempted non-RAM I/O')
+        return io.StringIO(text)
+    ns = {'np': np, 'aa_three_to_one': aa_three_to_one, 'open': ram_open}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), 'exec'), ns)
+    return ns['parseCoords']('opaque.red.pdb', save=False)
+
+
+def verify_parsed_backbone(structure, ids, parsed_chains, seq, np, *, exact):
+    need(seq == ''.join(structure.sequence[i] for i in ids), 'native WT sequence/order mismatch')
+    x = np.concatenate(list(parsed_chains.values())).astype(np.float32)
+    expected = structure.coordinates[ids]
+    need(x.shape == expected.shape, 'native backbone count mismatch')
+    if exact:
+        need(np.array_equal(x, expected), 'native coordinates not exact')
+    else:
+        # Existing COORDinator author-input serialization tolerance, not a new fit.
+        need(np.allclose(x, expected, atol=.00051, rtol=0), 'native serialization tolerance')
+    return {'residues': len(ids), 'max_abs_coordinate_error': float(np.max(np.abs(x - expected)))}

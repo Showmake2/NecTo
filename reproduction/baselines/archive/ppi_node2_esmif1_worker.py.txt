@@ -1,0 +1,59 @@
+"""Native full-target ESM-IF1 multichain likelihood; original CPU loss summation."""
+import native_worker_v3 as base
+from pathlib import Path
+import sys,os,hashlib,json
+R=base.R;AA=base.AA
+sys.path.insert(0,str(R/'runtime_aux'))
+class IF1:
+ def __init__(self,method,smoke):
+  import torch,numpy as np,esm,esm.pretrained
+  from esm.inverse_folding.util import CoordBatchConverter,get_sequence_loss
+  from esm.inverse_folding import multichain_util
+  self.torch=torch;self.np=np;self.m=method;self.smoke=smoke;self.parser=base.native_source();self.mu=multichain_util;self.loss=get_sequence_loss;self.converter=CoordBatchConverter
+  torch.set_num_threads(2);torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.cuda.set_per_process_memory_fraction(.26)
+  w=next((R/'vendor/ESM-IF1').rglob('esm_if1_gvp4_t16_142M_UR50.pt'));plan=json.loads((R/'asset_transfer_plan.json').read_text());pinned=next(e for e in plan['entries'] if e['target']==str(w));assert base.sha(w)==pinned['sha256']
+  payload=torch.load(w,map_location='cpu',weights_only=False);model,alphabet,state=esm.pretrained._load_model_and_alphabet_core_v1(payload);assert set(model.state_dict())==set(state);model.load_state_dict(state,strict=True);self.model=model.eval().float().to('cuda:0');self.alphabet=alphabet;owner=self
+  class Transport:
+   def forward(self,coords,padding_mask,confidence,prev_output_tokens):
+    with torch.inference_mode():logits,extra=owner.model.forward(coords.to('cuda:0'),padding_mask.to('cuda:0'),confidence.to('cuda:0'),prev_output_tokens.to('cuda:0'))
+    return logits.detach().cpu(),extra
+  self.facade=Transport()
+ def likelihood(self,coords,sequence):
+  loss,pad=self.loss(self.facade,self.alphabet,coords,sequence);assert loss.shape==(len(sequence),) and pad.shape==(len(sequence),) and not pad.any();assert self.np.isfinite(loss).all();return float(-self.np.sum(loss*~pad))
+ def predict(self,job,rows):
+  np=self.np;s,good,src,bad=base.input_case(job,rows,self.parser);yield from bad
+  if not good:return
+  original={r['prediction_id']:r for r in rows};atoms={}
+  for line in Path(job['native_pdb']).read_text().splitlines():
+   if line.startswith('ENDMDL'):break
+   if not line.startswith(('ATOM  ','HETATM')) or line[16] not in (' ','A'):continue
+   key=(line[21],int(line[22:26]),line[26].strip());name=line[12:16].strip()
+   if name in ('N','CA','C'):atoms.setdefault(key,{})[name]=[float(line[j:j+8]) for j in (30,38,46)]
+  coords={};seqs={};lookup={}
+  for chain in job['partner_groups']['left']+job['partner_groups']['right']:
+   ids=[i for i,k in enumerate(s.residue_ids) if k[0]==chain];arr=np.full((len(ids),3,3),np.nan,dtype=np.float32)
+   for j,i in enumerate(ids):
+    for k,name in enumerate(('N','CA','C')):
+     if name in atoms.get(tuple(s.residue_ids[i]),{}):arr[j,k]=atoms[tuple(s.residue_ids[i])][name]
+   coords[chain]=arr;seqs[chain]=''.join(s.sequence[i] for i in ids);lookup[chain]={i:j for j,i in enumerate(ids)}
+  wt={};cache={}
+  for row in good:
+   total=0.;parts={};why=None
+   try:
+    for chain in coords:
+     changes=[(lookup[chain][i],AA[a]) for i,a in row['genotype'] if i in lookup[chain] and AA[a]!=s.sequence[i]]
+     if not changes:continue
+     if any(not np.isfinite(coords[chain][i]).all() for i,a in changes):why='native_target_NCAC_missing';break
+     full=self.mu._concatenate_coords(coords,chain)
+     if chain not in wt:
+      wt[chain]=self.likelihood(full,seqs[chain])
+      if self.smoke:assert wt[chain]==self.likelihood(full,seqs[chain])
+     mutant=list(seqs[chain])
+     for i,a in changes:mutant[i]=a
+     mt=''.join(mutant);key=(chain,mt)
+     if key not in cache:cache[key]=self.likelihood(full,mt)
+     delta=cache[key]-wt[chain];total+=delta;parts[chain]=dict(WT_sumLL=wt[chain],MUT_sumLL=cache[key],delta=delta)
+    yield original[row['input_id']],None if why else total,'NA_input_unsupported' if why else 'ok',why,dict(chain_scores=parts,readout='changed_chains_native_multichain_full_target_sumLL_MUT_minus_WT')
+   except Exception as e:yield original[row['input_id']],None,'prediction_failure',repr(e),{}
+base.Native=IF1
+if __name__=='__main__':base.main()

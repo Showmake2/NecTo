@@ -1,0 +1,54 @@
+from pathlib import Path
+import json,time,os,urllib.request,tarfile,hashlib,threading,concurrent.futures,traceback
+O=Path('/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/six_model_zeroshot_20261012');M=O/'VenusREM/MSA';lock=threading.Lock();state={'pid':os.getpid(),'status':'running','started':time.time(),'batches':{}}
+def update(batch,**kw):
+ with lock:
+  state['batches'].setdefault(str(batch),{}).update(kw);f=O/'venus_retrieval_state.json';tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(state,indent=2));tmp.replace(f)
+def validate(path):
+ with tarfile.open(path,'r:gz') as tf:
+  names={m.name.rsplit('/',1)[-1] for m in tf.getmembers()};assert {'uniref.a3m','bfd.mgnify30.metaeuk30.smag30.a3m'}<=names
+  for member in tf.getmembers():
+   if member.isfile():
+    reader=tf.extractfile(member)
+    while reader.read(1024*1024):pass
+ h=hashlib.sha256()
+ with path.open('rb') as f:
+  for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def batch_run(batch):
+ try:
+  ticket=json.loads((M/f'batch{batch}_ticket.json').read_text());jid=ticket['id'];op=urllib.request.build_opener(urllib.request.ProxyHandler({}));target=M/f'batch{batch}_results.tar.gz';update(batch,ticket=jid,status='waiting_existing_search')
+  if target.exists():update(batch,status='complete',bytes=target.stat().st_size,sha256=validate(target));return
+  began=time.monotonic()
+  while True:
+   with op.open('https://api.colabfold.com/ticket/'+jid,timeout=40) as r:status=json.loads(r.read(100000))['status']
+   update(batch,ticket_status=status)
+   if status=='COMPLETE':break
+   assert status in ['PENDING','RUNNING','UNKNOWN'],status
+   if time.monotonic()-began>3600:raise TimeoutError('Existing MSA search exceeded one hour observation budget')
+   time.sleep(20)
+  for attempt in range(3):
+   temp=M/f'batch{batch}_results.retrieval.tmp';n=0;began=time.monotonic();update(batch,status='downloading',attempt=attempt+1,bytes=0)
+   try:
+    req=urllib.request.Request('https://api.colabfold.com/result/download/'+jid,headers={'Accept-Encoding':'identity','User-Agent':'ProteinPotts-public-zero-shot-benchmark/1.0'})
+    with op.open(req,timeout=40) as r,temp.open('wb') as f:
+     while True:
+      block=r.read(64*1024)
+      if not block:break
+      if time.monotonic()-began>3600:raise TimeoutError('Transfer exceeded one hour budget')
+      f.write(block);n+=len(block);assert n<=1024**3
+      if n//(1024*1024)!=(n-len(block))//(1024*1024):update(batch,bytes=n,seconds=time.monotonic()-began)
+    digest=validate(temp);temp.replace(target);update(batch,status='complete',bytes=n,sha256=digest,seconds=time.monotonic()-began);return
+   except Exception as e:
+    update(batch,last_error=repr(e),bytes=n)
+    if attempt==2:raise
+    time.sleep(5)
+ except Exception as e:update(batch,status='failed',error=repr(e),traceback=traceback.format_exc());raise
+update('controller',status='starting')
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ futures=[pool.submit(batch_run,b) for b in range(4)];errors=[]
+ for f in futures:
+  try:f.result()
+  except Exception as e:errors.append(repr(e))
+state.update(status='failed' if errors else 'complete',errors=errors,finished=time.time());update('controller',status=state['status'])
+if errors:raise RuntimeError(errors)

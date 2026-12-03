@@ -1,0 +1,28 @@
+{
+  "snapshot_sha256": "4e3995d549dbdc297c94dff052c50a27cd2d3672a1fd810c991cc0e0a0952490",
+  "latest_sha256": "2c19d1fa1cc502a59a67d13e9d69e6429410cd98ad1c900b1d5a7765b4ebbd54",
+  "excerpt_paragraphs": 107,
+  "unmatched_paragraphs": 4,
+  "missing_excerpt_entries": [
+    {
+      "index": 21,
+      "text": "English translation: Fig. 2 | Scoring and comparing folding and binding free-energy changes. a, Gold marks masked substitution sites in the wild-type (WT) structure. WT and mutant (Mut) interaction terms are compared; binding uses cross-partner terms only. Higher scores predict more favourable effects. b, Folding and binding rings show total records at their centres and the proportions of single, double and at least triple substitutions. c, NecTo trained on the full training set. The left axis is weighted Spearman correlation (SPCC); the right is training negative log-likelihood (NLL), averaged over each preceding 10,000 steps. d, On 366,334 shared folding observations, bars show SPCC weighted by valid observations per experimental background. Observed values and NecTo scores are standardized within backgrounds. Darker points indicate greater density; the line is a linear fit. PCC is Pearson correlation and RMSE is root mean square error. e, Comparison and scatterplot for 5,089 shared binding observations, with the axes and statistics used in d.",
+      "original_text_sha256": "5ad571654b1ad78e35c6eba0314d556111183c0db8fd700921c4467c2152c402"
+    },
+    {
+      "index": 25,
+      "text": "English translation: Fig. 3 | Site self-energy and atom contributions for six chemical contact types. a, Relative solvent accessibility (RSA) and self-energy for 20 candidates at two sites in chain A of 8Q35. Rows share candidate order and colour scale; blue and pink indicate values below and above the site mean. b, Buried (RSA <= 5%) and surface (RSA >= 25%) sites are matched within chains and backbone dihedral bins and weighted equally by structure. Diamonds and circles show buried and surface means; the band shows their difference. c, Examples of side-chain hydrogen bonding, a salt bridge, side-chain-backbone hydrogen bonding, nonpolar packing, T-shaped pi-pi and cation-pi contacts. WT structures and distances appear above scores for native, group-removing and group-retaining candidates in blue, pink and gold. Molecule sums scored partner-residue heavy atoms; Atom denotes the indicated atom; Ring sums six carbons of the indicated ring. Lower values are more favourable. Matched-contact tests appear in Extended Data Fig. 6 and comparisons with partner totals in Extended Data Fig. 7.",
+      "original_text_sha256": "3fef21baa4f266e05be4c25bfdba091b1acf597e2f9af6ea0c6bf35bde4f9f9b"
+    },
+    {
+      "index": 31,
+      "text": "English translation: Fig. 4 | Atom contributions at six chemical contacts during inverse-folding training. a-f, Side-chain hydrogen bonding, salt bridges, side-chain-backbone hydrogen bonding, nonpolar packing, T-shaped pi-pi and cation-pi contacts, respectively, sampled from 198 structures. Upper plots show absolute contributions of designated partner atoms in the native channel; aromatic-ring carbons are summed before taking the absolute value. Lower plots show the sum of absolute contributions from designated atoms or ring carbons as a percentage of the corresponding sum over all visible partner-residue heavy atoms. Bars are means aggregated first by structure and then by sequence cluster, sampled every 10,000 steps. SC denotes side chain.",
+      "original_text_sha256": "d11ec5af075d50ebdcc8fc07d965f20928dc953604fbf486cf7dde35fc26bd94"
+    },
+    {
+      "index": 36,
+      "text": "English translation: Fig. 5 | Website atom selection and mutation-score decomposition. a, Interface scoring of p21 S146R in the NecTo website, using PCNA chain A and p21 chain B from 7KQ1 and selecting the backbone carbonyl oxygen of PCNA His44. b, Atom contributions for CI2 D55G in chain A of 7A1H. c, Atom contributions for PCNA-p21 T145R/S146R, averaged over p21 chains B and D scored against the PCNA trimer (A, C and E) in 7KQ1; orange and purple denote sites 145 and 146. b,c, Centre values sum WT-minus-mutant scores over all modelled atoms at the target site. Panels show the 10 highest signed atom contributions; c ranks their sum across both sites. Yellow marks selected atoms. Line length is the shortest WT target-side-chain heavy-atom distance; width represents contribution magnitude. Dots show residue heavy-atom contributions, with the upper/lower rows in c denoting sites 145/146. Filled/open dots indicate positive/negative values; area scales with magnitude. A dash indicates no model term for that site-atom pair. Scores use model units. Folding and binding experiments are from Hamborg et al.11 and Horsfall et al.12, respectively.",
+      "original_text_sha256": "e98923dc1b2e1d1c043d56235f95788f250a9a48ebda5e72187f1d4196a6fa24"
+    }
+  ]
+}

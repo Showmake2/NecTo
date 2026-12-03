@@ -1,0 +1,100 @@
+"""CANDIDATE GPU worker: seven frozen sources, PhaseB accepted input only, no auto retry."""
+import argparse,ast,collections,hashlib,json,math,os,signal,sys,time,traceback,types
+from pathlib import Path
+import saprot_production_common_v1 as p
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--job',required=True);ap.add_argument('--sha',required=True);ap.add_argument('--attempt',required=True);a=ap.parse_args()
+ jp=Path(a.job);p.need(jp.resolve().is_relative_to(p.C.resolve()),'GPU_job_under_O_for_global_orphan_scan');job=p.ref({'path':a.job,'sha256':a.sha})
+ cfg=p.ref(job['config']);p.need(job['schema']=='SaProt_source_job_v1' and job['worker_sha256']==p.sha(__file__) and job['common_sha256']==p.sha(p.__file__),'released_worker_source')
+ p.need(a.attempt.replace('_','').isalnum() and len(a.attempt)<=32,'finite_attempt_ID')
+ gate=p.C/'gates'/(job['id']+'__'+a.attempt+'.json');begin=time.monotonic()
+ while not gate.exists():p.need(time.monotonic()-begin<30,'durable_PID_gate_absent_no_model');time.sleep(.05)
+ go=p.load(gate);p.need(go['pid']==os.getpid() and str(go['start_ticks'])==p.ticks(os.getpid()) and go['job_sha256']==a.sha and go['attempt']==a.attempt and go['gpu_uuid']==os.environ.get('CUDA_VISIBLE_DEVICES'),'same_PID_ticks_global_slot_before_model')
+ release=p.ref(go['root_release']);p.need(release['approved'] is True and release['production_inference_approved'] is True and release['scoring_subgraph_only'] is True and release['config_sha256']==job['config']['sha256'] and a.attempt==release['attempt'],'actual_root_production_release')
+ started=time.time();out=Path(job['output_dir']);attempt=out/'attempts'/a.attempt;runtime=attempt/'runtime.json';completion=out/'completion.json'
+ p.need(not runtime.exists() and not completion.exists(),'existing_runtime_or_completion_needs_root_identity_review_no_forward')
+ def expired(*_):raise TimeoutError('finite_production_worker_timeout')
+ signal.signal(signal.SIGALRM,expired);signal.alarm(job['max_seconds'])
+ report={'schema':'SaProt_source_runtime_v1','status':'running','pid':os.getpid(),'start_ticks':p.ticks(os.getpid()),'job_sha256':a.sha,'attempt':a.attempt,'root_release':go['root_release'],'readout':p.READOUT,'full_native_strict_load_passed':False,'unique_parameters':651571646,'started':started,'forward_calls':0,'sealed_units_this_attempt':0,'reused_units':0}
+ p.atomic(runtime,report)
+ try:
+  c,accept,backgrounds,strict=p.bind(cfg);c.actual_resources(cfg['resource_profile']);source=p.ref(job['source_job']);records=source['records'];p.need(len(records)==job['rows']==c.EXPECTED[job['dataset']],'source_rows')
+  os.environ.update(OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false')
+  native=p.module(cfg['input_program']['path'],'frozen_saprot_native_input_v3_1',p.PINS['input_program']);native.SCRATCH_CAP_BYTES=accept['per_file_hard_limit_bytes']
+  readout=p.module(cfg['readout_program']['path'],'frozen_saprot_readout_v2',p.PINS['readout_program'])
+  capsule=p.ref(cfg['tokenizer_metadata'])
+  for item in capsule['sources']+capsule['small_asset_refs']:p.need(p.sha(item['path'])==item['sha256'],'native_tokenizer_and_author_sources')
+  import torch,transformers
+  from transformers import EsmTokenizer
+  torch.set_num_threads(1);torch.set_num_interop_threads(1);torch.set_default_dtype(torch.float32);torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+  p.need(torch.cuda.is_available() and os.environ['CUDA_VISIBLE_DEVICES'].startswith('GPU-'),'admitted_real_GPU');torch.cuda.set_device(0)
+  tokenizer=EsmTokenizer.from_pretrained(str(Path(cfg['config']['path']).parent),local_files_only=True);vocab=tokenizer.get_vocab();p.need(len(vocab)==446,'native446_vocab')
+  for aa in c.AA+'#':p.need([vocab[aa+s] for s in c.SS]==list(range(vocab[aa+c.SS[0]],vocab[aa+c.SS[0]]+21)),'native21_state_blocks')
+  # Original stable readout is extracted without edits from the accepted probe.
+  tree=ast.parse(Path(cfg['readout_program']['path']).read_text());mainnode=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='main');stable=next(x for x in ast.walk(mainnode) if isinstance(x,ast.FunctionDef) and x.name=='stable')
+  ns={'torch':torch,'vocab':vocab,'SS':c.SS};exec(compile(ast.Module(body=[stable],type_ignores=[]),'frozen_probe_stable_AST','exec'),ns);stable_score=ns['stable'];report['stable_readout_AST_sha256']=hashlib.sha256(ast.dump(stable,include_attributes=False).encode()).hexdigest()
+  predict,author_ast=readout.original_predict_method(Path(cfg['author_readout']['path']),torch)
+  model=readout.load_subgraph(strict,p.ref(cfg['config']),torch,transformers);model.to('cuda:0');p.need(sum(x.numel() for x in model.parameters())==651571646,'approved_parameter_count')
+  groups=collections.defaultdict(list)
+  for ordinal,record in enumerate(records):groups[record['payload_sha256']].append((ordinal,record))
+  units=[];all_scores={};NA=0;notice_counts=collections.Counter()
+  for payload,rr in sorted(groups.items()):
+   p.need(time.time()-started<job['max_seconds'],'finite_job_deadline');target=out/'units'/(payload+'.json')
+   if target.exists():
+    z=p.load(target);p.need(z['job_sha256']==a.sha and z['input_audit_sha256']==p.PINS['input_audit'] and z['weight_sha256']==p.PINS['weight'],'sealed_unit_same_science');values,flags=p.unit_decode(z);p.need(z['ordinals']==[i for i,_ in rr],'sealed_unit_exact_roster');report['reused_units']+=1
+   else:
+    proof=backgrounds[payload];values=[];reasons=[];flags=[];mask_digest=hashlib.sha256();fact=None
+    if proof['status']!='accepted_native_input':
+     p.need(isinstance(proof['reason_code'],str),'pending_input_reason');values=[None]*len(rr);flags=[1]*len(rr);reasons=['NA_pending_input_'+proof['reason_code']]*len(rr)
+    else:
+     # No new source/parser choice: reproduce the accepted context, then check its SHA.
+     context=c.payload_mapping(rr[0][1]['payload'],payload,torch);work=attempt/('scratch_'+payload)
+     p.need(not work.exists(),'partial_native_scratch_needs_review');work.mkdir(parents=True)
+     combined,fact=native.native_input(context,Path(cfg['foldseek']['path']),Path(cfg['author_helper']['path']),work,time.monotonic()+min(900,job['max_seconds']-(time.time()-started)))
+     p.need(fact['combined_AA3Di_SHA256']==proof['combined_token_SHA256'] and fact['native_CA_exact'] and fact['author_auto_rule_exact'],'same_PhaseB_input_before_forward')
+     for file in list(work.iterdir()):p.need(file.is_file() and not file.is_symlink(),'only_own_native_scratch');file.unlink()
+     work.rmdir();notice_counts.update(fact['native_notice_counts']);tokens=[combined[i:i+2] for i in range(0,len(combined),2)]
+     p.need(tokenizer.tokenize(combined)==tokens and len(tokens)==context['native']['native_length']<=1022,'accepted_native_token_positions')
+     maskgroups=collections.defaultdict(list)
+     for ordinal,record in rr:
+      changes=c.map_record(record,context);key=tuple(sorted(j for j,_ in changes));maskgroups[key].append((ordinal,record,changes))
+     answers={};keys=list(maskgroups)
+     for first in range(0,len(keys),2):
+      batch=keys[first:first+2];texts=[]
+      for sites in batch:
+       masked=tokens.copy()
+       for j in sites:masked[j]='#'+tokens[j][-1]
+       p.need(all(masked[j][-1]==tokens[j][-1] and (masked[j][0]=='#')==(j in sites) for j in range(len(tokens))),'all_targets_once_original3Di_only')
+       texts.append(' '.join(masked))
+      inputs=tokenizer(texts,padding=True,return_tensors='pt');inputs={k:v.to('cuda:0') for k,v in inputs.items()}
+      with torch.inference_mode():logits=model(**inputs).logits
+      report['forward_calls']+=1;p.need(logits.dtype==torch.float32 and tuple(logits.shape)==(len(batch),len(tokens)+2,446) and bool(torch.isfinite(logits).all()),'finite_native_FP32_logits')
+      for bi,sites in enumerate(batch):
+       expected={k:v[bi:bi+1] for k,v in inputs.items()}
+       class CacheOnly:
+        def __call__(self,**given):
+         p.need(set(given)==set(expected) and all(torch.equal(given[k],expected[k]) for k in given),'original_author_inputs_exact_same_joint_context')
+         return types.SimpleNamespace(logits=logits[bi:bi+1])
+       facade=types.SimpleNamespace(tokenizer=tokenizer,model=CacheOnly(),device='cuda:0')
+       for ordinal,record,changes in maskgroups[sites]:
+        triples=[(j,tokens[j][0],mut) for j,mut in changes];value=stable_score(logits[bi],triples,torch.float64)
+        info=':'.join(old+str(j+1)+mut for j,old,mut in triples);native_value=float(predict(facade,combined,info))
+        p.need(math.isfinite(value) and math.isfinite(native_value) and abs(value-native_value)<=1e-5+1e-5*abs(native_value),'unchanged_native_probability_vs_FP64_gate')
+        answers[ordinal]=value;mask_digest.update(p.enc([ordinal,c.digest(expected['input_ids'].detach().cpu().tolist())]))
+      del logits,inputs
+     values=[answers[i] for i,_ in rr];flags=[0]*len(rr);reasons=[None]*len(rr)
+    raw=b''.join(p.QNAN if x is None else p.struct.pack('<d',x) for x in values);ids=[record['id'] for _,record in rr]
+    z={'schema':'SaProt_compact_background_predictions_v1','dataset':job['dataset'],'payload_sha256':payload,'job_sha256':a.sha,'input_audit_sha256':p.PINS['input_audit'],'weight_sha256':p.PINS['weight'],'readout':p.READOUT,'ordinals':[i for i,_ in rr],'ID_LF_SHA256':hashlib.sha256(''.join(x+'\n' for x in ids).encode()).hexdigest(),'score_f64le_base64':p.base64.b64encode(raw).decode(),'status_u8_base64':p.base64.b64encode(bytes(flags)).decode(),'reasons':reasons,'combined_token_sha256':None if fact is None else fact['combined_AA3Di_SHA256'],'native_joint_mask_stream_sha256':mask_digest.hexdigest(),'native_readout_gate_unchanged':True,'simultaneous_all_target_mask':True,'structure_states_marginalized':21,'full_native_strict_load_passed':False}
+    p.atomic(target,z,True);report['sealed_units_this_attempt']+=1
+   for (ordinal,_),value in zip(rr,values,strict=True):all_scores[ordinal]=value;NA+=int(value is None)
+   units.append(p.reference(target));p.atomic(runtime,dict(report,last_sealed_payload_sha256=payload,updated_at=time.time()))
+  p.need(set(all_scores)==set(range(len(records))),'all_original_IDs_retained');expected=accept['source_status_counts'][job['dataset']]
+  p.need(len(records)-NA==expected.get('accepted_native_input',0) and NA==expected.get('pending_native_input_review_v3',0),'exact_PhaseB_source_coverage_not_filled_zero')
+  done={'schema':'SaProt_source_completion_v1','status':'complete_ID_inventory_scores_and_explicit_pending_NA_no_metrics','job_sha256':a.sha,'dataset':job['dataset'],'rows':len(records),'predicted_rows':len(records)-NA,'NA_rows':NA,'ID_LF_SHA256':hashlib.sha256(''.join(x['id']+'\n' for x in records).encode()).hexdigest(),'input_audit_sha256':p.PINS['input_audit'],'readout':p.READOUT,'weight_sha256':p.PINS['weight'],'unique_parameters':651571646,'full_native_strict_load_passed':False,'units':units,'runtime_path':str(runtime),'attempt':a.attempt,'elapsed_seconds':time.time()-started,'peak_cuda_reserved_mib':torch.cuda.max_memory_reserved()/1048576}
+  p.atomic(completion,done,True);report.update(status='passed_all_source_units_sealed_no_publication',completion_sha256=p.sha(completion),ended=time.time(),native_notice_counts=dict(notice_counts),peak_cuda_reserved_mib=done['peak_cuda_reserved_mib'],author_predict_mut_AST_sha256=author_ast)
+  p.atomic(runtime,report);return 0
+ except BaseException as error:
+  report.update(status='failed_needs_identity_review_no_auto_retry',ended=time.time(),error_type=type(error).__name__,error_message_sha256=hashlib.sha256(str(error).encode()).hexdigest(),trace=[{'file':Path(x.filename).name,'line':x.lineno,'function':x.name} for x in traceback.extract_tb(error.__traceback__)[-12:]])
+  p.atomic(runtime,report);return 1
+if __name__=='__main__':raise SystemExit(main())

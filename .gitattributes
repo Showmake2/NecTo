@@ -1,9 +1,3 @@
-* text=auto eol=lf
-*.pt binary
-*.gz binary
-*.npy binary
-*.png binary
-*.jpg binary
-*.pptx binary
-*.pdf binary
-*.xlsx binary
+# Frozen source and data SHA256 values refer to exact bytes on every platform.
+# Disable automatic line-ending conversion when cloning the software repository.
+* -text

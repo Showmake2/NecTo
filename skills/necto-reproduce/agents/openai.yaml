@@ -1,4 +1,0 @@
-interface:
-  display_name: "NecTo manuscript reproduction"
-  short_description: "Recompute NecTo results and inspect numerical evidence"
-  default_prompt: "Use $necto-reproduce to check the NecTo Results 1–6 pipelines on this server with saved stage tables and fixed-seed sampling, then report comparisons and output evidence."

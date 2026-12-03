@@ -1,0 +1,33 @@
+{
+  "method": "FAMPNN",
+  "counts": {
+    "scored": 1
+  },
+  "seconds": 8.093482494354248,
+  "input_sha256": "cb5cd168ae0f108fa714ac84ef01c8360a64b5b681ad2011153f0158415ff58b",
+  "config_sha256": "9fd32ec132b294f12cacf884cb8c4e497038e8d249edb2d3b2755b05d3a63635",
+  "output_sha256": "89d6b484f1ddc8c4e8e84c21424578e70d3653873301e368a35238bdecdc8403",
+  "device": "cuda:2",
+  "process": {
+    "host": "pro6000-2",
+    "pid": 1066786,
+    "start_ticks": "527000428",
+    "comm": "NecTo-Special",
+    "argv": [
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/.runtime/bin/NecTo-Special",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/run.py",
+      "--method",
+      "FAMPNN",
+      "--input",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/smoke.requests.jsonl",
+      "--output",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/FAMPNN.final.jsonl",
+      "--config",
+      "/cluster/data/hushantong/NecTo-main/reproduction/baselines/adapters/special/validation/config.sdca-evaluate.json",
+      "--device",
+      "cuda:2"
+    ]
+  },
+  "prediction_replay": false,
+  "full_benchmark_rerun": false
+}

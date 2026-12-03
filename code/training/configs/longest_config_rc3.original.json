@@ -1,0 +1,44 @@
+{
+  "build_spec": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/R1_build_spec_rc3.json",
+  "scientific_contract": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/config_R0_R1_v1.json",
+  "data_manifest": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/data/D0_manifest_v1/D0_manifest.sqlite",
+  "pool": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_sampling_prep_20261021_v1/merged.sqlite",
+  "draw_index": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/index.sqlite",
+  "draws": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/draws_A1.npy",
+  "schedule": "/vdc/projects/hst/outputs/ProteinPotts/necto_merged_continue150k_20261024_v1/data/schedule.npy",
+  "legacy": "/vdc/projects/hst/outputs/ProteinPotts/necto_a1_ablation_20261026_v1/code/necto_complexa_pack_20261018.py",
+  "atoms": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/full_100k/campaign_source/src/proteinpotts/atoms.py",
+  "model_code_sha256": {
+    "adapter/d0_adapter.py": "fbb9496be4cd716fb2b36b3eaa4c826cb66999d84f1ec49580c543fd41d62878",
+    "models/__init__.py": "846b2306b6db9d066d14be4033a991e2c202a560416248cde8f53eb0b381a5b9",
+    "models/common_graph.py": "c011fce944f01c6204cd12f0fe7878c41b2ce2bb79561cf9cffd48700e4ecd62",
+    "models/geometry.py": "7ea57e61e40b24efb7a34c36c61f5ab33241ed32ec71b5d6a803da9c1f51f0f9",
+    "models/r1_bridge.py": "1ed323e6560ab4af92556fe93ba4049c62a1d83115928216e164d39481751d83",
+    "models/self_net.py": "4f020c1d117a1cb02cf395acff980da5b9e8cd7d75afef623ae7ace600e90216",
+    "monomers/monomer_interface.py": "35a1b65cbf5383262dd32717521bddbacd52fd2e13cbe64ee54c64670781b098",
+    "training/NecTo_train_R1.py": "b12d894dac80d3990493ce4a6782d0e2a9cd97d8f9230c675a254af95eedf4eb",
+    "training/__init__.py": "09d087d90307879d664995ff1da7b02000d1b08af8ecb7aa05d80cef4be74073",
+    "training/factory.py": "d97af9b495112f58c8553da8ca411ec777ca00be5f3a517162a7cbc5cc101397",
+    "training/r1_telemetry_v3.py": "18c0c7c0f535768004bb2036a035cd1c34e72780366a5d4ecffa75cf43732c7d"
+  },
+  "required_free_memory_mib": 49152,
+  "build_spec_sha256": "46621a106eaac3266f06834d0c50d840d71f5e88fd6138fa5256053a8d43d225",
+  "scientific_contract_sha256": "eeab4b2a1b93cefbd3fe834ea10ebb586a6b88b39221566f82f0e3f6a6a74929",
+  "data_manifest_sha256": "b135e355fe85280c24d02c62eb435a63ab3612857728a51a1f88328674d1c2d0",
+  "draws_sha256": "517c5cc8a9568706ec2c6022b1485f6dc6886023f0fcae8317f1ac599ba1344e",
+  "schedule_sha256": "aa3fbdc5c4816ec24db11e8e94ddb019487400ee485518d4f2300049780904d5",
+  "legacy_sha256": "cb0cc1676db2e5369aab016cf760ba53dac98642e65ba14c0330f7217cb32b34",
+  "atoms_sha256": "39ff09f59a98a31a4541729a4aedd3b2d42e9779683bf3943d37b2e5b59429b1",
+  "schema": "NecTo_R1_longest_QA_config_v1",
+  "input_id": 1314111,
+  "length": 4966,
+  "valid_backbone": 3921,
+  "variants": [
+    "H00",
+    "H20"
+  ],
+  "source_sha256": {
+    "NecTo_longest_QA.py": "7c6c6d279d4380dad5b57409081c94e21aab4f7b0cb29cebe0c2a09474491b90",
+    "validation/runtime.py": "0410d37370ff5db6cae6764f13e895633438e5a32c981740cc6b5023407bf23c"
+  }
+}

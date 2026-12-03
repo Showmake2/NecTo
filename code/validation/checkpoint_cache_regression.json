@@ -1,0 +1,23 @@
+{
+  "state": "passed",
+  "same_prepared_mask": true,
+  "cache_not_manually_cleared_during_switch": true,
+  "checkpoint_identity_in_cache_key": true,
+  "phases": [
+    {
+      "step": 10000,
+      "checkpoint_sha256": "56b9233539b85a3338f8f9eff0814a97199ae355085588e9fdd5e6d7a3d5f813",
+      "score": 1.0961591026396036,
+      "atom_table_sha256": "b8d11d3a993689e1dd4abbd1b73a4578505c3a8d0987de4b9c7280df6da13573"
+    },
+    {
+      "step": 150000,
+      "checkpoint_sha256": "a51395cc5e4d4862c163e2ffb0e9a65422153b3e9f4ee16ffe896906a306d890",
+      "score": 1.5157576327983406,
+      "atom_table_sha256": "9d9905f89d1ba871619b28897bec36af5032ddbfab6b043dc7096ca9d2aca5e1"
+    }
+  ],
+  "reference_150k_score": 1.5157573969190707,
+  "error_150k": 2.3587926989421248e-07,
+  "same_checkpoint_repeat_equal": true
+}

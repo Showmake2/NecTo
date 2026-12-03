@@ -1,0 +1,903 @@
+{
+  "schema": "NecTo_own_auxiliary_model_package_v1",
+  "state": "complete",
+  "archives": [
+    {
+      "path": "NecTo-own-auxiliary-models.tar",
+      "bytes": 1556234240,
+      "sha256": "628968665c4f92fe0c16e3ccf9e66ddc7bdbe12c43d1b40484b84b73b0575248",
+      "files": [
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step000000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step000000.pt",
+          "bytes": 32781085,
+          "sha256": "614325b4f0fe9b21664c14271a9237269c55cab798b9010b9edb6e0f565be40b",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794803476562729868,
+            "device": 50,
+            "inode": 4670232813642569271
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794803476562729868,
+            "device": 50,
+            "inode": 4670232813642569271
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step010000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step010000.pt",
+          "bytes": 32781085,
+          "sha256": "09755f882e98e40c44924861a670a391185958069906e040c5ea7b61013f0329",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794815081481577255,
+            "device": 50,
+            "inode": 9185091440081507606
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794815081481577255,
+            "device": 50,
+            "inode": 9185091440081507606
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step020000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step020000.pt",
+          "bytes": 32781085,
+          "sha256": "a1a065555dc439447560ff380d198cbcb5580d19d2f8fd56e3cf4bf2ec3c4567",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794826601365291549,
+            "device": 50,
+            "inode": 586593851524406017
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794826601365291549,
+            "device": 50,
+            "inode": 586593851524406017
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step030000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step030000.pt",
+          "bytes": 32781085,
+          "sha256": "84d4261fe584bb6917e2c8ab60d015654b10f752140e6f711ecaa9ccd095598a",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794838189535621549,
+            "device": 50,
+            "inode": 5919981710237938796
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794838189535621549,
+            "device": 50,
+            "inode": 5919981710237938796
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step040000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step040000.pt",
+          "bytes": 32781085,
+          "sha256": "bbb8bfb96f98470a0402e549532f29c0cdcce9de1363be7a9f23c4bee1c0d0de",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794849846721359656,
+            "device": 50,
+            "inode": 2901444059992877608
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794849846721359656,
+            "device": 50,
+            "inode": 2901444059992877608
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step050000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step050000.pt",
+          "bytes": 32781085,
+          "sha256": "18521cea14bb136d37287828554d6cff24225d9db5347202c59c529b47a78692",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794861576481378114,
+            "device": 50,
+            "inode": 2737062673593867305
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794861576481378114,
+            "device": 50,
+            "inode": 2737062673593867305
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step060000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step060000.pt",
+          "bytes": 32781085,
+          "sha256": "85222532f6ed603713a9d2419ac422be2d773b0dc50512b97d4cf842bffa6a0b",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794873264297350646,
+            "device": 50,
+            "inode": 5202783469579224307
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794873264297350646,
+            "device": 50,
+            "inode": 5202783469579224307
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step070000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step070000.pt",
+          "bytes": 32781085,
+          "sha256": "087f7668ec5e3f8808337294947d5ec765153a48ced68cdb7d7c82769820c126",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794884931205773301,
+            "device": 50,
+            "inode": 2605332384493313963
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794884931205773301,
+            "device": 50,
+            "inode": 2605332384493313963
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step080000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step080000.pt",
+          "bytes": 32781085,
+          "sha256": "25a89f4e042c813888833a77e00219f3c987792d91705b8f5838aa46aa4a0297",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794896509377612649,
+            "device": 50,
+            "inode": 5596848436974185982
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794896509377612649,
+            "device": 50,
+            "inode": 5596848436974185982
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step090000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step090000.pt",
+          "bytes": 32781085,
+          "sha256": "63e66ad05842b53a70d54a7cafa4adbe9475c17e4225361126f683c777e2312f",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794908090253859154,
+            "device": 50,
+            "inode": 3953034572983990695
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794908090253859154,
+            "device": 50,
+            "inode": 3953034572983990695
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step100000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step100000.pt",
+          "bytes": 32781085,
+          "sha256": "6235c295569e54c0d777de7190755b590ce910cd64e9516cf4eca301b489ef70",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794919698322209861,
+            "device": 50,
+            "inode": 1390486385010200034
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794919698322209861,
+            "device": 50,
+            "inode": 1390486385010200034
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step110000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step110000.pt",
+          "bytes": 32781085,
+          "sha256": "df1280939b676a8fb9eb2d28b9779bfcd940b79ab0d2e58a52d11956ca852245",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794932048689718751,
+            "device": 50,
+            "inode": 5251197165573582910
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794932048689718751,
+            "device": 50,
+            "inode": 5251197165573582910
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step120000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step120000.pt",
+          "bytes": 32781085,
+          "sha256": "7471be79eeeea229e0be5548e83bff9f592f449060fe35ac7dc0b0d9e778ce83",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794948297414648311,
+            "device": 50,
+            "inode": 6840967834035396314
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794948297414648311,
+            "device": 50,
+            "inode": 6840967834035396314
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step130000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step130000.pt",
+          "bytes": 32781085,
+          "sha256": "43f1316a099536b74ef9524af615c2e8255bcfe95b64b3ffdb455248cad8d1a5",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794964346547963984,
+            "device": 50,
+            "inode": 1829587348678911664
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794964346547963984,
+            "device": 50,
+            "inode": 1829587348678911664
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step140000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step140000.pt",
+          "bytes": 32781085,
+          "sha256": "caca24911512277ff91c0affe9bbd52a0e1d96056d42cb511f63f728e6c858bd",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794979586097863681,
+            "device": 50,
+            "inode": 877076027490086466
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794979586097863681,
+            "device": 50,
+            "inode": 877076027490086466
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_BB150k_excluded_20261116_v1/runs/H30_atom_bb_allKreg/checkpoints/step150000.pt",
+          "path": "NecTo-main/data/model/auxiliary/filtered/step150000.pt",
+          "bytes": 32781085,
+          "sha256": "c17a3c4ddc9c91c400ec8bf130b5dee3d5564d00f52be87ba65334fa6a233e85",
+          "stat_before": {
+            "bytes": 32781085,
+            "mtime_ns": 1794992936040499847,
+            "device": 50,
+            "inode": 5154369773585252248
+          },
+          "stat_after": {
+            "bytes": 32781085,
+            "mtime_ns": 1794992936040499847,
+            "device": 50,
+            "inode": 5154369773585252248
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step000000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step000000.pt",
+          "bytes": 32250955,
+          "sha256": "ba3f0143b43ffe4601ab202c95be9bee997f3d0a7190810bc1b175a6773d4836",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795534556726586176,
+            "device": 50,
+            "inode": 8551209792530214862
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795534556726586176,
+            "device": 50,
+            "inode": 8551209792530214862
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step010000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step010000.pt",
+          "bytes": 32250955,
+          "sha256": "be7e02689f228d89413968884553f0d91d98c2d7ade3c35fc18c9f8839944cb6",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795555445589982262,
+            "device": 50,
+            "inode": 8159396624949007369
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795555445589982262,
+            "device": 50,
+            "inode": 8159396624949007369
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step020000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step020000.pt",
+          "bytes": 32250955,
+          "sha256": "beab85cafbc78060b5c296dea3459ec16edeca39f23dd6daf14a1a3be729219f",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795572319954913951,
+            "device": 50,
+            "inode": 734086739321923155
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795572319954913951,
+            "device": 50,
+            "inode": 734086739321923155
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step030000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step030000.pt",
+          "bytes": 32250955,
+          "sha256": "038bf59f9ccad357b66c3305e44390987059292193500edba5d1da79990d5e91",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795594453623506807,
+            "device": 50,
+            "inode": 783626335223040052
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795594453623506807,
+            "device": 50,
+            "inode": 783626335223040052
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step040000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step040000.pt",
+          "bytes": 32250955,
+          "sha256": "3094c8738aa1d70e075f1e4bcef4989a312d73e58e7a7a5f7661126228596862",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795616301568327940,
+            "device": 50,
+            "inode": 1614540466472939222
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795616301568327940,
+            "device": 50,
+            "inode": 1614540466472939222
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step050000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step050000.pt",
+          "bytes": 32250955,
+          "sha256": "fa60e83b17705ad52fbab7bc716da7972ff5f44c225cc9138c530d561a144f2b",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795636652930484032,
+            "device": 50,
+            "inode": 3545458806708065417
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795636652930484032,
+            "device": 50,
+            "inode": 3545458806708065417
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step060000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step060000.pt",
+          "bytes": 32250955,
+          "sha256": "c23a6ab2fead9f04b206fad902688a5aa7fe4f58b1df7d1e776ae813681faae9",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795655804031671203,
+            "device": 50,
+            "inode": 5065423680945628307
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795655804031671203,
+            "device": 50,
+            "inode": 5065423680945628307
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step070000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step070000.pt",
+          "bytes": 32250955,
+          "sha256": "77e79e819b288118f725ed0863e191c0f408ff56675c986ed5222b1b8541fb2f",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795675996580544827,
+            "device": 50,
+            "inode": 6451406466268935282
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795675996580544827,
+            "device": 50,
+            "inode": 6451406466268935282
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step080000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step080000.pt",
+          "bytes": 32250955,
+          "sha256": "055702d7a3bc321df0e442677d20e8fbc6e09c1c3f61e398a8c97ed0e4b04ca1",
+          "stat_before": {
+            "bytes": 32250955,
+            "mtime_ns": 1795696934525812063,
+            "device": 50,
+            "inode": 6909647728353922826
+          },
+          "stat_after": {
+            "bytes": 32250955,
+            "mtime_ns": 1795696934525812063,
+            "device": 50,
+            "inode": 6909647728353922826
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step090000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step090000.pt",
+          "bytes": 32252043,
+          "sha256": "4651d6f69079e74322a7f7ad1210a8cbad79e4a196c3237ba9afa16f33ed4f00",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795716993113364293,
+            "device": 50,
+            "inode": 8786522873060604528
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795716993113364293,
+            "device": 50,
+            "inode": 8786522873060604528
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step100000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step100000.pt",
+          "bytes": 32252043,
+          "sha256": "2aa99386dd46951f850fc2cb8bc70d1af17f97abebf4a6eb7df2ba71dd3b4319",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795733395973546082,
+            "device": 50,
+            "inode": 3887732378388365454
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795733395973546082,
+            "device": 50,
+            "inode": 3887732378388365454
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step110000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step110000.pt",
+          "bytes": 32252043,
+          "sha256": "53f11699a36004109a9d6f920fa4832324c5d8c14482afd7d1e3ab7ddd514066",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795749792034095645,
+            "device": 50,
+            "inode": 317503773790427864
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795749792034095645,
+            "device": 50,
+            "inode": 317503773790427864
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step120000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step120000.pt",
+          "bytes": 32252043,
+          "sha256": "2cc7a515066cbc62dd61ef709fb46bdb8df78816b2a87eba47b7e624a3bfcc60",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795768955326157713,
+            "device": 50,
+            "inode": 8581609090015322723
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795768955326157713,
+            "device": 50,
+            "inode": 8581609090015322723
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step130000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step130000.pt",
+          "bytes": 32252043,
+          "sha256": "c588b1ab2ff6977e5e072476d046d92e9a43b7ae61d9aa0448d4d78c6896c0e7",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795784775925013631,
+            "device": 50,
+            "inode": 7188870905251021962
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795784775925013631,
+            "device": 50,
+            "inode": 7188870905251021962
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step140000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step140000.pt",
+          "bytes": 32252043,
+          "sha256": "715cb53b0bfcb21f1275523cee63a59bfe169ebab8c93e7cefadaaa08cfe1a26",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795802115375959415,
+            "device": 50,
+            "inode": 2873296562323266650
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795802115375959415,
+            "device": 50,
+            "inode": 2873296562323266650
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NodeSiteEnergy/checkpoints/step150000.pt",
+          "path": "NecTo-main/data/model/auxiliary/node/step150000.pt",
+          "bytes": 32252043,
+          "sha256": "0d8f2c7cf5ca3dc55589aa073a18449beb2edfba07e5269e77d4fd09137c416a",
+          "stat_before": {
+            "bytes": 32252043,
+            "mtime_ns": 1795814080591285122,
+            "device": 50,
+            "inode": 2494994193624158884
+          },
+          "stat_after": {
+            "bytes": 32252043,
+            "mtime_ns": 1795814080591285122,
+            "device": 50,
+            "inode": 2494994193624158884
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step000000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step000000.pt",
+          "bytes": 32224591,
+          "sha256": "5d26bed2cfa3f4117bebe38d21690404a14ced51e1ad87afc65d8188b7e695d1",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795534642504785145,
+            "device": 50,
+            "inode": 3999196469165486582
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795534642504785145,
+            "device": 50,
+            "inode": 3999196469165486582
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step010000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step010000.pt",
+          "bytes": 32224591,
+          "sha256": "56f9f6420e8963b276d108135e730de47d16a1ed09036998fc3e7d4a0889a7e6",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795558526453715873,
+            "device": 50,
+            "inode": 4414653534790443082
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795558526453715873,
+            "device": 50,
+            "inode": 4414653534790443082
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step020000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step020000.pt",
+          "bytes": 32224591,
+          "sha256": "cc494b1984e2f132d053988c8a514b32a3d14abe1d23a1ff716fe49ddcd11acd",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795581699137575985,
+            "device": 50,
+            "inode": 7821626652896258696
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795581699137575985,
+            "device": 50,
+            "inode": 7821626652896258696
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step030000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step030000.pt",
+          "bytes": 32224591,
+          "sha256": "e891fb8f6f4a0676b46e9c4b47b7d9cdcbeda5deae8782b995d828c447f37f03",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795602343845434221,
+            "device": 50,
+            "inode": 764486036806732049
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795602343845434221,
+            "device": 50,
+            "inode": 764486036806732049
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step040000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step040000.pt",
+          "bytes": 32224591,
+          "sha256": "0ff1019b035751c3c5fc2f3236802336542c8a255224149930ebc0cb15b41fb3",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795623284906222428,
+            "device": 50,
+            "inode": 5798384520300139685
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795623284906222428,
+            "device": 50,
+            "inode": 5798384520300139685
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step050000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step050000.pt",
+          "bytes": 32224591,
+          "sha256": "81c54a47bf59e52bd6dfd9477e55e2a1fea75252af2feda932da283e632819ca",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795641810982730151,
+            "device": 50,
+            "inode": 520165757021940354
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795641810982730151,
+            "device": 50,
+            "inode": 520165757021940354
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step060000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step060000.pt",
+          "bytes": 32224591,
+          "sha256": "04084e4955b9ccbdda9905795d12edf8973d68fb510fe4528a29e984257222ef",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795659605431208544,
+            "device": 50,
+            "inode": 5658772931851697622
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795659605431208544,
+            "device": 50,
+            "inode": 5658772931851697622
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step070000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step070000.pt",
+          "bytes": 32224591,
+          "sha256": "ec0a9f4201f6af4a860562a78ee48f6eac5f9eacc25943fc7108b526e60a0cb3",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795677712765955613,
+            "device": 50,
+            "inode": 1029072514914861964
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795677712765955613,
+            "device": 50,
+            "inode": 1029072514914861964
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step080000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step080000.pt",
+          "bytes": 32224591,
+          "sha256": "296e10fa89d1ae689a845fc2f6feaffa681a9461b58cab5d24d0c5dceae3fc22",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795700398015734190,
+            "device": 50,
+            "inode": 3101854243412174304
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795700398015734190,
+            "device": 50,
+            "inode": 3101854243412174304
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step090000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step090000.pt",
+          "bytes": 32224591,
+          "sha256": "23583a55bc0d71614c491e1724ef052b60bfded7f60eba32fbc81a89bc2f7813",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795726936511543811,
+            "device": 50,
+            "inode": 5684668629709186675
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795726936511543811,
+            "device": 50,
+            "inode": 5684668629709186675
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step100000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step100000.pt",
+          "bytes": 32224591,
+          "sha256": "d3d4ea35032d6ff3a21686b20f9fed7277d075e5ded0b372cad97e4a5c64fbf9",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795755442981142917,
+            "device": 50,
+            "inode": 4106156960315866983
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795755442981142917,
+            "device": 50,
+            "inode": 4106156960315866983
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step110000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step110000.pt",
+          "bytes": 32224591,
+          "sha256": "a786c9fa42303ad4e5413168d9b974540bf762a9d6f25a63ffc0e312556e6646",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795786995393714585,
+            "device": 50,
+            "inode": 5629499595083755
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795786995393714585,
+            "device": 50,
+            "inode": 5629499595083755
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step120000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step120000.pt",
+          "bytes": 32224591,
+          "sha256": "14177f8f89cde0cc1777f6de81a10dad3d952dba597ff26a40c0fd5b7bef5e54",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795808600131175431,
+            "device": 50,
+            "inode": 1124774006996678834
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795808600131175431,
+            "device": 50,
+            "inode": 1124774006996678834
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step130000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step130000.pt",
+          "bytes": 32224591,
+          "sha256": "877664ea4b924c439696f38adf0d42371c8ff04a03197c12709f2718e66f486d",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795822789530732403,
+            "device": 50,
+            "inode": 4925812092497392888
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795822789530732403,
+            "device": 50,
+            "inode": 4925812092497392888
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step140000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step140000.pt",
+          "bytes": 32224591,
+          "sha256": "1318bfcfecd64f105413bbe20b82920c137f58a1e9966e298ba8533c21653df1",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795832863399144165,
+            "device": 50,
+            "inode": 498773658792207101
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795832863399144165,
+            "device": 50,
+            "inode": 498773658792207101
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/figure4e_self_ablation_20261124_v1/runs/H30BB150k_NoSiteEnergy/checkpoints/step150000.pt",
+          "path": "NecTo-main/data/model/auxiliary/none/step150000.pt",
+          "bytes": 32224591,
+          "sha256": "b01c0d50fab3bedae3d5765a030511ed8abbb70df449b200fe1adc1c4f492f92",
+          "stat_before": {
+            "bytes": 32224591,
+            "mtime_ns": 1795843219310018116,
+            "device": 50,
+            "inode": 994169617802975637
+          },
+          "stat_after": {
+            "bytes": 32224591,
+            "mtime_ns": 1795843219310018116,
+            "device": 50,
+            "inode": 994169617802975637
+          }
+        },
+        {
+          "source_path": "/cluster/data/hushantong/NecTo-main/data/model/auxiliary/checkpoints.json",
+          "path": "NecTo-main/data/model/auxiliary/checkpoints.json",
+          "bytes": 21095,
+          "sha256": "75e97cdbf7f1e0ec9895a1f330d32e05bd114f42cc9cf13733b406f1018a31bc",
+          "stat_before": {
+            "bytes": 21095,
+            "mtime_ns": 1796056169895400386,
+            "device": 50,
+            "inode": 1387108685291323135
+          },
+          "stat_after": {
+            "bytes": 21095,
+            "mtime_ns": 1796056169895400386,
+            "device": 50,
+            "inode": 1387108685291323135
+          }
+        }
+      ]
+    }
+  ],
+  "checkpoint_count": 48,
+  "checkpoint_bytes": 1556113712,
+  "models": [
+    "filtered",
+    "node",
+    "none"
+  ],
+  "external_baseline_weights_included": false
+}

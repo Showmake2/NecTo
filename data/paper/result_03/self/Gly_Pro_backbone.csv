@@ -1,0 +1,7 @@
+﻿contrast,aa,mean_difference,ci95_low,ci95_high,left,right,left_sites,right_sites,matched_strata,stratum_weight_sum,structures,association_components
+positive_phi_minus_alpha_like,G,-0.720422130433045,-0.7382890832107929,-0.7019972400303097,positive_phi,alpha_like,12201,67346,6829,11739,753,559
+positive_phi_minus_alpha_like,P,0.09128743273391114,0.08117944124345679,0.10082673852224691,positive_phi,alpha_like,12201,67346,6829,11739,753,559
+positive_phi_minus_alpha_like,G-P,-0.8117095631669573,-0.8291411080081673,-0.7951107756196948,positive_phi,alpha_like,12201,67346,6829,11739,753,559
+positive_phi_minus_alpha_like_native_matched,G,-0.5648335138154535,-0.618201336391743,-0.5081612084127727,positive_phi,alpha_like,4140,5819,3080,3402,550,381
+positive_phi_minus_alpha_like_native_matched,P,0.13820656610413337,0.11355207874466207,0.1628460417105516,positive_phi,alpha_like,4140,5819,3080,3402,550,381
+positive_phi_minus_alpha_like_native_matched,G-P,-0.7030400799195872,-0.7396782569693253,-0.6654459505445983,positive_phi,alpha_like,4140,5819,3080,3402,550,381

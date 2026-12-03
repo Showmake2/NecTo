@@ -1,0 +1,207 @@
+"""FoldX-only persistent workers, exact missing-ID claims, five paired runs."""
+import argparse
+import collections
+import csv
+import fcntl
+import hashlib
+import importlib.util
+import io
+import json
+import math
+import os
+import pathlib
+import re
+import shutil
+import signal
+import socket
+import sqlite3
+import statistics
+import subprocess
+import sys
+import time
+import traceback
+
+R=pathlib.Path('/vdc/projects/hst/outputs/ProteinPotts/foldx_completion_20261018')
+OLD=pathlib.Path('/vdc/projects/hst/outputs/ProteinPotts/nine_tables_physics_20261016')
+FX=pathlib.Path('/vdb/projects/hst/tools/ProteinPotts/foldx_20261231/foldx_20261231')
+AA=dict(zip('ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR'.split(),'ACDEFGHIKLMNPQRSTVWY'))
+os.environ.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',TMPDIR=str(R/'tmp'))
+(R/'tmp').mkdir(exist_ok=True)
+
+def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+def load(p):return json.loads(pathlib.Path(p).read_text())
+def save(p,obj):
+    p=pathlib.Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+'.tmp.'+str(os.getpid()));tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False));os.replace(tmp,p)
+def ticks(pid):return pathlib.Path('/proc',str(pid),'stat').read_text().split(') ',1)[1].split()[19]
+def db():return sqlite3.connect(R/'foldx.sqlite3',timeout=90)
+def guard(path):
+    path=pathlib.Path(path);path.parent.mkdir(parents=True,exist_ok=True);handle=path.open('a');fcntl.flock(handle,fcntl.LOCK_EX);return handle
+def release_check():
+    manifest=load(R/'release.json')
+    assert manifest['authorized_scope']=='FoldX_only_full_nine_tables_including_MegaScale'
+    assert manifest['numberOfRuns']==5 and manifest['worker_sha256']==sha(__file__)
+    assert not (R/'STOP_USER.json').exists()
+    assert subprocess.check_output(['findmnt','-n','-o','UUID','--mountpoint','/vdc'],text=True).strip()=='699ea0e8-9ea1-41d5-88ed-0fc0a7054cdc'
+    assert shutil.disk_usage(R).free>50*1024**3,'low_disk_pause_required'
+    return manifest
+def native(args,d,tag,limit=21600):
+    release_check();d=pathlib.Path(d);d.mkdir(parents=True,exist_ok=True)
+    receipt=d/(tag+'.receipt.json')
+    if receipt.exists():
+        old=load(receipt);assert old['exit_code']==0,'failed_attempt_requires_review';return old
+    command=['/usr/bin/time','-f','%U %S %e %M','-o',str(d/(tag+'.time')),'nice','-n','10']+[str(v)for v in args]
+    start=time.time()
+    with (d/(tag+'.log')).open('w')as stream:
+        child=subprocess.Popen(command,cwd=d,env=os.environ,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+        launch={'pid':child.pid,'start_ticks':ticks(child.pid),'cwd':str(d),'command':[str(v)for v in args],'started':start,'host':socket.gethostname()}
+        save(d/(tag+'.launch.json'),launch)
+        try:code=child.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid,signal.SIGKILL);child.wait();code='timeout'
+    result={'exit_code':code,'wall_seconds':time.time()-start,'command':[str(v)for v in args],'launch':launch,'log':str(d/(tag+'.log')),'time_user_system_wall_peakKiB':(d/(tag+'.time')).read_text()if(d/(tag+'.time')).exists()else''}
+    save(receipt,result);assert code==0,('native_failed',tag,code)
+    return result
+def sequence(path):
+    seen={}
+    for line in pathlib.Path(path).read_text().splitlines():
+        if line.startswith('ATOM')and line[12:16].strip()=='CA':
+            ident=(line[21],line[22:27]);assert ident not in seen;seen[ident]=AA[line[17:20].strip()]
+    return ''.join(seen.values())
+def table(path):
+    text=pathlib.Path(path).read_text();return list(csv.DictReader(io.StringIO(text[text.index('Pdb\t'):]),delimiter='\t'))
+def rounding(s):
+    mant,*ex=s.lower().split('e');return .5*10**((int(ex[0])if ex else 0)-(len(mant.split('.')[1])if'.'in mant else 0))
+
+def repair(item):
+    directory=R/'native'/item['key']/'repair';directory.mkdir(parents=True,exist_ok=True)
+    lock=guard(directory/'repair.lock')
+    try:
+        valid=directory/'validated.json'
+        if valid.exists():
+            result=load(valid);assert sha(directory/'WT_Repair.pdb')==result['prepared_sha256'];return directory/'WT_Repair.pdb'
+        shutil.copy2(item['structure'],directory/'WT.pdb')
+        if not(directory/'rotabase.txt').exists():(directory/'rotabase.txt').symlink_to(FX.parent/'rotabase.txt')
+        rec=native([FX,'--command=RepairPDB','--pdb=WT.pdb','--temperature=298.15','--pH=7','--ionStrength=0.05'],directory,'repair',14400)
+        assert sequence(directory/'WT_Repair.pdb')==item['sequence']
+        save(valid,{'status':'validated','source_structure_sha256':item['structure_sha256'],'prepared_sha256':sha(directory/'WT_Repair.pdb'),'receipt':rec})
+        return directory/'WT_Repair.pdb'
+    finally:lock.close()
+
+def stability(item,states,batchid):
+    prepared=repair(item);directory=R/'native'/item['key']/'batches'/batchid;directory.mkdir(parents=True,exist_ok=True)
+    final=directory/'validated.json'
+    if final.exists():
+        result=load(final);assert result['state_keys']==[state['state_key']for state in states];return result['states'],final
+    shutil.copy2(prepared,directory/'WT_Repair.pdb')
+    if not(directory/'rotabase.txt').exists():(directory/'rotabase.txt').symlink_to(FX.parent/'rotabase.txt')
+    (directory/'individual_list.txt').write_text(''.join(state['foldx']+';\n'for state in states))
+    rec=native([FX,'--command=BuildModel','--pdb=WT_Repair.pdb','--mutant-file=individual_list.txt','--numberOfRuns=5','--out-pdb=true','--temperature=298.15','--pH=7','--ionStrength=0.05'],directory,'build')
+    dif=table(directory/'Dif_WT_Repair.fxout');raw=table(directory/'Raw_WT_Repair.fxout');average=table(directory/'Average_WT_Repair.fxout');n=len(states)
+    assert len(dif)==5*n and len(raw)==10*n and len(average)==n
+    rawmap={v['Pdb']:v for v in raw};assert len(rawmap)==len(raw)
+    for row in dif:
+        a,b,d=rawmap[row['Pdb']]['total energy'],rawmap['WT_'+row['Pdb']]['total energy'],row['total energy']
+        assert abs(float(a)-float(b)-float(d))<=rounding(a)+rounding(b)+rounding(d)+1e-9
+    output=[]
+    for index,state in enumerate(states,1):
+        group=[row for row in dif if re.fullmatch('WT_Repair_'+str(index)+'_[0-4].pdb',row['Pdb'])];assert len(group)==5
+        values=[float(row['total energy'])for row in group];assert all(math.isfinite(v)for v in values)
+        expected=list(item['sequence'])
+        for position,aa in state['genotype']:expected[position]=aa
+        for row in group:
+            assert sequence(directory/row['Pdb'])==''.join(expected)
+            assert sequence(directory/('WT_'+row['Pdb']))==item['sequence']
+        mean=statistics.mean(values);assert abs(mean-float(average[index-1]['total energy']))<=sum(rounding(row['total energy'])for row in group)/5+rounding(average[index-1]['total energy'])+1e-9
+        output.append({'state_key':state['state_key'],'genotype':state['genotype'],'prediction':-mean,'ddg_mut_minus_wt':mean,'replicate_ddg':values,'units':'kcal/mol'})
+    files=[{'path':str(path),'bytes':path.stat().st_size,'sha256':sha(path)}for path in directory.iterdir()if path.suffix in('.fxout','.pdb')]
+    save(final,{'status':'validated','state_keys':[state['state_key']for state in states],'states':output,'structure_sha256':item['structure_sha256'],'prepared_sha256':sha(prepared),'numberOfRuns':5,'receipt':rec,'raw_files':files})
+    return output,final
+
+def binding(item,states,batchid):
+    assert len(states)==1
+    path=OLD/'code/legacy/ppi_runner.py';spec=importlib.util.spec_from_file_location('foldx_binding_legacy',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    module.R=R/'binding_native';module.R.mkdir(exist_ok=True);module.run=native
+    # Serialize WT repair only; completed caches are read-only across variants.
+    lock=guard(module.R/'locks'/(item['key']+'.lock'))
+    try:
+        native_item=dict(item,background=item['key']);prep=module.R/'foldx'/item['key']/'repair';prep.mkdir(parents=True,exist_ok=True)
+        if not(prep/'validated.json').exists():
+            shutil.copy2(item['structure'],prep/'input.pdb')
+            if not(prep/'rotabase.txt').exists():(prep/'rotabase.txt').symlink_to(FX.parent/'rotabase.txt')
+            rec=native([FX,'--command=RepairPDB','--pdb=input.pdb','--temperature=298.15','--pH=7','--ionStrength=0.05'],prep,'repair',14400)
+            module.check_sequence(prep/'input_Repair.pdb',native_item)
+            save(prep/'validated.json',{'status':'validated','sha256':sha(prep/'input_Repair.pdb'),'receipt':rec})
+    finally:lock.close()
+    state=states[0];directory=R/'native'/item['key']/'batches'/batchid;directory.mkdir(parents=True,exist_ok=True);final=directory/'validated.json'
+    if final.exists():return load(final)['states'],final
+    original=dict(state,id=state['state_key']);result=module.foldx(native_item,original,directory)
+    assert result['WT_n']==result['MUT_n']==5
+    prediction=-result['ddg_binding_unfavorable'];assert math.isfinite(prediction)
+    outputs=[{'state_key':state['state_key'],'prediction':prediction,'units':'kcal/mol','replicate_WT':result['scores']['WT'],'replicate_MUT':result['scores']['MUT']}]
+    save(final,{'status':'validated','state_keys':[state['state_key']],'states':outputs,'native_result':result,'structure_sha256':item['structure_sha256'],'numberOfRuns':5})
+    return outputs,final
+
+def claim(kind,pilot=False):
+    connection=db();connection.execute('BEGIN IMMEDIATE')
+    method='FoldX_stability'if kind=='stability'else'FoldX_binding'
+    concurrent_states=40 if kind=='stability'else 2
+    candidates=connection.execute("SELECT b.key,b.item_path,b.item_sha FROM backgrounds b JOIN background_cost c ON c.background=b.key WHERE b.status='admitted'AND b.method=?AND EXISTS(SELECT 1 FROM states s WHERE s.background=b.key AND s.status='ready')AND(SELECT count(*)FROM states active WHERE active.background=b.key AND active.status='running')<?ORDER BY c.length,b.key",(method,concurrent_states)).fetchall()
+    selected=None
+    for bg,path,digest in candidates:
+        item=load(path);assert sha(path)==digest
+        if pilot and not item.get('background','').lower().startswith('2hbb_'):
+            continue
+        selected=(bg,item);break
+    if selected is None:connection.rollback();connection.close();return None
+    bg,item=selected;assert sha(item['structure'])==item['structure_sha256']
+    if item.get('metadata'):
+        assert sha(item['metadata']['path'])==item['metadata']['sha256']
+    limit=2 if pilot else(20 if kind=='stability'else 1)
+    found=connection.execute("SELECT key,state_json FROM states WHERE background=?AND status='ready'ORDER BY key LIMIT ?",(bg,limit)).fetchall()
+    states=[]
+    for sk,raw in found:
+        assert not connection.execute('SELECT 1 FROM targets t JOIN predictions p ON p.id=t.id WHERE t.state_key=?',(sk,)).fetchone(),'existing_alias_must_be_reused_before_dispatch'
+        state=json.loads(raw);state['state_key']=sk;states.append(state)
+        connection.execute("UPDATE states SET status='running',pid=?,ticks=?,started=?WHERE key=?",(os.getpid(),ticks(os.getpid()),time.time(),sk))
+        connection.execute("UPDATE targets SET status='running'WHERE state_key=?AND status='ready'",(sk,))
+    connection.commit();connection.close();return item,states
+
+def worker(kind,identity,pilot=False):
+    release=release_check();lock=guard(R/'worker_locks'/(kind+'_'+identity+'.lock'));done=0
+    save(R/'worker_identities'/(kind+'_'+identity+'.json'),{'pid':os.getpid(),'ticks':ticks(os.getpid()),'command':sys.argv,'host':socket.gethostname(),'code_sha256':sha(__file__),'started':time.time()})
+    while True:
+        release_check()
+        if not pilot:
+            budget=load(R/'runtime.json')if(R/'runtime.json').exists()else{'enabled_stability':0,'enabled_binding':0}
+            if int(identity)>=budget['enabled_'+kind]:
+                time.sleep(3);continue
+        job=claim(kind,pilot)
+        if job is None:
+            if pilot:return
+            time.sleep(10);continue
+        item,states=job;batchid=hashlib.sha256('|'.join(s['state_key']for s in states).encode()).hexdigest()[:24]
+        try:
+            outputs,artifact=(stability if kind=='stability'else binding)(item,states,batchid);digest=sha(artifact)
+            with db()as connection:
+                for result in outputs:
+                    sk=result['state_key'];assert math.isfinite(result['prediction'])
+                    ids=connection.execute('SELECT id FROM targets WHERE state_key=?',(sk,)).fetchall()
+                    for ident, in ids:
+                        old=connection.execute('SELECT prediction FROM predictions WHERE id=?',(ident,)).fetchone()
+                        if old:assert abs(old[0]-result['prediction'])<1e-12
+                        else:connection.execute('INSERT INTO predictions VALUES(?,?,?,?,?,?)',(ident,result['prediction'],'kcal/mol',str(artifact),digest,'new_five_run_raw_verified'))
+                        connection.execute("UPDATE targets SET status='validated_new',reason=NULL WHERE id=?",(ident,))
+                    connection.execute("UPDATE states SET status='validated_new',finished=?,artifact_path=?WHERE key=?",(time.time(),str(artifact),sk))
+            done+=len(outputs);print(json.dumps({'worker':identity,'kind':kind,'batch':batchid,'validated_states':len(outputs),'total_worker_states':done,'time':time.time()}),flush=True)
+            if pilot:
+                save(R/'pilot_receipt.json',{'status':'validated_new_missing_IDs_only','time':time.time(),'artifact':str(artifact),'artifact_sha256':digest,'states':len(outputs),'worker_sha256':sha(__file__),'source_structure_sha256':item['structure_sha256']});return
+        except Exception as error:
+            save(R/'failures'/(batchid+'.json'),{'error':repr(error),'traceback':traceback.format_exc(),'states':[s['state_key']for s in states],'time':time.time()})
+            with db()as connection:
+                for state in states:
+                    connection.execute("UPDATE states SET status='failed_review',finished=?,error=?WHERE key=?",(time.time(),repr(error),state['state_key']))
+                    connection.execute("UPDATE targets SET status='failed_review',reason=?WHERE state_key=?AND status='running'",(repr(error),state['state_key']))
+            if pilot:raise
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--kind',choices=['stability','binding'],required=True);parser.add_argument('--id',required=True);parser.add_argument('--pilot',action='store_true');args=parser.parse_args();worker(args.kind,args.id,args.pilot)

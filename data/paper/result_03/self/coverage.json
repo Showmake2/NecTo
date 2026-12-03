@@ -1,0 +1,76 @@
+{
+  "input_self_scores": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/self_energy_20261115_v1/collection_v1/sites.csv.gz",
+  "input_rsa": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/paper_results_BB150k_20261115_v1/figure3_native_rsa_20261124_v1/combined/native_rsa.csv.gz",
+  "site_keys": [
+    "protein_id",
+    "position"
+  ],
+  "counts": {
+    "self_sites": 246095,
+    "mapped_sites": 246095,
+    "rsa_available": 242631,
+    "rsa_above_one": 361,
+    "rsa_surface": 120094,
+    "missing_phi_psi_among_rsa": 3357,
+    "rsa_with_phi_psi": 239274,
+    "rsa_surface_with_phi_psi": 116986,
+    "rsa_alpha_like": 109114,
+    "rsa_intermediate": 71342,
+    "rsa_intermediate_with_phi_psi": 71110,
+    "rsa_core": 51195,
+    "rsa_core_with_phi_psi": 51178,
+    "rsa_positive_phi": 13849,
+    "rsa_not_available": 3464,
+    "self_structures": 763,
+    "self_association_components": 564,
+    "rsa_records": 246158,
+    "rsa_records_without_self": 63
+  },
+  "matched_structures_by_source": {
+    "surface_minus_core": {
+      "teddymer": 317,
+      "pdb": 1,
+      "plinder": 187,
+      "afdb": 251
+    },
+    "surface_minus_core_native_matched": {
+      "teddymer": 316,
+      "pdb": 1,
+      "plinder": 187,
+      "afdb": 233
+    },
+    "surface_minus_core_shifted_15deg": {
+      "teddymer": 317,
+      "pdb": 1,
+      "plinder": 187,
+      "afdb": 252
+    },
+    "positive_phi_minus_alpha_like": {
+      "teddymer": 311,
+      "pdb": 1,
+      "plinder": 187,
+      "afdb": 254
+    },
+    "positive_phi_minus_alpha_like_native_matched": {
+      "teddymer": 211,
+      "pdb": 1,
+      "plinder": 181,
+      "afdb": 157
+    }
+  },
+  "surfaces": {
+    "core_rsa_max": 0.05,
+    "surface_rsa_min": 0.25,
+    "match_within": "same structure, same chain, same circular phi and psi 30-degree bin"
+  },
+  "backbone": {
+    "positive_phi": "frozen backbone_class positive_phi",
+    "alpha_like": "frozen backbone_class alpha_like",
+    "match_within": "same structure, same chain, same 0.05-wide native RSA bin"
+  },
+  "weighting": "20-state site centering; left-minus-right stratum mean; within structure weight by min(left_n,right_n) then equal-weight structure means",
+  "confidence_intervals": "pointwise percentile bootstrap, resampling intact association components",
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20261124,
+  "note": "Matched strata contain both conditions. Counts include all sites in eligible strata and are not one-to-one pair counts. Missing RSA/phi/psi are not imputed."
+}

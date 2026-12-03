@@ -1,0 +1,30 @@
+{
+  "checked_local_links": 54,
+  "missing_links": [],
+  "py_compile_files": [
+    "reproduction/__init__.py",
+    "reproduction/atom_forward.py",
+    "reproduction/compare_predictions.py",
+    "reproduction/infer.py",
+    "reproduction/infer_contacts.py",
+    "reproduction/infer_learning_curve.py",
+    "reproduction/infer_result03.py",
+    "reproduction/infer_result05.py",
+    "reproduction/results/__init__.py",
+    "reproduction/results/common.py",
+    "reproduction/results/result_02.py",
+    "reproduction/results/result_03.py",
+    "reproduction/results/result_04.py",
+    "reproduction/results/result_05.py",
+    "reproduction/run.py",
+    "reproduction/tests/test_data_archives.py",
+    "reproduction/tests/test_prediction_comparison.py",
+    "reproduction/tests/test_runner_integrity.py",
+    "data/manage.py"
+  ],
+  "help_checks": 8,
+  "help_failures": [],
+  "documentation_commands_checked": 50,
+  "command_errors": [],
+  "comparator_false_pass": "Fixed; two regression fixtures pass, including unsupported/unknown binding records and explicit incomplete folding coverage."
+}
