@@ -1,0 +1,161 @@
+{
+  "task": "binding",
+  "full_cohort": true,
+  "observations": 5089,
+  "backgrounds": 255,
+  "prediction_ids": 4697,
+  "original_successes_retained": 4676,
+  "explicit_failure_repairs": 21,
+  "recovery_manifest_sha256": "e4741a38a68335d97d09ad5b5e3224c024bef95f54d534cef7509f930c7bb3f6",
+  "base_protocol_sha256": "5f6de826797308d9bfae0d2fec9df689988696ea5608a78a4a0115e6e4c3a06c",
+  "repair_protocol_sha256": "1802f7c1d44174cde7cb817a2fe3b7e0deaceacfb4374a4f40fd26bc70674f6d",
+  "weighted_SPCC": "sum(n_background * Spearman_background) / 5089; average ranks",
+  "PCC_z": "pooled Pearson after population-standardization within each original background",
+  "score_units": "raw uncalibrated TMol score units (REU-like), not kcal/mol",
+  "score_sign": "score=-(E_C_mut-E_A_mut-E_B_mut-E_C_wt+E_A_wt+E_B_wt); higher is more favourable",
+  "recovery_scope": {
+    "base_worker_sha256": "b3960ffe571bf4f539264c13d257da365d6c7e949e2cf62bb75d91668c9fa1b7",
+    "repair_script_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+    "original_input_manifest_sha256": "959756fb848a1ed9e3c461db256488db1952340bceabe32a330c71b25339ca3b",
+    "cysteine_mutation": "Mut only: remove native S-S bonds incident to replaced Cys; retain all other bonds and WT unchanged; official canonical build with no_optH=True",
+    "backbone_constraint": "Post-pack only: audit raw drift; fail above 1e-3 A component safety gate; when existing 1e-4 A guard would fail, project that endpoint's backbone onto its original fixed reference; retain original guard and minimization mask",
+    "seed_recovery": "recovery21 reuses each original failed singleton batch_key and three seeds; full mode uses frozen base batching/seed rule"
+  },
+  "native_reference_use": "archived same-cohort NecTo/FoldX values, not fresh inference",
+  "source_files": {
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/binding/labels.csv": "87dab1b6bf699c028d2acbeab05ce3c047491be100ab5184744c053c11fb31fc",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/binding/component.csv": "c7189076021ac581085b2691dfd4af63e8e33b57e715e17f80e51fa80458fb02",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/binding/baseline_scores.csv.gz": "42975e157d77684b3859f03ee4b7f108f3f331e5316f78485482ba2a148e4553",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/binding/comparison.csv": "f2b6cb1d84ff396cdac0aa6bfc18a1a62111216b45eecf8e505535a33618b14e"
+  },
+  "comparison": [
+    {
+      "method": "NecTo",
+      "weighted_SPCC": 0.4306204625639219,
+      "PCC_z": 0.44444020657033234,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "FoldX",
+      "weighted_SPCC": 0.38720566307009874,
+      "PCC_z": 0.42875713744161825,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "PottsMPNN",
+      "weighted_SPCC": 0.3372013253389946,
+      "PCC_z": 0.3827838493034061,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "FAMPNN",
+      "weighted_SPCC": 0.30396797698236927,
+      "PCC_z": 0.3183149507055618,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "TMol-local-FastRelax",
+      "weighted_SPCC": 0.2936730728556496,
+      "PCC_z": 0.3038770261652542,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "ProteinMPNN",
+      "weighted_SPCC": 0.23294165386160282,
+      "PCC_z": 0.25596595867565153,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "ESM-IF1",
+      "weighted_SPCC": 0.2240779204037298,
+      "PCC_z": 0.245220541859815,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "COORDinator",
+      "weighted_SPCC": 0.20787450834118387,
+      "PCC_z": 0.22690630044193572,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "Caliby",
+      "weighted_SPCC": 0.18503838812701484,
+      "PCC_z": 0.2096361922156688,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "ESM-2",
+      "weighted_SPCC": 0.1506047815572098,
+      "PCC_z": 0.16951791348113887,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "ESM-1v",
+      "weighted_SPCC": 0.10789768344903855,
+      "PCC_z": 0.1386203149163182,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "SaProt",
+      "weighted_SPCC": 0.10043976179687943,
+      "PCC_z": 0.12475601893020007,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "CarbonDesign",
+      "weighted_SPCC": 0.09269820017328285,
+      "PCC_z": 0.1151415518832663,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "ProSST-4096",
+      "weighted_SPCC": 0.027602469501394576,
+      "PCC_z": 0.03186846901386302,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "MIF",
+      "weighted_SPCC": -0.003491040428100166,
+      "PCC_z": 0.013217016959045595,
+      "backgrounds": 255,
+      "observations": 5089
+    }
+  ],
+  "focused_comparison": [
+    {
+      "method": "NecTo",
+      "weighted_SPCC": 0.4306204625639219,
+      "PCC_z": 0.44444020657033234,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "FoldX",
+      "weighted_SPCC": 0.38720566307009874,
+      "PCC_z": 0.42875713744161825,
+      "backgrounds": 255,
+      "observations": 5089
+    },
+    {
+      "method": "TMol-local-FastRelax",
+      "weighted_SPCC": 0.2936730728556496,
+      "PCC_z": 0.3038770261652542,
+      "backgrounds": 255,
+      "observations": 5089
+    }
+  ]
+}

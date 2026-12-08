@@ -1,0 +1,124 @@
+{
+  "outputs/comparison_sixclass.csv": {
+    "bytes": 4696,
+    "sha256": "ea45e1ac68cf43521b0ac6327c178d829057518e27bd213f322bb4161deea321"
+  },
+  "outputs/comparison_strata_sixclass.csv": {
+    "bytes": 10428,
+    "sha256": "2b12b4852cf621ad67ae440542c3d69b9cbfeb752aeec1d180560539072a46d4"
+  },
+  "outputs/contact_geometry_strata.csv": {
+    "bytes": 1497595,
+    "sha256": "bd68245f77da25c4cfbae7c97bc846e3eb8cf68f0f5b4f06e440598b35865070"
+  },
+  "outputs/necto_sixclass_recomputed.csv": {
+    "bytes": 858,
+    "sha256": "314743bc8d1c5f1c3e9b2ecd5bc0dec384e3026ced56fa4eab6f58d0c88dd82f"
+  },
+  "outputs/necto_strata_cluster_means.csv": {
+    "bytes": 134927,
+    "sha256": "7ec77ece5e87f835c67b1bc16e00400bd88847efc36eb994702ff9638afcb0e0"
+  },
+  "outputs/necto_strata_sixclass_summary.csv": {
+    "bytes": 2554,
+    "sha256": "ed42991dfb4d5c9fe32839cdda86d23af56c8873b97d8a17cdc911a5697da119"
+  },
+  "outputs/necto_strata_structure_means.csv": {
+    "bytes": 143551,
+    "sha256": "8fa0072bb0ea520da1de08649f9b0057592ddbc1171bc706f8b4db05b2b6a4c1"
+  },
+  "outputs/tmol_cluster_means.csv": {
+    "bytes": 93294,
+    "sha256": "9b7f6c7caf0fa34e45c913e5215b96ceffa97b2c245284f478f2198a237414f4"
+  },
+  "outputs/tmol_key_terms_summary.csv": {
+    "bytes": 6845,
+    "sha256": "4959e251e5765b27bdcaf193d3ad0e1c2be9d08974126e8cca10e101efe772cd"
+  },
+  "outputs/tmol_sixclass_summary.csv": {
+    "bytes": 955,
+    "sha256": "6f304b2c6e6a7e0ca0930de28054dd33efe98bf425b3ddcdfd0e782e8257ad89"
+  },
+  "outputs/tmol_strata_cluster_means.csv": {
+    "bytes": 146100,
+    "sha256": "3e393f11297c69189d2c39250970f53f84eb1dc9371597c812e657b28e39e4db"
+  },
+  "outputs/tmol_strata_sixclass_summary.csv": {
+    "bytes": 2757,
+    "sha256": "b1bb644332d858fd130cf66fcc3216a11b19ca52360dfa00defa1cf7f84079ee"
+  },
+  "outputs/tmol_strata_structure_means.csv": {
+    "bytes": 154857,
+    "sha256": "cf35a7d90a8f0c1901c4ac3e27319d1d6deadb90a0c5598739d172cbba7fc782"
+  },
+  "outputs/tmol_structure_means.csv": {
+    "bytes": 101349,
+    "sha256": "3b68e7f4597a90b8dd5c002300aaf6c327c15b4af158458838cb05e43d812c66"
+  },
+  "outputs/necto_reference_annotated.jsonl.gz": {
+    "bytes": 865326,
+    "sha256": "a796d2b696176d4b785b9e54e53a173ceb40aedbed523f8ad46737bea5b544bb"
+  },
+  "outputs/tmol_contacts.jsonl.gz": {
+    "bytes": 3412483,
+    "sha256": "add08246ea3513c9d915255238c741e8349e78e46739cc4288c09a35629628e9"
+  },
+  "receipts/COMPLETE.json": {
+    "bytes": 92094,
+    "sha256": "8ef7775f87f323ccf2259e7a8d443d8ca45e477d47e32a6d4ea9a81b9424c330"
+  },
+  "receipts/independent_atom_audit.json": {
+    "bytes": 139686,
+    "sha256": "108f0c6bb20fe5d8b5d5644b5095f23f34ef83039a6132708ff2fb03ab188693"
+  },
+  "receipts/code_manifest.json": {
+    "bytes": 1965,
+    "sha256": "caef34efb9c1ea526bff9f82c2ed23ba30bcbb11b0fb90bd3edf2cb669a873db"
+  },
+  "cache/prepare_receipt.json": {
+    "bytes": 480099,
+    "sha256": "c65e2d773f2926a7469333938bdde3bd68b57afbd129d037b68d8b6d7fcd6870"
+  },
+  "inputs/atom_slot_names.json": {
+    "bytes": 5629,
+    "sha256": "91a74af4ed166b647dfc32d3a0756f5e64f5ee22a456dde211c9601920722bb4"
+  },
+  "inputs/contacts.csv": {
+    "bytes": 1084912,
+    "sha256": "a46afab01a48fb91c08295eb9e8cd13c7f06bd34ea1825a67d95489602106cfa"
+  },
+  "inputs/contract.json": {
+    "bytes": 13101,
+    "sha256": "5fc783015227d05a09446dc15b688241a4f34cfb437279cde2063e72666ee2c7",
+    "original_source_sha256": "bdf9bc96cd4ef4bc983d5005c2d700a796aa28f0bb1edf3c01a58bf5013a134d",
+    "normalization": "English provenance locators only; all numeric leaves and all nonlocalized scientific fields unchanged"
+  },
+  "inputs/contract.md": {
+    "bytes": 1755,
+    "sha256": "a941b9302077ba062c47dfdef7d0796d81d24920364c664209239ad6119aa7d5",
+    "original_source_sha256": "c7e2a69fd2c3bbc31cf8074d22a014bec01a0631802c32c19c5973fa67bb9bfa",
+    "normalization": "English protocol prose; original source retained in the author archive"
+  },
+  "inputs/counts.csv": {
+    "bytes": 285,
+    "sha256": "2ce2c59d2f504c7a1cc6ae1a0693905e295475b2428423fa4ba6373bd9617e4e"
+  },
+  "inputs/necto_cluster_means.csv": {
+    "bytes": 83702,
+    "sha256": "85b034af0da1d9072d85bacf6795aa124c10cc1e2e9c8d38f90bb29db4a8b448"
+  },
+  "inputs/necto_reference.csv": {
+    "bytes": 2998311,
+    "sha256": "9bd545aa5f3c8ee318408e0865e5618e1cd75067078c9007a24fff94f92cab40"
+  },
+  "inputs/necto_sixclass_summary.csv": {
+    "bytes": 1709,
+    "sha256": "c976f5ac70e616947f357eb5434ce8e86159a68ad7a01db26c9045a1dc3ea69a"
+  },
+  "inputs/structures.csv": {
+    "bytes": 64329,
+    "sha256": "98cc0de5aaea04fe0ae8ee4b242fa174fc06b92edd80b26105a52711fc387eed",
+    "original_source_sha256": "0ef3dcaeff958ee84d0f6db385667d6d9b45eb3c210f2e063ef30f94f8302471",
+    "normalization": "English portable repository-relative locators only; all 198 source-coordinate SHA256 identities and nonlocator fields unchanged"
+  }
+}

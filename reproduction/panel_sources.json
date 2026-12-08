@@ -313,5 +313,56 @@
       "reproduction/validation/final_ED5_20261201",
       "reproduction/validation/final_charge_20261201"
     ]
-  }
+  },
+  "tmol_update_date": "2026-12-08",
+  "tmol_evidence_manifest": "../data/tmol_sources.json",
+  "tmol_additions": [
+    {
+      "panel": "2c",
+      "purpose": "15-method folding comparison including TMol",
+      "runner": "results/tmol_result_02.py",
+      "data": "data/paper/result_02/tmol/folding",
+      "expected_counts": {
+        "source_predictions": 370451,
+        "observations": 366334,
+        "backgrounds": 664
+      }
+    },
+    {
+      "panel": "2d",
+      "purpose": "15-method binding comparison including TMol",
+      "runner": "results/tmol_result_02.py",
+      "data": "data/paper/result_02/tmol/binding",
+      "expected_counts": {
+        "source_predictions": 4697,
+        "observations": 5089,
+        "backgrounds": 255
+      }
+    },
+    {
+      "panel": "4g",
+      "purpose": "Six-class native atom-contribution magnitude comparison",
+      "runner": "results/tmol_result_04.py",
+      "data": "data/paper/result_04/tmol",
+      "expected_counts": {
+        "contacts": 12906,
+        "scope_rows": 25812,
+        "structures": 197,
+        "clusters": 195
+      }
+    },
+    {
+      "panel": "4h",
+      "purpose": "Six-class native atom-share comparison",
+      "runner": "results/tmol_result_04.py",
+      "data": "data/paper/result_04/tmol",
+      "expected_counts": {
+        "contacts": 12906,
+        "scope_rows": 25812,
+        "structures": 197,
+        "clusters": 195
+      }
+    }
+  ],
+  "panel_label_note": "TMol additions use the current manuscript panel labels; legacy base-analysis filenames retain their original labels."
 }

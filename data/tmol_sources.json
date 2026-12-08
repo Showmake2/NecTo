@@ -1,0 +1,474 @@
+{
+  "schema": "NecTo-TMol-sources-v1",
+  "files": [
+    {
+      "destination": "data/paper/result_02/tmol/binding/comparison.csv",
+      "bytes": 916,
+      "sha256": "673466a6bc16cf545d65f7977a2163d5c691267808bc0ab81331fb594a6c2359",
+      "original_source_sha256": "673466a6bc16cf545d65f7977a2163d5c691267808bc0ab81331fb594a6c2359",
+      "source": "evidence://TMol/result_02/binding/comparison.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/binding/coverage.json",
+      "bytes": 18315,
+      "sha256": "3973d9f3d846bea1552fa90c3c1fc3fc4adbf10cc25b1dc341ab414d0047a538",
+      "original_source_sha256": "3973d9f3d846bea1552fa90c3c1fc3fc4adbf10cc25b1dc341ab414d0047a538",
+      "source": "evidence://TMol/result_02/binding/coverage.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/binding/metrics.json",
+      "bytes": 5650,
+      "sha256": "cb54d4462cec174add9c3e8a7b497d060841c349335e0abba87ce55622824d0c",
+      "original_source_sha256": "cb54d4462cec174add9c3e8a7b497d060841c349335e0abba87ce55622824d0c",
+      "source": "evidence://TMol/result_02/binding/metrics.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/binding/per_background.csv",
+      "bytes": 126305,
+      "sha256": "0c287324a35827c75c94770647bd325f1d281b1f7121ad7c43ce3a37460e3e05",
+      "original_source_sha256": "0c287324a35827c75c94770647bd325f1d281b1f7121ad7c43ce3a37460e3e05",
+      "source": "evidence://TMol/result_02/binding/per_background.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/binding/scored_units.csv.gz",
+      "bytes": 365116,
+      "sha256": "d46e161b59aab33e1c1bf5d178bc313d08b5fd00d2478091cfa41b8a3748bd62",
+      "original_source_sha256": "d46e161b59aab33e1c1bf5d178bc313d08b5fd00d2478091cfa41b8a3748bd62",
+      "source": "evidence://TMol/result_02/binding/scored_units.csv.gz",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/COMPLETE.json",
+      "bytes": 3002,
+      "sha256": "911ad8260906de5b783f0c3d56df215bb1531f10ee08a444739cce65b8653ba5",
+      "original_source_sha256": "911ad8260906de5b783f0c3d56df215bb1531f10ee08a444739cce65b8653ba5",
+      "source": "evidence://TMol/result_02/evidence/COMPLETE.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/evaluation_repair_plan.json",
+      "bytes": 1108,
+      "sha256": "820fae6df36450ca00ed62d96c379278479490c36015d4d0b0af06ec37e97340",
+      "original_source_sha256": "820fae6df36450ca00ed62d96c379278479490c36015d4d0b0af06ec37e97340",
+      "source": "evidence://TMol/result_02/evidence/evaluation_repair_plan.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/independent_weighted_recalculation.json",
+      "bytes": 1317,
+      "sha256": "10834df3dbe53a869d6cf885c132528eb97f9a8c59411ad98760d611c33498b0",
+      "original_source_sha256": "10834df3dbe53a869d6cf885c132528eb97f9a8c59411ad98760d611c33498b0",
+      "source": "evidence://TMol/result_02/evidence/independent_weighted_recalculation.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/NecTo_evaluate_tmol_selected_guard.py",
+      "bytes": 22599,
+      "sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+      "original_source_sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+      "source": "evidence://TMol/result_02/evidence/NecTo_evaluate_tmol_selected_guard.py",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/NecTo_finalize_full_metrics.py",
+      "bytes": 5731,
+      "sha256": "ef1cdb305ee593e3b8ac2ba6977764e93d194e923a463a37289088e995eedbcf",
+      "original_source_sha256": "ef1cdb305ee593e3b8ac2ba6977764e93d194e923a463a37289088e995eedbcf",
+      "source": "evidence://TMol/result_02/evidence/NecTo_finalize_full_metrics.py",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/original_NecTo_evaluate_tmol.py",
+      "bytes": 21315,
+      "sha256": "0fdf9d6cfe289a572502fa1bab3b9be8d2d75b52c7f0d3c0ed5b16ba6b659e25",
+      "original_source_sha256": "0fdf9d6cfe289a572502fa1bab3b9be8d2d75b52c7f0d3c0ed5b16ba6b659e25",
+      "source": "evidence://TMol/result_02/evidence/original_NecTo_evaluate_tmol.py",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/evidence/process_identity.json",
+      "bytes": 1335,
+      "sha256": "bf77548b5d2075c5f2d0e691c68129685e9fbbf8ac28b943e79d67104c80e8bb",
+      "original_source_sha256": "bf77548b5d2075c5f2d0e691c68129685e9fbbf8ac28b943e79d67104c80e8bb",
+      "source": "evidence://TMol/result_02/evidence/process_identity.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/focused_comparison.csv",
+      "bytes": 468,
+      "sha256": "0cf02cec9c29cbec6dc1d48a902a64187b8ffda57cbeb5d598da166824c6f17a",
+      "original_source_sha256": "0cf02cec9c29cbec6dc1d48a902a64187b8ffda57cbeb5d598da166824c6f17a",
+      "source": "evidence://TMol/result_02/focused_comparison.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/folding/comparison.csv",
+      "bytes": 923,
+      "sha256": "ac70a439b6c645ecc4208c0ed555f34bd62df6457338935715bf28e921b6252d",
+      "original_source_sha256": "ac70a439b6c645ecc4208c0ed555f34bd62df6457338935715bf28e921b6252d",
+      "source": "evidence://TMol/result_02/folding/comparison.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/folding/coverage.json",
+      "bytes": 5908,
+      "sha256": "2feaeeff3ff4da9328b098da2d7d6bf487674086add22d4bc864c84abc7b0fdf",
+      "original_source_sha256": "2feaeeff3ff4da9328b098da2d7d6bf487674086add22d4bc864c84abc7b0fdf",
+      "source": "evidence://TMol/result_02/folding/coverage.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/folding/metrics.json",
+      "bytes": 3944,
+      "sha256": "866f6422728424d7d509d4b09b09dea1e9ef57396182876125b215a71398ffed",
+      "original_source_sha256": "866f6422728424d7d509d4b09b09dea1e9ef57396182876125b215a71398ffed",
+      "source": "evidence://TMol/result_02/folding/metrics.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/folding/per_background.csv",
+      "bytes": 938555,
+      "sha256": "7fcf2a5d46e0abc390768d5be57588fbb3b7ed95997f56bec1d3ca9b6cf9d96b",
+      "original_source_sha256": "7fcf2a5d46e0abc390768d5be57588fbb3b7ed95997f56bec1d3ca9b6cf9d96b",
+      "source": "evidence://TMol/result_02/folding/per_background.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/folding/scored_units.csv.gz",
+      "bytes": 26227527,
+      "sha256": "565a3cce2bd221434bdceb3bbaf245fcafe1e6e105bd3cdd453825f07cf53817",
+      "original_source_sha256": "565a3cce2bd221434bdceb3bbaf245fcafe1e6e105bd3cdd453825f07cf53817",
+      "source": "evidence://TMol/result_02/folding/scored_units.csv.gz",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_02/tmol/manifest.json",
+      "bytes": 2764,
+      "sha256": "15f020b57ed3260a121fac11bb297e6f39b601267a31dd031433d345ace29bd7",
+      "original_source_sha256": "15f020b57ed3260a121fac11bb297e6f39b601267a31dd031433d345ace29bd7",
+      "source": "evidence://TMol/result_02/manifest.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/cache/prepare_receipt.json",
+      "bytes": 480099,
+      "sha256": "c65e2d773f2926a7469333938bdde3bd68b57afbd129d037b68d8b6d7fcd6870",
+      "original_source_sha256": "c65e2d773f2926a7469333938bdde3bd68b57afbd129d037b68d8b6d7fcd6870",
+      "source": "evidence://TMol/result_04/cache/prepare_receipt.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/atom_slot_names.json",
+      "bytes": 5629,
+      "sha256": "91a74af4ed166b647dfc32d3a0756f5e64f5ee22a456dde211c9601920722bb4",
+      "original_source_sha256": "91a74af4ed166b647dfc32d3a0756f5e64f5ee22a456dde211c9601920722bb4",
+      "source": "evidence://TMol/result_04/inputs/atom_slot_names.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/contacts.csv",
+      "bytes": 1084912,
+      "sha256": "a46afab01a48fb91c08295eb9e8cd13c7f06bd34ea1825a67d95489602106cfa",
+      "original_source_sha256": "a46afab01a48fb91c08295eb9e8cd13c7f06bd34ea1825a67d95489602106cfa",
+      "source": "evidence://TMol/result_04/inputs/contacts.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/contract.json",
+      "bytes": 13101,
+      "sha256": "5fc783015227d05a09446dc15b688241a4f34cfb437279cde2063e72666ee2c7",
+      "original_source_sha256": "bdf9bc96cd4ef4bc983d5005c2d700a796aa28f0bb1edf3c01a58bf5013a134d",
+      "source": "evidence://TMol/result_04/inputs/contract.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/contract.md",
+      "bytes": 1755,
+      "sha256": "a941b9302077ba062c47dfdef7d0796d81d24920364c664209239ad6119aa7d5",
+      "original_source_sha256": "c7e2a69fd2c3bbc31cf8074d22a014bec01a0631802c32c19c5973fa67bb9bfa",
+      "source": "evidence://TMol/result_04/inputs/contract.md",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/counts.csv",
+      "bytes": 285,
+      "sha256": "2ce2c59d2f504c7a1cc6ae1a0693905e295475b2428423fa4ba6373bd9617e4e",
+      "original_source_sha256": "2ce2c59d2f504c7a1cc6ae1a0693905e295475b2428423fa4ba6373bd9617e4e",
+      "source": "evidence://TMol/result_04/inputs/counts.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/necto_cluster_means.csv",
+      "bytes": 83702,
+      "sha256": "85b034af0da1d9072d85bacf6795aa124c10cc1e2e9c8d38f90bb29db4a8b448",
+      "original_source_sha256": "85b034af0da1d9072d85bacf6795aa124c10cc1e2e9c8d38f90bb29db4a8b448",
+      "source": "evidence://TMol/result_04/inputs/necto_cluster_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/necto_reference.csv",
+      "bytes": 2998311,
+      "sha256": "9bd545aa5f3c8ee318408e0865e5618e1cd75067078c9007a24fff94f92cab40",
+      "original_source_sha256": "9bd545aa5f3c8ee318408e0865e5618e1cd75067078c9007a24fff94f92cab40",
+      "source": "evidence://TMol/result_04/inputs/necto_reference.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/necto_sixclass_summary.csv",
+      "bytes": 1709,
+      "sha256": "c976f5ac70e616947f357eb5434ce8e86159a68ad7a01db26c9045a1dc3ea69a",
+      "original_source_sha256": "c976f5ac70e616947f357eb5434ce8e86159a68ad7a01db26c9045a1dc3ea69a",
+      "source": "evidence://TMol/result_04/inputs/necto_sixclass_summary.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/inputs/structures.csv",
+      "bytes": 64329,
+      "sha256": "98cc0de5aaea04fe0ae8ee4b242fa174fc06b92edd80b26105a52711fc387eed",
+      "original_source_sha256": "0ef3dcaeff958ee84d0f6db385667d6d9b45eb3c210f2e063ef30f94f8302471",
+      "source": "evidence://TMol/result_04/inputs/structures.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/manifest.json",
+      "bytes": 5001,
+      "sha256": "9e1c69b5ff8474694953b19340abc2296d7883422a03db20fd180f68fcc10eae",
+      "original_source_sha256": "9e1c69b5ff8474694953b19340abc2296d7883422a03db20fd180f68fcc10eae",
+      "source": "evidence://TMol/result_04/manifest.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/normalization.json",
+      "bytes": 8773,
+      "sha256": "62b067f7ba924f91fdb8984ef19591b565d01e68081a54e0afa0cdb44780381f",
+      "original_source_sha256": "62b067f7ba924f91fdb8984ef19591b565d01e68081a54e0afa0cdb44780381f",
+      "source": "evidence://TMol/result_04/normalization.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/comparison_sixclass.csv",
+      "bytes": 4696,
+      "sha256": "ea45e1ac68cf43521b0ac6327c178d829057518e27bd213f322bb4161deea321",
+      "original_source_sha256": "ea45e1ac68cf43521b0ac6327c178d829057518e27bd213f322bb4161deea321",
+      "source": "evidence://TMol/result_04/outputs/comparison_sixclass.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/comparison_strata_sixclass.csv",
+      "bytes": 10428,
+      "sha256": "2b12b4852cf621ad67ae440542c3d69b9cbfeb752aeec1d180560539072a46d4",
+      "original_source_sha256": "2b12b4852cf621ad67ae440542c3d69b9cbfeb752aeec1d180560539072a46d4",
+      "source": "evidence://TMol/result_04/outputs/comparison_strata_sixclass.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/contact_geometry_strata.csv",
+      "bytes": 1497595,
+      "sha256": "bd68245f77da25c4cfbae7c97bc846e3eb8cf68f0f5b4f06e440598b35865070",
+      "original_source_sha256": "bd68245f77da25c4cfbae7c97bc846e3eb8cf68f0f5b4f06e440598b35865070",
+      "source": "evidence://TMol/result_04/outputs/contact_geometry_strata.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/necto_reference_annotated.jsonl.gz",
+      "bytes": 865326,
+      "sha256": "a796d2b696176d4b785b9e54e53a173ceb40aedbed523f8ad46737bea5b544bb",
+      "original_source_sha256": "a796d2b696176d4b785b9e54e53a173ceb40aedbed523f8ad46737bea5b544bb",
+      "source": "evidence://TMol/result_04/outputs/necto_reference_annotated.jsonl.gz",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/necto_sixclass_recomputed.csv",
+      "bytes": 858,
+      "sha256": "314743bc8d1c5f1c3e9b2ecd5bc0dec384e3026ced56fa4eab6f58d0c88dd82f",
+      "original_source_sha256": "314743bc8d1c5f1c3e9b2ecd5bc0dec384e3026ced56fa4eab6f58d0c88dd82f",
+      "source": "evidence://TMol/result_04/outputs/necto_sixclass_recomputed.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/necto_strata_cluster_means.csv",
+      "bytes": 134927,
+      "sha256": "7ec77ece5e87f835c67b1bc16e00400bd88847efc36eb994702ff9638afcb0e0",
+      "original_source_sha256": "7ec77ece5e87f835c67b1bc16e00400bd88847efc36eb994702ff9638afcb0e0",
+      "source": "evidence://TMol/result_04/outputs/necto_strata_cluster_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/necto_strata_sixclass_summary.csv",
+      "bytes": 2554,
+      "sha256": "ed42991dfb4d5c9fe32839cdda86d23af56c8873b97d8a17cdc911a5697da119",
+      "original_source_sha256": "ed42991dfb4d5c9fe32839cdda86d23af56c8873b97d8a17cdc911a5697da119",
+      "source": "evidence://TMol/result_04/outputs/necto_strata_sixclass_summary.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/necto_strata_structure_means.csv",
+      "bytes": 143551,
+      "sha256": "8fa0072bb0ea520da1de08649f9b0057592ddbc1171bc706f8b4db05b2b6a4c1",
+      "original_source_sha256": "8fa0072bb0ea520da1de08649f9b0057592ddbc1171bc706f8b4db05b2b6a4c1",
+      "source": "evidence://TMol/result_04/outputs/necto_strata_structure_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_cluster_means.csv",
+      "bytes": 93294,
+      "sha256": "9b7f6c7caf0fa34e45c913e5215b96ceffa97b2c245284f478f2198a237414f4",
+      "original_source_sha256": "9b7f6c7caf0fa34e45c913e5215b96ceffa97b2c245284f478f2198a237414f4",
+      "source": "evidence://TMol/result_04/outputs/tmol_cluster_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_contacts.jsonl.gz",
+      "bytes": 3412483,
+      "sha256": "add08246ea3513c9d915255238c741e8349e78e46739cc4288c09a35629628e9",
+      "original_source_sha256": "add08246ea3513c9d915255238c741e8349e78e46739cc4288c09a35629628e9",
+      "source": "evidence://TMol/result_04/outputs/tmol_contacts.jsonl.gz",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_key_terms_summary.csv",
+      "bytes": 6845,
+      "sha256": "4959e251e5765b27bdcaf193d3ad0e1c2be9d08974126e8cca10e101efe772cd",
+      "original_source_sha256": "4959e251e5765b27bdcaf193d3ad0e1c2be9d08974126e8cca10e101efe772cd",
+      "source": "evidence://TMol/result_04/outputs/tmol_key_terms_summary.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_sixclass_summary.csv",
+      "bytes": 955,
+      "sha256": "6f304b2c6e6a7e0ca0930de28054dd33efe98bf425b3ddcdfd0e782e8257ad89",
+      "original_source_sha256": "6f304b2c6e6a7e0ca0930de28054dd33efe98bf425b3ddcdfd0e782e8257ad89",
+      "source": "evidence://TMol/result_04/outputs/tmol_sixclass_summary.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_strata_cluster_means.csv",
+      "bytes": 146100,
+      "sha256": "3e393f11297c69189d2c39250970f53f84eb1dc9371597c812e657b28e39e4db",
+      "original_source_sha256": "3e393f11297c69189d2c39250970f53f84eb1dc9371597c812e657b28e39e4db",
+      "source": "evidence://TMol/result_04/outputs/tmol_strata_cluster_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_strata_sixclass_summary.csv",
+      "bytes": 2757,
+      "sha256": "b1bb644332d858fd130cf66fcc3216a11b19ca52360dfa00defa1cf7f84079ee",
+      "original_source_sha256": "b1bb644332d858fd130cf66fcc3216a11b19ca52360dfa00defa1cf7f84079ee",
+      "source": "evidence://TMol/result_04/outputs/tmol_strata_sixclass_summary.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_strata_structure_means.csv",
+      "bytes": 154857,
+      "sha256": "cf35a7d90a8f0c1901c4ac3e27319d1d6deadb90a0c5598739d172cbba7fc782",
+      "original_source_sha256": "cf35a7d90a8f0c1901c4ac3e27319d1d6deadb90a0c5598739d172cbba7fc782",
+      "source": "evidence://TMol/result_04/outputs/tmol_strata_structure_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/outputs/tmol_structure_means.csv",
+      "bytes": 101349,
+      "sha256": "3b68e7f4597a90b8dd5c002300aaf6c327c15b4af158458838cb05e43d812c66",
+      "original_source_sha256": "3b68e7f4597a90b8dd5c002300aaf6c327c15b4af158458838cb05e43d812c66",
+      "source": "evidence://TMol/result_04/outputs/tmol_structure_means.csv",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/receipts/code_manifest.json",
+      "bytes": 1965,
+      "sha256": "caef34efb9c1ea526bff9f82c2ed23ba30bcbb11b0fb90bd3edf2cb669a873db",
+      "original_source_sha256": "caef34efb9c1ea526bff9f82c2ed23ba30bcbb11b0fb90bd3edf2cb669a873db",
+      "source": "evidence://TMol/result_04/receipts/code_manifest.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/receipts/COMPLETE.json",
+      "bytes": 92094,
+      "sha256": "8ef7775f87f323ccf2259e7a8d443d8ca45e477d47e32a6d4ea9a81b9424c330",
+      "original_source_sha256": "8ef7775f87f323ccf2259e7a8d443d8ca45e477d47e32a6d4ea9a81b9424c330",
+      "source": "evidence://TMol/result_04/receipts/COMPLETE.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/receipts/independent_atom_audit.json",
+      "bytes": 139686,
+      "sha256": "108f0c6bb20fe5d8b5d5644b5095f23f34ef83039a6132708ff2fb03ab188693",
+      "original_source_sha256": "108f0c6bb20fe5d8b5d5644b5095f23f34ef83039a6132708ff2fb03ab188693",
+      "source": "evidence://TMol/result_04/receipts/independent_atom_audit.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    },
+    {
+      "destination": "data/paper/result_04/tmol/remote_evidence.json",
+      "bytes": 691,
+      "sha256": "4f576bb6151fddff6efeb22e1318f15509e17048f346b81886b4dec9913fadd1",
+      "original_source_sha256": "4f576bb6151fddff6efeb22e1318f15509e17048f346b81886b4dec9913fadd1",
+      "source": "evidence://TMol/result_04/remote_evidence.json",
+      "group": "tmol-data",
+      "role": "complete saved numerical inputs"
+    }
+  ],
+  "software": {
+    "version": "1.0.0",
+    "commit": "17d2bc28066834bb970ab4fa1c74981e07d74445",
+    "license": "BSD-3-Clause"
+  },
+  "protocol_distinction": {
+    "result_02": "Local FastRelax mutation scoring",
+    "result_04": "Hydrogen-only preparation and native atom-event accounting"
+  },
+  "locator_normalization": "English portable provenance; original source hashes retained; numerical data and source PDB bytes unchanged"
+}

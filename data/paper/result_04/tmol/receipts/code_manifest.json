@@ -1,0 +1,19 @@
+{
+  "NecTo_tmol_fig4_aggregate.py": "f8af5f669e309c72d6ce1383efc4a2d86e7c15f8b769f358a6cfc3162b5c87ca",
+  "NecTo_tmol_fig4_controller.py": "8a606e9da78760811ef3acc19351c3d59b942c5cb99d2c7b07a811fe75e96eb5",
+  "NecTo_tmol_fig4_worker.py": "a3ca19babf2fb5e311f74a3dd4585bf5ddba469c085da79bb3897d6f42dd8d6d",
+  "atom_export/NecTo_audit_fig4_atoms.py": "850c4b9a25a9a9933773fcf6829d7da47a1124e126192be00025312adf67a485",
+  "atom_export/NecTo_tmol_fig4_gpu_reference.py": "a01b7d41f2dabb4fc43b4b7aeda5fe736bbaf9704abac143df66a756d283386c",
+  "atom_export/atom_accounting.py": "da7c59af36dc57137ec00ea909c3f1bf42d95f2529b40fa9666552855bc2fc10",
+  "atom_export/official_reference.py": "0ecdc1d27881145622f54008443223f25aa2dfc6afcd149be3469039cb6e511b",
+  "atom_export/pose_adapter.py": "b3f56da78984195c400af301a83b442a9ed2cc416466f6bc223cd59c2c6b265c",
+  "atom_export/serialization_probe.py": "2fcdb6f6f86434e37c2db97607393d86472c13f235b43b2afbf413a4889918d0",
+  "atom_export/upstream/tmol__database__score_functions__beta2016.sfxn": "e61f52691d7b8683848427d984621786616b973e1558759597c8be3291bcd6c0",
+  "atom_export/upstream/tmol__tests__score__hbond__potentials__compiled.pybind.cpp": "902225bbbd9202bd2152293a355d18f586534629998e7f62fa71a26ec3205f7b",
+  "atom_export/upstream/tmol__tests__score__ljlk__potentials__compiled.pybind.cpp": "b6da3650ac853417273be3b1c23fe59a7a98b9b2748617216662d368d35da618",
+  "atom_export/upstream/tmol__tests__score__lk_ball__potentials__compiled.pybind.cpp": "9284be065740f632fadd609e08dcc82abc6074c70f2f3f45b48434faf26acb6e",
+  "atom_export/verify_accounting.py": "6884d8eb31aafd1045c8c5183044c8e6da3038ade1972065b83f029d7a50d492",
+  "bootstrap_ninja.py": "3d2f0225a4804fcf2754744cbea0604ab8d6c38f90e97eb00a122f6d05d6ebd0",
+  "prepare/NecTo_prepare_fig4.py": "e18a18978d253f742de6b299a04a88662391c7dc0c4b3e6c247b358dd6f1ad5d",
+  "prepare/NecTo_prepare_fig4_impl.py": "5edb6fd1d2a596c1ff15178ac19f5466471222adae05ce1e8c9181ef9925b69e"
+}

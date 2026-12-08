@@ -24,5 +24,12 @@ Small structure inputs, selected benchmark tables and figure source data are sto
 | `paper/result_03/inference/source/` | Illustrated contact structures and atom readouts. |
 | `paper/result_03/structures/` | 8Q35 self-energy illustration. |
 | `paper/result_05/` | CI2 7A1H and PCNA–p21 7KQ1 inputs, measurements and atom-ranking tables. |
+| `paper/result_02/tmol/` | Complete TMol folding/binding prediction tables, coverage and protocol receipts. |
+| `paper/result_04/tmol/` | Matched native-contact registry, all 25,812 TMol scope records and atom-audit receipts. |
 
 `upstream_sources.json` records primary URLs, identifiers and version selections. The manuscript Methods identifies the additional small folding benchmark sources; their selected records and source tables are included with Result 2.
+
+TMol uses these same frozen benchmark inputs. Its added data are included in Git
+and indexed in [tmol_sources.json](tmol_sources.json); no new experimental dataset
+is required. [Reproduction instructions](../reproduction/tmol/README.md) provide
+the pinned TMol 1.0.0 source, environment and physical-scoring entries.

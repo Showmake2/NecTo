@@ -1,0 +1,43 @@
+{
+  "schema": "NecTo_TMol_reproduction_profile_v1",
+  "version": "1.0.0",
+  "source_commit": "17d2bc28066834bb970ab4fa1c74981e07d74445",
+  "folding": {
+    "source_ids": 370451,
+    "contexts": 601,
+    "batches": 3046,
+    "batch_layout_sha256": "ae268f3385126b58c2aee18e5b42c3793481b8846c4e0ba607f85a00c6ae61a4",
+    "max_variants": 128,
+    "residue_budget": 16000,
+    "scorer": "repair"
+  },
+  "binding": {
+    "source_ids": 4697,
+    "contexts": 264,
+    "batch_layout_sha256": "fc4fa1c02fa36f0a860eac35a5b05b539208bf225bfa563bee44e2d275e70ba4",
+    "max_variants": 16,
+    "residue_budget": 16000,
+    "scorer": "base except 21 original failed singleton leaves"
+  },
+  "figure4": {
+    "contacts": 12906,
+    "scope_rows": 25812,
+    "panel": 198,
+    "scored_structures": 197,
+    "clusters": 195
+  },
+  "software": {
+    "python": "3.12",
+    "torch": "2.14.1",
+    "tmol": "1.0.0",
+    "tmol-ops-cu13": "1.0.0",
+    "atomworks": "3.1.0",
+    "biotite": "2.0.0",
+    "ninja": "1.13.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1"
+  },
+  "binding_plan_sha256": "396dc6957b103d3e080aa2ba8711b6733070f02f964ff6f020116dc987fa029a",
+  "context_hashes_sha256": "f938bc7196694fd02fcfd272c55fe40f229570954919ea67812d3a58899e3f3c"
+}

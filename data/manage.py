@@ -15,10 +15,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDE = {".git", ".venv", ".analysis-venv", "__pycache__", "node_modules", "dist", "outputs", "output", ".pytest_cache", "build", ".runtime", ".NecTo-runtime"}
-GROUPS = ("software", "paper-data", "model", "trajectory-models", "auxiliary-models")
+GROUPS = ("software", "paper-data", "tmol-data", "model", "trajectory-models", "auxiliary-models")
 
 
 def archive_group(relative_path):
+    if relative_path.startswith(("data/paper/result_02/tmol/", "data/paper/result_04/tmol/")):
+        return "tmol-data"
     if relative_path.startswith("data/model/auxiliary/"):
         return "auxiliary-models"
     if relative_path.startswith("data/model/trajectory/"):
@@ -46,7 +48,9 @@ def safe_relative(value):
 def files(root=ROOT):
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        if any(x in EXCLUDE or x.endswith(".egg-info") for x in rel.parts):
+        frozen_tmol = archive_group(rel.as_posix()) == "tmol-data"
+        if any((x in EXCLUDE and not (frozen_tmol and x in {"output", "outputs"}))
+               or x.endswith(".egg-info") for x in rel.parts):
             continue
         if path.is_symlink():
             raise ValueError(f"Release cannot contain symlinks: {rel}")

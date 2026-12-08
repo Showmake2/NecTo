@@ -12,4 +12,13 @@ build/
 .NecTo-runtime/
 # Selected small inputs are tracked; larger groups are release assets.
 /data/model/
-/data/paper/
+# TMol result data are included in Git; existing larger groups remain release assets.
+/data/paper/*
+!/data/paper/result_02/
+/data/paper/result_02/*
+!/data/paper/result_02/tmol/
+!/data/paper/result_02/tmol/**
+!/data/paper/result_04/
+/data/paper/result_04/*
+!/data/paper/result_04/tmol/
+!/data/paper/result_04/tmol/**

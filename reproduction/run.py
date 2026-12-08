@@ -33,7 +33,7 @@ def integrity():
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     if not (ROOT/'release_manifest.json').is_file():
         return {'status':'unsealed','reason':'release_manifest.json has not been generated'}
-    return module.verify(ROOT,groups=['software','paper-data'])
+    return module.verify(ROOT,groups=['software','paper-data','tmol-data'])
 
 
 def main():
@@ -76,6 +76,12 @@ def main():
                 if args.self_scores:options['self_scores']=args.self_scores
                 if args.rsa:options['rsa_path']=args.rsa
             value=module.run(ROOT/'data',output/f'result_{result:02d}',**options)
+            if result in (2,4):
+                addon=importlib.import_module(f'reproduction.results.tmol_result_{result:02d}')
+                tmol=addon.run(ROOT/'data',output/f'result_{result:02d}'/'tmol')
+                value['tmol']=tmol
+                value.setdefault('numerical_panel_coverage',[]).extend(
+                    tmol.get('numerical_panel_coverage',tmol.get('numerical_panels',[])))
             incomplete|=not value.get('all_paper_panels_reproduced',False)
             report['results'].append({'result':result,'status':'calculations_passed','receipt':value})
         except Exception as exc:

@@ -1,0 +1,95 @@
+{
+  "task": "folding",
+  "status": "complete",
+  "full_cohort": true,
+  "metrics_generated": true,
+  "updated_utc": "2026-12-07T16:07:11.526402+00:00",
+  "root": "/cluster/data/hushantong/NecTo-main",
+  "results": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results",
+  "frozen_cohort": {
+    "required_ids": 370451,
+    "observations": 366334,
+    "backgrounds": 664
+  },
+  "source_files": {
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/folding/raw_units_scores.csv.gz": "511da90b03d9a86d13bb6cbf7dd091b7f63689673a73202bfcc486655cf735bc",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/folding/raw_backgrounds.csv.gz": "15fbdae82e33b7e324e436a51d068d638deef8b9770ab605f3c919a45f5700b8",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/folding/current_comparison.csv": "843881655f6e84e2c07d8fcc65cc9c93edb7540b1d872e219949e1f2da0f4484",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/folding/current_scatter_coordinates.npz": "a36515f40cce59e24a882c4ec0b67fe064d0b4e0deb63d68220c6c13ef1f5435",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/folding/interaction_unit_predictions.csv.gz": "1b0ec3145f530cbf02fbdb17254d8140ec1113f36d4872e80058ac44910b517c",
+    "/cluster/data/hushantong/NecTo-main/data/paper/result_02/inference/stability/source_row_membership.csv.gz": "634ce3ae0a9d4af8e74efad12d28cd5e7a8f1e9b68dfaf2c884c0d4db7131c7d"
+  },
+  "evaluator_sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+  "released_metric_code_sha256": "64ae6c4b46a943b04e0d71e47d14808d9f016f6e82761bdf5aeb11abb23bc85d",
+  "cohort_loader_reference_sha256": "3bfa90e93ddf3f0e605d15c368e9bcfeb34da38ae6ba447e5c67c79b182f9b55",
+  "expected_prediction_ids": 370451,
+  "successful_prediction_ids": 370451,
+  "missing_prediction_ids": 0,
+  "missing_id_examples": [],
+  "invalid_files": 0,
+  "duplicate_prediction_ids": 0,
+  "unexpected_prediction_ids": 0,
+  "prediction_files": 370451,
+  "required_id_LF_sha256": "e7e967bd5ff4989dfa2f54aaeb232c62a0796a30372b17cd1903d16549fba794",
+  "error_examples": [],
+  "protocols": [
+    {
+      "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/stability/protocol.json",
+      "sha256": "16958f55a3ae11ecdfe7ff470296a63ee7c831bf81c4e1982670d8187d3e1d4b",
+      "protocol_sha256": "22ad8363e9d4810513e18e92665513ba07767c19e27cdb3d708b18af60482002",
+      "contract": {
+        "name": "TMol-1.0-local-FastRelax-ddG-v1",
+        "source_tag": "v1.0.0",
+        "source_commit": "17d2bc28066834bb970ab4fa1c74981e07d74445",
+        "tmol_version": "1.0.0",
+        "score_function": "beta2016_score_function, unmodified default weights",
+        "shell": "all prepared native residues with a heavy atom within 10 A of a mutated residue heavy atom",
+        "shell_angstrom": 10.0,
+        "sampling": "initial identity-restricted local packing followed by Cartesian FastRelax",
+        "fast_relax_schedule": "TMol default MonomerRelax2019 four-stage schedule",
+        "fast_relax_num_repeats": 1,
+        "independent_trajectories": 3,
+        "trajectory_seeds": [
+          20261205,
+          20261206,
+          20261207
+        ],
+        "packing": "Dunbrack + FixedAAChi + IncludeCurrent, outside native shell disabled",
+        "minimization": "Cartesian, side-chain atoms of shell residues movable; backbone and all other atoms fixed",
+        "endpoint_aggregation": "arithmetic mean of independently sampled endpoint energy differences",
+        "binding_score": "-(E_C_mut-E_A_mut-E_B_mut-E_C_wt+E_A_wt+E_B_wt)",
+        "stability_score": "-(E_mut-E_wt)",
+        "score_units": "TMol score units",
+        "score_direction": "higher_is_more_favourable",
+        "unbound_state": "partners extracted from original complex, independently locally packed and relaxed",
+        "mutant_construction": "all substitutions imposed together in one identity-restricted pack",
+        "batching": "stable context/id ordering, endpoint count and padded residue budget",
+        "input_pose_construction": "TMol file reader with the scoring parameter database; N/CA/C must be resolved; missing sidechains and leaf atoms use official TMol construction",
+        "input_packer_seed": "(20261205 + int(prepared_PDB_SHA256[:8],16)) modulo (2**31-1), fixed per endpoint file",
+        "labels_used": false,
+        "input_manifest_sha256": "6d0f1d1434e5f71b70ac30da621a5ad927163fc8f621a7fa9267e44bbd3d0fc1",
+        "max_variants": 128,
+        "residue_budget": 16000,
+        "cuda_graph": true,
+        "worker_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+        "repair_metadata": {
+          "base_worker_sha256": "b3960ffe571bf4f539264c13d257da365d6c7e949e2cf62bb75d91668c9fa1b7",
+          "repair_script_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+          "original_input_manifest_sha256": "6d0f1d1434e5f71b70ac30da621a5ad927163fc8f621a7fa9267e44bbd3d0fc1",
+          "cysteine_mutation": "Mut only: remove native S-S bonds incident to replaced Cys; retain all other bonds and WT unchanged; official canonical build with no_optH=True",
+          "backbone_constraint": "Post-pack only: audit raw drift; fail above 1e-3 A component safety gate; when existing 1e-4 A guard would fail, project that endpoint's backbone onto its original fixed reference; retain original guard and minimization mask",
+          "seed_recovery": "recovery21 reuses each original failed singleton batch_key and three seeds; full mode uses frozen base batching/seed rule"
+        },
+        "selection": {
+          "mode": "full",
+          "count": 370451
+        }
+      }
+    }
+  ],
+  "full_prediction_coverage": true,
+  "evaluated_observations": 366334,
+  "evaluated_backgrounds": 664,
+  "ranked_backgrounds_retained": true,
+  "unit_aggregation": "arithmetic mean of every mapped source-row score"
+}

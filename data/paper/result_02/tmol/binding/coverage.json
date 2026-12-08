@@ -1,0 +1,263 @@
+{
+  "task": "binding",
+  "status": "complete",
+  "full_cohort": true,
+  "metrics_generated": true,
+  "recovery_manifest": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/receipts/recovery21_manifest.json",
+  "base": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding",
+  "repair": {
+    "expected_prediction_ids": 21,
+    "successful_prediction_ids": 21,
+    "missing_prediction_ids": 0,
+    "missing_id_examples": [],
+    "invalid_files": 0,
+    "duplicate_prediction_ids": 0,
+    "unexpected_prediction_ids": 0,
+    "prediction_files": 21,
+    "required_id_LF_sha256": "675f2bcb43f61ee71e50b103d774c86c9aff7353481255746d4ae1feefb02423",
+    "error_examples": [],
+    "protocols": [
+      {
+        "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding_repair21/protocol.json",
+        "sha256": "68c12a821f9fed171234a0492df3ce7e9202e459d56c031af2fb3e09a8174415",
+        "protocol_sha256": "1802f7c1d44174cde7cb817a2fe3b7e0deaceacfb4374a4f40fd26bc70674f6d",
+        "contract": {
+          "name": "TMol-1.0-local-FastRelax-ddG-v1",
+          "source_tag": "v1.0.0",
+          "source_commit": "17d2bc28066834bb970ab4fa1c74981e07d74445",
+          "tmol_version": "1.0.0",
+          "score_function": "beta2016_score_function, unmodified default weights",
+          "shell": "all prepared native residues with a heavy atom within 10 A of a mutated residue heavy atom",
+          "shell_angstrom": 10.0,
+          "sampling": "initial identity-restricted local packing followed by Cartesian FastRelax",
+          "fast_relax_schedule": "TMol default MonomerRelax2019 four-stage schedule",
+          "fast_relax_num_repeats": 1,
+          "independent_trajectories": 3,
+          "trajectory_seeds": [
+            20261205,
+            20261206,
+            20261207
+          ],
+          "packing": "Dunbrack + FixedAAChi + IncludeCurrent, outside native shell disabled",
+          "minimization": "Cartesian, side-chain atoms of shell residues movable; backbone and all other atoms fixed",
+          "endpoint_aggregation": "arithmetic mean of independently sampled endpoint energy differences",
+          "binding_score": "-(E_C_mut-E_A_mut-E_B_mut-E_C_wt+E_A_wt+E_B_wt)",
+          "stability_score": "-(E_mut-E_wt)",
+          "score_units": "TMol score units",
+          "score_direction": "higher_is_more_favourable",
+          "unbound_state": "partners extracted from original complex, independently locally packed and relaxed",
+          "mutant_construction": "all substitutions imposed together in one identity-restricted pack",
+          "batching": "stable context/id ordering, endpoint count and padded residue budget",
+          "input_pose_construction": "TMol file reader with the scoring parameter database; N/CA/C must be resolved; missing sidechains and leaf atoms use official TMol construction",
+          "input_packer_seed": "(20261205 + int(prepared_PDB_SHA256[:8],16)) modulo (2**31-1), fixed per endpoint file",
+          "labels_used": false,
+          "input_manifest_sha256": "d0dfd7a5a156b13a221e9bc56fcb12fcf18d99215af9ba9f04b5bb26891d0356",
+          "max_variants": 16,
+          "residue_budget": 16000,
+          "cuda_graph": true,
+          "worker_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+          "repair_metadata": {
+            "base_worker_sha256": "b3960ffe571bf4f539264c13d257da365d6c7e949e2cf62bb75d91668c9fa1b7",
+            "repair_script_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+            "original_input_manifest_sha256": "959756fb848a1ed9e3c461db256488db1952340bceabe32a330c71b25339ca3b",
+            "cysteine_mutation": "Mut only: remove native S-S bonds incident to replaced Cys; retain all other bonds and WT unchanged; official canonical build with no_optH=True",
+            "backbone_constraint": "Post-pack only: audit raw drift; fail above 1e-3 A component safety gate; when existing 1e-4 A guard would fail, project that endpoint's backbone onto its original fixed reference; retain original guard and minimization mask",
+            "seed_recovery": "recovery21 reuses each original failed singleton batch_key and three seeds; full mode uses frozen base batching/seed rule"
+          },
+          "selection": {
+            "mode": "recovery21",
+            "count": 21,
+            "ids": [
+              "pred:073b5e25cf16277cb28d7ffc53e6f7d5c95b4a2c3018e2802359906eb4c684f4",
+              "pred:0ab0a2e678a06d0b23333adca724f445c6f819e35e1d27031cbc8825c125c622",
+              "pred:218b65186ecbd194bd1c9e0532aa66e3e104d01251291483a6a2aa295d61507f",
+              "pred:26e4f929c5baa6590e997344c5d617bbd85e59f90f53a0a2e276dfaeb53faee6",
+              "pred:322d75914a3e22226532ab3eebcc449d3fb114bf48ca0dcd8def02dc8b3fcf01",
+              "pred:45c3a16bc5d0578551ec5d1f1a04be9b816ba85f8bf7769000c2c9c4cecd5652",
+              "pred:52f5b7bbfd5508f4a54dce7d333e707addde3b33034f7e2ae0d4c87a61ade380",
+              "pred:72cd5de7d1e69935d1268b3b9e44efc7a83aeee614701905150ef158ff81a9a6",
+              "pred:79c2a9068d8e527138e8a8e02ccfa87cf82155022decf8636a372886f9aedef0",
+              "pred:80e58f63a83367e25e67d12df64696524d1b9d13213809d23a1d482769336fb2",
+              "pred:9f3e751143f3cbb7c42043c4c5a45a10f12da2b8b21c4bc5f1c7aba2b31726b5",
+              "pred:a3e1169b6734aff7e399e7729b94de1209cb13c24ce84e1764a0871b943606ff",
+              "pred:a47c41c6f884f3384a63bce970789c630c4c26c2410b2b8ba69c4bb51eca8d2b",
+              "pred:a4f7f1d1eff6516ad94202dfffbde2b12ac7579762c93bced144396ab58ba06d",
+              "pred:a6bae1543b5ccc95d34dce1dd6395c7d0eb8f31d1ab73a65f2122bc29b5d5821",
+              "pred:afbfd38e6929a66b065fd69b6c5cc0d85fd0ca0e216ea7e963a8c87ec029c6c8",
+              "pred:b14e9a8a05605e2a8cc1e46a407f468e61a423c2aa4485b7b4b4be27904497ae",
+              "pred:c81a51841d4fe90e025aaa08c668719267ed0fa27b2264e017b1843cc95acc78",
+              "pred:e16462d2a48d56260acd8ce352fd7676c52d657becd0a0ca793b815a2ea45fbd",
+              "pred:f70fff98019ef7b4b6d7c8ec7ca06b8036e9a5f464e56475bdd6a07bf81aff53",
+              "pred:fc87148609d977777f4e1f2f8cf92f938073dfe6e9293036ee5aa593477471b6"
+            ],
+            "original_failed_predictions": [
+              {
+                "id": "pred:e16462d2a48d56260acd8ce352fd7676c52d657becd0a0ca793b815a2ea45fbd",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/b1a185c5b9eaea9582670e4bbf3ddfabf60e93da36bd200b4f95fc96a9b30612.json",
+                "sha256": "b0e009376bab812d53747aba4318909dee7c3bbe91d41416d0ddbdcb854463d0",
+                "batch_key": "e2e519487c890bc1fa2a04e56bd880992d4997cfd4c9184d46b61a433ff2eea3",
+                "split_path": "RLR"
+              },
+              {
+                "id": "pred:fc87148609d977777f4e1f2f8cf92f938073dfe6e9293036ee5aa593477471b6",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/4385b1a52c47205ededeacc0b40d95c6e15048e0a99857c7d48c0dd9e39d2135.json",
+                "sha256": "b55d6c1f7f7ded284ecc1a9b843b48d1ad6d89c441951a9cec73f5d50872fb36",
+                "batch_key": "d195afb137ca7b353afc360a46622efbc8844195314ea4f2889d8bc1a0155901",
+                "split_path": "RRRL"
+              },
+              {
+                "id": "pred:9f3e751143f3cbb7c42043c4c5a45a10f12da2b8b21c4bc5f1c7aba2b31726b5",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/e3c826b80684b07e8f1c09ba1cf1ad157596045745e9f1d7be44361a83a14ee3.json",
+                "sha256": "744b5a2fdcf3f856e4bb1902bc47efd28bb6713d004b57934d842c718b960fb6",
+                "batch_key": "259584208c33a5704cf43c05e208dac0de44246829e750ad2f4f1ff39d70b220",
+                "split_path": "RL"
+              },
+              {
+                "id": "pred:b14e9a8a05605e2a8cc1e46a407f468e61a423c2aa4485b7b4b4be27904497ae",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/eb932f7682e22fd17be8fff600abd4053a6a47cfb926e54bbbdfee97177da23a.json",
+                "sha256": "95fd549b32af39add003523d301054a0adfec363e1d19991f3da9ed69c8f73de",
+                "batch_key": "3c8de7dfbfc2a20cd1997810a165c825427de77acc4bdaa9f5d528da01faa617",
+                "split_path": "RRL"
+              },
+              {
+                "id": "pred:afbfd38e6929a66b065fd69b6c5cc0d85fd0ca0e216ea7e963a8c87ec029c6c8",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/b4e12de6db38a44a953d6a9012845aa6103ae1fa11e044a22547cb0ca090e2c3.json",
+                "sha256": "0fa056fa5ba54fa456845227c1cfab6e21f7373f404ebf196ec65e8df1e21beb",
+                "batch_key": "4eb7653a942ad1adc3198bbecf9399f23c0e5a86f799cea3130224fae4112c71",
+                "split_path": "RLR"
+              },
+              {
+                "id": "pred:79c2a9068d8e527138e8a8e02ccfa87cf82155022decf8636a372886f9aedef0",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/155afd47b03b06d9e0447a23c8f9453bc927e7da9b424ecd4e618128fc250fd9.json",
+                "sha256": "05d340ef3ec6e069cc958686da75bccd66732f4c9d8ea345a36c79c35be77f1a",
+                "batch_key": "a129c6e56b9b5f080e11c3648ee3eb84582589b938a09e5c203a9508ebf1b5d5",
+                "split_path": "RLL"
+              },
+              {
+                "id": "pred:72cd5de7d1e69935d1268b3b9e44efc7a83aeee614701905150ef158ff81a9a6",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/46dff350242f7c3f2b87245f2d36e06ff5be478bc23d421509bd258a14ab25b3.json",
+                "sha256": "cef197565ec07e4500f1f3af727c82fffac2d82a440e468b560f717bfcd51bd6",
+                "batch_key": "3da67333dc54b57dd09b15906f8047eac666a094c408b052d457b77cf659b43b",
+                "split_path": "LRR"
+              },
+              {
+                "id": "pred:322d75914a3e22226532ab3eebcc449d3fb114bf48ca0dcd8def02dc8b3fcf01",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/f904ff796e8959aa3b7577137a536b975c9bfa2017bc42eb7ff84cef50bced0c.json",
+                "sha256": "254b7e77d06f38bfe42bfc9a33268be6256e0596bc68fcfe1858ca4c53d919e0",
+                "batch_key": "d3c12966afbd8720b28b45c4b6602e10db61a75e3bd7fbaf0eb67c2dc5a31c5f",
+                "split_path": "LRL"
+              },
+              {
+                "id": "pred:073b5e25cf16277cb28d7ffc53e6f7d5c95b4a2c3018e2802359906eb4c684f4",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/c767976f18eb0aabd97fa07fe934539d616d3edb7fe827ce9890a7ab013e020c.json",
+                "sha256": "625c1000a64c1aca6bef795da912befa44ade10523dcd2bd669f03001d52bc7a",
+                "batch_key": "e4496012b45d95d9b46dda045d59884c174e8bc2ad5e01b68a71ed3d6ce1bf7d",
+                "split_path": "LL"
+              },
+              {
+                "id": "pred:f70fff98019ef7b4b6d7c8ec7ca06b8036e9a5f464e56475bdd6a07bf81aff53",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/c5e102776fd4957ae14f809e1d78c9fc4515a58257c66cf824ad5852b1bc0971.json",
+                "sha256": "1f4ba57d1a432b8c9290a5f42ce642dc829487825d37bb48f3a5099e1258ed65",
+                "batch_key": "d508650ef72781ed23229336b3204f373cd0af24271f4782455a5bfb12b8df8f",
+                "split_path": "RRR"
+              },
+              {
+                "id": "pred:26e4f929c5baa6590e997344c5d617bbd85e59f90f53a0a2e276dfaeb53faee6",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/11cfb7b1e5fbbdd0ff1dc392280e91be999119d23f80fa68146079d2d2cac6f8.json",
+                "sha256": "bd23280848b8f6925e824933beaeebfedfe0210a99116154c861fccccf19274e",
+                "batch_key": "5783d08e8876aeff9bbf4e83341a3aa8071dddf8e96ca145baabe26902b89146",
+                "split_path": "RL"
+              },
+              {
+                "id": "pred:52f5b7bbfd5508f4a54dce7d333e707addde3b33034f7e2ae0d4c87a61ade380",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/2dc2bf4bad62d696cabb1dd5ed9180ed0e26e491c03e1422d8c5f5f5eee485a4.json",
+                "sha256": "1eed1345a83f78e0ff5f6ab846ef489a9884503311aef3fbd573a5e6b606b175",
+                "batch_key": "8d508989837ec4b7ebb40ccd314632d279c5b07e3b37b59d2f3fd5a1b44f9129",
+                "split_path": "LLR"
+              },
+              {
+                "id": "pred:0ab0a2e678a06d0b23333adca724f445c6f819e35e1d27031cbc8825c125c622",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/e770fd623f31a6ee98f4fd153e5969263e3d23a2bfd41370c6cf373a032396dd.json",
+                "sha256": "b1693b821d84c37f87aebbae09ed7418e8968c3974d3791b8440a9a50095dd27",
+                "batch_key": "aa33348f15e38646528e934881d13293432a265156c7457ff97585f32cdde38d",
+                "split_path": "LR"
+              },
+              {
+                "id": "pred:45c3a16bc5d0578551ec5d1f1a04be9b816ba85f8bf7769000c2c9c4cecd5652",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/84e66698a57d84f283b5d7238e54b055d0080c3dd5d390352e9231c40eb25232.json",
+                "sha256": "65aeb85971e9aa8a924f3827a3ddf871ca99ea3360d3a066fea12c4523031ff7",
+                "batch_key": "e04c685697efb55f9e29b20c5898b5f2a87ae1d7bb14a3852a19c14e744c6d99",
+                "split_path": "LL"
+              },
+              {
+                "id": "pred:80e58f63a83367e25e67d12df64696524d1b9d13213809d23a1d482769336fb2",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/35f3a4d16aed7e41110bdda62a072a5ab70a4529546cb031bc2fc806918a32d9.json",
+                "sha256": "959652fcb48151e8df2fe0b82d489ea6f2d5c606cf1bc68cc4ca309884fffecc",
+                "batch_key": "de61ae615387e40356c9febe38a0024f7eccb74289ba12960c75bb8519f5c476",
+                "split_path": "RR"
+              },
+              {
+                "id": "pred:a47c41c6f884f3384a63bce970789c630c4c26c2410b2b8ba69c4bb51eca8d2b",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/4c24db1921438a94b7796fd2e2051b82fa9f623f6b893e4e0103837d7bcae68c.json",
+                "sha256": "84122b5559873e77c46e19aed92fb512a08ff88dd4e8f9f78626edb8244f335d",
+                "batch_key": "a544b91b2c63c8d9bd52b9411fed8c7dae029a7012e4f8f2236e7032bd8c2091",
+                "split_path": "LR"
+              },
+              {
+                "id": "pred:a4f7f1d1eff6516ad94202dfffbde2b12ac7579762c93bced144396ab58ba06d",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/82ffdb2ae6dce938017b22f91792447ad486af1eb5e6d29b72269a5ab530ec56.json",
+                "sha256": "5c8c594fa080ce62e61449dec58cbe22e012f0f8db884827c26be4235dd6c412",
+                "batch_key": "ae30b99be3f04d652e1f883017496d9e3a66c68601f5a2814f898b987bc8bc91",
+                "split_path": "RL"
+              },
+              {
+                "id": "pred:c81a51841d4fe90e025aaa08c668719267ed0fa27b2264e017b1843cc95acc78",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/0c780cf941cd2475009ccd2826a062de41cbcca868ad47846474bd686791b781.json",
+                "sha256": "338a8ab64b0edec6ae7a0748b5c10a77fae372d495723625aaacaa8edb5b347b",
+                "batch_key": "c9c3c4a5710b3b4f09365e83c7d488849223103bc7f9d748e798bb2100ff9232",
+                "split_path": "RR"
+              },
+              {
+                "id": "pred:a6bae1543b5ccc95d34dce1dd6395c7d0eb8f31d1ab73a65f2122bc29b5d5821",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/a756cd475fe7973b4c654f0feba57c86af7f5ee7124e9236c67fba37da430d84.json",
+                "sha256": "d560f28f2d1e1c6008de3b8cc8a0f1895aeb72f48f63e7c1ffb35f113cd58d52",
+                "batch_key": "8ed77c2cba5932cf80d755026c5222bdcf845a9cb20faf3f3f32a2a828596578",
+                "split_path": "LL"
+              },
+              {
+                "id": "pred:218b65186ecbd194bd1c9e0532aa66e3e104d01251291483a6a2aa295d61507f",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/8eab1fcdec3b7f8995017e0b840804ad8357c7f505fb2cb39373f4f709990632.json",
+                "sha256": "e21f0d6265e204daf407acf64d2b123e394273e2fae490ee3e3769f84d3c2586",
+                "batch_key": "12e0569bf4c67bae401b672207bb915081e2698d646bbfc2dc3ac2ee007aa5fe",
+                "split_path": "RR"
+              },
+              {
+                "id": "pred:a3e1169b6734aff7e399e7729b94de1209cb13c24ce84e1764a0871b943606ff",
+                "path": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results/binding/predictions/92a7824cd55f467ef1d9987f7cb2e4003a4cf8b461e3e64aff5567391fcad5cd.json",
+                "sha256": "fb1d539abd60fb8885204b03cb26ddce03c7b0fb360751f44714d1ce3f3d0ec2",
+                "batch_key": "df516c11a9039c09cc7c8b5ad798c23a358beb4fb524cb682780eca73c68adca",
+                "split_path": "LL"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "full_prediction_coverage": true
+  },
+  "updated_utc": "2026-12-06T01:33:08.149759+00:00",
+  "recovery_manifest_sha256": "e4741a38a68335d97d09ad5b5e3224c024bef95f54d534cef7509f930c7bb3f6",
+  "base_complete_prediction_ids": 4676,
+  "base_failed_prediction_ids": 21,
+  "expected_prediction_ids": 4697,
+  "successful_prediction_ids": 4697,
+  "missing_prediction_ids": 0,
+  "base_files_unchanged": true,
+  "original_failed_files_retained": true,
+  "selection_prespecified": true,
+  "full_prediction_coverage": true,
+  "evaluated_observations": 5089,
+  "evaluated_backgrounds": 255,
+  "ranked_backgrounds_retained": true,
+  "recovery_evaluator_sha256": "1b5357ec4612ff3ecf537cb36ec5e3ffb93930dfe1416fe144e40cdaf1997640"
+}

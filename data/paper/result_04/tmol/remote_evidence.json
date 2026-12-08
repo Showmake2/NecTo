@@ -1,0 +1,9 @@
+{
+  "root": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208",
+  "run": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76",
+  "job_id": "151289",
+  "raw_atoms": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/outputs/atoms",
+  "raw_events": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/outputs/events",
+  "official_references": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/outputs/official_pair_references",
+  "coordinate_metadata": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/cache/metadata"
+}

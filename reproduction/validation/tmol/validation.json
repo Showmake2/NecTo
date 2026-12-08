@@ -1,0 +1,111 @@
+{
+  "schema": "NecTo-TMol-release-validation-v1",
+  "date": "2026-12-08",
+  "status": "passed",
+  "execution": "Complete saved-output reanalysis; no new force-field scoring",
+  "result_02": {
+    "methods": 15,
+    "folding_source_predictions": 370451,
+    "folding_observations": 366334,
+    "folding_backgrounds": 664,
+    "binding_source_predictions": 4697,
+    "binding_observations": 5089,
+    "binding_backgrounds": 255,
+    "TMol_weighted_SPCC": {
+      "folding": 0.5827278447959513,
+      "binding": 0.2936730728556496
+    },
+    "maximum_saved_per_background_SPCC_difference": 0.0,
+    "maximum_saved_comparison_tolerance": 2e-12
+  },
+  "result_04": {
+    "contacts": 12906,
+    "scope_records": 25812,
+    "structures": 197,
+    "clusters": 195,
+    "class_counts": [
+      201,
+      521,
+      2805,
+      9223,
+      126,
+      30
+    ],
+    "modeled_contacts": 16,
+    "six_class_magnitude_Pearson": 0.804861262471975,
+    "six_class_share_Pearson": 0.702939232959538,
+    "maximum_saved_table_difference": 8.53e-14
+  },
+  "unit_checks": {
+    "reproduction": {
+      "run": 41,
+      "passed": 41
+    },
+    "data_download": {
+      "run": 21,
+      "passed": 20,
+      "skipped": 1
+    },
+    "physical_metadata": {
+      "run": 11,
+      "passed": 10,
+      "skipped": 1
+    },
+    "skip_reason": "Directory symlink privilege unavailable on the Windows validation host"
+  },
+  "physical_route": {
+    "source_commit": "17d2bc28066834bb970ab4fa1c74981e07d74445",
+    "TMol_version": "1.0.0",
+    "original_source_hashes_checked": true,
+    "prepared_PDB_hashes_checked": 198,
+    "native_NPZ_hashes_checked": 4,
+    "binding_batch_plan_preserves_original_seeds": true,
+    "environment_installation_executed": false,
+    "new_force_field_evaluations": 0,
+    "package_manifest_sha256": "9c4d682885b259fdd835f60e33389b251057a115431e98f2ae9e15bff3232339"
+  },
+  "main_cli": [
+    {
+      "command": "python reproduction/run.py --result 2 --output <new-output-directory>",
+      "status": "calculations_passed",
+      "integrity": "passed",
+      "tmol_status": "passed",
+      "numerical_panels": [
+        "Figure 2b-e",
+        "Extended Data 1a-b",
+        "Extended Data 2a-c",
+        "Extended Data 3a-e",
+        "Extended Data 4a-b",
+        "Extended Data 8a-b",
+        "Figure 2c: 15-method folding comparison",
+        "Figure 2d: 15-method binding comparison"
+      ],
+      "complete_receipt_sha256": "5fc3ae81542dee2e057a9d53d0544e7b97a5a6c89bf49de33914ed40a25216ae",
+      "completed_utc": "2026-12-08T09:26:28.783081+00:00",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.1",
+        "matplotlib": "3.9.2"
+      }
+    },
+    {
+      "command": "python reproduction/run.py --result 4 --output <new-output-directory>",
+      "status": "calculations_passed",
+      "integrity": "passed",
+      "tmol_status": "complete",
+      "numerical_panels": [
+        "Figure 4a-f",
+        "Supplementary Table 1 direct charge contacts",
+        "Figure 4g",
+        "Figure 4h"
+      ],
+      "complete_receipt_sha256": "8f89828e4a1c9295b566564e67d4d2dab2b65feb07d1cd5d931b940079723d6d",
+      "completed_utc": "2026-12-08T09:25:55.184985+00:00",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "pandas": "3.0.1",
+        "matplotlib": "3.9.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+scope,class_id,tmol_magnitude,tmol_share_percent,n_contacts,n_structures,n_clusters,step,necto_magnitude,necto_share_percent,tmol_magnitude_units,necto_magnitude_units,share_units
+full_residue,cation_pi,1.5781056170637766,69.915864719638861,30,26,25,0,0.42144032158888878,56.110225389708084,TMol native score units,NecTo native-channel model score units,percent
+full_residue,cation_pi,1.5781056170637766,69.915864719638861,30,26,25,150000,0.21047229694202543,49.040317214251253,TMol native score units,NecTo native-channel model score units,percent
+full_residue,nonpolar,0.86356463312689413,53.428525508551637,9223,194,192,0,0.04629796505679664,17.15362183250318,TMol native score units,NecTo native-channel model score units,percent
+full_residue,nonpolar,0.86356463312689413,53.428525508551637,9223,194,192,150000,0.090650836360927578,19.214008161134092,TMol native score units,NecTo native-channel model score units,percent
+full_residue,salt_bridge,2.583656353258303,44.344061232598563,521,138,136,0,0.069859836500342887,15.663260512918368,TMol native score units,NecTo native-channel model score units,percent
+full_residue,salt_bridge,2.583656353258303,44.344061232598563,521,138,136,150000,0.46033993622174624,48.70570211353953,TMol native score units,NecTo native-channel model score units,percent
+full_residue,sc_bb_hbond,2.2620926017271374,58.053035504679876,2805,192,190,0,0.042067682436680319,15.769172302149606,TMol native score units,NecTo native-channel model score units,percent
+full_residue,sc_bb_hbond,2.2620926017271374,58.053035504679876,2805,192,190,150000,0.082282005909910944,28.651650165483623,TMol native score units,NecTo native-channel model score units,percent
+full_residue,sc_sc_hbond,1.1139311293990086,47.501200865316441,201,86,85,0,0.042565192286054279,15.991073377635711,TMol native score units,NecTo native-channel model score units,percent
+full_residue,sc_sc_hbond,1.1139311293990086,47.501200865316441,201,86,85,150000,0.10124253972823515,28.530013249064936,TMol native score units,NecTo native-channel model score units,percent
+full_residue,t_pi_pi,2.2562333688528726,85.020409539392077,126,60,60,0,0.10172971581269234,62.267665559613881,TMol native score units,NecTo native-channel model score units,percent
+full_residue,t_pi_pi,2.2562333688528726,85.020409539392077,126,60,60,150000,0.44825616177540706,70.541072997231964,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,cation_pi,1.3277526116225207,71.727636406108829,30,26,25,0,0.42144032158888878,56.110225389708084,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,cation_pi,1.3277526116225207,71.727636406108829,30,26,25,150000,0.21047229694202543,49.040317214251253,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,nonpolar,0.79120072209402703,56.25674841350655,9223,194,192,0,0.04629796505679664,17.15362183250318,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,nonpolar,0.79120072209402703,56.25674841350655,9223,194,192,150000,0.090650836360927578,19.214008161134092,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,salt_bridge,2.63591024359707,46.66105255737088,521,138,136,0,0.069859836500342887,15.663260512918368,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,salt_bridge,2.63591024359707,46.66105255737088,521,138,136,150000,0.46033993622174624,48.70570211353953,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,sc_bb_hbond,1.8730216994268838,59.620613104346027,2805,192,190,0,0.042067682436680319,15.769172302149606,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,sc_bb_hbond,1.8730216994268838,59.620613104346027,2805,192,190,150000,0.082282005909910944,28.651650165483623,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,sc_sc_hbond,1.1052732258328533,52.429230987071314,201,86,85,0,0.042565192286054279,15.991073377635711,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,sc_sc_hbond,1.1052732258328533,52.429230987071314,201,86,85,150000,0.10124253972823515,28.530013249064936,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,t_pi_pi,2.1373861986926532,87.497148358304358,126,60,60,0,0.10172971581269234,62.267665559613881,TMol native score units,NecTo native-channel model score units,percent
+sidechain_only,t_pi_pi,2.1373861986926532,87.497148358304358,126,60,60,150000,0.44825616177540706,70.541072997231964,TMol native score units,NecTo native-channel model score units,percent

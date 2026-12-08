@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen native-channel Figure 4 membership and original scored-heavy-atom support for an independent TMol comparison; no model/scoring execution in this ETL.",
+  "reference": {
+    "result4": "evidence://manuscript/result_04",
+    "figure4": "evidence://manuscript/figure_04",
+    "source_checkpoints": [
+      0,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000,
+      110000,
+      120000,
+      130000,
+      140000,
+      150000
+    ],
+    "candidate_axis": "native amino-acid channel only; no 20-AA averaging and no WT-minus-mutant contrast"
+  },
+  "coverage": {
+    "search_panel_structures": 198,
+    "search_panel_sequence_clusters": 196,
+    "final_contacts": 12906,
+    "final_physical_queries": 12906,
+    "final_unique_targets": 9194,
+    "final_union_structures": 197,
+    "final_union_sequence_clusters": 195,
+    "retained_matched_rows_used_only_for_membership": 21562
+  },
+  "membership": {
+    "non_pi": "original paired_registry, non-pi four classes, unique class/contact/native_query",
+    "pi": "final 150k paired pi-contact roster with whole == True; unique class/contact/native_query",
+    "excluded_parent_contact": "5GJ9:t_pi_pi:A89:A68",
+    "excluded_native_query": 29477,
+    "excluded_background_query": 29415,
+    "reason": "Only matched background became positive under the all-target-rings geometric recheck; use exact final 126-contact membership."
+  },
+  "score_definition": {
+    "upper_magnitude": "M_q = abs(sum_{a in designated partner atom set A_q} signed_contribution(q,a,native_target_aa))",
+    "lower_share_percent": "P_q = 100 * sum_{a in A_q} abs(signed_contribution(q,a,native_target_aa)) / sum_{a in frozen supported partner set V_q} abs(signed_contribution(q,a,native_target_aa))",
+    "aromatic_atoms": [
+      "CG",
+      "CD1",
+      "CE1",
+      "CZ",
+      "CE2",
+      "CD2"
+    ],
+    "aggregation": [
+      "one value per directed contact",
+      "equal contacts within structure separately for each class",
+      "equal structures within sequence cluster",
+      "equal clusters"
+    ],
+    "zero_or_missing": "Undefined if any designated member missing or denominator <= 0/nonfinite; never impute zero. Report exact full-cohort coverage before aggregate release."
+  },
+  "original_support": {
+    "source_step": 150000,
+    "source_npz": "evidence://author-source/92aa838b6c657704453ad1c1db04fdabee20d79a327d7a24042aae06697adde0",
+    "remote_npz": "/cluster/data/hushantong/ProteinPotts/NecTo_WTshare198_20261128_v1/scored/step150000.npz",
+    "support_equal_to_step0_verified_in_this_etl": true,
+    "partner_mask": "Unsigned 14-bit integer as exported by original atom head. Bit s means atom14 slot s is supported. It is NOT a full-residue chemical atom mask.",
+    "slot_mapping": "Original ATOM_NAMES[partner_aa].split() index k maps to slot s=k+10 if k<4 else k-4; decode with the same original backend atoms.ATOM_NAMES ordering. Original first four names are N,CA,C,O.",
+    "fields": [
+      "partner_mask",
+      "n_atoms",
+      "n_partner_atoms",
+      "n_expected"
+    ],
+    "denominator_scope": "Only heavy atoms selected by frozen partner_mask. Visible Tyr OH belongs to denominator if its bit is set. Added hydrogens are excluded; do not replace mask with all heavy atoms.",
+    "atom_slot_names_source": {
+      "path": "/vdb/projects/hst/workspace/Hst/ProteinPotts/runs/full_100k/campaign_source/src/proteinpotts/atoms.py",
+      "sha256": "39ff09f59a98a31a4541729a4aedd3b2d42e9779683bf3943d37b2e5b59429b1",
+      "verified_host": "pro6000-1",
+      "formal_config": {
+        "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/formal_H30_atom_bb_20261111/configs/H30_atom_bb_allKreg.json",
+        "sha256": "1efe568050cbbb3e442be405ef1a5ad04a61d53eaaa653f8b9e458077a89f35c"
+      },
+      "source_config": {
+        "path": "/cluster/data/hushantong/ProteinPotts/ppi_self_atom_integrated_v3/contracts/longest_config_rc3.json",
+        "sha256": "3567b0eb7b76cb9b803d6eefe643449026f3c4708648c63b671a0c3db30d0040"
+      },
+      "provenance": "sc.load_backend -> frozen formal eval_factory -> formal H30 factory -> A10 configure -> source_config.atoms; frozen backend validates atoms.ATOM_NAMES against source"
+    },
+    "atom_slot_names_file": "inputs/atom_slot_names.json",
+    "all_final_contact_masks_decoded_and_endpoint_inclusion_verified": true
+  },
+  "coordinates": {
+    "selection": "Original frozen chain, first model, blank/A altloc, blank insertion code; residue numbers are original PDB author numbers. TMol preparation must preserve chain/residue/atom identity and audit mapping.",
+    "manifest_rows": 198,
+    "local_coordinate_hashes_verified": 198,
+    "remote_paths_origin": "native raw_provenance.json inputs; not rechecked through SSH in this ETL"
+  },
+  "row_identity": {
+    "columns": [
+      "class_id",
+      "contact_id",
+      "native_query",
+      "pdb",
+      "chain",
+      "target",
+      "partner",
+      "partner_atoms",
+      "cluster_id",
+      "partner_mask"
+    ],
+    "serialization": "sorted output rows, compact UTF-8 JSON array per row, LF terminated",
+    "sha256": "237e58ff3881f463768c36936f8bbeff97609897ded624aa9bd0eb2dc8fd4e90"
+  },
+  "sources": {
+    "original_paired_roster": {
+      "local_path": "evidence://author-source/48a4e5c2d20da8538b96b66a01cf8d0ba9b5a4776bae49a529fd8d76b774797f",
+      "bytes": 157690,
+      "sha256": "288a43bfe3f586ae4a3a893616e90c52a79c8082dd379c060aa3da7ef6f1e5f4"
+    },
+    "final_pi_paired_roster": {
+      "local_path": "evidence://author-source/60cceb1d20b61c3f29554f7aa624c0eea0591cd50a159f82b50e105545edb21e",
+      "bytes": 3720,
+      "sha256": "698ad4b8516e55b2faebf3ce3dfcddefd166d8011400f8ba97f02fbc8a6bdaf8"
+    },
+    "physical_queries": {
+      "local_path": "evidence://author-source/d0155ff618772aa29883bfce8b1a6484701874e9f3b6641e053403c430667f59",
+      "bytes": 835781,
+      "sha256": "ec8fccf34273091489f37296b3cce39b8e7a9e20bcf57d86122051460374d494"
+    },
+    "structure_audit_manifest": {
+      "local_path": "evidence://author-source/85a2756fed12fcfe400819bdca7483c017f44963de9dc49cf36c819d72c7a897",
+      "bytes": 25694,
+      "sha256": "94b8b8cc2909043482cf08c6dd233db490ea48d5614f0402607c4dff558c74ac"
+    },
+    "native_provenance": {
+      "local_path": "evidence://author-source/4bfc470a49debe79adb607017bbdb270b2fef30eed51c3b5289f5a4b6c2fe14e",
+      "bytes": 63477,
+      "sha256": "5e189aa07b3a69b7de8be8e768f3c957ef70c7433f09fb105330781b7c4cc9cb"
+    },
+    "support_npz_150k": {
+      "local_path": "evidence://author-source/92aa838b6c657704453ad1c1db04fdabee20d79a327d7a24042aae06697adde0",
+      "bytes": 1113798,
+      "sha256": "3d14768a474def6c2b20311493eaf5162a05dc404e13ae11a3d83ef8cc54728b"
+    },
+    "support_receipt_150k": {
+      "local_path": "evidence://author-source/710a73df5a5743fba6bd5dbe2c39f13358ef2f7cd6edcd404a7c164d9d890731",
+      "bytes": 534,
+      "sha256": "564a65c947bb3122ad6defefbdc8cb4bed34acf1e196ea10ee9369111c42f0fb"
+    },
+    "support_npz_0k": {
+      "local_path": "evidence://author-source/071fa19dd533558766f169b87affed2739171b78e4c7f0e9280bde3fa407d7ed",
+      "bytes": 1121668,
+      "sha256": "e2fb915e589968d321d7aabd591421716d4526d422e2efc14bfde5fcf1e25c1e"
+    },
+    "share_worker": {
+      "local_path": "evidence://author-source/b250756d41a50f9d9a5db04c976fccc06c21d2e2f20cb0beaedffa0d11d4e614",
+      "bytes": 6700,
+      "sha256": "8f82682d0f98708dd19fa7d190c8a1c28bd15fefbb09d5afa7b5b008fe81c9b1"
+    },
+    "final_pi_recheck_script": {
+      "local_path": "evidence://author-source/c2b7553cb61db50bb741c2aaab7136523bd65fa0df372f6d1dce30a6325dd033",
+      "bytes": 2347,
+      "sha256": "c88fb6c5144e1f6d50cea547100bfd57272eb8c3091f14b972bd821e017cfb5f"
+    },
+    "current_result4": {
+      "local_path": "evidence://author-source/318c2857925e60fd80b2c3b339bf84851c71f89744ae36168a530b40ceaa5e89",
+      "bytes": 284087,
+      "sha256": "dbe454f92f3122ec459d75952807db94559c7bb5545f4b4e396d9f84f6fcc52b"
+    },
+    "current_figure4": {
+      "local_path": "evidence://author-source/ede3a516ec658c3c6e12a4c29117a899c796780b938cb8f68c6fe5e24467d884",
+      "bytes": 137758,
+      "sha256": "e38a2bb83c38252aac1712f618e75f983abf35063a1b93ec032e9571de789d99"
+    }
+  },
+  "outputs": {
+    "contacts": {
+      "path": "evidence://author-source/246707b8da68c42100bad4d72a49ae2b78baf3240b09eeabbb12efdab1295df0",
+      "rows": 12906,
+      "sha256": "a46afab01a48fb91c08295eb9e8cd13c7f06bd34ea1825a67d95489602106cfa"
+    },
+    "structures": {
+      "path": "evidence://author-source/3c2b3db9741884a55d16a922b2a8850f1b03190d18cfdb7d9a52f35deb1979aa",
+      "rows": 198,
+      "sha256": "0ef3dcaeff958ee84d0f6db385667d6d9b45eb3c210f2e063ef30f94f8302471"
+    },
+    "counts": {
+      "path": "evidence://author-source/ca49a6f473343e2baa8a0a8c097df9dfe6688e8ea9da9855e13e87f446fe9da6",
+      "rows": 6,
+      "sha256": "2ce2c59d2f504c7a1cc6ae1a0693905e295475b2428423fa4ba6373bd9617e4e"
+    },
+    "atom_slot_names": {
+      "path": "evidence://author-source/4f85fa107ebc484b2515c61df25299aed57da49fd306e7169c57051a3d4ba410",
+      "sha256": "91a74af4ed166b647dfc32d3a0756f5e64f5ee22a456dde211c9601920722bb4"
+    },
+    "necto_reference": {
+      "path": "evidence://author-source/bfd1ace0d9f9f4dfb94a582d86c7892bd3c414ac56a4ba690a903dde47be76f7",
+      "sha256": "9bd545aa5f3c8ee318408e0865e5618e1cd75067078c9007a24fff94f92cab40"
+    },
+    "necto_sixclass_summary": {
+      "path": "evidence://author-source/25c7dd21f5a406e5f023077b59127799b10b913d7582ab10da1eac1f115fa529",
+      "sha256": "c976f5ac70e616947f357eb5434ce8e86159a68ad7a01db26c9045a1dc3ea69a"
+    },
+    "necto_cluster_means": {
+      "path": "evidence://author-source/3cd013c1c7996df3ff01f3c06a0dc9b619fc45a23fc089eaa347ee6626502709",
+      "sha256": "85b034af0da1d9072d85bacf6795aa124c10cc1e2e9c8d38f90bb29db4a8b448"
+    }
+  },
+  "assertions": [
+    "12906 unique directed contact IDs and native queries",
+    "all raw query indices aligned with NPZ",
+    "native endpoint members complete and original denominator positive",
+    "partner mask popcount equals observed supported partner count",
+    "support mask and member counts equal between initialization and 150k",
+    "all 198 coordinate files SHA256 match frozen manifest",
+    "each class contact/structure/cluster/unique-target counts match expected values",
+    "197 structures and 195 clusters represented in final union; 9194 unique targets",
+    "All 12906 frozen partner masks decode against source-pinned original ATOM_NAMES; every designated endpoint is included"
+  ],
+  "necto_reference": {
+    "rows": 12906,
+    "steps": [
+      0,
+      150000
+    ],
+    "sources": {
+      "0": {
+        "upper_native": {
+          "path": "evidence://author-source/f58b9626487ecf6f93bd80c634447e37a4d17ca0f99cfcfaa4131d216d2e0f38",
+          "sha256": "b93ca0488ae98da7586c360575f6d66c48a717a18a84a637cd335516bfd37917",
+          "field": "wt_signed",
+          "transform": "abs(wt_signed)",
+          "remote_path": "/cluster/data/hushantong/ProteinPotts/NecTo_WTcontact_198_20261128_v1/out/step000000.npz"
+        },
+        "lower_share": {
+          "path": "evidence://author-source/071fa19dd533558766f169b87affed2739171b78e4c7f0e9280bde3fa407d7ed",
+          "sha256": "e2fb915e589968d321d7aabd591421716d4526d422e2efc14bfde5fcf1e25c1e",
+          "field": "share",
+          "transform": "original 0-to-1 fraction; percent column also supplied",
+          "remote_path": "/cluster/data/hushantong/ProteinPotts/NecTo_WTshare198_20261128_v1/scored/step000000.npz"
+        }
+      },
+      "150000": {
+        "upper_native": {
+          "path": "evidence://author-source/f3d6a9a5888bc2228960e370c2e84c965a1295b643cefddd7d315382748bb74c",
+          "sha256": "5dcd915ef1514c6eda5aee06f4ed20418c39ea19e8d548d539c69302f164f723",
+          "field": "wt_signed",
+          "transform": "abs(wt_signed)",
+          "remote_path": "/cluster/data/hushantong/ProteinPotts/NecTo_WTcontact_198_20261128_v1/out/step150000.npz"
+        },
+        "lower_share": {
+          "path": "evidence://author-source/92aa838b6c657704453ad1c1db04fdabee20d79a327d7a24042aae06697adde0",
+          "sha256": "3d14768a474def6c2b20311493eaf5162a05dc404e13ae11a3d83ef8cc54728b",
+          "field": "share",
+          "transform": "original 0-to-1 fraction; percent column also supplied",
+          "remote_path": "/cluster/data/hushantong/ProteinPotts/NecTo_WTshare198_20261128_v1/scored/step150000.npz"
+        }
+      }
+    },
+    "magnitude_units": "NecTo native-channel model score units; do not compare raw scale to TMol native units",
+    "share_units": "share is original fraction; share_percent is 100*share",
+    "aggregation": "one value per contact -> equal contacts within structure -> equal structures within sequence cluster -> equal clusters",
+    "summary_rows": 12,
+    "cluster_means_rows": 1376,
+    "selected_full_cohort": "same frozen contacts.csv, including exact final 126 T-pi contacts"
+  }
+}

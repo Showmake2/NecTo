@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-07T16:08:43.793786+00:00",
+  "host": "pro6000-1",
+  "job_id": "151130",
+  "gpus": 0,
+  "processes": [
+    {
+      "pid": 3366275,
+      "start_ticks": 476805206,
+      "ppid": 3366270,
+      "state": "S",
+      "comm": "NecToTMolEval",
+      "argv": [
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/env/bin/NecToTMol",
+        "-u",
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/final_evaluation_20261208/NecTo_finalize_full_metrics.py",
+        ""
+      ],
+      "exe": "/usr/bin/python3.12"
+    },
+    {
+      "pid": 3366385,
+      "start_ticks": 476805237,
+      "ppid": 3366275,
+      "state": "D",
+      "comm": "NecToTMol",
+      "argv": [
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/env/bin/NecToTMol",
+        "-u",
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/final_evaluation_20261208/NecTo_evaluate_tmol_selected_guard.py",
+        "--root",
+        "/cluster/data/hushantong/NecTo-main",
+        "--results",
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results",
+        "--output",
+        "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/metrics/final_evaluation_20261208",
+        "--task",
+        "folding",
+        ""
+      ],
+      "exe": "/usr/bin/python3.12"
+    }
+  ]
+}

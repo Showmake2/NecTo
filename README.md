@@ -45,12 +45,17 @@ In a separate analysis environment:
 ```bash
 python -m pip install -r reproduction/requirements.txt
 python data/download.py --group paper-data
-python data/manage.py verify --group software --group paper-data
+python data/manage.py verify --group software --group paper-data --group tmol-data
 python reproduction/run.py --result all
 ```
 
 Outputs contain tables, plots and receipts under `reproduction/output/`.
 Use `--result 2`, `3`, `4` or `5` to select a section.
+
+TMol is included in Results 2 and 4: the 15-method folding/binding comparison and
+the six-class atom-contribution comparison. Its complete prediction tables and
+contact records are included in the repository. See [TMol reproduction](reproduction/tmol/README.md)
+for numerical replay and fresh force-field scoring.
 
 ## Inference
 

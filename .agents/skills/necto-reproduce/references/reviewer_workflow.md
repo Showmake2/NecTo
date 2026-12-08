@@ -21,7 +21,7 @@ cohorts are tracked in Git. Install the paper references and verify the installe
 
 ```bash
 python data/download.py --group paper-data
-python data/manage.py verify --group software --group paper-data
+python data/manage.py verify --group software --group paper-data --group tmol-data
 ```
 
 For fresh learning-trajectory or ablation inference, also download `trajectory-models`

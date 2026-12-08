@@ -25,6 +25,9 @@ Example request:
 - **Numerical results:** install `reproduction/requirements.txt`, run
   `python data/download.py --group paper-data`, verify software and paper data, then
   run `reproduction/run.py --result all` or the requested section.
+- **TMol additions:** follow [tmol.md](references/tmol.md) for the complete
+  Figure 2c,d and Figure 4g,h data, numerical replay and fresh physical scoring.
+  Results 2 and 4 include their TMol analyses automatically.
 - **NecTo inference:** follow `reproduction/INFERENCE.md`; use the supplied checkpoint,
   input manifests and fixed graph for paper runs.
 - **Website:** follow `web/README.md`, start `web/NecTo_web.py`, check `/healthz` and

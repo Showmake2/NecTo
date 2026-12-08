@@ -1,0 +1,159 @@
+{
+  "schema": "NecTo_TMol_frozen_scientific_source_v1",
+  "files": {
+    "figure2/NecTo_prepare_tmol.py": {
+      "bytes": 29225,
+      "sha256": "82e0c9ac135fb2049dcb7c48c2b1c2639f6dc9c01062fa539a70c25286545d90",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/NecTo_prepare_tmol.py",
+      "original_sha256": "82e0c9ac135fb2049dcb7c48c2b1c2639f6dc9c01062fa539a70c25286545d90",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure2/NecTo_tmol_repair.py": {
+      "bytes": 25495,
+      "sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/NecTo_tmol_repair.py",
+      "original_sha256": "95947c2846bee6597689ecaff8d570b03c468b90b714cc95f04d60d67da85d91",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure2/NecTo_tmol_worker.py": {
+      "bytes": 36243,
+      "sha256": "b3960ffe571bf4f539264c13d257da365d6c7e949e2cf62bb75d91668c9fa1b7",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/NecTo_tmol_worker.py",
+      "original_sha256": "b3960ffe571bf4f539264c13d257da365d6c7e949e2cf62bb75d91668c9fa1b7",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/NecTo_tmol_fig4_aggregate.py": {
+      "bytes": 28435,
+      "sha256": "f8af5f669e309c72d6ce1383efc4a2d86e7c15f8b769f358a6cfc3162b5c87ca",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/NecTo_tmol_fig4_aggregate.py",
+      "original_sha256": "f8af5f669e309c72d6ce1383efc4a2d86e7c15f8b769f358a6cfc3162b5c87ca",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/NecTo_tmol_fig4_controller.py": {
+      "bytes": 7181,
+      "sha256": "8a606e9da78760811ef3acc19351c3d59b942c5cb99d2c7b07a811fe75e96eb5",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/NecTo_tmol_fig4_controller.py",
+      "original_sha256": "8a606e9da78760811ef3acc19351c3d59b942c5cb99d2c7b07a811fe75e96eb5",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/NecTo_tmol_fig4_worker.py": {
+      "bytes": 8047,
+      "sha256": "a3ca19babf2fb5e311f74a3dd4585bf5ddba469c085da79bb3897d6f42dd8d6d",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/NecTo_tmol_fig4_worker.py",
+      "original_sha256": "a3ca19babf2fb5e311f74a3dd4585bf5ddba469c085da79bb3897d6f42dd8d6d",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/bootstrap_ninja.py": {
+      "bytes": 871,
+      "sha256": "3d2f0225a4804fcf2754744cbea0604ab8d6c38f90e97eb00a122f6d05d6ebd0",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/bootstrap_ninja.py",
+      "original_sha256": "3d2f0225a4804fcf2754744cbea0604ab8d6c38f90e97eb00a122f6d05d6ebd0",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/prepare/NecTo_prepare_fig4.py": {
+      "bytes": 3181,
+      "sha256": "e18a18978d253f742de6b299a04a88662391c7dc0c4b3e6c247b358dd6f1ad5d",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/prepare/NecTo_prepare_fig4.py",
+      "original_sha256": "e18a18978d253f742de6b299a04a88662391c7dc0c4b3e6c247b358dd6f1ad5d",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/prepare/NecTo_prepare_fig4_impl.py": {
+      "bytes": 76216,
+      "sha256": "5edb6fd1d2a596c1ff15178ac19f5466471222adae05ce1e8c9181ef9925b69e",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/prepare/NecTo_prepare_fig4_impl.py",
+      "original_sha256": "5edb6fd1d2a596c1ff15178ac19f5466471222adae05ce1e8c9181ef9925b69e",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/NecTo_audit_fig4_atoms.py": {
+      "bytes": 23243,
+      "sha256": "850c4b9a25a9a9933773fcf6829d7da47a1124e126192be00025312adf67a485",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/NecTo_audit_fig4_atoms.py",
+      "original_sha256": "850c4b9a25a9a9933773fcf6829d7da47a1124e126192be00025312adf67a485",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/NecTo_tmol_fig4_gpu_reference.py": {
+      "bytes": 10978,
+      "sha256": "a01b7d41f2dabb4fc43b4b7aeda5fe736bbaf9704abac143df66a756d283386c",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/NecTo_tmol_fig4_gpu_reference.py",
+      "original_sha256": "a01b7d41f2dabb4fc43b4b7aeda5fe736bbaf9704abac143df66a756d283386c",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/atom_accounting.py": {
+      "bytes": 11109,
+      "sha256": "da7c59af36dc57137ec00ea909c3f1bf42d95f2529b40fa9666552855bc2fc10",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/atom_accounting.py",
+      "original_sha256": "da7c59af36dc57137ec00ea909c3f1bf42d95f2529b40fa9666552855bc2fc10",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/official_reference.py": {
+      "bytes": 14715,
+      "sha256": "0ecdc1d27881145622f54008443223f25aa2dfc6afcd149be3469039cb6e511b",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/official_reference.py",
+      "original_sha256": "0ecdc1d27881145622f54008443223f25aa2dfc6afcd149be3469039cb6e511b",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/pose_adapter.py": {
+      "bytes": 17761,
+      "sha256": "b3f56da78984195c400af301a83b442a9ed2cc416466f6bc223cd59c2c6b265c",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/pose_adapter.py",
+      "original_sha256": "b3f56da78984195c400af301a83b442a9ed2cc416466f6bc223cd59c2c6b265c",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/serialization_probe.py": {
+      "bytes": 3056,
+      "sha256": "2fcdb6f6f86434e37c2db97607393d86472c13f235b43b2afbf413a4889918d0",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/serialization_probe.py",
+      "original_sha256": "2fcdb6f6f86434e37c2db97607393d86472c13f235b43b2afbf413a4889918d0",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/verify_accounting.py": {
+      "bytes": 2673,
+      "sha256": "6884d8eb31aafd1045c8c5183044c8e6da3038ade1972065b83f029d7a50d492",
+      "original_source": "/cluster/data/hushantong/ProteinPotts/tmol_fig4_20261208/attempts/013_51e0f0d2ba76/code/atom_export/verify_accounting.py",
+      "original_sha256": "6884d8eb31aafd1045c8c5183044c8e6da3038ade1972065b83f029d7a50d492",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure2/NecTo_evaluate_tmol_selected_guard.py": {
+      "bytes": 22599,
+      "sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+      "original_sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure2/NecTo_finalize_full_metrics.py": {
+      "bytes": 5731,
+      "sha256": "ef1cdb305ee593e3b8ac2ba6977764e93d194e923a463a37289088e995eedbcf",
+      "original_sha256": "ef1cdb305ee593e3b8ac2ba6977764e93d194e923a463a37289088e995eedbcf",
+      "adaptation": "none; original LF bytes"
+    },
+    "figure4/atom_export/upstream/tmol__database__score_functions__beta2016.sfxn": {
+      "bytes": 732,
+      "sha256": "e61f52691d7b8683848427d984621786616b973e1558759597c8be3291bcd6c0",
+      "original_sha256": "e61f52691d7b8683848427d984621786616b973e1558759597c8be3291bcd6c0",
+      "adaptation": "none; upstream TMol excerpt, BSD-3-Clause"
+    },
+    "figure4/atom_export/upstream/tmol__tests__score__hbond__potentials__compiled.pybind.cpp": {
+      "bytes": 4499,
+      "sha256": "902225bbbd9202bd2152293a355d18f586534629998e7f62fa71a26ec3205f7b",
+      "original_sha256": "902225bbbd9202bd2152293a355d18f586534629998e7f62fa71a26ec3205f7b",
+      "adaptation": "none; upstream TMol excerpt, BSD-3-Clause"
+    },
+    "figure4/atom_export/upstream/tmol__tests__score__ljlk__potentials__compiled.pybind.cpp": {
+      "bytes": 4639,
+      "sha256": "b6da3650ac853417273be3b1c23fe59a7a98b9b2748617216662d368d35da618",
+      "original_sha256": "b6da3650ac853417273be3b1c23fe59a7a98b9b2748617216662d368d35da618",
+      "adaptation": "none; upstream TMol excerpt, BSD-3-Clause"
+    },
+    "figure4/atom_export/upstream/tmol__tests__score__lk_ball__potentials__compiled.pybind.cpp": {
+      "bytes": 3443,
+      "sha256": "9284be065740f632fadd609e08dcc82abc6074c70f2f3f45b48434faf26acb6e",
+      "original_sha256": "9284be065740f632fadd609e08dcc82abc6074c70f2f3f45b48434faf26acb6e",
+      "adaptation": "none; upstream TMol excerpt, BSD-3-Clause"
+    },
+    "TMol_LICENSE.txt": {
+      "bytes": 1562,
+      "sha256": "1fc7ae0bc3cbe091ee8a50f087ebc89e235b7085f5ba00b6dbb5840a07674260",
+      "original_sha256": "1fc7ae0bc3cbe091ee8a50f087ebc89e235b7085f5ba00b6dbb5840a07674260",
+      "original_source": "tmol-1.0.0.dist-info/licenses/LICENSE"
+    }
+  }
+}

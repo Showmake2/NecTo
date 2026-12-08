@@ -1,0 +1,7 @@
+class_id,n_contacts,n_structures,n_clusters,n_unique_targets,n_partner_atoms_min,n_partner_atoms_max
+sc_sc_hbond,201,86,85,197,4,13
+salt_bridge,521,138,136,510,3,11
+sc_bb_hbond,2805,192,190,2461,1,14
+nonpolar,9223,194,192,6096,1,8
+t_pi_pi,126,60,60,121,7,12
+cation_pi,30,26,25,30,8,12

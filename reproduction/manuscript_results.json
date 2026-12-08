@@ -38,6 +38,23 @@
         "pure_nll_reported_separately": true,
         "original_plot_field_preserved": true,
         "source_window_reproduction_max_error": 0.0
+      },
+      "tmol": {
+        "panels": [
+          "2c",
+          "2d"
+        ],
+        "methods": 15,
+        "cohort": "Original 14-method membership retained",
+        "folding_source_predictions": 370451,
+        "binding_source_predictions": 4697,
+        "weighted_SPCC": {
+          "folding": 0.5827278447959513,
+          "binding": 0.2936730728556496
+        },
+        "module": "results/tmol_result_02.py",
+        "data": "data/paper/result_02/tmol",
+        "protocol": "TMol 1.0.0 study-defined fixed-backbone local FastRelax, three trajectories, native TMol units"
       }
     },
     {
@@ -111,7 +128,32 @@
         "nonpolar",
         "t_pi_pi",
         "cation_pi"
-      ]
+      ],
+      "tmol": {
+        "panels": [
+          "4g",
+          "4h"
+        ],
+        "contacts": 12906,
+        "scope_rows": 25812,
+        "structures": 197,
+        "clusters": 195,
+        "class_counts": [
+          201,
+          521,
+          2805,
+          9223,
+          126,
+          30
+        ],
+        "six_class_Pearson": {
+          "magnitude": 0.804861262471975,
+          "share": 0.702939232959538
+        },
+        "module": "results/tmol_result_04.py",
+        "data": "data/paper/result_04/tmol",
+        "protocol": "Observed heavy atoms fixed; missing-atom completion, hydrogen-only OptH, nine nonbonded terms"
+      }
     },
     {
       "result": 5,
@@ -170,5 +212,6 @@
     ],
     "receipt": "validation/manuscript_ui_revision_20261201.json",
     "frozen_numerical_scope_unchanged": true
-  }
+  },
+  "tmol_update_date": "2026-12-08"
 }

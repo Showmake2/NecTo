@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "utc": "2026-12-07T16:31:41.965748+00:00",
+  "job_id": "151130",
+  "scientific_job_id": "149896",
+  "scientific_predictions": 370451,
+  "scientific_failures": 0,
+  "full_cohort": true,
+  "all_original_43279_bytes_unchanged": true,
+  "source_mapping_guard_repaired": true,
+  "scoring_or_cohort_changed": false,
+  "raw_scientific_predictions_modified": false,
+  "binding_original_hashes_unchanged": true,
+  "evaluation_command": [
+    "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/env/bin/NecToTMol",
+    "-u",
+    "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/final_evaluation_20261208/NecTo_evaluate_tmol_selected_guard.py",
+    "--root",
+    "/cluster/data/hushantong/NecTo-main",
+    "--results",
+    "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/results",
+    "--output",
+    "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/metrics/final_evaluation_20261208",
+    "--task",
+    "folding"
+  ],
+  "independent_recalculation": {
+    "folding": {
+      "backgrounds": 664,
+      "observations": 366334,
+      "same_backgrounds_and_weights": true,
+      "independent_results": [
+        {
+          "method": "NecTo",
+          "weighted_SPCC": 0.6667397800386715,
+          "reported": 0.6667397800386716,
+          "difference": -1.1102230246251565e-16
+        },
+        {
+          "method": "FoldX",
+          "weighted_SPCC": 0.5958201627348921,
+          "reported": 0.595820162734892,
+          "difference": 1.1102230246251565e-16
+        },
+        {
+          "method": "TMol-local-FastRelax",
+          "weighted_SPCC": 0.5827278447959513,
+          "reported": 0.5827278447959513,
+          "difference": 0.0
+        }
+      ]
+    },
+    "binding": {
+      "backgrounds": 255,
+      "observations": 5089,
+      "same_backgrounds_and_weights": true,
+      "independent_results": [
+        {
+          "method": "NecTo",
+          "weighted_SPCC": 0.4306204625639219,
+          "reported": 0.4306204625639219,
+          "difference": 0.0
+        },
+        {
+          "method": "FoldX",
+          "weighted_SPCC": 0.38720566307009874,
+          "reported": 0.38720566307009874,
+          "difference": 0.0
+        },
+        {
+          "method": "TMol-local-FastRelax",
+          "weighted_SPCC": 0.29367307285564953,
+          "reported": 0.2936730728556496,
+          "difference": -5.551115123125783e-17
+        }
+      ]
+    }
+  },
+  "formal_output": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/metrics/folding",
+  "output_files": {
+    "comparison.csv": "ac70a439b6c645ecc4208c0ed555f34bd62df6457338935715bf28e921b6252d",
+    "coverage.json": "2feaeeff3ff4da9328b098da2d7d6bf487674086add22d4bc864c84abc7b0fdf",
+    "metrics.json": "866f6422728424d7d509d4b09b09dea1e9ef57396182876125b215a71398ffed",
+    "per_background.csv": "7fcf2a5d46e0abc390768d5be57588fbb3b7ed95997f56bec1d3ca9b6cf9d96b",
+    "scored_units.csv.gz": "565a3cce2bd221434bdceb3bbaf245fcafe1e6e105bd3cdd453825f07cf53817"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-07T16:06:11.756803+00:00",
+  "original_evaluator": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/NecTo_evaluate_tmol.py",
+  "original_evaluator_sha256": "0fdf9d6cfe289a572502fa1bab3b9be8d2d75b52c7f0d3c0ed5b16ba6b659e25",
+  "repaired_evaluator": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205/code/final_evaluation_20261208/NecTo_evaluate_tmol_selected_guard.py",
+  "repaired_evaluator_sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39",
+  "fix": "Apply original frozen chosen-unit selection before source-ID uniqueness guard; require exact frozen preparation mapping",
+  "scientific_predictions_changed": false,
+  "scoring_changed": false,
+  "labels_or_cohort_changed": false,
+  "drops_or_deduplication_added": false,
+  "metric_function_changed": false,
+  "progress_logging_added": true,
+  "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "memory_gib": 32,
+    "time_hours": 3
+  },
+  "why_new_cpu_job": "Original GPU Job149896 finished all scores but failed evaluation, and has been purged from active Slurm; cannot requeue that ID"
+}

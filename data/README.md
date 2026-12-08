@@ -14,7 +14,7 @@ The standard-library downloader verifies archive and file SHA256 values before i
 
 ```bash
 python data/download.py --group paper-data
-python data/manage.py verify --group software --group paper-data
+python data/manage.py verify --group software --group paper-data --group tmol-data
 python reproduction/run.py --result all
 ```
 
@@ -23,6 +23,7 @@ python reproduction/run.py --result all
 | `paper-data` | Complete inputs, experimental labels, frozen predictions and panel references | Results 2–5 numerical reanalysis and full input manifests |
 | `trajectory-models` | 16 checkpoints from 0 to 150k | Fresh learning-trajectory inference |
 | `auxiliary-models` | Filtered and self-head checkpoints | Fresh ablation inference |
+| `tmol-data` | Git-tracked complete TMol predictions and matched atom-contact records | Added Figure 2c,d and Figure 4g,h analyses |
 
 ```bash
 python data/download.py --group trajectory-models --group auxiliary-models
@@ -33,6 +34,12 @@ The main model is already in `code/weights/`; no extra download is needed for th
 website. Archives are cached in `.runtime/downloads/`. Existing matching files are
 reused. Changed inputs are preserved and reported. For private-repository access,
 set `GH_TOKEN` or `GITHUB_TOKEN` to a token with repository read access.
+
+TMol data are included directly under `paper/result_02/tmol/` and
+`paper/result_04/tmol/`; no TMol archive download is required. Verify them with
+`python data/manage.py verify --group tmol-data`. Their separate group preserves
+the existing published `paper-data` archive. Fresh force-field scoring uses the
+setup and frozen source in [reproduction/tmol](../reproduction/tmol/README.md).
 
 ## Inputs
 

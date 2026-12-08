@@ -1,0 +1,76 @@
+{
+  "created_utc": "2026-12-07T16:32:36.451903+00:00",
+  "scientific_root": "/cluster/data/hushantong/ProteinPotts/tmol_fig2_20261205",
+  "evaluation_job_id": "151130",
+  "scientific_job_id": "149896",
+  "files": {
+    "folding/comparison.csv": {
+      "size": 923,
+      "sha256": "ac70a439b6c645ecc4208c0ed555f34bd62df6457338935715bf28e921b6252d"
+    },
+    "folding/per_background.csv": {
+      "size": 938555,
+      "sha256": "7fcf2a5d46e0abc390768d5be57588fbb3b7ed95997f56bec1d3ca9b6cf9d96b"
+    },
+    "folding/metrics.json": {
+      "size": 3944,
+      "sha256": "866f6422728424d7d509d4b09b09dea1e9ef57396182876125b215a71398ffed"
+    },
+    "folding/coverage.json": {
+      "size": 5908,
+      "sha256": "2feaeeff3ff4da9328b098da2d7d6bf487674086add22d4bc864c84abc7b0fdf"
+    },
+    "folding/scored_units.csv.gz": {
+      "size": 26227527,
+      "sha256": "565a3cce2bd221434bdceb3bbaf245fcafe1e6e105bd3cdd453825f07cf53817"
+    },
+    "binding/comparison.csv": {
+      "size": 916,
+      "sha256": "673466a6bc16cf545d65f7977a2163d5c691267808bc0ab81331fb594a6c2359"
+    },
+    "binding/per_background.csv": {
+      "size": 126305,
+      "sha256": "0c287324a35827c75c94770647bd325f1d281b1f7121ad7c43ce3a37460e3e05"
+    },
+    "binding/metrics.json": {
+      "size": 5650,
+      "sha256": "cb54d4462cec174add9c3e8a7b497d060841c349335e0abba87ce55622824d0c"
+    },
+    "binding/coverage.json": {
+      "size": 18315,
+      "sha256": "3973d9f3d846bea1552fa90c3c1fc3fc4adbf10cc25b1dc341ab414d0047a538"
+    },
+    "binding/scored_units.csv.gz": {
+      "size": 365116,
+      "sha256": "d46e161b59aab33e1c1bf5d178bc313d08b5fd00d2478091cfa41b8a3748bd62"
+    },
+    "evidence/COMPLETE.json": {
+      "size": 3002,
+      "sha256": "911ad8260906de5b783f0c3d56df215bb1531f10ee08a444739cce65b8653ba5"
+    },
+    "evidence/independent_weighted_recalculation.json": {
+      "size": 1317,
+      "sha256": "10834df3dbe53a869d6cf885c132528eb97f9a8c59411ad98760d611c33498b0"
+    },
+    "evidence/process_identity.json": {
+      "size": 1335,
+      "sha256": "bf77548b5d2075c5f2d0e691c68129685e9fbbf8ac28b943e79d67104c80e8bb"
+    },
+    "evidence/evaluation_repair_plan.json": {
+      "size": 1108,
+      "sha256": "820fae6df36450ca00ed62d96c379278479490c36015d4d0b0af06ec37e97340"
+    },
+    "evidence/NecTo_evaluate_tmol_selected_guard.py": {
+      "size": 22599,
+      "sha256": "9ad8e95d863874bba8b96192e75dde6ba55ced788e3a7ee924d364e7d2e50b39"
+    },
+    "evidence/NecTo_finalize_full_metrics.py": {
+      "size": 5731,
+      "sha256": "ef1cdb305ee593e3b8ac2ba6977764e93d194e923a463a37289088e995eedbcf"
+    },
+    "evidence/original_NecTo_evaluate_tmol.py": {
+      "size": 21315,
+      "sha256": "0fdf9d6cfe289a572502fa1bab3b9be8d2d75b52c7f0d3c0ed5b16ba6b659e25"
+    }
+  }
+}

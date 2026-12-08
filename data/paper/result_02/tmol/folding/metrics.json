@@ -1,0 +1,142 @@
+{
+  "task": "folding",
+  "full_cohort": true,
+  "weighted_SPCC": "sum(n_background * Spearman_background) / sum(n_background)",
+  "PCC_z": "pooled Pearson after population-standardization within each original background",
+  "ties": "average ranks, exactly as reproduction/results/common.py:spcc",
+  "score_units": "raw, uncalibrated TMol score units (REU-like); not kcal/mol",
+  "score_sign": "score = -delta_delta_energy; higher is more favourable; no fitted transform",
+  "binding_reference": "(E_complex_mut-E_A_mut-E_B_mut) - (E_complex_wt-E_A_wt-E_B_wt)",
+  "folding_reference": "folded-state E_mut-E_wt with default beta2016 reference terms",
+  "native_reference_use": "archived predictions are same-cohort reference values, not fresh inference",
+  "comparison": [
+    {
+      "method": "NecTo",
+      "weighted_SPCC": 0.6667397800386716,
+      "PCC_z": 0.6643924667252429,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "PottsMPNN",
+      "weighted_SPCC": 0.647964734111922,
+      "PCC_z": 0.6513344914792067,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "VenusREM",
+      "weighted_SPCC": 0.6362914616053718,
+      "PCC_z": 0.6482173701398396,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "ESM-IF1",
+      "weighted_SPCC": 0.6220770714409639,
+      "PCC_z": 0.6224922081177505,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "Pythia",
+      "weighted_SPCC": 0.6182974814498463,
+      "PCC_z": 0.6181619169927847,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "ProSST-4096",
+      "weighted_SPCC": 0.6177591650402683,
+      "PCC_z": 0.6348480499958786,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "StructureDCA",
+      "weighted_SPCC": 0.6112958654496506,
+      "PCC_z": 0.6250846539801876,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "ProteinMPNN",
+      "weighted_SPCC": 0.6103584244122328,
+      "PCC_z": 0.6048229919701076,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "FoldX",
+      "weighted_SPCC": 0.595820162734892,
+      "PCC_z": 0.4817174149645814,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "MIF",
+      "weighted_SPCC": 0.588456702745597,
+      "PCC_z": 0.5855044350724695,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "TMol-local-FastRelax",
+      "weighted_SPCC": 0.5827278447959513,
+      "PCC_z": 0.4195314698693714,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "COORDinator",
+      "weighted_SPCC": 0.5785347344336353,
+      "PCC_z": 0.5792434545816761,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "SaProt",
+      "weighted_SPCC": 0.5699770573215804,
+      "PCC_z": 0.5793011545331368,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "ESM-2",
+      "weighted_SPCC": 0.507564132133345,
+      "PCC_z": 0.5184612262910345,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "ESM-1v",
+      "weighted_SPCC": 0.4542091994916652,
+      "PCC_z": 0.4620771783429089,
+      "backgrounds": 664,
+      "observations": 366334
+    }
+  ],
+  "focused_comparison": [
+    {
+      "method": "NecTo",
+      "weighted_SPCC": 0.6667397800386716,
+      "PCC_z": 0.6643924667252429,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "FoldX",
+      "weighted_SPCC": 0.595820162734892,
+      "PCC_z": 0.4817174149645814,
+      "backgrounds": 664,
+      "observations": 366334
+    },
+    {
+      "method": "TMol-local-FastRelax",
+      "weighted_SPCC": 0.5827278447959513,
+      "PCC_z": 0.4195314698693714,
+      "backgrounds": 664,
+      "observations": 366334
+    }
+  ]
+}

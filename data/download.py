@@ -90,7 +90,8 @@ def install(archive, item, root=ROOT):
         raise ValueError('Archive failed size/SHA256 verification')
     entries = json.loads((root / 'release_manifest.json').read_text('utf-8'))['files']
     expected = {e['path']: e for e in entries if (
-        (item['group'] == 'paper-data' and e['path'].startswith('data/paper/')) or
+        (item['group'] == 'paper-data' and e['path'].startswith('data/paper/')
+         and not e['path'].startswith(('data/paper/result_02/tmol/', 'data/paper/result_04/tmol/'))) or
         (item['group'] == 'trajectory-models' and e['path'].startswith('data/model/trajectory/')) or
         (item['group'] == 'auxiliary-models' and e['path'].startswith('data/model/auxiliary/')))}
     if not expected:
